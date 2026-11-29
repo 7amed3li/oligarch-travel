@@ -25,6 +25,9 @@ export const metadata = {
   verification: {
     google: 'hiAtP_AN7NeIWdt1nfNcLse_kD8yQHfoVcF9j_-Vdqw',
     yandex: '8fc684c2780ace29',
+    other: {
+      'naver-site-verification': '94a6f46d9460fe9f04fd405d141ddce854a3bf1f',
+    },
   },
   title: 'Istanbul Tours — BYZIST',
   description:
