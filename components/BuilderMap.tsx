@@ -16,23 +16,34 @@ export interface MapPoint {
 }
 
 // Leaflet map for the tour builder: the meeting point as a gold start
-// marker, then ONLY the selected attractions as numbered stops in the
-// order they were added. The route follows the REAL walking route from
-// the free OSRM foot profile (router.project-osrm.org, tested live);
-// if OSRM is unreachable it degrades to straight stop-to-stop lines and
-// reports no walking time. Tiles: Esri World Street Map (free, with
-// attribution) — CARTO basemaps were tested and now return "API KEY
-// REQUIRED" placeholder tiles, so they are not used.
+// marker, and ALL itinerary attractions pinned from the start —
+// unselected ones as small muted pins with their name, selected ones as
+// gold numbered stops in the order they were added. Tapping any
+// attraction pin asks the parent to open that attraction's card. The
+// route follows the REAL walking route from the free FOSSGIS OSRM
+// foot server (routing.openstreetmap.de/routed-foot, tested live:
+// consistent 4.5 km/h walking pace in Sultanahmet — the OSRM demo
+// server's foot profile returns wrong distances/durations here, e.g.
+// 4,702 m / 605 s for a 400 m hop, so it is not used); if the routing
+// server is unreachable it degrades to straight stop-to-stop lines
+// and reports no route info.
+// Tiles: Esri World Street Map (free, with attribution) — CARTO
+// basemaps were tested and now return "API KEY REQUIRED" placeholder
+// tiles, so they are not used.
 export default function BuilderMap({
   stops,
+  allStops,
   start,
   startLabel,
-  onWalk,
+  onRoute,
+  onFocus,
 }: {
   stops: MapStop[];
+  allStops: MapStop[];
   start: MapPoint;
   startLabel: string;
-  onWalk?: (minutes: number | null) => void;
+  onRoute?: (info: { minutes: number; meters: number } | null) => void;
+  onFocus?: (id: string) => void;
 }) {
   const elRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<any>(null);
@@ -40,8 +51,10 @@ export default function BuilderMap({
   const routeRef = useRef<any>(null);
   const LRef = useRef<any>(null);
   const seqRef = useRef(0);
-  const walkRef = useRef(onWalk);
-  walkRef.current = onWalk;
+  const routeCbRef = useRef(onRoute);
+  routeCbRef.current = onRoute;
+  const focusRef = useRef(onFocus);
+  focusRef.current = onFocus;
 
   useEffect(() => {
     let cancelled = false;
@@ -53,11 +66,12 @@ export default function BuilderMap({
         [start.lat, start.lng],
         14,
       );
+      map.attributionControl.setPrefix(false);
       L.tileLayer(
         'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
         {
           attribution:
-            'Tiles &copy; Esri &mdash; Source: Esri, i-cubed, USDA, USGS, AEX, GeoEye, Getmapping, Aerogrid, IGN, IGP, UPR-EGP, and the GIS User Community',
+            'Tiles &copy; Esri &mdash; Source: Esri, i-cubed, USDA, USGS, AEX, GeoEye, Getmapping, Aerogrid, IGN, IGP, UPR-EGP, and the GIS User Community | Routing &copy; OpenStreetMap contributors',
           maxZoom: 19,
         },
       ).addTo(map);
@@ -75,7 +89,7 @@ export default function BuilderMap({
   useEffect(() => {
     draw();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [stops, start, startLabel]);
+  }, [stops, allStops, start, startLabel]);
 
   function draw() {
     const L = LRef.current;
@@ -86,6 +100,26 @@ export default function BuilderMap({
     const seq = ++seqRef.current;
     layer.clearLayers();
     routeLayer.clearLayers();
+    const selectedIds = new Set(stops.map((s) => s.id));
+    // Every itinerary attraction is pinned from the start; unselected
+    // ones are small muted pins labelled with the place name. The
+    // easternmost pin's label flips to the left of its dot so it is
+    // not clipped by the map edge.
+    const maxLng = Math.max(...allStops.map((s) => s.lng));
+    allStops.forEach((s, i) => {
+      if (selectedIds.has(s.id)) return;
+      const flip = s.lng >= maxLng - 0.0005;
+      const icon = L.divIcon({
+        className: 'tb-pin-wrap',
+        html: flip
+          ? `<span class="tb-pin-flip"><span class="tb-pin-all"><span class="tb-pin-name">${s.name}</span><span class="tb-pin-dot"></span></span></span>`
+          : `<span class="tb-pin-all${i % 2 ? ' up' : ''}"><span class="tb-pin-dot"></span><span class="tb-pin-name">${s.name}</span></span>`,
+        iconAnchor: flip ? [0, 0] : [7, 9],
+      });
+      L.marker([s.lat, s.lng], { icon, zIndexOffset: 0 })
+        .addTo(layer)
+        .on('click', () => focusRef.current?.(s.id));
+    });
     const startIcon = L.divIcon({
       className: 'tb-pin-wrap',
       html:
@@ -93,7 +127,7 @@ export default function BuilderMap({
       iconSize: [32, 32],
       iconAnchor: [16, 16],
     });
-    L.marker([start.lat, start.lng], { icon: startIcon })
+    L.marker([start.lat, start.lng], { icon: startIcon, zIndexOffset: 500 })
       .addTo(layer)
       .bindPopup(startLabel);
     const pts: [number, number][] = [[start.lat, start.lng]];
@@ -104,11 +138,23 @@ export default function BuilderMap({
         iconSize: [32, 32],
         iconAnchor: [16, 16],
       });
-      L.marker([s.lat, s.lng], { icon }).addTo(layer).bindPopup(s.name);
+      L.marker([s.lat, s.lng], { icon, zIndexOffset: 1000 })
+        .addTo(layer)
+        .on('click', () => focusRef.current?.(s.id));
       pts.push([s.lat, s.lng]);
     });
     if (stops.length === 0) {
-      walkRef.current?.(null);
+      routeCbRef.current?.(null);
+      // Nothing selected yet: frame the meeting point and all the pins
+      // so the visitor sees the whole cluster at a glance.
+      if (allStops.length > 0) {
+        map.fitBounds(
+          L.latLngBounds([
+            [start.lat, start.lng],
+            ...allStops.map((s): [number, number] => [s.lat, s.lng]),
+          ]).pad(0.22),
+        );
+      }
       return;
     }
     // Immediate fallback line; replaced by the OSRM geometry on success.
@@ -125,7 +171,7 @@ export default function BuilderMap({
     try {
       const coords = pts.map(([lat, lng]) => `${lng},${lat}`).join(';');
       const res = await fetch(
-        `https://router.project-osrm.org/route/v1/foot/${coords}?overview=full&geometries=geojson&steps=false`,
+        `https://routing.openstreetmap.de/routed-foot/route/v1/driving/${coords}?overview=full&geometries=geojson&steps=false`,
       );
       if (!res.ok) throw new Error(`osrm ${res.status}`);
       const data = await res.json();
@@ -137,11 +183,14 @@ export default function BuilderMap({
       routeLayer.clearLayers();
       L.polyline(latlngs, { color: '#A07D2C', weight: 4 }).addTo(routeLayer);
       map.fitBounds(L.latLngBounds(latlngs).pad(0.12));
-      walkRef.current?.(Math.max(1, Math.round(route.duration / 60)));
+      routeCbRef.current?.({
+        minutes: Math.max(1, Math.round(route.duration / 60)),
+        meters: route.distance,
+      });
     } catch {
       if (seq !== seqRef.current) return;
-      // Straight-line fallback stays on the map; no walking time to add.
-      walkRef.current?.(null);
+      // Straight-line fallback stays on the map; no route info to add.
+      routeCbRef.current?.(null);
     }
   }
 
