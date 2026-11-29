@@ -22,7 +22,10 @@ export const viewport: Viewport = {
 
 export const metadata = {
   metadataBase: new URL('https://www.byzist.com'),
-  verification: { google: 'hiAtP_AN7NeIWdt1nfNcLse_kD8yQHfoVcF9j_-Vdqw' },
+  verification: {
+    google: 'hiAtP_AN7NeIWdt1nfNcLse_kD8yQHfoVcF9j_-Vdqw',
+    other: { 'naver-site-verification': '94a6f46d9460fe9f04fd405d141ddce854a3bf1f' },
+  },
   title: 'Istanbul Tours — BYZIST',
   description:
     'Skip-the-line tickets and private guided tours of Hagia Sophia, Topkapi Palace, Grand Bazaar, and Bosphorus yacht cruises with licensed guide Ergin Karakoyun. Book direct — 25% deposit, confirmed on WhatsApp.',
