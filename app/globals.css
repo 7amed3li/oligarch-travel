@@ -1703,7 +1703,7 @@ footer.site a.gp-chan-btn{color:#fff}
 .tb-duration-card{position:relative;background:#fff;color:var(--tb-navy);border:3px solid transparent;border-radius:16px;padding:20px 18px;cursor:pointer;display:flex;flex-direction:column;gap:3px;font-family:inherit;transition:border-color .15s ease,transform .15s ease}
 .tb-duration-card:hover{transform:translateY(-2px)}
 .tb-duration-card.on{border-color:var(--tb-gold)}
-.tb-selected{position:absolute;top:12px;right:12px;display:inline-flex;align-items:center;gap:5px;background:var(--tb-gold);color:var(--tb-navy2);font-size:10.5px;font-weight:900;letter-spacing:.12em;padding:4px 9px;border-radius:999px}
+.tb-selected{order:99;margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:5px;background:var(--tb-gold);color:var(--tb-navy2);font-size:10.5px;font-weight:900;letter-spacing:.12em;padding:4px 9px;border-radius:999px}
 .tb-duration-big{font-size:clamp(21px,4.4vw,32px);font-weight:900;line-height:1.05}
 .tb-duration-price{font-size:clamp(19px,3.6vw,26px);font-weight:900;color:var(--tb-gold-deep)}
 .tb-duration-tag{font-size:11.5px;font-weight:800;letter-spacing:.18em;color:#5D6B82}
@@ -1790,6 +1790,8 @@ footer.site a.gp-chan-btn{color:#fff}
 .tb-pin-all.up .tb-pin-name{transform:translateY(-13px)}
 .tb-pin-flip{position:relative;display:block;width:0;height:0}
 .tb-pin-flip .tb-pin-all{position:absolute;right:-7px;top:-9px}
+.tb-pin-flip-long .tb-pin-name{white-space:normal;max-width:118px;text-align:right;line-height:1.25}
+.tb-pin-flip-long .tb-pin-all{top:14px}
 .tb-map-summary{font-size:13.5px;font-weight:600;color:#5D6B82;margin:10px 2px 0;line-height:1.5}
 .tb-map .leaflet-bottom.leaflet-right{left:0;right:0}
 .tb-map .leaflet-control-attribution{float:left;text-align:left;font-size:9px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;background:rgba(255,255,255,.78);padding:1px 5px;color:#5D6B82}
@@ -1819,13 +1821,13 @@ footer.site a.gp-chan-btn{color:#fff}
 .tb-send-btn:disabled{opacity:.55;cursor:default}
 .tb-form-ok{color:#14632F;font-weight:700;font-size:15px;margin:14px 0 0}
 .tb-form-err{color:#B3261E;font-weight:700;font-size:15px;margin:14px 0 0}
-.tb-duration-note{margin-top:18px;border:1.5px dashed var(--tb-gold);border-radius:14px;padding:16px 18px;background:#FBF6EA}
+.tb-duration-note{margin-top:18px;border:1.5px solid var(--tb-gold);border-radius:14px;padding:16px 18px;background:#FBF6EA}
 .tb-duration-note h4{margin:0 0 6px;font-size:13px;letter-spacing:.14em;color:var(--tb-navy)}
 .tb-duration-note p{margin:0;font-size:14.5px;color:#5D3F10;line-height:1.55}
 /* TRT tabii feature */
 .tf{border:2px solid #10283E;border-radius:20px;padding:26px 24px;margin:26px 0 30px;background:linear-gradient(165deg,#10283E 0%,#0B1B2C 100%);color:#fff;text-align:center}
 .tf-top{display:flex;align-items:center;justify-content:center}
-.tf-logo{height:52px;width:auto;max-width:min(280px,72vw);object-fit:contain}
+.tf-logo{height:38px;width:auto;max-width:min(280px,72vw);object-fit:contain}
 .tf-heading{font-size:clamp(21px,4.4vw,32px);font-weight:900;letter-spacing:.1em;color:#C6A15B;margin:16px 0 20px}
 .tf-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:22px;align-items:center;text-align:left}
 .tf-photo{width:100%;height:100%;max-height:340px;object-fit:cover;border-radius:14px}
@@ -1846,7 +1848,8 @@ footer.site a.gp-chan-btn{color:#fff}
   .tb-card-name{font-size:16px}
   .tb-map{height:300px}
   .tf-grid{grid-template-columns:1fr}
-  .tf-photo{max-height:260px}
+  .tf-heading{font-size:19px;letter-spacing:.05em}
+  .tf-photo{height:auto;max-height:none;aspect-ratio:4/3;object-position:82% 50%}
   .tf-bts{flex-wrap:wrap}
   .tf-bts a{flex:1 1 30%}
   .tb-phone-row select{flex-basis:132px;width:132px}

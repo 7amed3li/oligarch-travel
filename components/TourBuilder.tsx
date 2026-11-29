@@ -403,8 +403,6 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
       {/* ---------- Builder header ---------- */}
       <div className="tb-head">
         <div className="wrap">
-          <p className="tb-brand">BYZIST</p>
-          <p className="tb-brand-sub">{u.brand_sub}</p>
           <h2 className="tb-hero-title">{u.hero_title}</h2>
           <p className="tb-hero-sub">{u.hero_sub}</p>
           <p className="tb-time-q">{u.time_q}</p>
