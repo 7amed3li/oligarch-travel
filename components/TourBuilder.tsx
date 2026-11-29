@@ -1,0 +1,706 @@
+'use client';
+
+import { useEffect, useMemo, useState } from 'react';
+import dynamic from 'next/dynamic';
+import type { Locale } from '@/data/tours';
+import {
+  ATTRACTIONS,
+  BUILDER_UI,
+  GUIDE_FEES,
+  HOTEL_FEE,
+  attractionById,
+  type TicketKind,
+} from '@/data/builder';
+import { fmtMoney } from '@/lib/cart';
+
+const BuilderMap = dynamic(() => import('./BuilderMap'), {
+  ssr: false,
+  loading: () => <div className="tb-map tb-map-loading" aria-hidden="true" />,
+});
+
+// Guest country dial codes — same list as the booking page (default +90).
+const DIAL_CODES: { name: string; dial: string }[] = [
+  { name: 'Turkey', dial: '+90' }, { name: 'Germany', dial: '+49' },
+  { name: 'United Kingdom', dial: '+44' }, { name: 'United States', dial: '+1' },
+  { name: 'China', dial: '+86' }, { name: 'France', dial: '+33' },
+  { name: 'Spain', dial: '+34' }, { name: 'Italy', dial: '+39' },
+  { name: 'Netherlands', dial: '+31' }, { name: 'Russia', dial: '+7' },
+  { name: 'Greece', dial: '+30' }, { name: 'Austria', dial: '+43' },
+  { name: 'Switzerland', dial: '+41' }, { name: 'Belgium', dial: '+32' },
+  { name: 'Poland', dial: '+48' }, { name: 'Romania', dial: '+40' },
+  { name: 'Bulgaria', dial: '+359' }, { name: 'Ukraine', dial: '+380' },
+  { name: 'Czechia', dial: '+420' }, { name: 'Hungary', dial: '+36' },
+  { name: 'Portugal', dial: '+351' }, { name: 'Ireland', dial: '+353' },
+  { name: 'Denmark', dial: '+45' }, { name: 'Sweden', dial: '+46' },
+  { name: 'Norway', dial: '+47' }, { name: 'Finland', dial: '+358' },
+  { name: 'Canada', dial: '+1' }, { name: 'Mexico', dial: '+52' },
+  { name: 'Brazil', dial: '+55' }, { name: 'Argentina', dial: '+54' },
+  { name: 'Chile', dial: '+56' }, { name: 'Colombia', dial: '+57' },
+  { name: 'Australia', dial: '+61' }, { name: 'New Zealand', dial: '+64' },
+  { name: 'Japan', dial: '+81' }, { name: 'South Korea', dial: '+82' },
+  { name: 'India', dial: '+91' }, { name: 'Pakistan', dial: '+92' },
+  { name: 'Indonesia', dial: '+62' }, { name: 'Malaysia', dial: '+60' },
+  { name: 'Singapore', dial: '+65' }, { name: 'Thailand', dial: '+66' },
+  { name: 'Vietnam', dial: '+84' }, { name: 'Philippines', dial: '+63' },
+  { name: 'Israel', dial: '+972' }, { name: 'UAE', dial: '+971' },
+  { name: 'Saudi Arabia', dial: '+966' }, { name: 'Qatar', dial: '+974' },
+  { name: 'Kuwait', dial: '+965' }, { name: 'Bahrain', dial: '+973' },
+  { name: 'Oman', dial: '+968' }, { name: 'Jordan', dial: '+962' },
+  { name: 'Lebanon', dial: '+961' }, { name: 'Iraq', dial: '+964' },
+  { name: 'Egypt', dial: '+20' }, { name: 'Morocco', dial: '+212' },
+  { name: 'Algeria', dial: '+213' }, { name: 'Tunisia', dial: '+216' },
+  { name: 'Libya', dial: '+218' }, { name: 'South Africa', dial: '+27' },
+  { name: 'Azerbaijan', dial: '+994' }, { name: 'Georgia', dial: '+995' },
+  { name: 'Kazakhstan', dial: '+7' }, { name: 'Uzbekistan', dial: '+998' },
+  { name: 'Iran', dial: '+98' },
+];
+
+const LANGS: { code: Locale; label: string; en: string }[] = [
+  { code: 'en', label: 'ENGLISH', en: 'English' },
+  { code: 'de', label: 'DEUTSCH', en: 'German' },
+  { code: 'zh', label: '中文', en: 'Chinese' },
+  { code: 'tr', label: 'TÜRKÇE', en: 'Turkish' },
+];
+
+interface Sel {
+  id: string;
+  ticket?: TicketKind;
+}
+
+function ClockIcon() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7v5l3 2" />
+    </svg>
+  );
+}
+function CheckIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M4 12.5l5 5L20 6.5" />
+    </svg>
+  );
+}
+function Chevron({ open }: { open: boolean }) {
+  return (
+    <svg className={`tb-chev${open ? ' open' : ''}`} width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M6 9l6 6 6-6" />
+    </svg>
+  );
+}
+
+export default function TourBuilder({ locale }: { locale: Locale }) {
+  const u = BUILDER_UI[locale];
+  const [duration, setDuration] = useState<3 | 6>(3);
+  const [date, setDate] = useState('');
+  const [guests, setGuests] = useState(2);
+  const [lang, setLang] = useState<Locale>(locale);
+  const [meeting, setMeeting] = useState<'guide' | 'hotel'>('guide');
+  const [hotelName, setHotelName] = useState('');
+  const [hotelAddr, setHotelAddr] = useState('');
+  const [openId, setOpenId] = useState<string | null>(null);
+  const [pending, setPending] = useState<Record<string, TicketKind>>({});
+  const [hint, setHint] = useState<string | null>(null);
+  const [sel, setSel] = useState<Sel[]>([]);
+  const [name, setName] = useState('');
+  const [dial, setDial] = useState('+90');
+  const [phone, setPhone] = useState('');
+  const [email, setEmail] = useState('');
+  const [requests, setRequests] = useState('');
+  const [sendState, setSendState] = useState<'idle' | 'sending' | 'sent' | 'error' | 'need'>('idle');
+
+  // Discover Istanbul cards ask the builder to open a specific attraction.
+  useEffect(() => {
+    const onOpen = (e: Event) => {
+      const id = (e as CustomEvent).detail as string;
+      if (!attractionById(id)) return;
+      setOpenId(id);
+      requestAnimationFrame(() => {
+        document.getElementById(`tb-card-${id}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+    };
+    window.addEventListener('byzist:open-attraction', onOpen);
+    return () => window.removeEventListener('byzist:open-attraction', onOpen);
+  }, []);
+
+  const fmtTime = (min: number) => {
+    if (min < 60) return `${min} ${u.min_s}`;
+    const h = Math.floor(min / 60);
+    const r = min % 60;
+    const hw = h === 1 ? u.hour_s : u.hours_s;
+    return r ? `${h} ${hw} ${r} ${u.min_s}` : `${h} ${hw}`;
+  };
+
+  const selEntry = (id: string) => sel.find((s) => s.id === id);
+  const ticketChoice = (id: string): TicketKind | undefined =>
+    selEntry(id)?.ticket ?? pending[id];
+
+  function chooseTicket(id: string, t: TicketKind) {
+    setHint(null);
+    if (selEntry(id)) {
+      setSel((prev) => prev.map((s) => (s.id === id ? { ...s, ticket: t } : s)));
+    } else {
+      setPending((p) => ({ ...p, [id]: t }));
+    }
+  }
+
+  function add(id: string) {
+    const a = attractionById(id);
+    if (!a || selEntry(id)) return;
+    if (a.kind === 'ticket' && !ticketChoice(id)) {
+      setOpenId(id);
+      setHint(id);
+      return;
+    }
+    setSel((prev) => [...prev, { id, ticket: a.kind === 'ticket' ? ticketChoice(id) : undefined }]);
+    setOpenId(null); // card closes after adding — the view settles back up
+  }
+
+  function remove(id: string) {
+    setSel((prev) => prev.filter((s) => s.id !== id));
+  }
+
+  const lines = useMemo(() => {
+    return sel.map((s) => {
+      const a = attractionById(s.id)!;
+      let amount: number | null = null;
+      if (a.kind === 'ticket' && a.ticket && s.ticket) amount = a.ticket[s.ticket] * guests;
+      if (a.kind === 'group' && a.groupPrice) amount = a.groupPrice;
+      if (a.kind === 'free') amount = 0;
+      return { sel: s, a, amount };
+    });
+  }, [sel, guests]);
+
+  const ticketsTotal = lines.reduce((sum, l) => sum + (l.amount ?? 0), 0);
+  const hotelFee = meeting === 'hotel' ? HOTEL_FEE : 0;
+  const total = GUIDE_FEES[duration] + hotelFee + ticketsTotal;
+  const visitMinutes = lines.reduce(
+    (sum, l) => sum + (l.a.countsToTime ? l.a.minutes : 0),
+    0,
+  );
+  const overTime = visitMinutes > duration * 60;
+
+  const mapStops = lines.map((l) => ({
+    id: l.a.id,
+    name: l.a.content[locale].name,
+    lat: l.a.lat,
+    lng: l.a.lng,
+  }));
+
+  function priceLine(a: (typeof ATTRACTIONS)[number]): string {
+    if (a.kind === 'ticket' && a.ticket) {
+      const p = fmtMoney('EUR', a.ticket.normal);
+      return locale === 'zh'
+        ? `${p} 起 ${u.per_person}`
+        : `${u.from_word} ${p} ${u.per_person}`;
+    }
+    if (a.kind === 'group' && a.groupPrice) {
+      const p = fmtMoney('EUR', a.groupPrice);
+      return locale === 'zh'
+        ? `${p} 起 ${u.per_group}`
+        : `${u.from_word} ${p} ${u.per_group}`;
+    }
+    if (a.kind === 'request') return u.request_word;
+    return u.free_word;
+  }
+
+  async function submit() {
+    if (sendState === 'sending') return;
+    const fullPhone = phone.trim()
+      ? `${dial} ${phone.trim().replace(/^0+/, '')}`
+      : '';
+    if (!name.trim() || (!email.trim() && !fullPhone)) {
+      setSendState('need');
+      return;
+    }
+    setSendState('sending');
+    const L: string[] = ['NEW TOUR BUILDER REQUEST — BYZIST website', ''];
+    L.push(`Tour duration: ${duration} hours (private guide ${fmtMoney('EUR', GUIDE_FEES[duration])} / group)`);
+    L.push(`Date: ${date || '—'}`);
+    L.push(`Guests: ${guests}`);
+    L.push(`Guide language: ${LANGS.find((l) => l.code === lang)?.en || 'English'}`);
+    if (meeting === 'hotel') {
+      L.push(`Meeting point: guest's hotel (+${fmtMoney('EUR', HOTEL_FEE)} / group)`);
+      L.push(`Hotel: ${hotelName || '—'}`);
+      L.push(`Hotel address: ${hotelAddr || '—'}`);
+    } else {
+      L.push('Meeting point: In front of Four Seasons Hotel Istanbul at Sultanahmet (free)');
+    }
+    L.push('', 'Itinerary:');
+    if (lines.length === 0) L.push('(no attractions selected)');
+    lines.forEach((l, i) => {
+      const en = l.a.content.en;
+      if (l.a.kind === 'ticket' && l.sel.ticket) {
+        L.push(
+          `${i + 1}. ${en.name} — ${l.sel.ticket === 'fast' ? 'Fast-Track' : 'Normal'} ticket × ${guests} guests — ${fmtMoney('EUR', l.amount ?? 0)}`,
+        );
+      } else if (l.a.kind === 'group') {
+        L.push(`${i + 1}. ${en.name} — ${fmtMoney('EUR', l.amount ?? 0)} / group`);
+      } else if (l.a.kind === 'request') {
+        L.push(`${i + 1}. ${en.name} — PRICE ON REQUEST (seasonal evening programme)`);
+      } else {
+        L.push(`${i + 1}. ${en.name} — Free`);
+      }
+    });
+    L.push('', `Estimated total: ${fmtMoney('EUR', total)}`);
+    L.push(`Total attraction visit time: ${visitMinutes} min (walking, queues and security additional)`);
+    L.push('', `Name: ${name.trim()}`);
+    if (fullPhone) L.push(`WhatsApp: ${fullPhone}`);
+    if (email.trim()) L.push(`Email: ${email.trim()}`);
+    if (requests.trim()) L.push('', `Special requests:`, requests.trim());
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: name.trim(),
+          reach: email.trim() || fullPhone,
+          message: L.join('\n'),
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      setSendState(res.ok && data?.ok ? 'sent' : 'error');
+    } catch {
+      setSendState('error');
+    }
+  }
+
+  return (
+    <div className="tb">
+      {/* ---------- Builder header ---------- */}
+      <div className="tb-head">
+        <div className="wrap">
+          <p className="tb-brand">BYZIST</p>
+          <p className="tb-brand-sub">{u.brand_sub}</p>
+          <h2 className="tb-hero-title">{u.hero_title}</h2>
+          <p className="tb-hero-sub">{u.hero_sub}</p>
+          <p className="tb-time-q">{u.time_q}</p>
+          <div className="tb-duration-grid">
+            {([3, 6] as const).map((h) => (
+              <button
+                key={h}
+                type="button"
+                className={`tb-duration-card${duration === h ? ' on' : ''}`}
+                onClick={() => setDuration(h)}
+                aria-pressed={duration === h}
+              >
+                {duration === h && (
+                  <span className="tb-selected">
+                    <CheckIcon /> {u.selected}
+                  </span>
+                )}
+                <span className="tb-duration-big">
+                  {h} {u.hours_word}
+                </span>
+                <span className="tb-duration-price">{fmtMoney('EUR', GUIDE_FEES[h])}</span>
+                <span className="tb-duration-tag">{h === 3 ? u.dur3_tag : u.dur6_tag}</span>
+                <span className="tb-duration-desc">{h === 3 ? u.dur3_desc : u.dur6_desc}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div className="wrap">
+        {/* ---------- 01 Tour details ---------- */}
+        <section className="tb-sec" aria-label={u.s1}>
+          <h3 className="tb-sec-title">
+            <span className="tb-sec-num">01</span> {u.s1}
+          </h3>
+          <div className="tb-grid2">
+            <div className="tb-field">
+              <label htmlFor="tb-date">{u.date_label}</label>
+              <input
+                id="tb-date"
+                type="date"
+                value={date}
+                onChange={(e) => setDate(e.target.value)}
+              />
+            </div>
+            <div className="tb-field">
+              <span className="tb-field-label">{u.guests_label}</span>
+              <div className="tb-stepper">
+                <button
+                  type="button"
+                  aria-label="−"
+                  onClick={() => setGuests((g) => Math.max(1, g - 1))}
+                  disabled={guests <= 1}
+                >
+                  −
+                </button>
+                <span className="tb-stepper-val">{guests}</span>
+                <button
+                  type="button"
+                  aria-label="+"
+                  onClick={() => setGuests((g) => Math.min(8, g + 1))}
+                  disabled={guests >= 8}
+                >
+                  +
+                </button>
+              </div>
+              <p className="tb-guests-line">{u.guests_count.replace('{n}', String(guests))}</p>
+              <p className="tb-note">{u.guests_note}</p>
+            </div>
+          </div>
+          <div className="tb-field">
+            <span className="tb-field-label">{u.lang_heading}</span>
+            <div className="tb-lang-grid">
+              {LANGS.map((l) => (
+                <button
+                  key={l.code}
+                  type="button"
+                  className={`tb-lang-card${lang === l.code ? ' on' : ''}`}
+                  onClick={() => setLang(l.code)}
+                  aria-pressed={lang === l.code}
+                >
+                  {l.label}
+                </button>
+              ))}
+            </div>
+            <p className="tb-note">{u.lang_note}</p>
+          </div>
+        </section>
+
+        {/* ---------- 02 Meeting point ---------- */}
+        <section className="tb-sec" aria-label={u.s2}>
+          <h3 className="tb-sec-title">
+            <span className="tb-sec-num">02</span> {u.s2}
+          </h3>
+          <div className="tb-grid2">
+            <button
+              type="button"
+              className={`tb-meet-card${meeting === 'guide' ? ' on' : ''}`}
+              onClick={() => setMeeting('guide')}
+              aria-pressed={meeting === 'guide'}
+            >
+              <span className="tb-meet-badge">{u.free_badge}</span>
+              <span className="tb-meet-title">{u.meet_guide_title}</span>
+              <span className="tb-meet-desc">{u.meet_guide_desc}</span>
+            </button>
+            <button
+              type="button"
+              className={`tb-meet-card${meeting === 'hotel' ? ' on' : ''}`}
+              onClick={() => setMeeting('hotel')}
+              aria-pressed={meeting === 'hotel'}
+            >
+              <span className="tb-meet-badge gold">+{fmtMoney('EUR', HOTEL_FEE)}</span>
+              <span className="tb-meet-title">{u.meet_hotel_title}</span>
+              <span className="tb-meet-desc">{u.hotel_note}</span>
+            </button>
+          </div>
+          {meeting === 'hotel' && (
+            <div className="tb-grid2 tb-hotel-fields">
+              <div className="tb-field">
+                <label htmlFor="tb-hotel-name">{u.hotel_name_label}</label>
+                <input
+                  id="tb-hotel-name"
+                  value={hotelName}
+                  onChange={(e) => setHotelName(e.target.value)}
+                  placeholder={u.hotel_name_ph}
+                />
+              </div>
+              <div className="tb-field">
+                <label htmlFor="tb-hotel-addr">{u.hotel_addr_label}</label>
+                <input
+                  id="tb-hotel-addr"
+                  value={hotelAddr}
+                  onChange={(e) => setHotelAddr(e.target.value)}
+                  placeholder={u.hotel_addr_ph}
+                />
+              </div>
+            </div>
+          )}
+        </section>
+
+        {/* ---------- 03 Itinerary ---------- */}
+        <section className="tb-sec" id="itinerary" aria-label={u.s3}>
+          <h3 className="tb-sec-title">
+            <span className="tb-sec-num">03</span> {u.s3}
+          </h3>
+          <p className="tb-sec-sub">{u.s3_sub}</p>
+          <div className="tb-attractions-head">
+            <span>{u.your_attractions}</span>
+            <span className="tb-added-count">
+              {u.added_count.replace('{n}', String(sel.length))}
+            </span>
+          </div>
+          <p className="tb-note">{u.tap_hint}</p>
+          <div className="tb-cards">
+            {ATTRACTIONS.map((a) => {
+              const c = a.content[locale];
+              const open = openId === a.id;
+              const added = !!selEntry(a.id);
+              const choice = ticketChoice(a.id);
+              return (
+                <article className={`tb-card${open ? ' open' : ''}${added ? ' added' : ''}`} key={a.id} id={`tb-card-${a.id}`}>
+                  <button
+                    type="button"
+                    className="tb-card-head"
+                    onClick={() => setOpenId(open ? null : a.id)}
+                    aria-expanded={open}
+                  >
+                    <img src={`/img/${a.img}`} alt={c.name} loading="lazy" width={112} height={88} />
+                    <span className="tb-card-main">
+                      <span className="tb-card-name">{c.name}</span>
+                      <span className="tb-card-short">{c.short}</span>
+                      <span className="tb-card-meta">
+                        {a.kind !== 'request' && (
+                          <span className="tb-meta-time">
+                            <ClockIcon /> {u.approx} {fmtTime(a.minutes)}
+                          </span>
+                        )}
+                        <span className="tb-meta-price">{priceLine(a)}</span>
+                        {a.kind === 'request' && <span className="tb-night-badge">{u.night_badge}</span>}
+                      </span>
+                    </span>
+                    <Chevron open={open} />
+                  </button>
+                  {open && (
+                    <div className="tb-card-body">
+                      <p className="tb-card-full">{c.full}</p>
+                      {a.kind === 'ticket' && a.ticket && (
+                        <div className="tb-ticket-opts" role="radiogroup" aria-label={c.name}>
+                          {(['normal', 'fast'] as TicketKind[]).map((t) => (
+                            <label key={t} className={`tb-ticket-opt${choice === t ? ' on' : ''}`}>
+                              <input
+                                type="radio"
+                                name={`tb-ticket-${a.id}`}
+                                checked={choice === t}
+                                onChange={() => chooseTicket(a.id, t)}
+                              />
+                              <span className="tb-ticket-name">
+                                {t === 'normal' ? u.ticket_normal : u.ticket_fast}
+                              </span>
+                              <span className="tb-ticket-price">
+                                {fmtMoney('EUR', a.ticket![t])} {u.per_person}
+                              </span>
+                            </label>
+                          ))}
+                        </div>
+                      )}
+                      {a.kind === 'request' && <p className="tb-note">{u.night_note}</p>}
+                      {a.kind === 'group' && <p className="tb-note">{u.group_note}</p>}
+                      {hint === a.id && (
+                        <p className="tb-hint" role="alert">
+                          {u.choose_ticket}
+                        </p>
+                      )}
+                      {added ? (
+                        <div className="tb-added-row">
+                          <span className="tb-added-btn">
+                            <CheckIcon /> {u.added_btn}
+                          </span>
+                          <button type="button" className="tb-remove-btn" onClick={() => remove(a.id)}>
+                            {u.remove_btn}
+                          </button>
+                        </div>
+                      ) : (
+                        <button type="button" className="tb-add-btn" onClick={() => add(a.id)}>
+                          {u.add_btn}
+                        </button>
+                      )}
+                    </div>
+                  )}
+                </article>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* ---------- 04 Map ---------- */}
+        <section className="tb-sec" aria-label={u.s4}>
+          <h3 className="tb-sec-title">
+            <span className="tb-sec-num">04</span> {u.s4}
+          </h3>
+          <p className="tb-sec-sub">{u.s4_sub}</p>
+          <BuilderMap
+            stops={mapStops}
+            startLabel={meeting === 'hotel' ? u.map_start_hotel : u.map_start_fs}
+          />
+          {sel.length === 0 && <p className="tb-note tb-map-empty">{u.map_empty}</p>}
+        </section>
+
+        {/* ---------- 05 Basket ---------- */}
+        <section className="tb-sec" aria-label={u.s5}>
+          <h3 className="tb-sec-title">
+            <span className="tb-sec-num">05</span> {u.s5}
+          </h3>
+          <div className="tb-basket">
+            {sel.length === 0 && <p className="tb-basket-empty">{u.basket_empty}</p>}
+            <div className="tb-line">
+              <span>{u.guide_line.replace('{h}', String(duration))}</span>
+              <span className="tb-line-amt">{fmtMoney('EUR', GUIDE_FEES[duration])}</span>
+            </div>
+            {lines.map((l) => (
+              <div className="tb-line tb-line-attraction" key={l.a.id}>
+                <span className="tb-line-name">
+                  {l.a.content[locale].name}
+                  {l.a.kind === 'ticket' && l.sel.ticket && (
+                    <span className="tb-line-detail">
+                      {' — '}
+                      {l.sel.ticket === 'fast' ? u.ticket_fast : u.ticket_normal} × {guests}
+                      <select
+                        className="tb-line-select"
+                        value={l.sel.ticket}
+                        onChange={(e) => chooseTicket(l.a.id, e.target.value as TicketKind)}
+                        aria-label={l.a.content[locale].name}
+                      >
+                        <option value="normal">{u.ticket_normal}</option>
+                        <option value="fast">{u.ticket_fast}</option>
+                      </select>
+                    </span>
+                  )}
+                  {l.a.kind === 'group' && (
+                    <span className="tb-line-detail"> — {fmtMoney('EUR', l.a.groupPrice ?? 0)} {u.per_group}</span>
+                  )}
+                </span>
+                <span className="tb-line-right">
+                  <span className="tb-line-amt">
+                    {l.amount === null ? u.request_word : fmtMoney('EUR', l.amount)}
+                  </span>
+                  <button
+                    type="button"
+                    className="tb-line-x"
+                    onClick={() => remove(l.a.id)}
+                    aria-label={`${u.remove_btn} ${l.a.content[locale].name}`}
+                  >
+                    ×
+                  </button>
+                </span>
+              </div>
+            ))}
+            {meeting === 'hotel' && (
+              <div className="tb-line">
+                <span>{u.hotel_line}</span>
+                <span className="tb-line-amt">{fmtMoney('EUR', HOTEL_FEE)}</span>
+              </div>
+            )}
+            <div className="tb-total-row">
+              <span>{u.total_label}</span>
+              <span className="tb-total-amt">{fmtMoney('EUR', total)}</span>
+            </div>
+            <div className="tb-visit-row">
+              <span>{u.visit_label}</span>
+              <span className="tb-visit-amt">{fmtTime(visitMinutes)}</span>
+            </div>
+            <p className="tb-note">{u.visit_note}</p>
+            <p className="tb-note">{u.fast_note}</p>
+            {overTime && (
+              <p className="tb-warning" role="alert">
+                {u.warn_over
+                  .replace('{time}', fmtTime(visitMinutes))
+                  .replace('{h}', String(duration))}
+              </p>
+            )}
+            <button
+              type="button"
+              className="tb-review-btn"
+              onClick={() =>
+                document.getElementById('tb-booking')?.scrollIntoView({ behavior: 'smooth' })
+              }
+            >
+              {u.review_btn}
+            </button>
+          </div>
+        </section>
+
+        {/* ---------- 06 Booking request ---------- */}
+        <section className="tb-sec" id="tb-booking" aria-label={u.s6}>
+          <h3 className="tb-sec-title">
+            <span className="tb-sec-num">06</span> {u.s6}
+          </h3>
+          <p className="tb-sec-sub">{u.s6_sub}</p>
+          <div className="tb-form">
+            <div className="tb-grid2">
+              <div className="tb-field">
+                <label htmlFor="tb-name">{u.f_name}</label>
+                <input
+                  id="tb-name"
+                  autoComplete="name"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder={u.f_name_ph}
+                />
+              </div>
+              <div className="tb-field">
+                <label htmlFor="tb-email">{u.f_email}</label>
+                <input
+                  id="tb-email"
+                  type="email"
+                  autoComplete="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder={u.f_email_ph}
+                />
+              </div>
+            </div>
+            <div className="tb-field">
+              <label htmlFor="tb-phone">{u.f_whatsapp}</label>
+              <div className="tb-phone-row">
+                <select
+                  aria-label="Country code"
+                  value={dial}
+                  onChange={(e) => setDial(e.target.value)}
+                >
+                  {DIAL_CODES.map((c) => (
+                    <option key={`${c.name}-${c.dial}`} value={c.dial}>
+                      {c.name} {c.dial}
+                    </option>
+                  ))}
+                </select>
+                <input
+                  id="tb-phone"
+                  type="tel"
+                  inputMode="tel"
+                  autoComplete="tel-national"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  placeholder={u.f_whatsapp_ph}
+                />
+              </div>
+            </div>
+            <div className="tb-field">
+              <label htmlFor="tb-req">{u.f_requests}</label>
+              <textarea
+                id="tb-req"
+                rows={3}
+                value={requests}
+                onChange={(e) => setRequests(e.target.value)}
+                placeholder={u.f_requests_ph}
+              />
+            </div>
+            <button
+              type="button"
+              className="tb-send-btn"
+              onClick={submit}
+              disabled={sendState === 'sending'}
+            >
+              {sendState === 'sending' ? u.sending : u.send_btn}
+            </button>
+            {sendState === 'sent' && (
+              <p className="tb-form-ok" role="status">
+                {u.sent_msg}
+              </p>
+            )}
+            {sendState === 'error' && (
+              <p className="tb-form-err" role="alert">
+                {u.error_msg}
+              </p>
+            )}
+            {sendState === 'need' && (
+              <p className="tb-form-err" role="alert">
+                {u.need_contact}
+              </p>
+            )}
+            <p className="tb-note">{u.request_note}</p>
+          </div>
+          <div className="tb-duration-note">
+            <h4>{u.dur_note_title}</h4>
+            <p>{u.dur_note}</p>
+          </div>
+        </section>
+      </div>
+    </div>
+  );
+}

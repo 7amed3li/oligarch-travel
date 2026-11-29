@@ -1,6 +1,9 @@
 import { profileMetaFor } from '@/data/links';
 import MenuBoard from './MenuBoard';
 import TabiiCard from './TabiiCard';
+import TabiiFeature from './TabiiFeature';
+import TourBuilder from './TourBuilder';
+import DiscoverIstanbul from './DiscoverIstanbul';
 import BtsGallery from './BtsGallery';
 import HeroVideo from './HeroVideo';
 import GuideTeaser from './GuideTeaser';
@@ -85,6 +88,12 @@ export default function HomePage({ locale, prices }: { locale: Locale; prices: P
         </div>
       </section>
 
+      {/* Interactive tour builder (Ergin / ChatGPT concept, approved
+          2026-11-29): build-your-own-itinerary with live basket + map,
+          followed by the Discover Istanbul introduction cards. */}
+      <TourBuilder locale={locale} />
+      <DiscoverIstanbul locale={locale} />
+
       <section id="tours">
         <div className="wrap">
           <h2 className="sec">{u.tours_title}</h2>
@@ -101,6 +110,7 @@ export default function HomePage({ locale, prices }: { locale: Locale; prices: P
         <div className="wrap">
           <h2 className="sec">{u.tabii_title}</h2>
           <p className="sec-sub">{u.tabii_text}</p>
+          <TabiiFeature locale={locale} />
           <TabiiCard locale={locale} />
           <p className="tabii-bts-label">{u.tabii_bts}</p>
           <BtsGallery label={u.tabii_bts} />
