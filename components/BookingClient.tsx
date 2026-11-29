@@ -130,7 +130,7 @@ export default function BookingClient({
       <div>
         <p>{u.empty_cart}</p>
         <p>
-          <Link className="btn accent" href={`/${locale}#tours`}>
+          <Link className="btn accent" href={`/${locale}#builder`}>
             {u.see_tours}
           </Link>
         </p>
@@ -263,7 +263,7 @@ export default function BookingClient({
           );
         })}
         <p>
-          <Link href={`/${locale}#tours`} className="cart-add-more">
+          <Link href={`/${locale}#builder`} className="cart-add-more">
             + {u.add_another}
           </Link>
         </p>

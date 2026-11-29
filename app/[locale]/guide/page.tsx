@@ -175,7 +175,7 @@ export default async function GuidePage({
               <p className="gp-cta-sub">{copy.ctaSub}</p>
             </div>
             <div className="gp-cta-actions">
-              <Link href={`/${loc}#tours`} className="gp-btn-primary">
+              <Link href={`/${loc}#builder`} className="gp-btn-primary">
                 <span>{u.see_tours}</span>
                 <svg
                   width="15"

@@ -430,7 +430,7 @@ export default async function TourPage({
               <p className="td-more-kicker">{copy.moreKicker}</p>
               <h2 className="sec">{copy.moreTitle}</h2>
             </div>
-            <Link href={`/${loc}#tours`} className="td-more-all">
+            <Link href={`/${loc}#builder`} className="td-more-all">
               <span>{copy.allTours}</span>
               <span aria-hidden="true">→</span>
             </Link>

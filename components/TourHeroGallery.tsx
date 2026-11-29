@@ -87,7 +87,7 @@ export default function TourHeroGallery({
 
         <div className="wrap td-hero-inner">
           <div className="td-hero-top">
-            <Link href={`/${locale}#tours`} className="td-back-pill">
+            <Link href={`/${locale}#builder`} className="td-back-pill">
               <svg
                 width="14"
                 height="14"

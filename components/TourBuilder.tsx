@@ -330,7 +330,7 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
   }
 
   return (
-    <div className="tb">
+    <div className="tb" id="builder">
       {/* ---------- Builder header ---------- */}
       <div className="tb-head">
         <div className="wrap">
