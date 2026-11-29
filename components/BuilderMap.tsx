@@ -62,10 +62,20 @@ export default function BuilderMap({
       const L = (await import('leaflet')).default;
       if (cancelled || !elRef.current || mapRef.current) return;
       LRef.current = L;
-      const map = L.map(elRef.current, { scrollWheelZoom: false }).setView(
-        [start.lat, start.lng],
-        14,
+      // Touch trap guard: on coarse pointers / narrow screens a
+      // draggable Leaflet map swallows one-finger vertical scrolls,
+      // so the page feels frozen whenever the finger crosses the map.
+      // In that mode the map never captures page scroll (dragging
+      // off; the +/- zoom buttons and pin taps still work). On
+      // desktop it stays draggable. scrollWheelZoom is off at every
+      // size so wheel scrolling over the map never gets stuck either.
+      const touchMq = window.matchMedia(
+        '(pointer: coarse), (max-width: 768px)',
       );
+      const map = L.map(elRef.current, {
+        scrollWheelZoom: false,
+        dragging: !touchMq.matches,
+      }).setView([start.lat, start.lng], 14);
       map.attributionControl.setPrefix(false);
       L.tileLayer(
         'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
@@ -76,6 +86,12 @@ export default function BuilderMap({
         },
       ).addTo(map);
       mapRef.current = map;
+      // Follow the breakpoint if the viewport crosses it later
+      // (rotation, window resize, devtools device toggle).
+      touchMq.addEventListener('change', (e) => {
+        if (e.matches) map.dragging.disable();
+        else map.dragging.enable();
+      });
       layerRef.current = L.layerGroup().addTo(map);
       routeRef.current = L.layerGroup().addTo(map);
       draw();
