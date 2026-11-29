@@ -1,5 +1,4 @@
 import { profileMetaFor } from '@/data/links';
-import MenuBoard from './MenuBoard';
 import TabiiFeature from './TabiiFeature';
 import TourBuilder from './TourBuilder';
 import HeroVideo from './HeroVideo';
@@ -7,7 +6,7 @@ import GuideTeaser from './GuideTeaser';
 import WhyBookDirect from './WhyBookDirect';
 import TrustTicker from './TrustTicker';
 import { TRUST, UI, VIDEO_URL, type Locale } from '@/data/tours';
-import { pricesById, type PriceConfig } from '@/lib/prices';
+import { type PriceConfig } from '@/lib/prices';
 
 function ExternalIcon() {
   return (
@@ -30,7 +29,7 @@ function ExternalIcon() {
 
 export default function HomePage({ locale, prices }: { locale: Locale; prices: PriceConfig }) {
   const u = UI[locale];
-  const byId = pricesById(prices);
+  void prices;
   return (
     <>
       <link rel="preload" as="image" href="/img/hero.webp" type="image/webp" fetchPriority="high" />
@@ -90,14 +89,6 @@ export default function HomePage({ locale, prices }: { locale: Locale; prices: P
           The Discover Istanbul introductions live inside the builder
           cards' expanded view (owner rule: no repeated blocks). */}
       <TourBuilder locale={locale} />
-
-      <section id="tours">
-        <div className="wrap">
-          <h2 className="sec">{u.tours_title}</h2>
-          <p className="sec-sub">{u.tours_sub}</p>
-          <MenuBoard locale={locale} u={u} byId={byId} />
-        </div>
-      </section>
 
       <WhyBookDirect locale={locale} title={u.why_title} items={u.why} />
 
