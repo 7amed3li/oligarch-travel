@@ -1,10 +1,7 @@
 import { profileMetaFor } from '@/data/links';
 import MenuBoard from './MenuBoard';
-import TabiiCard from './TabiiCard';
 import TabiiFeature from './TabiiFeature';
 import TourBuilder from './TourBuilder';
-import DiscoverIstanbul from './DiscoverIstanbul';
-import BtsGallery from './BtsGallery';
 import HeroVideo from './HeroVideo';
 import GuideTeaser from './GuideTeaser';
 import WhyBookDirect from './WhyBookDirect';
@@ -89,10 +86,10 @@ export default function HomePage({ locale, prices }: { locale: Locale; prices: P
       </section>
 
       {/* Interactive tour builder (Ergin / ChatGPT concept, approved
-          2026-11-29): build-your-own-itinerary with live basket + map,
-          followed by the Discover Istanbul introduction cards. */}
+          2026-11-29): build-your-own-itinerary with live basket + map.
+          The Discover Istanbul introductions live inside the builder
+          cards' expanded view (owner rule: no repeated blocks). */}
       <TourBuilder locale={locale} />
-      <DiscoverIstanbul locale={locale} />
 
       <section id="tours">
         <div className="wrap">
@@ -106,14 +103,12 @@ export default function HomePage({ locale, prices }: { locale: Locale; prices: P
 
       <GuideTeaser locale={locale} />
 
+      {/* ONE TRT tabii block only (owner rule: no repetition) — the
+          feature section carries the logo, intro, behind-the-scenes
+          strip and the gold watch button. */}
       <section id="tabii">
         <div className="wrap">
-          <h2 className="sec">{u.tabii_title}</h2>
-          <p className="sec-sub">{u.tabii_text}</p>
           <TabiiFeature locale={locale} />
-          <TabiiCard locale={locale} />
-          <p className="tabii-bts-label">{u.tabii_bts}</p>
-          <BtsGallery label={u.tabii_bts} />
         </div>
       </section>
 

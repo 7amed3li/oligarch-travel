@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import type { Locale } from '@/data/tours';
 import {
@@ -8,6 +8,7 @@ import {
   BUILDER_UI,
   GUIDE_FEES,
   HOTEL_FEE,
+  START_POINT,
   attractionById,
   type TicketKind,
 } from '@/data/builder';
@@ -67,6 +68,13 @@ interface Sel {
   ticket?: TicketKind;
 }
 
+interface HotelSuggestion {
+  name: string;
+  address: string;
+  lat: number;
+  lng: number;
+}
+
 function ClockIcon() {
   return (
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
@@ -99,6 +107,11 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
   const [meeting, setMeeting] = useState<'guide' | 'hotel'>('guide');
   const [hotelName, setHotelName] = useState('');
   const [hotelAddr, setHotelAddr] = useState('');
+  const [hotelCoords, setHotelCoords] = useState<{ lat: number; lng: number } | null>(null);
+  const [suggestions, setSuggestions] = useState<HotelSuggestion[]>([]);
+  const [sugOpen, setSugOpen] = useState(false);
+  const sugTimer = useRef<number | null>(null);
+  const [walkMinutes, setWalkMinutes] = useState<number | null>(null);
   const [openId, setOpenId] = useState<string | null>(null);
   const [pending, setPending] = useState<Record<string, TicketKind>>({});
   const [hint, setHint] = useState<string | null>(null);
@@ -110,19 +123,60 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
   const [requests, setRequests] = useState('');
   const [sendState, setSendState] = useState<'idle' | 'sending' | 'sent' | 'error' | 'need'>('idle');
 
-  // Discover Istanbul cards ask the builder to open a specific attraction.
-  useEffect(() => {
-    const onOpen = (e: Event) => {
-      const id = (e as CustomEvent).detail as string;
-      if (!attractionById(id)) return;
-      setOpenId(id);
-      requestAnimationFrame(() => {
-        document.getElementById(`tb-card-${id}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      });
-    };
-    window.addEventListener('byzist:open-attraction', onOpen);
-    return () => window.removeEventListener('byzist:open-attraction', onOpen);
-  }, []);
+  // Hotel autocomplete via the free Photon geocoder (photon.komoot.io,
+  // tested live): hotels only (osm_tag=tourism:hotel), biased to an
+  // Istanbul bounding box, debounced. Picking a suggestion fills the
+  // address and stores the coordinates, so the map starts at the hotel.
+  // Any failure simply leaves manual text entry — nothing breaks.
+  function onHotelNameChange(v: string) {
+    setHotelName(v);
+    setHotelCoords(null);
+    if (sugTimer.current) window.clearTimeout(sugTimer.current);
+    const q = v.trim();
+    if (q.length < 3) {
+      setSuggestions([]);
+      setSugOpen(false);
+      return;
+    }
+    sugTimer.current = window.setTimeout(async () => {
+      try {
+        const res = await fetch(
+          `https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&osm_tag=tourism:hotel&bbox=28.70,40.90,29.40,41.30&limit=6`,
+        );
+        if (!res.ok) throw new Error(`photon ${res.status}`);
+        const data = await res.json();
+        const list: HotelSuggestion[] = (data.features || [])
+          .map((f: any) => {
+            const p = f.properties || {};
+            const streetLine = [p.street, p.housenumber].filter(Boolean).join(' ');
+            const cityLine = [p.postcode, p.city].filter(Boolean).join(' ');
+            const address = [streetLine, p.district, cityLine].filter(Boolean).join(', ');
+            const coords = f.geometry?.coordinates;
+            return {
+              name: p.name || '',
+              address,
+              lat: coords ? coords[1] : NaN,
+              lng: coords ? coords[0] : NaN,
+            };
+          })
+          .filter(
+            (s: HotelSuggestion) => s.name && Number.isFinite(s.lat) && Number.isFinite(s.lng),
+          );
+        setSuggestions(list);
+        setSugOpen(list.length > 0);
+      } catch {
+        setSuggestions([]);
+        setSugOpen(false);
+      }
+    }, 300);
+  }
+
+  function pickSuggestion(s: HotelSuggestion) {
+    setHotelName(s.name);
+    if (s.address) setHotelAddr(s.address);
+    setHotelCoords({ lat: s.lat, lng: s.lng });
+    setSugOpen(false);
+  }
 
   const fmtTime = (min: number) => {
     if (min < 60) return `${min} ${u.min_s}`;
@@ -179,7 +233,10 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
     (sum, l) => sum + (l.a.countsToTime ? l.a.minutes : 0),
     0,
   );
-  const overTime = visitMinutes > duration * 60;
+  // Walking time comes from the live OSRM route (reported by the map);
+  // when no route is available it simply adds nothing.
+  const totalMinutes = visitMinutes + (walkMinutes ?? 0);
+  const overTime = totalMinutes > duration * 60;
 
   const mapStops = lines.map((l) => ({
     id: l.a.id,
@@ -187,6 +244,8 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
     lat: l.a.lat,
     lng: l.a.lng,
   }));
+  const mapStart =
+    meeting === 'hotel' && hotelCoords ? hotelCoords : START_POINT;
 
   function priceLine(a: (typeof ATTRACTIONS)[number]): string {
     if (a.kind === 'ticket' && a.ticket) {
@@ -244,7 +303,11 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
       }
     });
     L.push('', `Estimated total: ${fmtMoney('EUR', total)}`);
-    L.push(`Total attraction visit time: ${visitMinutes} min (walking, queues and security additional)`);
+    L.push(`Total attraction visit time: ${visitMinutes} min (queues and security additional)`);
+    if (walkMinutes !== null) {
+      L.push(`Estimated walking time (live route): ${walkMinutes} min`);
+      L.push(`Total time needed: ${totalMinutes} min`);
+    }
     L.push('', `Name: ${name.trim()}`);
     if (fullPhone) L.push(`WhatsApp: ${fullPhone}`);
     if (email.trim()) L.push(`Email: ${email.trim()}`);
@@ -393,12 +456,38 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
             <div className="tb-grid2 tb-hotel-fields">
               <div className="tb-field">
                 <label htmlFor="tb-hotel-name">{u.hotel_name_label}</label>
-                <input
-                  id="tb-hotel-name"
-                  value={hotelName}
-                  onChange={(e) => setHotelName(e.target.value)}
-                  placeholder={u.hotel_name_ph}
-                />
+                <div className="tb-hotel-search">
+                  <input
+                    id="tb-hotel-name"
+                    value={hotelName}
+                    onChange={(e) => onHotelNameChange(e.target.value)}
+                    onFocus={() => suggestions.length > 0 && setSugOpen(true)}
+                    onBlur={() => window.setTimeout(() => setSugOpen(false), 150)}
+                    placeholder={u.hotel_name_ph}
+                    autoComplete="off"
+                    role="combobox"
+                    aria-expanded={sugOpen}
+                    aria-controls="tb-hotel-sug"
+                  />
+                  {sugOpen && suggestions.length > 0 && (
+                    <ul className="tb-sug" id="tb-hotel-sug" role="listbox">
+                      {suggestions.map((s, i) => (
+                        <li key={`${s.name}-${i}`} role="option" aria-selected="false">
+                          <button
+                            type="button"
+                            onMouseDown={(e) => {
+                              e.preventDefault();
+                              pickSuggestion(s);
+                            }}
+                          >
+                            <span className="tb-sug-name">{s.name}</span>
+                            {s.address && <span className="tb-sug-addr">{s.address}</span>}
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
               </div>
               <div className="tb-field">
                 <label htmlFor="tb-hotel-addr">{u.hotel_addr_label}</label>
@@ -459,6 +548,7 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
                   {open && (
                     <div className="tb-card-body">
                       <p className="tb-card-full">{c.full}</p>
+                      <p className="tb-card-full">{c.discover}</p>
                       {a.kind === 'ticket' && a.ticket && (
                         <div className="tb-ticket-opts" role="radiogroup" aria-label={c.name}>
                           {(['normal', 'fast'] as TicketKind[]).map((t) => (
@@ -516,7 +606,13 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
           <p className="tb-sec-sub">{u.s4_sub}</p>
           <BuilderMap
             stops={mapStops}
-            startLabel={meeting === 'hotel' ? u.map_start_hotel : u.map_start_fs}
+            start={mapStart}
+            startLabel={
+              meeting === 'hotel'
+                ? hotelName || u.map_start_hotel
+                : u.map_start_fs
+            }
+            onWalk={setWalkMinutes}
           />
           {sel.length === 0 && <p className="tb-note tb-map-empty">{u.map_empty}</p>}
         </section>
@@ -584,12 +680,24 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
               <span>{u.visit_label}</span>
               <span className="tb-visit-amt">{fmtTime(visitMinutes)}</span>
             </div>
+            {walkMinutes !== null && (
+              <>
+                <div className="tb-visit-row">
+                  <span>{u.walk_label}</span>
+                  <span className="tb-visit-amt">{fmtTime(walkMinutes)}</span>
+                </div>
+                <div className="tb-visit-row tb-visit-total">
+                  <span>{u.total_time_label}</span>
+                  <span className="tb-visit-amt">{fmtTime(totalMinutes)}</span>
+                </div>
+              </>
+            )}
             <p className="tb-note">{u.visit_note}</p>
             <p className="tb-note">{u.fast_note}</p>
             {overTime && (
               <p className="tb-warning" role="alert">
                 {u.warn_over
-                  .replace('{time}', fmtTime(visitMinutes))
+                  .replace('{time}', fmtTime(totalMinutes))
                   .replace('{h}', String(duration))}
               </p>
             )}
