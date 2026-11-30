@@ -1,6 +1,7 @@
 import { profileMetaFor } from '@/data/links';
 import TabiiFeature from './TabiiFeature';
 import TourBuilder from './TourBuilder';
+import DiscoverIstanbul from './DiscoverIstanbul';
 import HeroVideo from './HeroVideo';
 import GuideTeaser from './GuideTeaser';
 import WhyBookDirect from './WhyBookDirect';
@@ -89,6 +90,11 @@ export default function HomePage({ locale, prices }: { locale: Locale; prices: P
           The Discover Istanbul introductions live inside the builder
           cards' expanded view (owner rule: no repeated blocks). */}
       <TourBuilder locale={locale} />
+
+      {/* Discover Istanbul (Ergin, 2026-11-30): browsing section in
+          place of the retired meeting-point block — four Old City
+          places to read about, no booking buttons. */}
+      <DiscoverIstanbul locale={locale} />
 
       <WhyBookDirect locale={locale} title={u.why_title} items={u.why} />
 

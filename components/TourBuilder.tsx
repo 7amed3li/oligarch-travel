@@ -749,7 +749,7 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
         </section>
 
         {/* ---------- 02 Meeting point ---------- */}
-        <section className="tb-sec" aria-label={u.s2}>
+        <section className="tb-sec" id="tb-meeting" aria-label={u.s2}>
           <h3 className="tb-sec-title">
             <span className="tb-sec-num">02</span> {u.s2}
           </h3>
@@ -1040,6 +1040,16 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
           </h3>
           <div className="tb-basket">
             {sel.length === 0 && <p className="tb-basket-empty">{u.basket_empty}</p>}
+            {sel.length === 0 && (
+              <button
+                type="button"
+                className="tb-suggest6"
+                onClick={() => setDuration(6)}
+                aria-pressed={duration === 6}
+              >
+                {u.basket_suggest6}
+              </button>
+            )}
             <div className="tb-line">
               <span>{u.guide_line.replace('{h}', String(duration))}</span>
               <span className="tb-line-amt">{fmtMoney('EUR', GUIDE_FEES[duration])}</span>

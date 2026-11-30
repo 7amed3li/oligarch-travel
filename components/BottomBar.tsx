@@ -82,7 +82,6 @@ export default function BottomBar({ locale, u }: { locale: Locale; u: any }) {
     window.addEventListener('resize', apply);
     return () => window.removeEventListener('resize', apply);
   }, []);
-  const mapsUrl = "https://maps.app.goo.gl/vTuGMLWqoP2tgWH59";
   return (
     <>
     {/* The bar's full CSS travels inline with the component (Rev 9e):
@@ -132,13 +131,16 @@ export default function BottomBar({ locale, u }: { locale: Locale; u: any }) {
         </svg>
         <span>WhatsApp</span>
       </a>
-      <a className="otq-item" href={mapsUrl} target="_blank" rel="noopener">
+      {/* Meeting Point tab (Ergin, 2026-11-30): no longer opens
+          Google Maps — it takes the guest to the builder's
+          meeting-point step (02), where both meeting choices live. */}
+      <Link className="otq-item" href={`/${locale}#tb-meeting`}>
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z" />
           <circle cx="12" cy="10" r="2.6" />
         </svg>
         <span>{u.meeting_label}</span>
-      </a>
+      </Link>
     </nav>
     </>
   );
