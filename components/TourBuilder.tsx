@@ -117,6 +117,15 @@ function Chevron({ open }: { open: boolean }) {
   );
 }
 
+// Ergin emphasises key phrases with *asterisks* in his copy
+// (e.g. "Vehicle transfer *IS NOT* included") — render the marked
+// segments in bold.
+function renderEm(txt: string) {
+  return txt
+    .split('*')
+    .map((part, i) => (i % 2 === 1 ? <strong key={i}>{part}</strong> : part));
+}
+
 export default function TourBuilder({ locale }: { locale: Locale }) {
   const u = BUILDER_UI[locale];
   const [duration, setDuration] = useState<3 | 6>(3);
@@ -720,7 +729,11 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
             >
               <span className="tb-meet-badge gold">+{fmtMoney('EUR', HOTEL_FEE)}</span>
               <span className="tb-meet-title">{u.meet_hotel_title}</span>
-              <span className="tb-meet-desc">{u.hotel_note}</span>
+              <span className="tb-meet-desc">
+                <span className="tb-meet-line">{u.hotel_line1}</span>
+                <span className="tb-meet-line">{renderEm(u.hotel_line2)}</span>
+                <span className="tb-meet-line tb-meet-fee">{u.hotel_fee_line}</span>
+              </span>
             </button>
           </div>
           {meeting === 'hotel' && (

@@ -1752,6 +1752,8 @@ footer.site a.gp-chan-btn{color:#fff}
 .tb-meet-badge.gold{background:var(--tb-gold);color:var(--tb-navy2)}
 .tb-meet-title{font-size:17.5px;font-weight:900;letter-spacing:.03em}
 .tb-meet-desc{font-size:14px;color:#5D6B82;line-height:1.5}
+.tb-meet-line{display:block}
+.tb-meet-fee{font-weight:800;font-style:italic;color:var(--tb-navy)}
 .tb-hotel-fields{margin-top:4px}
 .tb-hotel-search{position:relative}
 .tb-sug{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:60;background:#fff;border:1.5px solid var(--tb-line);border-radius:12px;box-shadow:0 18px 40px rgba(16,40,62,.20);overflow:hidden;list-style:none;margin:0;padding:6px}
