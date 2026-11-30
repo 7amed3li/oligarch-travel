@@ -140,14 +140,17 @@ export default function BuilderMap({
     // cluster the old parity alternation let the pills collide —
     // Hagia Sophia over the Basilica Cistern, Grand Bazaar into
     // Topkapı. Western anchors read to the left of their dot, Hagia
-    // Sophia's label is raised and the Cistern's lowered, so no two
-    // pills touch; the rest read to the right as before.
+    // Sophia's label is raised and the Grand Bazaar's lowered, so no
+    // two pills touch; the rest read to the right as before. (First
+    // pass had the Cistern lowered onto the start flag and the Grand
+    // Bazaar flipped off the map's left edge — both corrected after
+    // screenshot verification.)
     const LABEL_SIDE: Record<string, 'left' | 'up' | 'down'> = {
       topkapi: 'left',
-      'grand-bazaar': 'left',
       sultanahmet: 'left',
+      'basilica-cistern': 'left',
+      'grand-bazaar': 'down',
       'hagia-sophia': 'up',
-      'basilica-cistern': 'down',
     };
     allStops.forEach((s) => {
       if (selectedIds.has(s.id)) return;
