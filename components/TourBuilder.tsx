@@ -1274,10 +1274,6 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
             )}
             <p className="tb-note">{u.request_note}</p>
           </div>
-          <div className="tb-duration-note">
-            <h4>{u.dur_note_title}</h4>
-            <p>{u.dur_note}</p>
-          </div>
         </section>
         </div>
       </div>

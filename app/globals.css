@@ -1961,9 +1961,6 @@ footer.site a.gp-chan-btn{color:#fff}
 .tb-send-btn:disabled{opacity:.55;cursor:default}
 .tb-form-ok{color:#14632F;font-weight:700;font-size:15px;margin:14px 0 0}
 .tb-form-err{color:#B3261E;font-weight:700;font-size:15px;margin:14px 0 0}
-.tb-duration-note{margin-top:18px;border:1.5px solid var(--tb-gold);border-radius:14px;padding:16px 18px;background:#FBF6EA}
-.tb-duration-note h4{margin:0 0 6px;font-size:13px;letter-spacing:.14em;color:var(--tb-navy)}
-.tb-duration-note p{margin:0;font-size:14.5px;color:#5D3F10;line-height:1.55}
 /* TRT tabii feature */
 .tf{border:2px solid #10283E;border-radius:20px;padding:26px 24px;margin:26px 0 30px;background:linear-gradient(165deg,#10283E 0%,#0B1B2C 100%);color:#fff;text-align:center}
 .tf-top{display:flex;align-items:center;justify-content:center}
