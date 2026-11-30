@@ -226,6 +226,13 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
   // changes. The reveal class is added from JS only, so a page
   // without JS still shows everything.
   const [pulse, setPulse] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 140);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
   const firstSel = useRef(true);
   useEffect(() => {
     if (firstSel.current) {
@@ -1070,7 +1077,9 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
         </section>
         </div>
       </div>
-      <div className={`tb-cartbar${pulse ? ' pulse' : ''}`}>
+      <div
+        className={`tb-cartbar${pulse && scrolled ? ' pulse' : ''}${scrolled ? ' show' : ''}`}
+      >
         <div className="tb-cartbar-info">
           <b key={total} className="tb-total-pop">{fmtMoney('EUR', total)}</b>
           <span>
