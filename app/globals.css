@@ -1130,10 +1130,10 @@ footer.site a.ft-btn-maps:active,.ft-btn-copy:active{transform:scale(.98)}
   .logo-text small{font-size:7px;letter-spacing:.16em}
 }
 
-/* Smart Splash — Byzantine cross splits, Ottoman tuğra reveals (Ergin concept, 2026-11-30) */
+/* Smart Splash — Hagia Sophia (Byzantine form) gains its minarets, splits, and the official BYZIST logo reveals (Ergin concept, final spec 2026-11-30; Atatürk beat tried and removed the same night — see SmartSplash.tsx) */
 html.splash-done .ss-root{display:none!important}
 @keyframes ssFailSafe{0%,92%{opacity:1;visibility:visible;pointer-events:auto}100%{opacity:0;visibility:hidden;pointer-events:none}}
-.ss-root{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent;background:linear-gradient(165deg,#1A2B49 0%,#0E192E 100%);animation:ssFailSafe 4.8s ease forwards}
+.ss-root{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent;background:linear-gradient(165deg,#1A2B49 0%,#0E192E 100%);animation:ssFailSafe 4.2s ease forwards}
 .ss-stage{position:relative;width:min(320px,84vw);height:360px}
 .ss-seam{position:absolute;left:50%;top:50%;width:2px;height:180px;transform:translate(-50%,-50%);background:linear-gradient(180deg,transparent 0%,rgba(198,161,91,.55) 18%,#C6A15B 50%,rgba(198,161,91,.55) 82%,transparent 100%);box-shadow:0 0 22px 2px rgba(198,161,91,.55);opacity:0;pointer-events:none}
 .ss-hs{position:absolute;left:50%;top:50%;width:264px;height:183px;opacity:0;filter:drop-shadow(0 0 16px rgba(198,161,91,.35));pointer-events:none}
@@ -1145,7 +1145,6 @@ html.splash-done .ss-root{display:none!important}
 .ss-logowrap .logo{color:#C6A15B}
 .ss-logowrap .logo{display:block}
 .ss-logowrap .logo-mark{width:236px;height:120px}
-.ss-ata-svg{width:172px;height:163px;filter:drop-shadow(0 0 12px rgba(198,161,91,.3))}
 .ss-word{font-family:var(--font-brand),Georgia,serif;font-weight:700;font-size:33px;letter-spacing:.3em;text-indent:.3em;color:#fff;margin-top:16px;line-height:1.1}
 .ss-sub{font-family:var(--font-brand),Georgia,serif;font-weight:600;font-size:11px;letter-spacing:.4em;text-indent:.4em;color:#C6A15B;margin-top:7px}
 @media(max-width:480px){
@@ -1154,7 +1153,6 @@ html.splash-done .ss-root{display:none!important}
   .ss-seam{height:150px}
   .ss-emblem-stage{width:228px;height:150px}
   .ss-logowrap .logo-mark{width:204px;height:104px}
-  .ss-ata-svg{width:150px;height:142px}
   .ss-word{font-size:28px}
   .ss-sub{font-size:10px}
 }

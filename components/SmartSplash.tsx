@@ -10,10 +10,16 @@ import Logo from './Logo';
    centre; the four minarets then rise at its corners (the Ottoman
    transformation); the whole emblem splits down the middle, halves
    slide away, and from the revealed centre the official BYZIST logo
-   emerges with the wordmark centred beneath it — then the Republic
-   beat: the logo crossfades to Atatürk in profile. No cross anywhere,
-   no hand-drawn tuğra (Hamed, 2026-11-30: illegible on a phone — the
-   official logo replaces it). Total ≈4.35s; the 4.8s CSS failsafe in
+   emerges with the wordmark centred beneath it — and HOLDS there as
+   the finale. No cross anywhere, no hand-drawn tuğra (Hamed,
+   2026-11-30: illegible on a phone — the official logo replaces it).
+   A closing "Republic beat" (Atatürk in gold line art, Ergin's idea)
+   was tried and REMOVED the same night: five drawing attempts (side
+   profile, then front-facing from Ergin's own sticker references)
+   never read as Atatürk at splash size — his reference works as a
+   filled tonal silhouette, which thin outline art at ~150px cannot
+   reproduce; Ergin's verdict on the profile was "Bu kim?". The splash
+   therefore ends on the logo. Total ≈3.5s; the 4.2s CSS failsafe in
    globals.css remains the hard backstop. The intro plays ONCE per
    session (sessionStorage guard) so a second load never replays it. */
 
@@ -98,28 +104,6 @@ function HagiaSophiaArt() {
   );
 }
 
-/* Atatürk in profile — the splash's final beat (Ergin, 2026-11-30):
-   church -> mosque -> Republic. A dignified gold line-art silhouette
-   facing left: the kalpak, the strong brow and nose, the firm jaw and
-   the high collar of the Republic-era portraits. Original drawing in
-   the same stroke language as the rest of the splash. */
-function AtaArt() {
-  return (
-    <g fill="none" stroke={GOLD} strokeLinecap="round" strokeLinejoin="round">
-      <path
-        d="M132,24 C104,16 74,20 58,34 C50,44 47,54 48,64 C44,76 43,86 45,95 C38,103 33,111 36,118 C42,121 45,122 46,126 C43,130 43,134 46,137 C42,144 45,152 52,155 C64,160 80,158 90,150 C95,158 97,166 96,174 C110,181 128,185 148,187 L178,187 C164,178 154,164 150,148 C146,132 148,120 144,106 C140,94 140,80 141,68 C142,52 140,36 132,24 Z"
-        strokeWidth="4.5"
-      />
-      {/* kalpak band line across the forehead */}
-      <path d="M48,64 C74,73 112,74 141,66" strokeWidth="3.5" />
-      {/* ear */}
-      <path d="M112,84 C120,84 122,94 115,100" strokeWidth="3" />
-      {/* shirt V + tie hint at the collar */}
-      <path d="M96,160 L108,176 L118,158" strokeWidth="3.5" />
-    </g>
-  );
-}
-
 export default function SmartSplash() {
   const [visible, setVisible] = useState(true);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -157,7 +141,6 @@ export default function SmartSplash() {
       gsap.set('.ss-seam', { opacity: 0 });
       gsap.set('.ss-reveal', { opacity: 0 });
       gsap.set('.ss-reveal-in', { opacity: 0, scale: 0.84, transformOrigin: '50% 50%' });
-      gsap.set('.ss-ata', { opacity: 0, scale: 0.94, transformOrigin: '50% 50%' });
 
       const tl = gsap.timeline({ onComplete: finishSplash });
       tlRef.current = tl;
@@ -174,19 +157,16 @@ export default function SmartSplash() {
         .to('.ss-hs-r', { x: 100, opacity: 0, duration: 0.65, ease: 'power2.inOut' }, 1.55)
         .to('.ss-seam', { opacity: 0, duration: 0.35, ease: 'power1.out' }, 1.85)
         // 4) From the revealed centre: the official BYZIST logo mark
-        //    + centred wordmark (~1.95 → 2.45s)
+        //    + centred wordmark (~1.95 → 2.45s) — the finale. The
+        //    logo HOLDS, then the whole splash fades out (≈3.5s
+        //    total). (A closing Atatürk beat was tried and removed
+        //    2026-11-30 — see the header note.)
         .to('.ss-reveal', { opacity: 1, duration: 0.1 }, 1.95)
         .to('.ss-reveal-in', { opacity: 1, scale: 1, duration: 0.5, ease: 'power3.out' }, 1.95)
-        // 5) The Republic beat: the logo crossfades to Atatürk in
-        //    profile above the same wordmark (~2.85 → 3.3s), held
-        //    until ~3.95s
-        .to('.ss-emblem-logo', { opacity: 0, duration: 0.35, ease: 'power1.inOut' }, 2.85)
-        .to('.ss-ata', { opacity: 1, scale: 1, duration: 0.45, ease: 'power2.out' }, 3.0)
-        // Fade the whole splash out (≈4.35s total)
-        .to(root, { opacity: 0, duration: 0.4, ease: 'power1.out' }, 3.95);
+        .to(root, { opacity: 0, duration: 0.45, ease: 'power1.out' }, 3.05);
     }, root);
 
-    const safetyTimer = setTimeout(finishSplash, 4900);
+    const safetyTimer = setTimeout(finishSplash, 4200);
 
     return () => {
       clearTimeout(safetyTimer);
@@ -229,11 +209,6 @@ export default function SmartSplash() {
                 <span className="ss-logowrap">
                   <Logo withText={false} />
                 </span>
-              </div>
-              <div className="ss-emblem ss-ata">
-                <svg className="ss-ata-svg" viewBox="0 0 200 190" aria-hidden="true">
-                  <AtaArt />
-                </svg>
               </div>
             </div>
             <div className="ss-word">BYZIST</div>
