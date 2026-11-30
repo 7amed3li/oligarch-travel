@@ -1135,8 +1135,8 @@ html.splash-done .ss-root{display:none!important}
 @keyframes ssFailSafe{0%,92%{opacity:1;visibility:visible;pointer-events:auto}100%{opacity:0;visibility:hidden;pointer-events:none}}
 .ss-root{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent;background:linear-gradient(165deg,#1A2B49 0%,#0E192E 100%);animation:ssFailSafe 3.4s ease forwards}
 .ss-stage{position:relative;width:min(320px,84vw);height:360px}
-.ss-seam{position:absolute;left:50%;top:50%;width:2px;height:238px;transform:translate(-50%,-50%);background:linear-gradient(180deg,transparent 0%,rgba(198,161,91,.55) 18%,#C6A15B 50%,rgba(198,161,91,.55) 82%,transparent 100%);box-shadow:0 0 22px 2px rgba(198,161,91,.55);opacity:0;pointer-events:none}
-.ss-cross{position:absolute;left:50%;top:50%;width:168px;height:202px;opacity:0;filter:drop-shadow(0 0 16px rgba(198,161,91,.35));pointer-events:none}
+.ss-seam{position:absolute;left:50%;top:50%;width:2px;height:180px;transform:translate(-50%,-50%);background:linear-gradient(180deg,transparent 0%,rgba(198,161,91,.55) 18%,#C6A15B 50%,rgba(198,161,91,.55) 82%,transparent 100%);box-shadow:0 0 22px 2px rgba(198,161,91,.55);opacity:0;pointer-events:none}
+.ss-hs{position:absolute;left:50%;top:50%;width:264px;height:183px;opacity:0;filter:drop-shadow(0 0 16px rgba(198,161,91,.35));pointer-events:none}
 .ss-reveal{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none}
 .ss-reveal-in{display:flex;flex-direction:column;align-items:center;text-align:center;opacity:0}
 .ss-tugra{width:218px;height:164px;filter:drop-shadow(0 0 12px rgba(198,161,91,.3))}
@@ -1144,8 +1144,8 @@ html.splash-done .ss-root{display:none!important}
 .ss-sub{font-family:var(--font-brand),Georgia,serif;font-weight:600;font-size:11px;letter-spacing:.4em;text-indent:.4em;color:#C6A15B;margin-top:7px}
 @media(max-width:480px){
   .ss-stage{height:320px}
-  .ss-cross{width:142px;height:171px}
-  .ss-seam{height:200px}
+  .ss-hs{width:236px;height:163px}
+  .ss-seam{height:150px}
   .ss-tugra{width:186px;height:140px}
   .ss-word{font-size:28px}
   .ss-sub{font-size:10px}
