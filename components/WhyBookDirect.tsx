@@ -109,7 +109,7 @@ export default function WhyBookDirect({
                     height="15"
                     viewBox="0 0 24 24"
                     fill="none"
-                    stroke="#C93A1B"
+                    stroke="#1A2B49"
                     strokeWidth="2.4"
                     strokeLinecap="round"
                     strokeLinejoin="round"

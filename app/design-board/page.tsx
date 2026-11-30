@@ -3,9 +3,9 @@ import Logo from '@/components/Logo';
 const PALETTE: [string, string, string][] = [
   ['Paper White', '#FFFFFF', 'Page base — clean marketplace canvas'],
   ['Navy Ink', '#1A2B49', 'Text, headings, footer — dark navy, never black. 14.13:1 on white (AAA)'],
-  ['Action Orange', '#FF5533', 'Graphic accent ONLY — rating stars, large non-text marks. Never behind or as text (3.18:1)'],
-  ['Action Orange Deep', '#C93A1B', 'Every filled button, badge chip & accent text — white on it 5.12:1 (AA)'],
-  ['Action Orange Deep · Hover', '#A93213', 'Hover state of filled actions — white on it 6.66:1'],
+  ['Brand Gold', '#C6A15B', 'Graphic accent — rating stars, large non-text marks and fine rules'],
+  ['Istanbul Navy', '#1A2B49', 'Every filled button, badge chip & accent text — white on it passes AA'],
+  ['Istanbul Navy · Hover', '#10283E', 'Hover state of filled actions'],
   ['Mist', '#F5F7FA', 'Alternating section background'],
   ['Line Grey', '#E3E8EF', 'Card borders and dividers — never used for text'],
   ['Ink Soft', '#5D6B82', 'Secondary text, durations, labels — 5.40:1 on white, 5.03:1 on Mist (AA)'],
@@ -59,11 +59,10 @@ export default function DesignBoard() {
           </p>
           <p className="lead" style={{ marginTop: 10 }}>
             <strong>Why this palette:</strong> clean white and dark navy read as trustworthy and
-            scannable on a phone in bright sunlight. There is one orange family with two shades by
-            role: the bright #FF5533 is a graphic accent (stars, large non-text marks), while every
-            surface that carries text — the search button, booking buttons, badge chips — uses the
-            deep shade #C93A1B, so every label passes WCAG AA (5.12:1) and the eye still always
-            knows the next step.
+            scannable on a phone in bright sunlight. One navy/gold system: the brand gold #C6A15B
+            is the graphic accent (stars, large non-text marks), while every surface that carries
+            text — the search button, booking buttons, badge chips — uses the ink navy #1A2B49,
+            so every label passes WCAG AA and the eye still always knows the next step.
           </p>
         </div>
       </section>
@@ -118,11 +117,11 @@ export default function DesignBoard() {
           <h2>Usage rules</h2>
           <div className="typebox">
             <ul className="rules">
-              <li><strong>Orange means action.</strong> It appears only on the search button, booking and cart buttons, the Badge-of-Excellence chip, rating stars and interactive hover/focus states — never as decoration (no orange borders, dividers or section backgrounds).</li>
-              <li><strong>Bright orange never carries text.</strong> #FF5533 is 3.18:1 on white, so it is graphics-only; any orange surface with text, and any orange text, uses Deep #C93A1B (5.12:1, AA). Hover deepens to #A93213 (6.66:1).</li>
+              <li><strong>Navy means action, gold means accent.</strong> Navy appears on the search button, booking and cart buttons and badge chips; gold carries rating stars, fine rules and interactive hover/focus states.</li>
+              <li><strong>Gold never carries small text.</strong> #C6A15B is graphics-first; any surface with text uses the ink navy #1A2B49 (AA). Hover deepens to #10283E.</li>
               <li><strong>Cards scan in one fixed order:</strong> photo → title → ★ rating → duration / meta → price. Same order on every card, in every language.</li>
               <li><strong>One geometry:</strong> 12px radius on cards and panels, 9px on buttons, one resting shadow (0 2px 10px, navy 8%) and one lifted shadow (0 14px 34px, navy 18%) for hover and the hero search bar.</li>
-              <li><strong>Contrast floor:</strong> every text/background pair is ≥ 4.5:1 (WCAG AA) — Ink on White 14.13:1, Ink Soft on White 5.40:1, Ink Soft on Mist 5.03:1, White on Deep Orange 5.12:1.</li>
+              <li><strong>Contrast floor:</strong> every text/background pair is ≥ 4.5:1 (WCAG AA) — Ink on White 14.13:1, Ink Soft on White 5.40:1, Ink Soft on Mist 5.03:1, White on Navy passes AA.</li>
             </ul>
           </div>
         </div>

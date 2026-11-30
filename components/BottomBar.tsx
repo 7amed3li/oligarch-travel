@@ -95,13 +95,13 @@ export default function BottomBar({ locale, u }: { locale: Locale; u: any }) {
 .otqnav{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));position:fixed!important;bottom:0!important;left:0!important;right:0!important;z-index:200!important;visibility:visible!important;background:#fff;border-top:1px solid #E3E8EF;box-shadow:0 -4px 18px rgba(26,43,73,.10);padding-bottom:env(safe-area-inset-bottom,0px)}
 .otq-item{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;min-height:56px;padding:7px 2px 6px;text-decoration:none;color:#1A2B49;font-size:10.5px;font-weight:600;line-height:1.15;-webkit-tap-highlight-color:transparent;transition:transform .12s ease,color .15s ease}
 .otq-item>span:last-child{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center}
-.otq-item:active{color:#C93A1B;transform:scale(.95)}
-.otq-item.is-active{color:#C93A1B}
+.otq-item:active{color:#1A2B49;transform:scale(.95)}
+.otq-item.is-active{color:#1A2B49}
 .otq-item.is-active::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:28px;height:3px;border-radius:0 0 4px 4px;background:#C6A15B}
 .otq-item svg{width:20px;height:20px;flex:none}
 .otq-ic{position:relative;display:inline-flex}
-.otq-badge{position:absolute;top:-6px;right:-10px;background:#C93A1B;color:#fff;font-size:10.5px;font-weight:800;min-width:17px;height:17px;border-radius:9px;display:flex;align-items:center;justify-content:center;padding:0 4px}
-.otq-total{display:block;font-size:11.5px;font-weight:800;color:#C93A1B;line-height:1.2}
+.otq-badge{position:absolute;top:-6px;right:-10px;background:#1A2B49;color:#fff;font-size:10.5px;font-weight:800;min-width:17px;height:17px;border-radius:9px;display:flex;align-items:center;justify-content:center;padding:0 4px}
+.otq-total{display:block;font-size:11.5px;font-weight:800;color:#1A2B49;line-height:1.2}
 }
 `}</style>
     <nav className="otqnav" aria-label="Quick actions" ref={navRef}>

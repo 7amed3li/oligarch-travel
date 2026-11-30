@@ -361,7 +361,7 @@ export default function GuideShowcase({
                         cy="66"
                         r="54"
                         fill="none"
-                        stroke="#FF5533"
+                        stroke="#C6A15B"
                         strokeWidth="1.2"
                         strokeDasharray="4 3"
                       />
@@ -386,10 +386,10 @@ export default function GuideShowcase({
                     <svg viewBox="0 0 164 106" className="gs-stamp-svg gs-stamp-rect" aria-label={copy.stamps.s2Top}>
                       <rect x="3" y="3" width="158" height="100" rx="10" fill="none" stroke="#1A2B49" strokeWidth="2.2" />
                       <rect x="8" y="8" width="148" height="90" rx="6" fill="none" stroke="#1A2B49" strokeWidth="0.9" strokeOpacity="0.45" />
-                      <circle cx="20" cy="20" r="2.2" fill="#FF5533" />
-                      <circle cx="144" cy="20" r="2.2" fill="#FF5533" />
-                      <circle cx="20" cy="86" r="2.2" fill="#FF5533" />
-                      <circle cx="144" cy="86" r="2.2" fill="#FF5533" />
+                      <circle cx="20" cy="20" r="2.2" fill="#C6A15B" />
+                      <circle cx="144" cy="20" r="2.2" fill="#C6A15B" />
+                      <circle cx="20" cy="86" r="2.2" fill="#C6A15B" />
+                      <circle cx="144" cy="86" r="2.2" fill="#C6A15B" />
                       <text x="82" y="34" textAnchor="middle" fill="#5D6B82" fontSize="8" fontWeight="800" letterSpacing="1.2">
                         {copy.stamps.s2Top}
                       </text>
@@ -408,7 +408,7 @@ export default function GuideShowcase({
                   <div className="gs-stamp-inner gs-tilt-3">
                     <svg viewBox="0 0 156 106" className="gs-stamp-svg gs-stamp-rect" aria-label="TÜRSAB 14988">
                       <rect x="3" y="3" width="150" height="100" rx="4" fill="none" stroke="#1A2B49" strokeWidth="2.2" />
-                      <rect x="9" y="9" width="138" height="88" rx="2" fill="none" stroke="#FF5533" strokeWidth="1.2" strokeDasharray="5 3" />
+                      <rect x="9" y="9" width="138" height="88" rx="2" fill="none" stroke="#C6A15B" strokeWidth="1.2" strokeDasharray="5 3" />
                       <text x="78" y="34" textAnchor="middle" fill="#5D6B82" fontSize="8.2" fontWeight="800" letterSpacing="1.4">
                         {copy.stamps.s3Top}
                       </text>
@@ -534,7 +534,7 @@ export default function GuideShowcase({
             <path
               ref={routePathRef}
               d="M 112.5 18 Q 225 4 337.5 18 T 562.5 18 T 787.5 18"
-              stroke="#FF5533"
+              stroke="#C6A15B"
               strokeWidth="2.5"
               strokeLinecap="round"
             />
