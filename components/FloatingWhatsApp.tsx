@@ -6,11 +6,30 @@ const WA_NUMBER = '905553255565';
 export default function FloatingWhatsApp() {
   const [visible, setVisible] = useState(false);
   const [hovered, setHovered] = useState(false);
+  const [chanVisible, setChanVisible] = useState(false);
 
   useEffect(() => {
     // Gentle fade in after page loads
     const timer = setTimeout(() => setVisible(true), 600);
     return () => clearTimeout(timer);
+  }, []);
+
+  // Audit #33: while the WhatsApp channel band (footer / guide
+  // page) is on screen, its "Follow the channel" button and this
+  // floating pill sat centimetres apart — hide the pill there.
+  useEffect(() => {
+    const bands = Array.from(document.querySelectorAll('.gp-chan-band'));
+    if (!bands.length || !('IntersectionObserver' in window)) return;
+    const seen = new Map<Element, boolean>();
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => seen.set(e.target, e.isIntersecting));
+        setChanVisible([...seen.values()].some(Boolean));
+      },
+      { threshold: 0.05 },
+    );
+    bands.forEach((b) => io.observe(b));
+    return () => io.disconnect();
   }, []);
 
   const waUrl = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(
@@ -19,7 +38,7 @@ export default function FloatingWhatsApp() {
 
   return (
     <aside
-      className={`wa-float-wrap ${visible ? 'wa-visible' : ''}`}
+      className={`wa-float-wrap ${visible ? 'wa-visible' : ''}${chanVisible ? ' wa-suppressed' : ''}`}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       aria-label="Contact Ergin on WhatsApp"
