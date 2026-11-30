@@ -6,6 +6,8 @@ import CartProvider from '@/components/CartProvider';
 import FloatingWhatsApp from '@/components/FloatingWhatsApp';
 import SmartSplash from '@/components/SmartSplash';
 import SmoothScroll from '@/components/SmoothScroll';
+import { Analytics } from '@vercel/analytics/next';
+import ClickTracker from '@/components/ClickTracker';
 
 const inter = Inter({
   subsets: ['latin', 'latin-ext'],
@@ -53,6 +55,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             <FloatingWhatsApp />
           </SmoothScroll>
         </CartProvider>
+        <Analytics />
+        <ClickTracker />
       </body>
     </html>
   );
