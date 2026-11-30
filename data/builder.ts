@@ -19,7 +19,8 @@ export interface AttractionContent {
   short: string;
   full: string;
   discover: string;
-  pin?: string; // short map-pin label when the full name is too long (audit #6)
+  pin?: string;
+  optionsLead?: string; // a question shown above this card's option rows // short map-pin label when the full name is too long (audit #6)
 }
 
 export interface BuilderAttraction {
@@ -196,7 +197,7 @@ export const ATTRACTIONS: BuilderAttraction[] = [
   },
   {
     id: 'grand-bazaar',
-    options: ['bazaar-carpets'],
+    options: ['bazaar-carpets', 'bazaar-iznik'],
     img: 'gal-bazaar-gold.webp',
     minutes: 90,
     countsToTime: true,
@@ -206,24 +207,28 @@ export const ATTRACTIONS: BuilderAttraction[] = [
     content: {
       en: {
         name: 'Grand Bazaar',
+        optionsLead: 'Would you like to experience the art of Turkish carpet weaving and the timeless craft of İznik tiles and pottery?',
         short: 'Explore the colourful lanes of one of the world’s most famous historic markets.',
         full: 'One of the oldest and largest covered markets in the world: 61 streets and thousands of shops under painted vaults. Your guide leads you beyond the tourist rows — to the old hans, the jewellers’ street and the workshops where Istanbul still makes things by hand.',
         discover: 'The Grand Bazaar is one of the oldest covered markets in the world, with thousands of shops in 61 streets. People have traded here for more than 550 years — carpets, jewellery, ceramics, leather and spices. It is like a small city of shopping.',
       },
       de: {
         name: 'Großer Basar',
+        optionsLead: 'Möchten Sie die Kunst der türkischen Teppichweberei und das zeitlose Handwerk der İznik-Fliesen und -Keramik erleben?',
         short: 'Erkunden Sie die farbenfrohen Gassen eines der berühmtesten historischen Märkte der Welt.',
         full: 'Einer der ältesten und größten überdachten Märkte der Welt: 61 Straßen und Tausende Geschäfte unter bemalten Gewölben. Ihr Guide führt Sie abseits der Touristenreihen — zu den alten Hans, der Juwelierstraße und den Werkstätten, in denen Istanbul noch von Hand fertigt.',
         discover: 'Der Große Basar ist einer der ältesten überdachten Märkte der Welt, mit Tausenden Geschäften in 61 Straßen. Seit mehr als 550 Jahren wird hier gehandelt — Teppiche, Schmuck, Keramik, Leder und Gewürze. Er ist wie eine kleine Stadt des Einkaufens.',
       },
       zh: {
         name: '大巴扎',
+        optionsLead: '您想体验土耳其地毯编织艺术，以及伊兹尼克瓷砖与陶器的永恒工艺吗？',
         short: '探索世界上最著名的历史市场之一的缤纷巷道。',
         full: '大巴扎是世界上最古老、最大的室内市场之一：61 条街道、数千家店铺，头顶是彩绘拱顶。导游将带您走出游客主道——去看古老的商队客栈、珠宝街，以及伊斯坦布尔至今仍在手工制作的作坊。',
         discover: '大巴扎是世界上最古老的室内市场之一，61 条街道上有数千家店铺。550 多年来人们一直在这里交易——地毯、珠宝、陶瓷、皮革和香料。它就像一座购物小城。',
       },
       tr: {
         name: 'Kapalıçarşı',
+        optionsLead: 'Türk halı dokumacılığı sanatını ve İznik çini ile seramiğinin zamansız zanaatını deneyimlemek ister misiniz?',
         short: 'Dünyanın en ünlü tarihî çarşılarından birinin renkli sokaklarını keşfedin.',
         full: 'Dünyanın en eski ve en büyük kapalı çarşılarından biri: boyalı tonozların altında 61 sokak ve binlerce dükkân. Rehberiniz sizi turist sıralarının ötesine götürür — eski hanlara, kuyumcular sokağına ve İstanbul’un hâlâ el emeğiyle ürettiği atölyelere.',
         discover: 'Kapalıçarşı, 61 sokakta binlerce dükkânıyla dünyanın en eski kapalı çarşılarından biridir. 550 yıldan uzun süredir burada ticaret yapılır — halılar, mücevherler, seramikler, deri ve baharatlar. Alışverişin küçük bir şehri gibidir.',
@@ -406,27 +411,64 @@ export const ATTRACTIONS: BuilderAttraction[] = [
     lng: 28.968,
     content: {
       en: {
-        name: 'Grand Bazaar: Carpets & İznik Tiles',
-        short: 'Carpets and İznik tiles with your guide.',
-        full: 'With your guide: handwoven carpets and İznik tiles at the bazaar’s trusted shops.',
+        name: 'Add a Carpet Presentation',
+        short: 'Discover the art of Turkish carpets — weaving traditions, patterns, and craftsmanship.',
+        full: 'Discover the art of Turkish carpets — weaving traditions, patterns, and craftsmanship.',
         discover: '',
       },
       de: {
-        name: 'Großer Basar: Teppiche & İznik-Fliesen',
-        short: 'Teppiche und İznik-Fliesen mit Ihrem Guide.',
-        full: 'Mit Ihrem Guide: handgewebte Teppiche und İznik-Fliesen in den vertrauenswürdigen Geschäften des Basars.',
+        name: 'Eine Teppich-Präsentation hinzufügen',
+        short: 'Entdecken Sie die Kunst türkischer Teppiche — Webtraditionen, Muster und Handwerkskunst.',
+        full: 'Entdecken Sie die Kunst türkischer Teppiche — Webtraditionen, Muster und Handwerkskunst.',
         discover: '',
       },
       zh: {
-        name: '大巴扎：地毯与伊兹尼克瓷砖',
-        short: '在导游陪同下看地毯与伊兹尼克瓷砖。',
-        full: '在导游的陪同下：在巴扎值得信赖的店铺里欣赏手工地毯和伊兹尼克瓷砖。',
+        name: '添加地毯展示',
+        short: '探索土耳其地毯的艺术——编织传统、图案与工艺。',
+        full: '探索土耳其地毯的艺术——编织传统、图案与工艺。',
         discover: '',
       },
       tr: {
-        name: 'Kapalı Çarşı: Halı ve İznik Çinileri',
-        short: 'Rehberinizle halı ve İznik çinileri.',
-        full: 'Rehberinizle: çarşının güvenilir dükkânlarında el dokuması halılar ve İznik çinileri.',
+        name: 'Halı Sunumu Ekle',
+        short: 'Türk halılarının sanatını keşfedin — dokuma gelenekleri, desenler ve ustalık.',
+        full: 'Türk halılarının sanatını keşfedin — dokuma gelenekleri, desenler ve ustalık.',
+        discover: '',
+      },
+    },
+  },
+  {
+    id: 'bazaar-iznik',
+    img: '',
+    minutes: 30,
+    countsToTime: false,
+    minTime: true,
+    kind: 'free',
+    addonOnly: true,
+    lat: 41.0106,
+    lng: 28.968,
+    content: {
+      en: {
+        name: 'Add a İznik Tile & Pottery Demonstration',
+        short: 'Watch the timeless craft of İznik tiles and pottery come to life before your eyes.',
+        full: 'Watch the timeless craft of İznik tiles and pottery come to life before your eyes.',
+        discover: '',
+      },
+      de: {
+        name: 'Eine İznik-Fliesen- und Keramik-Vorführung hinzufügen',
+        short: 'Erleben Sie, wie das zeitlose Handwerk der İznik-Fliesen und -Keramik vor Ihren Augen lebendig wird.',
+        full: 'Erleben Sie, wie das zeitlose Handwerk der İznik-Fliesen und -Keramik vor Ihren Augen lebendig wird.',
+        discover: '',
+      },
+      zh: {
+        name: '添加伊兹尼克瓷砖与陶器演示',
+        short: '观看伊兹尼克瓷砖与陶器的永恒工艺在您眼前鲜活呈现。',
+        full: '观看伊兹尼克瓷砖与陶器的永恒工艺在您眼前鲜活呈现。',
+        discover: '',
+      },
+      tr: {
+        name: 'İznik Çini ve Seramik Gösterimi Ekle',
+        short: 'İznik çini ve seramiğinin zamansız zanaatının gözlerinizin önünde canlanışını izleyin.',
+        full: 'İznik çini ve seramiğinin zamansız zanaatının gözlerinizin önünde canlanışını izleyin.',
         discover: '',
       },
     },

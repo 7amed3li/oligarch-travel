@@ -47,7 +47,7 @@ export default function SearchBar({
       <div className="bb-row-2">
         <div className="bb-field">
           <label htmlFor="bb-date">{u.date}</label>
-          <input id="bb-date" type="date" value={date} onChange={(e) => setMeta({ date: e.target.value })} />
+          <input id="bb-date" type="date" min={new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/Istanbul' })} value={date} onChange={(e) => setMeta({ date: e.target.value })} />
         </div>
         <div className="bb-field small">
           <label htmlFor="bb-lang">{u.tour_lang || 'Tour language'}</label>

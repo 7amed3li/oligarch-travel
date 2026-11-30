@@ -13,7 +13,7 @@ const TEASER: Record<
   }
 > = {
   en: {
-    kicker: 'Your Licensed Guide · Est. 1994',
+    kicker: 'Your Licensed Guide · Since 1995',
     headline: 'Thirty-two years behind the gates of Constantinople.',
     pitch:
       'Ergin Karakoyun is a Founding Delegate of the Chamber of Turkey Guides who leads private tours personally in English, German, and Chinese — backed by a 9-language licensed team.',
@@ -26,7 +26,7 @@ const TEASER: Record<
     cta: 'Meet Ergin & view credentials',
   },
   de: {
-    kicker: 'Ihr lizenzierter Guide · Seit 1994',
+    kicker: 'Ihr lizenzierter Guide · Seit 1995',
     headline: 'Zweiunddreißig Jahre hinter den Toren Konstantinopels.',
     pitch:
       'Ergin Karakoyun ist Gründungsdelegierter der Kammer der türkischen Guides und führt persönlich auf Deutsch, Englisch und Chinesisch — mit einem 9-sprachigen lizenzierten Team.',
@@ -39,7 +39,7 @@ const TEASER: Record<
     cta: 'Ergin kennenlernen & Lizenz ansehen',
   },
   zh: {
-    kicker: '您的持证导游 · 始于 1994',
+    kicker: '您的持证导游 · 自1995年以来',
     headline: '三十二年，走进君士坦丁堡的宫门深处。',
     pitch:
       'Ergin Karakoyun 是土耳其导游协会创始代表，亲自以中文、英语和德语带队私人导览，并拥有涵盖 9 种语言的持证团队。',
@@ -52,7 +52,7 @@ const TEASER: Record<
     cta: '认识 Ergin 并查看官方资质',
   },
   tr: {
-    kicker: 'Lisanslı Rehberiniz · 1994’ten Beri',
+    kicker: 'Lisanslı Rehberiniz · 1995’ten Beri',
     headline: 'Konstantinopolis’in kapıları ardında otuz iki yıl.',
     pitch:
       'Türkiye Rehberler Odası Kurucu Delegesi Ergin Karakoyun, turlara İngilizce, Almanca ve Çince bizzat rehberlik eder; lisanslı ekibiyle toplam 9 dilde hizmet verir.',

@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useCart } from './CartProvider';
 import { NIGHT_STORY, RATINGS, SEASONAL_TOURS, TOUR_GALLERY, TOUR_GROUPS, TOURS, meetingPoint, type Locale } from '@/data/tours';
+import { DISCOVER_UI } from '@/data/discover';
 import { GUIDE_COPY } from '@/data/guide';
 import NightFilm from './NightFilm';
 import type { TourPrice } from '@/lib/prices';
@@ -95,6 +96,7 @@ export default function MenuBoard({
           <input
             id="mb-date"
             type="date"
+            min={new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/Istanbul' })}
             value={meta.date}
             onChange={(e) => setMeta({ date: e.target.value })}
           />
@@ -240,6 +242,20 @@ export default function MenuBoard({
           <h3 className="whois-title">{u.discover_title || 'Meet your guide'}</h3>
           <p className="whois-line">{u.discover_sub}</p>
           <span className="whois-link">{u.nav_about} →</span>
+        </div>
+      </Link>
+
+      <Link href={`/${locale}/discover-istanbul`} className="whois-card">
+        <img
+          className="whois-img"
+          src="/img/di-grand-bazaar.webp"
+          alt=""
+          loading="lazy"
+        />
+        <div className="whois-body">
+          <h3 className="whois-title">{DISCOVER_UI[locale].title}</h3>
+          <p className="whois-line">{DISCOVER_UI[locale].sub}</p>
+          <span className="whois-link">{DISCOVER_UI[locale].pageLink} →</span>
         </div>
       </Link>
 

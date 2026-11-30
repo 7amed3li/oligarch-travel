@@ -698,6 +698,7 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
                   <input
                     id="tb-date"
                     type="date"
+                    min={new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/Istanbul' })}
                     lang={locale === 'en' ? 'en-GB' : locale}
                     value={date}
                     onChange={(e) => setDate(e.target.value)}
@@ -939,6 +940,7 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
                       {a.wish && <p className="tb-wish">{a.wish[locale]}</p>}
                       {a.options && a.options.length > 0 && (
                         <>
+                          {c.optionsLead && <p className="tb-options-lead">{c.optionsLead}</p>}
                           <p className="tb-ticket-title tb-options-title">{u.optional_add}</p>
                           <div className="tb-ticket-opts">
                             {a.options.map((oid) => {

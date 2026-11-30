@@ -15,7 +15,7 @@ export interface GuideCopy {
   metrics: {
     yearsLabel: string;
     langsLabel: string;
-    empiresLabel: string;
+    legacyLabel: string;
   };
   cred: {
     frontKicker: string;
@@ -86,7 +86,7 @@ export const PERSONAL_GREETINGS: Record<
 
 export const GUIDE_COPY: Record<Locale, GuideCopy> = {
   en: {
-    overline: 'Licensed Heritage Specialist · Est. 1994',
+    overline: 'Licensed Heritage Specialist · Since 1995',
     video: {
       kicker: '',
       title: "TOPKAPI PALACE AT NIGHT — first 'Night Museum' program at Topkapı Palace, held on June 29, 2024",
@@ -103,7 +103,7 @@ export const GUIDE_COPY: Record<Locale, GuideCopy> = {
     metrics: {
       yearsLabel: 'Years in Istanbul’s Old City',
       langsLabel: 'Personal / 9 Team Languages',
-      empiresLabel: 'Empires: Byzantine & Ottoman',
+      legacyLabel: 'Family Legacy Since 1887',
     },
     cred: {
       frontKicker: 'Licensed Tourist Guide',
@@ -126,7 +126,7 @@ export const GUIDE_COPY: Record<Locale, GuideCopy> = {
       caption: 'Verified credentials & field record',
       s1Top: 'ISTANBUL OLD CITY',
       s1Main: '32 YRS',
-      s1Bottom: 'EST. 1994',
+      s1Bottom: 'SINCE 1995',
       s2Top: 'CHAMBER OF GUIDES',
       s2Main: 'FOUNDING',
       s2Bottom: 'DELEGATE · TURKEY',
@@ -166,7 +166,7 @@ export const GUIDE_COPY: Record<Locale, GuideCopy> = {
     },
   },
   de: {
-    overline: 'Lizenzierter Kulturerbe-Spezialist · Seit 1994',
+    overline: 'Lizenzierter Kulturerbe-Spezialist · Seit 1995',
     video: {
       kicker: '',
       title: 'TOPKAPI-PALAST BEI NACHT — das erste „Nachtmuseum“-Programm im Topkapı-Palast, am 29. Juni 2024',
@@ -183,7 +183,7 @@ export const GUIDE_COPY: Record<Locale, GuideCopy> = {
     metrics: {
       yearsLabel: 'Jahre in der Altstadt',
       langsLabel: 'Persönlich / 9 Team-Sprachen',
-      empiresLabel: 'Imperien: Byzanz & Osmanen',
+      legacyLabel: 'Familienerbe seit 1887',
     },
     cred: {
       frontKicker: 'Lizenzierter Touristenguide',
@@ -206,7 +206,7 @@ export const GUIDE_COPY: Record<Locale, GuideCopy> = {
       caption: 'Verifizierte Qualifikationen',
       s1Top: 'ISTANBUL ALTSTADT',
       s1Main: '32 JAHRE',
-      s1Bottom: 'SEIT 1994',
+      s1Bottom: 'SEIT 1995',
       s2Top: 'GUIDES-KAMMER',
       s2Main: 'GRÜNDER',
       s2Bottom: 'DELEGIERTER · TR',
@@ -246,7 +246,7 @@ export const GUIDE_COPY: Record<Locale, GuideCopy> = {
     },
   },
   zh: {
-    overline: '持证历史遗产专家 · 始于 1994',
+    overline: '持证历史遗产专家 · 自1995年以来',
     video: {
       kicker: '',
       title: '夜访托普卡珀宫——托普卡珀宫首个“夜博物馆”项目,2024年6月29日',
@@ -263,7 +263,7 @@ export const GUIDE_COPY: Record<Locale, GuideCopy> = {
     metrics: {
       yearsLabel: '年伊斯坦布尔古城导览',
       langsLabel: '亲自导览 / 团队共 9 种语言',
-      empiresLabel: '两大帝国：拜占庭与奥斯曼',
+      legacyLabel: '自1887年起的家族传承',
     },
     cred: {
       frontKicker: '持证专业导游',
@@ -286,7 +286,7 @@ export const GUIDE_COPY: Record<Locale, GuideCopy> = {
       caption: '官方认证与实地履历',
       s1Top: '伊斯坦布尔老城',
       s1Main: '32 年',
-      s1Bottom: '始于 1994',
+      s1Bottom: '自1995年以来',
       s2Top: '土耳其导游协会',
       s2Main: '创始代表',
       s2Bottom: 'CHAMBER DELEGATE',
@@ -326,7 +326,7 @@ export const GUIDE_COPY: Record<Locale, GuideCopy> = {
     },
   },
   tr: {
-    overline: 'Lisanslı Kültürel Miras Uzmanı · 1994’ten Beri',
+    overline: 'Lisanslı Kültürel Miras Uzmanı · 1995’ten Beri',
     video: {
       kicker: '',
       title: "GECE TOPKAPI SARAYI — Topkapı Sarayı'nda düzenlenen ilk 'Gece Müzesi' programı, 29 Haziran 2024",
@@ -343,7 +343,7 @@ export const GUIDE_COPY: Record<Locale, GuideCopy> = {
     metrics: {
       yearsLabel: 'Yıl Tarihi Yarımada Deneyimi',
       langsLabel: 'Kişisel / Ekipte 9 Dil',
-      empiresLabel: 'İki İmparatorluk: Bizans & Osmanlı',
+      legacyLabel: '1887’den Beri Aile Mirası',
     },
     cred: {
       frontKicker: 'Lisanslı Turist Rehberi',
@@ -366,7 +366,7 @@ export const GUIDE_COPY: Record<Locale, GuideCopy> = {
       caption: 'Onaylı Yetki ve Saha Kaydı',
       s1Top: 'TARİHİ YARIMADA',
       s1Main: '32 YIL',
-      s1Bottom: '1994’TEN BERİ',
+      s1Bottom: '1995’TEN BERİ',
       s2Top: 'REHBERLER ODASI',
       s2Main: 'KURUCU',
       s2Bottom: 'DELEGE · TÜRKİYE',

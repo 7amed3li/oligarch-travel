@@ -243,7 +243,7 @@ export default function GuideShowcase({
                       <span className="gs-cred-role">{copy.cred.frontRole}</span>
                     </span>
                     <span className="gs-cred-foot">
-                      <span className="gs-cred-meta">1994 · 32 YRS · TÜRSAB 14988</span>
+                      <span className="gs-cred-meta">1995 · 32 YRS · TÜRSAB 14988</span>
                       <span className="gs-cred-flip-cue">
                         <FlipIcon />
                         <span>{copy.cred.flipToBack}</span>
@@ -297,9 +297,9 @@ export default function GuideShowcase({
               </div>
               <div className="gs-metric">
                 <div className="gs-metric-num">
-                  <span data-count="2">2</span>
+                  <span>1887</span>
                 </div>
-                <div className="gs-metric-label">{copy.metrics.empiresLabel}</div>
+                <div className="gs-metric-label">{copy.metrics.legacyLabel}</div>
               </div>
             </div>
 

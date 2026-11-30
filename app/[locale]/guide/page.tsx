@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import GuideShowcase from '@/components/GuideShowcase';
+import TabiiFeature from '@/components/TabiiFeature';
 import ContactForm from '@/components/ContactForm';
 import { PROFILE_LINKS } from '@/data/links';
 import { GUIDE_BIO } from '@/data/guide';
@@ -165,6 +166,15 @@ export default async function GuidePage({
         tourNames={tourNames}
         headingAs="h1"
       />
+
+      {/* TRT tabii feature — restored to the guide page at Ergin's
+          request (2026-11-30); tapping the programme photo opens the
+          internal episode window, no external link. */}
+      <section className="gp-tabii-sec">
+        <div className="wrap">
+          <TabiiFeature locale={loc} />
+        </div>
+      </section>
 
       <section className="gp-cta-sec">
         <div className="wrap">

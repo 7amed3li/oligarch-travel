@@ -237,7 +237,7 @@ export default function AddToBooking({
           <label htmlFor="bk-date">{u.date}</label>
           <input
             id="bk-date"
-            type="date"
+            type="date" min={new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/Istanbul' })}
             value={date}
             onChange={(e) => setDate(e.target.value)}
           />
@@ -352,7 +352,7 @@ export default function AddToBooking({
                   <label htmlFor="ao-date">{u.date}</label>
                   <input
                     id="ao-date"
-                    type="date"
+                    type="date" min={new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/Istanbul' })}
                     value={oDate}
                     onChange={(e) => setODate(e.target.value)}
                   />

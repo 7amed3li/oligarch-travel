@@ -1,3 +1,6 @@
+'use client';
+
+import { useEffect, useState } from 'react';
 import { BUILDER_UI } from '@/data/builder';
 import { UI, type Locale } from '@/data/tours';
 
@@ -37,9 +40,34 @@ const INTRO: Record<Locale, { title: string; text: string }> = {
   },
 };
 
+/* The internal "Tabii page": tapping the programme photo opens this
+   in-page window with the episode story — restored from the old
+   TabiiCard (removed in the 74d98e0 dedupe), WITHOUT its external
+   "Watch on tabii" button, which Ergin rejected (paid platform). */
+const MODAL_TEXT: Record<Locale, string> = {
+  en: "Ergin appears in Episode 7 (Büyükada) of TRT's tabii series 'Like a Dream: Istanbul'.",
+  de: "Ergin ist in Folge 7 (Büyükada) der tabii-Serie 'Like a Dream: Istanbul' von TRT zu sehen.",
+  zh: "Ergin 出演了 TRT 旗下 tabii 剧集《Like a Dream: Istanbul》第 7 集（大岛）。",
+  tr: "Ergin, TRT'nin tabii dizisi 'Like a Dream: Istanbul'un 7. bölümünde (Büyükada) yer alıyor.",
+};
+
 export default function TabiiFeature({ locale }: { locale: Locale }) {
   const u = BUILDER_UI[locale];
   const intro = INTRO[locale];
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(false);
+    };
+    document.addEventListener('keydown', onKey);
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.body.style.overflow = '';
+    };
+  }, [open ]);
   return (
     <div className="tf">
       <div className="tf-top">
@@ -54,19 +82,56 @@ export default function TabiiFeature({ locale }: { locale: Locale }) {
       </div>
       <h3 className="tf-heading">{u.trt_heading}</h3>
       <div className="tf-grid">
-        <img
-          className="tf-photo"
-          src={TABII_PROGRAM_PHOTO}
-          alt="Ergin Karakoyun in Like a Dream: Istanbul — TRT tabii, Episode 7, Büyükada"
-          loading="lazy"
-          width={880}
-          height={620}
-        />
+        <button
+          type="button"
+          className="tf-photo-btn"
+          onClick={() => setOpen(true)}
+          aria-haspopup="dialog"
+          aria-label="Like a Dream: Istanbul — TRT tabii"
+        >
+          <img
+            className="tf-photo"
+            src={TABII_PROGRAM_PHOTO}
+            alt="Ergin Karakoyun in Like a Dream: Istanbul — TRT tabii, Episode 7, Büyükada"
+            loading="lazy"
+            width={880}
+            height={620}
+          />
+        </button>
         <div className="tf-text">
           <h4>{intro.title}</h4>
           <p>{intro.text}</p>
         </div>
       </div>
+      {open && (
+        <div
+          className="tabii-modal-backdrop"
+          onClick={() => setOpen(false)}
+          role="presentation"
+        >
+          <div
+            className="tabii-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Like a Dream: Istanbul — TRT tabii"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              className="tabii-modal-x"
+              onClick={() => setOpen(false)}
+              aria-label="Close"
+            >
+              ×
+            </button>
+            <img className="tabii-modal-img" src="/img/tabii-scene-v2.jpg" alt="" />
+            <div className="tabii-modal-body">
+              <h3>Like a Dream: Istanbul</h3>
+              <p>{MODAL_TEXT[locale]}</p>
+            </div>
+          </div>
+        </div>
+      )}
       <div className="tf-bts" role="group" aria-label={UI[locale].tabii_bts}>
         {BTS.map((n) => (
           <a

@@ -175,7 +175,7 @@ export default function BookingClient({
                   <label className="cart-field">
                     <span>{u.date}</span>
                     <input
-                      type="date"
+                      type="date" min={new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/Istanbul' })}
                       value={it.date}
                       onChange={(e) => update(idx, { date: e.target.value })}
                     />
