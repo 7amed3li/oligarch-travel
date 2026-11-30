@@ -231,12 +231,31 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
   // changes. The reveal class is added from JS only, so a page
   // without JS still shows everything.
   const [pulse, setPulse] = useState(false);
+  // Ergin (2026-11-30): the cart bar appears only once the guest
+  // scrolls into section 03 (Build Your Own Itinerary) — never over
+  // the hero or steps 01–02 — and hides again when the guest scrolls
+  // back above it. Once past 03 it stays up (the basket/form/footer
+  // auto-hide below still takes over at the end of the page).
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 140);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    const el = document.getElementById('itinerary');
+    if (!el || !('IntersectionObserver' in window)) {
+      const onScroll = () => setScrolled(window.scrollY > 140);
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+      return () => window.removeEventListener('scroll', onScroll);
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) setScrolled(true);
+          else if (e.boundingClientRect.top > 0) setScrolled(false);
+        });
+      },
+      { threshold: 0 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
   }, []);
   // Audit fix: never let the floating cart bar cover the basket
   // section, the booking form or the footer — it duplicates the
@@ -346,7 +365,7 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
 
   function add(id: string) {
     const att = attractionById(id);
-    if (att && isClosedDay(att)) return;
+    if (att && (isClosedDay(att) || isInfoOnly(att))) return;
     const a = attractionById(id);
     if (!a || selEntry(id)) return;
     if (a.kind === 'ticket' && !ticketChoice(id)) {
@@ -404,8 +423,7 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
   const overTime = totalMinutes > duration * 60;
 
   // Closed days (Ergin, 2026-11-30): Topkapı Palace is closed on
-  // Tuesdays and the Grand Bazaar on Sundays — on those weekdays the
-  // cards disappear completely (and off the map), and a selection made
+  // Tuesdays and the Grand Bazaar on Sundays — a selection made
   // earlier is dropped when the date changes onto a closed day.
   const tourDay = (() => {
     if (!date) return null;
@@ -413,33 +431,23 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
     if (!y || !mo || !d) return null;
     return new Date(y, mo - 1, d).getDay();
   })();
-  const tourMonth = (() => {
-    if (!date) return null;
-    const mo = Number(date.split('-')[1]);
-    return mo >= 1 && mo <= 12 ? mo : null;
-  })();
   // Closed-day attractions (Topkapı on Tuesdays, Grand Bazaar on
   // Sundays) STAY VISIBLE but disabled — Ergin, 2026-11-30: the card
   // must not vanish; it greys out and cannot be selected that day.
   const isClosedDay = (a: (typeof ATTRACTIONS)[number]) =>
     (tourDay === 2 && a.id === 'topkapi') ||
     (tourDay === 0 && a.id === 'grand-bazaar');
-  // The night tour runs on Saturday nights only, in season
-  // (June–October) — Ergin, 2026-11-30. With a date chosen, it
-  // appears only when that date is an in-season Saturday.
-  const isNightHidden = (a: (typeof ATTRACTIONS)[number]) =>
-    a.id === 'topkapi-night' &&
-    tourDay !== null &&
-    (tourDay !== 6 || tourMonth === null || tourMonth < 6 || tourMonth > 10);
-  const isClosedHidden = (a: (typeof ATTRACTIONS)[number]) =>
-    isClosedDay(a) || isNightHidden(a);
-  const visibleAttractions = ATTRACTIONS.filter((a) => !a.addonOnly && !isNightHidden(a));
+  // The night tour is INFO-ONLY (Ergin, 2026-11-30): the card is
+  // always visible for reading but can never be added — reservations
+  // open in May 2027. This supersedes the Saturday/season rule.
+  const isInfoOnly = (a: (typeof ATTRACTIONS)[number]) => a.id === 'topkapi-night';
+  const visibleAttractions = ATTRACTIONS.filter((a) => !a.addonOnly);
 
   useEffect(() => {
     setSel((prev) => {
       const next = prev.filter((entry) => {
         const a = attractionById(entry.id);
-        return !a || !isClosedHidden(a);
+        return !a || (!isClosedDay(a) && !isInfoOnly(a));
       });
       return next.length === prev.length ? prev : next;
     });
@@ -462,7 +470,7 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
   const mapAllStops = useMemo(
     () =>
       ATTRACTIONS.filter(
-        (a) => (a.kind === 'ticket' || a.kind === 'free') && !a.addonOnly && !isNightHidden(a),
+        (a) => (a.kind === 'ticket' || a.kind === 'free') && !a.addonOnly,
       ).map((a) => ({
         id: a.id,
         name: a.content[locale].name,
@@ -824,6 +832,7 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
               const added = !!selEntry(a.id);
               const choice = ticketChoice(a.id);
               const closed = isClosedDay(a);
+              const infoOnly = isInfoOnly(a);
               return (
                 <article className={`tb-card${open ? ' open' : ''}${added ? ' added' : ''}${closed ? ' closed' : ''}`} key={a.id} id={`tb-card-${a.id}`}>
                   <button
@@ -941,7 +950,7 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
                           {u.choose_ticket}
                         </p>
                       )}
-                      {added ? (
+                      {!infoOnly && (added ? (
                         <div className="tb-added-row">
                           <span className="tb-added-btn">
                             <CheckIcon /> {u.added_btn}
@@ -954,7 +963,7 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
                         <button type="button" className="tb-add-btn" disabled={closed} onClick={() => add(a.id)}>
                           {u.add_btn}
                         </button>
-                      )}
+                      ))}
                     </div>
                   </div>
                   {(a.id === 'topkapi' || a.id === 'grand-bazaar') && (
@@ -964,51 +973,17 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
                         : u.closed_tue}
                     </p>
                   )}
+                  {infoOnly && <p className="tb-closed-line">{u.night_res_note}</p>}
                 </article>
               );
             })}
           </div>
         </section>
 
-        {/* ---------- 04 Map ---------- */}
-        <section className="tb-sec" aria-label={u.s4}>
-          <h3 className="tb-sec-title">
-            <span className="tb-sec-num">04</span> {u.s4}
-          </h3>
-          <p className="tb-sec-sub">{u.s4_sub}</p>
-          {meeting === 'hotel' && (
-            <button
-              type="button"
-              className={`tb-pick-btn${picking ? ' on' : ''}`}
-              onClick={() => setPicking((v) => !v)}
-            >
-              {picking ? u.pin_tap_hint : hotelPin ? u.hotel_pinned : u.set_hotel_map}
-            </button>
-          )}
-          <BuilderMap
-            stops={mapStops}
-            allStops={mapAllStops}
-            start={mapStart}
-            startLabel={
-              meeting === 'hotel'
-                ? hotelName || u.map_start_hotel
-                : u.map_start_fs
-            }
-            onRoute={setRouteInfo}
-            onFocus={focusAttraction}
-            picking={picking && meeting === 'hotel'}
-            onPick={(p) => {
-              setHotelPin(p);
-              setPicking(false);
-            }}
-          />
-          <p className="tb-map-summary">{mapSummary}</p>
-        </section>
-
-        {/* ---------- 05 Basket ---------- */}
+        {/* ---------- 04 Basket + Map (one section) ---------- */}
         <section className="tb-sec" id="tb-basket" aria-label={u.s5}>
           <h3 className="tb-sec-title">
-            <span className="tb-sec-num">05</span> {u.s5}
+            <span className="tb-sec-num">04</span> {u.s5}
           </h3>
           <div className="tb-basket">
             {sel.length === 0 && <p className="tb-basket-empty">{u.basket_empty}</p>}
@@ -1103,12 +1078,45 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
               {u.review_btn}
             </button>
           </div>
+
+          {/* Map sub-block (Ergin, 2026-11-30): basket and map are ONE
+              section (04) — the map sits directly under the basket so
+              the guest sees everything together. */}
+          <h4 className="tb-sub-title">{u.s4}</h4>
+          <p className="tb-sec-sub">{u.s4_sub}</p>
+          {meeting === 'hotel' && (
+            <button
+              type="button"
+              className={`tb-pick-btn${picking ? ' on' : ''}`}
+              onClick={() => setPicking((v) => !v)}
+            >
+              {picking ? u.pin_tap_hint : hotelPin ? u.hotel_pinned : u.set_hotel_map}
+            </button>
+          )}
+          <BuilderMap
+            stops={mapStops}
+            allStops={mapAllStops}
+            start={mapStart}
+            startLabel={
+              meeting === 'hotel'
+                ? hotelName || u.map_start_hotel
+                : u.map_start_fs
+            }
+            onRoute={setRouteInfo}
+            onFocus={focusAttraction}
+            picking={picking && meeting === 'hotel'}
+            onPick={(p) => {
+              setHotelPin(p);
+              setPicking(false);
+            }}
+          />
+          <p className="tb-map-summary">{mapSummary}</p>
         </section>
 
-        {/* ---------- 06 Booking request ---------- */}
+        {/* ---------- 05 Booking request ---------- */}
         <section className="tb-sec" id="tb-booking" aria-label={u.s6}>
           <h3 className="tb-sec-title">
-            <span className="tb-sec-num">06</span> {u.s6}
+            <span className="tb-sec-num">05</span> {u.s6}
           </h3>
           <p className="tb-sec-sub">{u.s6_sub}</p>
           <div className="tb-form">
