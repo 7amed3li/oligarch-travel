@@ -698,6 +698,7 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
                   <input
                     id="tb-date"
                     type="date"
+                    lang={locale === 'en' ? 'en-GB' : locale}
                     value={date}
                     onChange={(e) => setDate(e.target.value)}
                   />
@@ -1070,7 +1071,8 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
                   {l.a.kind === 'ticket' && l.sel.ticket && (
                     <span className="tb-line-detail">
                       {' — '}
-                      {l.sel.ticket === 'fast' ? u.ticket_fast : u.ticket_normal} × {guests}
+                      {l.sel.ticket === 'fast' ? u.ticket_fast : u.ticket_normal} · {guests}{' '}
+                      {guests === 1 ? u.guest_one : u.guest_many}
                       <select
                         className="tb-line-select"
                         value={l.sel.ticket}
