@@ -2,38 +2,105 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
-import { DrawSVGPlugin } from 'gsap/DrawSVGPlugin';
-import Logo from './Logo';
+
+/* Ergin's splash concept (2026-11-30): "From Byzantium to Istanbul" —
+   a gold Byzantine cross with a Chi-Rho medallion stands at the centre,
+   splits down the middle (halves slide away to the sides), and from the
+   revealed centre an Ottoman tuğra-style emblem emerges with the BYZIST
+   wordmark centred beneath it. Total ≈3s; the 3.4s CSS failsafe in
+   globals.css remains the hard backstop. */
+
+const GOLD = '#C6A15B';
+const NAVY = '#0E192E';
+
+/* The full cross artwork, rendered twice — once clipped to the left
+   half, once to the right — so the split runs exactly down the
+   vertical centre line (x=100), medallion and Chi-Rho included. */
+function CrossArt() {
+  return (
+    <>
+      <g fill={GOLD}>
+        <rect x="91" y="24" width="18" height="192" />
+        <rect x="48" y="83" width="104" height="18" />
+        <polygon points="85,24 115,24 109,46 91,46" />
+        <polygon points="91,194 109,194 115,216 85,216" />
+        <polygon points="48,76 66,83 66,101 48,108" />
+        <polygon points="152,76 134,83 134,101 152,108" />
+      </g>
+      <g fill={NAVY}>
+        <circle cx="100" cy="33" r="4.6" />
+        <circle cx="100" cy="207" r="4.6" />
+        <circle cx="57" cy="92" r="4.6" />
+        <circle cx="143" cy="92" r="4.6" />
+      </g>
+      <circle cx="100" cy="92" r="28" fill={NAVY} stroke={GOLD} strokeWidth="3.5" />
+      <circle cx="100" cy="92" r="22" fill="none" stroke={GOLD} strokeWidth="1" opacity="0.65" />
+      <g stroke={GOLD} strokeWidth="3.4" strokeLinecap="round" fill="none">
+        <path d="M89 81 L111 103" />
+        <path d="M111 81 L89 103" />
+        <path d="M100 77 L100 107" />
+        <path d="M100 77 C 110 77 110 90 100 90" />
+      </g>
+    </>
+  );
+}
+
+/* Decorative tuğra-style emblem drawn with paths — an original
+   calligraphic composition (beyze loop, three tuğ standards with
+   flags, sweeping kavis tail), not a copy of any sultan's tuğra. */
+function TugraArt() {
+  return (
+    <g fill="none" stroke={GOLD} strokeLinecap="round">
+      {/* beyze — the oval loop, left */}
+      <path
+        d="M58 118 C34 116 28 84 44 68 C58 55 76 62 76 84 C76 104 74 120 58 118 Z"
+        strokeWidth="5"
+      />
+      <path
+        d="M58 106 C46 104 43 86 51 76 C59 67 68 72 68 86 C68 98 66 107 58 106 Z"
+        strokeWidth="2.6"
+        opacity="0.8"
+      />
+      {/* three tuğ standards with waving flags */}
+      <g strokeWidth="5">
+        <path d="M98 122 L98 30" />
+        <path d="M118 124 L118 20" />
+        <path d="M138 122 L138 30" />
+      </g>
+      <g strokeWidth="3.4">
+        <path d="M98 30 C106 24 114 24 121 29" />
+        <path d="M118 20 C126 14 134 14 141 19" />
+        <path d="M138 30 C146 24 154 24 161 29" />
+      </g>
+      {/* inner strokes */}
+      <g strokeWidth="3" opacity="0.85">
+        <path d="M124 96 C138 88 152 88 163 94" />
+        <path d="M120 109 C136 101 152 101 165 107" />
+      </g>
+      {/* sere — the long base sweep curling up at the right */}
+      <path
+        d="M30 128 C80 141 148 139 182 114 C195 104 192 86 179 88 C168 90 168 104 177 106"
+        strokeWidth="5"
+      />
+      <circle cx="86" cy="58" r="2.6" fill={GOLD} stroke="none" />
+      <circle cx="86" cy="72" r="2.6" fill={GOLD} stroke="none" />
+    </g>
+  );
+}
 
 export default function SmartSplash() {
   const [visible, setVisible] = useState(true);
   const rootRef = useRef<HTMLDivElement>(null);
-  const yearRef = useRef<HTMLSpanElement>(null);
   const tlRef = useRef<gsap.core.Timeline | null>(null);
-  const openedRef = useRef(false);
 
   const finishSplash = useCallback(() => {
     document.documentElement.classList.add('splash-done');
     setVisible(false);
   }, []);
 
-  const triggerOpen = useCallback(() => {
-    if (openedRef.current) return;
-    openedRef.current = true;
-
-    const root = rootRef.current;
-    if (root) root.style.pointerEvents = 'none';
-
-    const tl = tlRef.current;
-    if (tl && tl.labels && typeof tl.labels.open === 'number') {
-      if (tl.time() < tl.labels.open) {
-        tl.play('open');
-      } else {
-        tl.play();
-      }
-    } else {
-      finishSplash();
-    }
+  const skip = useCallback(() => {
+    if (rootRef.current) rootRef.current.style.pointerEvents = 'none';
+    finishSplash();
   }, [finishSplash]);
 
   useEffect(() => {
@@ -45,131 +112,31 @@ export default function SmartSplash() {
 
     const root = rootRef.current;
     if (!root) return;
-
-    // Reset state cleanly across React StrictMode double invocation
-    openedRef.current = false;
     root.style.pointerEvents = 'auto';
 
-    gsap.registerPlugin(DrawSVGPlugin);
-
     const ctx = gsap.context(() => {
-      const yearState = { y: 1994 };
+      gsap.set('.ss-cross', { xPercent: -50, yPercent: -50, opacity: 0, scale: 0.9, transformOrigin: '50% 50%' });
+      gsap.set('.ss-cross-l', { x: 0, opacity: 1 });
+      gsap.set('.ss-cross-r', { x: 0, opacity: 1 });
+      gsap.set('.ss-seam', { opacity: 0 });
+      gsap.set('.ss-reveal', { opacity: 0 });
+      gsap.set('.ss-reveal-in', { opacity: 0, scale: 0.84, transformOrigin: '50% 50%' });
 
-      gsap.set('.ss-draw', { drawSVG: '0% 0%' });
-      gsap.set('.ss-light-slit', { scaleY: 0, scaleX: 1, opacity: 0 });
-      gsap.set('.ss-door-left', { xPercent: 0 });
-      gsap.set('.ss-door-right', { xPercent: 0 });
-
-      const tl = gsap.timeline({
-        onComplete: finishSplash,
-      });
+      const tl = gsap.timeline({ onComplete: finishSplash });
       tlRef.current = tl;
 
-      // Stage 1 (0.00s -> 0.56s): Immediate arch drawing + year ticker + sunlight slit ignition
-      tl.to(
-        '.ss-draw',
-        {
-          drawSVG: '0% 100%',
-          duration: 0.54,
-          stagger: 0.05,
-          ease: 'power2.inOut',
-        },
-        0,
-      )
-        .to(
-          yearState,
-          {
-            y: 2026,
-            duration: 0.54,
-            ease: 'power2.out',
-            onUpdate: () => {
-              if (yearRef.current) {
-                yearRef.current.textContent = String(Math.round(yearState.y));
-              }
-            },
-          },
-          0,
-        )
-        .to(
-          '.ss-light-slit',
-          {
-            scaleY: 1,
-            opacity: 1,
-            duration: 0.44,
-            ease: 'power2.out',
-          },
-          0.12,
-        )
-        // Stage 2 (0.52s -> 0.64s): Unlatch anticipation — pulls gleam & sunlight widens through crack
-        .to(
-          '.ss-pull',
-          {
-            opacity: 1,
-            scaleY: 1.15,
-            transformOrigin: 'center',
-            duration: 0.14,
-            ease: 'power2.out',
-          },
-          2.14,
-        )
-        .to(
-          '.ss-light-slit',
-          {
-            scaleX: 3.5,
-            duration: 0.16,
-            ease: 'power2.in',
-          },
-          2.14,
-        )
-        // Stage 3 ('open' at 0.64s): Doors sweep open smoothly carrying split arch, pulls, moldings & coords
-        .addLabel('open', 2.28)
-        .call(
-          () => {
-            openedRef.current = true;
-            if (rootRef.current) {
-              rootRef.current.style.pointerEvents = 'none';
-            }
-          },
-          undefined,
-          'open',
-        )
-        .to(
-          '.ss-hud',
-          {
-            opacity: 0,
-            y: -10,
-            duration: 0.22,
-            ease: 'power2.in',
-          },
-          'open',
-        )
-        .to(
-          '.ss-light-slit',
-          {
-            opacity: 0,
-            duration: 0.22,
-            ease: 'power1.out',
-          },
-          'open',
-        )
-        .to(
-          '.ss-door-left',
-          {
-            xPercent: -102,
-            duration: 0.72,
-            ease: 'power4.inOut',
-          },
-          'open+=0.04',
-        )
-        .to(
-          '.ss-door-right',
-          {
-            xPercent: 102,
-            duration: 0.72,
-            ease: 'power4.inOut',
-          },
-          'open+=0.04',
-        );
+      // 1) The cross appears at the centre and stands (0 → ~1.15s)
+      tl.to('.ss-cross', { opacity: 1, scale: 1, duration: 0.55, ease: 'power2.out' }, 0)
+        // 2) It splits down the middle — halves slide away and fade (~1.18 → 1.9s)
+        .to('.ss-seam', { opacity: 1, duration: 0.16, ease: 'power1.out' }, 1.08)
+        .to('.ss-cross-l', { x: -88, opacity: 0, duration: 0.72, ease: 'power2.inOut' }, 1.18)
+        .to('.ss-cross-r', { x: 88, opacity: 0, duration: 0.72, ease: 'power2.inOut' }, 1.18)
+        .to('.ss-seam', { opacity: 0, duration: 0.4, ease: 'power1.out' }, 1.5)
+        // 3) From the revealed centre: the tuğra + centred wordmark (~1.5 → 2.6s)
+        .to('.ss-reveal', { opacity: 1, duration: 0.1 }, 1.5)
+        .to('.ss-reveal-in', { opacity: 1, scale: 1, duration: 0.62, ease: 'power3.out' }, 1.5)
+        // Fade the whole splash out (≈3.0s total)
+        .to(root, { opacity: 0, duration: 0.38, ease: 'power1.out' }, 2.62);
     }, root);
 
     const safetyTimer = setTimeout(finishSplash, 3600);
@@ -185,101 +152,37 @@ export default function SmartSplash() {
   if (!visible) return null;
 
   return (
-    <div
-      ref={rootRef}
-      className="ss-root"
-      role="presentation"
-      aria-hidden="true"
-      onClick={triggerOpen}
-    >
-      {/* Left Palace Door Leaf */}
-      <div className="ss-door ss-door-left">
-        <div className="ss-panel-frame" />
-        <svg className="ss-arch-half ss-arch-left" viewBox="0 0 100 220" aria-hidden="true">
-          <path
-            className="ss-draw"
-            d="M 100 22 C 52 24 22 64 22 126 L 22 204 L 100 204"
-            fill="none"
-            stroke="#FFFFFF"
-            strokeWidth="2.4"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <path
-            className="ss-draw"
-            d="M 100 56 C 70 58 52 84 52 126 L 52 204"
-            fill="none"
-            stroke="rgba(255,255,255,0.45)"
-            strokeWidth="1.4"
-            strokeLinecap="round"
-          />
-          <path d="M 100 6 L 88 26 L 100 26 Z" fill="#C6A15B" />
-          <rect
-            className="ss-pull"
-            x="86"
-            y="114"
-            width="4"
-            height="32"
-            rx="2"
-            fill="#FFFFFF"
-            opacity="0.72"
-          />
+    <div ref={rootRef} className="ss-root" role="presentation" aria-hidden="true" onClick={skip}>
+      <div className="ss-stage">
+        <div className="ss-seam" />
+        <svg className="ss-cross" viewBox="0 0 200 240" aria-hidden="true">
+          <defs>
+            <clipPath id="ssClipL">
+              <rect x="0" y="0" width="100" height="240" />
+            </clipPath>
+            <clipPath id="ssClipR">
+              <rect x="100" y="0" width="100" height="240" />
+            </clipPath>
+          </defs>
+          <g className="ss-cross-l">
+            <g clipPath="url(#ssClipL)">
+              <CrossArt />
+            </g>
+          </g>
+          <g className="ss-cross-r">
+            <g clipPath="url(#ssClipR)">
+              <CrossArt />
+            </g>
+          </g>
         </svg>
-        <span className="ss-coord ss-coord-l">41.0065° N</span>
-      </div>
-
-      {/* Right Palace Door Leaf */}
-      <div className="ss-door ss-door-right">
-        <div className="ss-panel-frame" />
-        <svg className="ss-arch-half ss-arch-right" viewBox="0 0 100 220" aria-hidden="true">
-          <path
-            className="ss-draw"
-            d="M 0 22 C 48 24 78 64 78 126 L 78 204 L 0 204"
-            fill="none"
-            stroke="#FFFFFF"
-            strokeWidth="2.4"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <path
-            className="ss-draw"
-            d="M 0 56 C 30 58 48 84 48 126 L 48 204"
-            fill="none"
-            stroke="rgba(255,255,255,0.45)"
-            strokeWidth="1.4"
-            strokeLinecap="round"
-          />
-          <path d="M 0 6 L 12 26 L 0 26 Z" fill="#C6A15B" />
-          <rect
-            className="ss-pull"
-            x="10"
-            y="114"
-            width="4"
-            height="32"
-            rx="2"
-            fill="#FFFFFF"
-            opacity="0.72"
-          />
-        </svg>
-        <span className="ss-coord ss-coord-r">28.9802° E</span>
-      </div>
-
-      {/* Warm Sunlight Crack Along Center Seam */}
-      <div className="ss-light-slit" />
-
-      {/* Current BYZIST logo on a solid plaque (audit #3, Ergin
-          2026-11-30): the retired "OLIGARCH TOURS PRESENTS" line is
-          gone, and the logo sits on one seam-free surface — the door
-          seam and light slit pass behind the plaque, never through
-          the mark. */}
-      <div className="ss-hud">
-        <div className="ss-brand-top">
-          <Logo />
-        </div>
-        <div className="ss-year-bar">
-          <span ref={yearRef}>1994</span>
-          <span className="ss-year-sep" aria-hidden="true">·</span>
-          <span>ISTANBUL OLD CITY</span>
+        <div className="ss-reveal">
+          <div className="ss-reveal-in">
+            <svg className="ss-tugra" viewBox="0 0 200 150" aria-hidden="true">
+              <TugraArt />
+            </svg>
+            <div className="ss-word">BYZIST</div>
+            <div className="ss-sub">ISTANBUL EXPERIENCES</div>
+          </div>
         </div>
       </div>
     </div>
