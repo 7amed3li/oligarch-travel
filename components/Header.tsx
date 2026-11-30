@@ -1,6 +1,6 @@
 'use client';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import Logo from './Logo';
 import Flag from './Flag';
@@ -18,7 +18,7 @@ export default function Header({
 }: {
   locale: Locale;
   u: any;
-  segment: string; // path after /{locale}/, e.g. '' | 'booking' | 'tours/hs-guided'
+  segment: string; // fallback only: path after /{locale}/ as rendered on the server
 }) {
   const { count, currency, setCurrency } = useCart();
   const router = useRouter();
@@ -26,6 +26,26 @@ export default function Header({
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const base = `/${locale}`;
   const langRef = useRef<HTMLDetailsElement>(null);
+  // Language links must target the page the visitor is on NOW. The layout's
+  // segment prop is frozen at the first page load (the shared layout is not
+  // re-rendered on client-side navigation), so after browsing from the
+  // homepage it still pointed at the locale homepage. usePathname() tracks
+  // the live route instead; the segment prop remains as a fallback for
+  // unprefixed pages.
+  const pathname = usePathname();
+  const liveSegment = (() => {
+    if (!pathname || pathname === '/') return '';
+    if (pathname === base) return '';
+    if (pathname.startsWith(base + '/')) return pathname.slice(base.length + 1);
+    return segment;
+  })();
+  // Query string + hash are not part of usePathname(); mirror them from the
+  // address bar so a language switch preserves them.
+  const [suffix, setSuffix] = useState('');
+  useEffect(() => {
+    const s = window.location.search + window.location.hash;
+    setSuffix((prev) => (prev === s ? prev : s));
+  });
 
   useEffect(() => {
     const onDocClick = (e: MouseEvent) => {
@@ -123,7 +143,7 @@ export default function Header({
                 <Link
                   key={l}
                   className={l === locale ? 'on' : ''}
-                  href={`/${l}${segment ? '/' + segment : ''}`}
+                  href={`/${l}${liveSegment ? '/' + liveSegment : ''}${suffix}`}
                   aria-current={l === locale ? 'true' : undefined}
                   onClick={() => {
                     langRef.current?.removeAttribute('open');
