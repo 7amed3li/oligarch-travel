@@ -72,7 +72,11 @@ nav.main a:hover{color:var(--accent-deep)}
 .hero-media video{position:absolute;inset:0}
 .hero-media video.hero-vid{opacity:0;transition:opacity .55s ease}
 .hero-media video.hero-vid.is-ready{opacity:1}
-.hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,26,46,.42),rgba(16,26,46,.62))}
+/* Audit #5: the flat .42->.62 wash left the white subline stranded on
+   bright, busy frames mid-hero. Deepen the shade toward the bottom,
+   where the title + subline sit, so both clear comfortable contrast
+   over any video frame; the top stays lighter for the topline. */
+.hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,26,46,.44) 0%,rgba(16,26,46,.34) 30%,rgba(16,26,46,.55) 62%,rgba(16,26,46,.85) 100%)}
 .hero-content{position:relative;text-align:center;padding:96px 0 84px}
 .kicker{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);padding:6px 14px;border-radius:999px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
 .hero h1{font-size:clamp(34px,5.4vw,58px);font-weight:900;max-width:820px;margin:20px auto 0}
@@ -1273,7 +1277,7 @@ html.splash-done .ss-root{display:none!important}
 .hero-topline{text-align:center;font-size:clamp(21px,3.6vw,32px);line-height:1.25;font-weight:700;letter-spacing:.34em;text-transform:uppercase;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.5);margin:0}
 .hero-bottom{text-align:center}
 .hero-bottom h1{font-size:clamp(21px,3.6vw,32px);line-height:1.2;margin:0 auto 6px;text-shadow:0 2px 14px rgba(0,0,0,.55)}
-.hero-sub{font-size:15px;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.hero-sub{font-size:15px;text-shadow:0 1px 10px rgba(0,0,0,.65),0 0 26px rgba(11,27,44,.45)}
 .gs-arch-img{object-position:78% top}
 .contact-sec{padding:54px 0;background:var(--mist)}
 .contact-card{max-width:640px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px;box-shadow:0 18px 36px -22px rgba(26,43,73,.25)}
