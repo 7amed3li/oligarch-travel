@@ -2029,7 +2029,12 @@ footer.site a.gp-chan-btn{color:#fff}
 .tb-card-bodywrap{transition:none}
 }
 @media (max-width:1023px){
-  .tb{padding-bottom:172px}
+  /* Builder bottom clearance removed (2026-11-30): the old
+     padding-bottom:172px on .tb was cart-bar clearance from when
+     the builder ended the page; the Discover section now follows
+     it on the homepage, so the padding read as a tall dead ivory
+     gap between the booking form and Discover. End-of-page
+     clearance lives on the footer, as on every other page. */
   .tb-cartbar{display:flex;align-items:center;justify-content:space-between;gap:12px;position:fixed;left:10px;right:10px;bottom:78px;z-index:90;background:#10283E;color:#fff;border-radius:14px;padding:10px 12px 10px 16px;box-shadow:0 12px 30px rgba(16,40,62,.35);transform:translateY(160%);opacity:0;pointer-events:none;transition:transform .45s cubic-bezier(.22,.9,.3,1),opacity .35s ease}
   .tb-cartbar.show{transform:none;opacity:1;pointer-events:auto}
   .tb-cartbar-info{display:flex;flex-direction:column;line-height:1.25;min-width:0}
