@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import type { Viewport } from 'next';
-import { Inter } from 'next/font/google';
+import { Inter, Playfair_Display, Cinzel } from 'next/font/google';
 import './globals.css';
 import CartProvider from '@/components/CartProvider';
 import FloatingWhatsApp from '@/components/FloatingWhatsApp';
@@ -14,6 +14,24 @@ const inter = Inter({
   weight: ['400', '500', '600', '700', '800', '900'],
   display: 'swap',
   variable: '--font-inter',
+});
+
+// Typography system (2026-11-30, researched for luxury travel):
+// Playfair Display carries the headlines, Cinzel — Roman inscription
+// capitals — carries the BYZIST wordmark and the small caps labels,
+// and Inter stays as the quiet workhorse for text, forms and buttons.
+const playfair = Playfair_Display({
+  subsets: ['latin', 'latin-ext'],
+  weight: ['500', '600', '700', '800'],
+  style: ['normal', 'italic'],
+  display: 'swap',
+  variable: '--font-display',
+});
+const cinzel = Cinzel({
+  subsets: ['latin', 'latin-ext'],
+  weight: ['500', '600', '700'],
+  display: 'swap',
+  variable: '--font-brand',
 });
 
 export const viewport: Viewport = {
@@ -39,7 +57,11 @@ export const metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={inter.variable} suppressHydrationWarning>
+    <html
+        lang="en"
+        className={`${inter.variable} ${playfair.variable} ${cinzel.variable}`}
+        suppressHydrationWarning
+      >
       <head>
         <script
           dangerouslySetInnerHTML={{

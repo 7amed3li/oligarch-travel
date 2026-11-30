@@ -1935,3 +1935,19 @@ footer.site a.gp-chan-btn{color:#fff}
   .tb-phone-row select{flex-basis:132px;width:132px}
   .tb-line-select{margin-left:0;margin-top:6px;display:block}
 }
+
+/* ===== Typography system — luxury pairing (2026-11-30) =====
+   Playfair Display for headlines, Cinzel for the brand wordmark and
+   inscriptional labels, Inter for everything functional. */
+h1,h2{font-family:var(--font-display),Georgia,'Times New Roman',serif;font-weight:600;letter-spacing:-.01em}
+h3{font-family:var(--font-display),Georgia,'Times New Roman',serif;font-weight:600}
+.logo-text{font-family:var(--font-brand),Georgia,serif;font-weight:700;letter-spacing:.22em}
+.logo-text small{font-family:var(--font-brand),Georgia,serif;font-weight:600}
+.kicker{font-family:var(--font-brand),Georgia,serif;font-weight:600;letter-spacing:.22em}
+.td-kicker,.td-host-kicker,.td-bb-kicker,.td-more-kicker,.gt-kicker,.gp-cta-kicker,.gs-cred-kicker,.gs-route-kicker,.hp-chan-kicker,.gp-bio-kicker{font-family:var(--font-brand),Georgia,serif;font-weight:600;letter-spacing:.18em}
+.tb-hero-title{font-family:var(--font-display),Georgia,serif;font-weight:600;letter-spacing:-.01em;line-height:1.07}
+.tb-sec-title{font-family:var(--font-display),Georgia,serif;font-weight:600;letter-spacing:0}
+.tb-sec-num{font-family:var(--font-brand),Georgia,serif;font-weight:600}
+.tb-card-name{font-family:var(--font-display),Georgia,serif;font-weight:600;letter-spacing:0}
+.tb-cartbar-info b{font-family:var(--font-display),Georgia,serif;font-weight:700}
+.rv-quote{font-family:var(--font-display),Georgia,serif;font-style:italic;font-weight:500}
