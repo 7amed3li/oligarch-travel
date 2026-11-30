@@ -276,7 +276,7 @@ export const ATTRACTIONS: BuilderAttraction[] = [
   {
     id: 'nakilbent',
     options: ['nakkas-rug'],
-    img: '',
+    img: 'tour-nakilbent-cistern.webp',
     minutes: 30,
     countsToTime: true,
     kind: 'free',
