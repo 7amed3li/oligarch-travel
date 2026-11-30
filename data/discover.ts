@@ -830,4 +830,59 @@ export const CULTURE_TOPICS: CultureTopic[] = [
       ],
     },
   },
+  {
+    id: 'mimar-sinan',
+    img: '/img/di-suleymaniye.webp',
+    img2: '/img/tour-bluemosque.webp',
+    title: {
+      en: 'Who was Mimar Sinan?',
+      de: 'Wer war Mimar Sinan?',
+      zh: '米马尔·锡南是谁？',
+      tr: 'Mimar Sinan kimdi?',
+    },
+    teaser: {
+      en: "Three sultans, fifty years, 300 buildings — one man drew Istanbul's skyline.",
+      de: 'Drei Sultane, fünfzig Jahre, 300 Bauten — ein Mann zeichnete Istanbuls Skyline.',
+      zh: '三位苏丹、五十年、三百多座建筑——一个人绘就了伊斯坦布尔的天际线。',
+      tr: "Üç padişah, elli yıl, 300 yapı — İstanbul'un silüetini tek adam çizdi.",
+    },
+    seoTitle: {
+      en: 'Mimar Sinan: The Grand Architect of the Ottomans | Discover Istanbul',
+      de: 'Mimar Sinan: Der Großarchitekt der Osmanen | Istanbul entdecken',
+      zh: '米马尔·锡南：奥斯曼的大建筑师 | 探索伊斯坦布尔',
+      tr: "Mimar Sinan: Osmanlı'nın Büyük Mimarı | İstanbul'u Keşfedin",
+    },
+    seoDesc: {
+      en: 'Mimar Sinan explained: the Grand Architect who served three sultans for fifty years, built the Süleymaniye and the Selimiye, and trained the man who raised the Blue Mosque.',
+      de: 'Mimar Sinan erklärt: der Großarchitekt, der drei Sultanen fünfzig Jahre diente, die Süleymaniye und die Selimiye baute und den Erbauer der Blauen Moschee ausbildete.',
+      zh: '米马尔·锡南详解：这位大建筑师为三位苏丹效力五十年，建起苏莱曼尼耶与塞利米耶，并培养了蓝色清真寺的建造者。',
+      tr: 'Mimar Sinan anlatılıyor: üç padişaha elli yıl hizmet eden, Süleymaniye ile Selimiye’yi inşa eden ve Sultanahmet’in mimarını yetiştiren büyük mimar.',
+    },
+    body: {
+      en: [
+        "Stand anywhere on the Golden Horn and the skyline answers with one name: Mimar Sinan. For half a century he was the empire's chief architect, serving Süleyman the Magnificent, Selim II and Murad III, and posterity knows him simply as the Grand Sinan. Under his direction rose more than 300 structures — mosques, palaces, schools, baths and tombs.",
+        'His most famous Istanbul work is the Süleymaniye (1550–1557), the great domed complex above the Golden Horn. His influence outlived him in his students: he ran the imperial building office as a school, and his apprentice Sedefkâr Mehmed Agha went on to raise the Sultanahmet — the Blue Mosque facing Hagia Sophia.',
+        "The path there was improbable. Sinan was born around 1488 in Ağırnas, a small town near Kayseri, to Christian parents — Greek or Armenian; the record is not certain — and was christened Joseph. He began in his father's trades, stonemasonry and carpentry, before being sent to Constantinople in 1512 to train as an officer in the Janissary Corps. He converted to Islam, and soldiering became his engineering school: campaigns taught him fortifications, roads, bridges and aqueducts, and he rose to Janissary commander.",
+        'At about fifty he was appointed to the post, and he kept it for nearly fifty years, until his death in 1588. The crowning work came late: the Selimiye Mosque in Edirne (1568–1575), which Sinan himself regarded as his masterpiece — and which the centuries since have not contradicted.',
+      ],
+      de: [
+        'Wo man auch am Goldenen Horn steht — die Skyline antwortet mit einem Namen: Mimar Sinan. Ein halbes Jahrhundert war er der oberste Baumeister des Reiches, im Dienst von Süleyman dem Prächtigen, Selim II. und Murad III.; die Nachwelt kennt ihn schlicht als den Großen Sinan. Unter seiner Leitung entstanden mehr als 300 Bauwerke: Moscheen, Paläste, Schulen, Bäder und Grabmäler.',
+        'Sein berühmtestes Istanbuler Werk ist die Süleymaniye (1550–1557), der große Kuppelkomplex über dem Goldenen Horn. Sein Einfluss überlebte ihn in seinen Schülern: Er führte das kaiserliche Bauamt wie eine Schule, und sein Lehrling Sedefkâr Mehmed Agha errichtete später die Sultanahmet-Moschee — die Blaue Moschee gegenüber der Hagia Sophia.',
+        'Der Weg dorthin war unwahrscheinlich. Sinan wurde um 1488 in Ağırnas geboren, einem kleinen Ort nahe Kayseri, als Sohn christlicher Eltern — Griechen oder Armenier, die Überlieferung ist nicht sicher — und auf den Namen Joseph getauft. Er begann im Handwerk seines Vaters, als Steinmetz und Zimmermann, bevor er 1512 nach Konstantinopel geschickt wurde, um im Janitscharenkorps zum Offizier ausgebildet zu werden. Er trat zum Islam über, und das Soldatenleben wurde seine Ingenieurschule: Feldzüge lehrten ihn Festungen, Straßen, Brücken und Aquädukte, und er stieg zum Janitscharenkommandanten auf.',
+        'Mit etwa fünfzig wurde er in das Amt berufen und behielt es fast fünfzig Jahre, bis zu seinem Tod 1588. Das krönende Werk kam spät: die Selimiye-Moschee in Edirne (1568–1575), die Sinan selbst als sein Meisterwerk ansah — und der die Jahrhunderte seither nicht widersprochen haben.',
+      ],
+      zh: [
+        '无论站在金角湾何处，天际线都会以一个名字作答：米马尔·锡南。半个世纪里，他是帝国的首席建筑师，先后为苏莱曼大帝、塞利姆二世与穆拉德三世效力，后世只称他为“大锡南”。在他主持下建起的建筑超过三百座：清真寺、宫殿、学校、浴场与陵墓。',
+        '他在伊斯坦布尔最著名的作品是苏莱曼尼耶（1550–1557），这座宏伟的穹顶建筑群俯瞰金角湾。他的影响通过学生延续：他把皇家建筑署办成一所学校，学徒塞德夫卡尔·穆罕默德阿迦后来建成了苏丹艾哈迈德清真寺——与圣索菲亚大教堂隔广场相望的蓝色清真寺。',
+        '他的道路并不寻常。锡南约 1488 年出生在开塞利附近的小镇阿厄尔纳斯，父母是基督徒——希腊人还是亚美尼亚人，史载并不确定——他受洗时名为约瑟夫。他先随父亲做石匠与木匠，1512 年被送往君士坦丁堡，在禁卫军中受训成为军官。他改信伊斯兰教，军旅生涯成了他的工程学校：征战教会他筑城、修路、造桥与引水渠，他一路升至禁卫军指挥官。',
+        '约五十岁时，他登上这一职位，此后近五十年未曾离开，直至 1588 年去世。巅峰之作来得最晚：埃迪尔内的塞利米耶清真寺（1568–1575），锡南本人视之为杰作——此后数个世纪也无人提出异议。',
+      ],
+      tr: [
+        "Haliç'in neresinde durursanız durun, silüet tek bir isimle cevap verir: Mimar Sinan. Yarım yüzyıl boyunca imparatorluğun baş mimarıydı; Kanuni Sultan Süleyman'a, II. Selim'e ve III. Murad'a hizmet etti, sonraki kuşaklar onu kısaca Büyük Sinan diye andı. Onun yönetiminde 300'den fazla yapı yükseldi: camiler, saraylar, okullar, hamamlar ve türbeler.",
+        "İstanbul'daki en ünlü eseri, Haliç'in üzerinde yükselen büyük kubbeli Süleymaniye'dir (1550–1557). Etkisi, öğrencileriyle kendisinden sonra da yaşadı: Sarayın yapı dairesini bir okul gibi yönetti; çırağı Sedefkâr Mehmed Ağa, Ayasofya'nın karşısındaki Sultanahmet Camii'ni inşa etti.",
+        "Oraya giden yol hiç de düz değildi. Sinan, 1488 dolaylarında Kayseri yakınlarındaki Ağırnas'ta, Hristiyan bir ailenin çocuğu olarak doğdu — Rum mu Ermeni mi, kayıtlar kesin değil — ve vaftizde adı Yusuf (Joseph) kondu. Babasının meslekleriyle, taş ustalığı ve marangozlukla başladı; 1512'de Yeniçeri Ocağı'nda subay eğitimi almak üzere İstanbul'a gönderildi. İslam'ı kabul etti ve askerlik onun mühendislik okulu oldu: seferler ona surları, yolları, köprüleri ve su kemerlerini öğretti; yeniçeri komutanlığına kadar yükseldi.",
+        "Elli yaşına yakın baş mimarlığa atandı ve görevi 1588'deki ölümüne kadar, neredeyse elli yıl sürdürdü. Taç eseri geç geldi: Edirne'deki Selimiye Camii (1568–1575); Sinan'ın kendisi onu başyapıtı sayardı — o günden beri geçen yüzyıllar da aksini söylemedi.",
+      ],
+    },
+  },
 ];
