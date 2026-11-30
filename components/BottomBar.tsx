@@ -18,6 +18,13 @@ export default function BottomBar({ locale, u }: { locale: Locale; u: any }) {
   void currency; // re-render on currency change; amounts format via fmtMoneyD
   const pathname = usePathname() || '';
   const activeBooking = pathname === `/${locale}/booking`;
+  // On the homepage the tour builder shows its OWN total in its own
+  // cart bar; this bar's Booking figure comes from the separate
+  // fixed-tour cart, and showing both totals at once confused the
+  // owner (EUR205 builder vs EUR425 old cart, 2026-11-30). The money
+  // and count are therefore hidden on the homepage only — the tab
+  // still links to /booking, and tour pages keep the live total.
+  const isHome = pathname === `/${locale}` || pathname === `/${locale}/`;
   const activeGuide = pathname === `/${locale}/guide`;
   const navRef = useRef<HTMLElement>(null);
   const [priceMap, setPriceMap] = useState<{ byId: Record<string, TourPrice>; dep: number } | null>(null);
@@ -104,12 +111,12 @@ export default function BottomBar({ locale, u }: { locale: Locale; u: any }) {
             <rect x="3" y="5" width="18" height="16" rx="2" />
             <path d="M3 10h18M8 3v4M16 3v4M9 16l2 2 4-4" />
           </svg>
-          {count > 0 ? <span className="otq-badge">{count}</span> : null}
+          {!isHome && count > 0 ? <span className="otq-badge">{count}</span> : null}
         </span>
         <span>
           {u.booking}
-          {count > 0 ? ` (${count})` : ''}
-          {total > 0 ? <span className="otq-total">{fmtMoneyD('EUR', total)}</span> : null}
+          {!isHome && count > 0 ? ` (${count})` : ''}
+          {!isHome && total > 0 ? <span className="otq-total">{fmtMoneyD('EUR', total)}</span> : null}
         </span>
       </Link>
       <Link className={`otq-item${activeGuide ? ' is-active' : ''}`} href={`/${locale}/guide`}>
