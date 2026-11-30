@@ -841,6 +841,7 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
                   ? hotelName || u.map_start_hotel
                   : u.map_start_fs
               }
+              hotelStart={meeting === 'hotel' && !!effHotel}
               onRoute={setRouteInfo}
               onFocus={focusAttraction}
               picking={picking && meeting === 'hotel'}
@@ -1176,6 +1177,7 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
                 ? hotelName || u.map_start_hotel
                 : u.map_start_fs
             }
+            hotelStart={meeting === 'hotel' && !!effHotel}
             onRoute={setRouteInfo}
             onFocus={focusAttraction}
             picking={picking && meeting === 'hotel'}

@@ -32,11 +32,17 @@ export interface MapPoint {
 // by name, 2026-11-30; Esri World Street Map looked too plain to him).
 // CARTO basemaps were tested and now return "API KEY REQUIRED"
 // placeholder tiles, so they are not used.
+/* Resolved hotel-leg (taxi) minutes per (hotel point, first stop)
+   pair — module-level so both map instances and remounts share it;
+   one car lookup per pair per session is enough. */
+const carLegCache = new Map<string, number>();
+
 export default function BuilderMap({
   stops,
   allStops,
   start,
   startLabel,
+  hotelStart,
   onRoute,
   onFocus,
   picking,
@@ -46,6 +52,7 @@ export default function BuilderMap({
   allStops: MapStop[];
   start: MapPoint;
   startLabel: string;
+  hotelStart?: boolean;
   onRoute?: (info: { minutes: number; meters: number } | null) => void;
   onFocus?: (id: string) => void;
   picking?: boolean;
@@ -59,6 +66,8 @@ export default function BuilderMap({
   const seqRef = useRef(0);
   const routeCbRef = useRef(onRoute);
   routeCbRef.current = onRoute;
+  const hotelStartRef = useRef(hotelStart);
+  hotelStartRef.current = hotelStart;
   const focusRef = useRef(onFocus);
   focusRef.current = onFocus;
   const pickingRef = useRef(picking);
@@ -230,10 +239,52 @@ export default function BuilderMap({
       routeLayer.clearLayers();
       L.polyline(latlngs, { color: '#A07D2C', weight: 4 }).addTo(routeLayer);
       map.fitBounds(L.latLngBounds(latlngs).pad(0.12));
-      routeCbRef.current?.({
-        minutes: Math.max(1, Math.round(route.duration / 60)),
-        meters: route.distance,
-      });
+      const totalMinutes = Math.max(1, Math.round(route.duration / 60));
+      routeCbRef.current?.({ minutes: totalMinutes, meters: route.distance });
+      // Hotel-start rule (2026-11-30): when the route starts at the
+      // guest's hotel, the first leg is a taxi ride, not a walk.
+      // Walking legs of 15 min or less stay walking (the hotel is
+      // effectively in Sultanahmet). Longer legs use the OSRM car
+      // time calibrated x2.5 for Istanbul traffic, clamped to 15-45
+      // min and rounded up to the nearest 5; any car-lookup failure
+      // falls back to a flat 30 min. Cached per (hotel, first stop).
+      const walkLegSec = route.legs?.[0]?.duration;
+      const walkLeg =
+        typeof walkLegSec === 'number' ? Math.round(walkLegSec / 60) : null;
+      if (!hotelStartRef.current || walkLeg === null || walkLeg <= 15 || pts.length < 2) return;
+      const key = `${pts[0][0]},${pts[0][1]}|${pts[1][0]},${pts[1][1]}`;
+      const applyLeg = (leg: number) => {
+        if (seq !== seqRef.current) return;
+        routeCbRef.current?.({
+          minutes: totalMinutes - walkLeg + leg,
+          meters: route.distance,
+        });
+      };
+      const cached = carLegCache.get(key);
+      if (cached !== undefined) {
+        applyLeg(cached);
+        return;
+      }
+      try {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 3000);
+        const res = await fetch(
+          `https://routing.openstreetmap.de/routed-car/route/v1/driving/${pts[0][1]},${pts[0][0]};${pts[1][1]},${pts[1][0]}?overview=false`,
+          { signal: ctrl.signal },
+        );
+        clearTimeout(timer);
+        if (!res.ok) throw new Error(`osrm car ${res.status}`);
+        const cdata = await res.json();
+        const carSec = cdata?.routes?.[0]?.duration;
+        if (typeof carSec !== 'number') throw new Error('osrm car empty');
+        let leg = Math.min(45, Math.max(15, (carSec / 60) * 2.5));
+        leg = Math.ceil(leg / 5) * 5;
+        carLegCache.set(key, leg);
+        applyLeg(leg);
+      } catch {
+        carLegCache.set(key, 30);
+        applyLeg(30);
+      }
     } catch {
       if (seq !== seqRef.current) return;
       // Straight-line fallback stays on the map; no route info to add.
