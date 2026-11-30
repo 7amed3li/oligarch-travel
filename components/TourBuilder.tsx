@@ -525,7 +525,10 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
         (a) => (a.kind === 'ticket' || a.kind === 'free') && !a.addonOnly,
       ).map((a) => ({
         id: a.id,
-        name: a.content[locale].name,
+        // Map pins use the short label when one exists (audit #6):
+        // the full Hippodrome name wrapped over three lines and
+        // covered its own pin.
+        name: a.content[locale].pin ?? a.content[locale].name,
         lat: a.lat,
         lng: a.lng,
         closed: isClosedDay(a),
@@ -923,8 +926,14 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
                     aria-hidden={!open}
                   >
                     <div className="tb-card-body">
+                      {/* Audit #16: the expanded card used to print
+                          `full` and `discover` back to back, and the
+                          two repeat the same facts (bazaar: oldest
+                          covered market / 61 streets / thousands of
+                          shops twice). One text per card now — the
+                          richer `full`. The discover strings stay in
+                          the data, unused here. */}
                       <p className="tb-card-full">{c.full}</p>
-                      {c.discover && <p className="tb-card-full">{c.discover}</p>}
                       {a.wish && <p className="tb-wish">{a.wish[locale]}</p>}
                       {a.options && a.options.length > 0 && (
                         <>
