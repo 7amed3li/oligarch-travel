@@ -34,6 +34,29 @@ export default function Flag({ code }: { code: string }) {
             <path d={STAR} fill="#FFDE00" transform="translate(9.6 10) scale(0.95)" />
           </>
         )}
+        {code === 'ru' && (
+          <>
+            <rect width="20" height="5" fill="#FFFFFF" />
+            <rect y="5" width="20" height="5" fill="#0039A6" />
+            <rect y="10" width="20" height="5" fill="#D52B1E" />
+          </>
+        )}
+        {code === 'us' && (
+          <>
+            <rect width="20" height="15" fill="#FFFFFF" />
+            <rect width="20" height="2.15" fill="#B22234" />
+            <rect y="4.3" width="20" height="2.15" fill="#B22234" />
+            <rect y="8.6" width="20" height="2.15" fill="#B22234" />
+            <rect y="12.9" width="20" height="2.15" fill="#B22234" />
+            <rect width="9.5" height="7.5" fill="#3C3B6E" />
+            <circle cx="2" cy="1.9" r="0.75" fill="#FFFFFF" />
+            <circle cx="4.7" cy="1.9" r="0.75" fill="#FFFFFF" />
+            <circle cx="7.4" cy="1.9" r="0.75" fill="#FFFFFF" />
+            <circle cx="2" cy="4.6" r="0.75" fill="#FFFFFF" />
+            <circle cx="4.7" cy="4.6" r="0.75" fill="#FFFFFF" />
+            <circle cx="7.4" cy="4.6" r="0.75" fill="#FFFFFF" />
+          </>
+        )}
         {code === 'en' && (
           <>
             <rect width="20" height="15" fill="#012169" />

@@ -2,8 +2,9 @@
 
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
+import Flag from './Flag';
 
-export default function TrustTicker({ items }: { items: [string, string, string?][] }) {
+export default function TrustTicker({ items }: { items: [string, string, (string | null)?, [string, string[]][]?][] }) {
   const stripRef = useRef<HTMLDivElement>(null);
   const trackWrapRef = useRef<HTMLDivElement>(null);
 
@@ -53,20 +54,50 @@ export default function TrustTicker({ items }: { items: [string, string, string?
     <div className="trust-strip" ref={stripRef}>
       <div className="wrap trust-in" ref={trackWrapRef}>
         <div className="trust-track">
-          {items.map(([v, l, logo]) => (
+          {items.map(([v, l, logo, langs]) => (
             <div className="trust-item" key={l}>
               {logo && <img className="trust-logo" src={logo} alt="" loading="lazy" />}
               <div className="trust-val">{v}</div>
-              <div className="trust-lbl">{l}</div>
+              {langs ? (
+                <div className="trust-langs">
+                  {langs.map(([name, codes]) => (
+                    <span className="trust-lang" key={name}>
+                      <span className="trust-lang-name">{name}</span>
+                      <span className="trust-lang-flags">
+                        {codes.map((c) => (
+                          <Flag key={c} code={c} />
+                        ))}
+                      </span>
+                    </span>
+                  ))}
+                </div>
+              ) : (
+                <div className="trust-lbl">{l}</div>
+              )}
             </div>
           ))}
         </div>
         <div className="trust-track trust-track-dup" aria-hidden="true">
-          {items.map(([v, l, logo]) => (
+          {items.map(([v, l, logo, langs]) => (
             <div className="trust-item" key={`dup-${l}`}>
               {logo && <img className="trust-logo" src={logo} alt="" loading="lazy" />}
               <div className="trust-val">{v}</div>
-              <div className="trust-lbl">{l}</div>
+              {langs ? (
+                <div className="trust-langs">
+                  {langs.map(([name, codes]) => (
+                    <span className="trust-lang" key={name}>
+                      <span className="trust-lang-name">{name}</span>
+                      <span className="trust-lang-flags">
+                        {codes.map((c) => (
+                          <Flag key={c} code={c} />
+                        ))}
+                      </span>
+                    </span>
+                  ))}
+                </div>
+              ) : (
+                <div className="trust-lbl">{l}</div>
+              )}
             </div>
           ))}
         </div>
