@@ -1494,7 +1494,7 @@ html.splash-done .ss-root{display:none!important}
 }
 
 /* ===== Rev 9g: Sultanahmet Info WhatsApp channel band (guide page) ===== */
-.gp-chan-band{margin-top:18px;background:#fff;border:1px solid var(--line);border-inline-start:4px solid #1FA855;border-radius:18px;padding:26px 28px;display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap;box-shadow:0 10px 30px rgba(26,43,73,.06)}
+.gp-chan-band{margin-top:18px;background:#fff;border:1px solid var(--line);border-inline-start:4px solid #C6A15B;border-radius:18px;padding:26px 28px;display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap;box-shadow:0 10px 30px rgba(26,43,73,.06)}
 .gp-chan-copy h2{margin:4px 0 6px}
 .gp-chan-btn{display:inline-flex;align-items:center;gap:9px;background:#1FA855;color:#fff;font-weight:800;font-size:15px;padding:13px 22px;border-radius:999px;text-decoration:none;white-space:nowrap;transition:background .2s ease}
 .gp-chan-btn:hover{background:#178A45}
@@ -1607,7 +1607,7 @@ a.ft-row:hover .ft-icon{background:#C93A1B;border-color:#C93A1B;color:#fff}
 .tabii-bts{display:flex;gap:10px}
 .tabii-bts img{flex:1 1 0;min-width:0;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;border:1px solid var(--line);background:var(--mist)}
 #channel{padding-top:0}
-.hp-chan-kicker{margin:0 0 6px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#178A45}
+.hp-chan-kicker{margin:0 0 6px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#8F6D2F}
 .hp-chan-sub{margin:8px 0 0;font-size:15px;line-height:1.55;color:var(--ink-soft);max-width:520px}
 .gp-chan-copy .gp-cta-kicker{color:#178A45}
 .gp-chan-copy .gp-cta-sub{color:var(--ink-soft)}
@@ -1649,11 +1649,14 @@ a.ft-row:hover .ft-icon{background:#C93A1B;border-color:#C93A1B;color:#fff}
 /* Channel band: Ergin's own promotion text — headline, contents list, tag line */
 .ft-chan-band{margin:0 0 28px;color:var(--ink)}
 footer.site a.gp-chan-btn{color:#fff}
-.chan-headline{margin:8px 0 0;font-size:19px;font-weight:800;line-height:1.25;color:var(--ink)}
+/* Audit #10: the headline spoke in heavy Inter caps over the Playfair
+   card title, reading as a pasted-in external widget. It now uses the
+   same Playfair voice as the SULTANAHMET INFO title under it. */
+.chan-headline{margin:8px 0 0;font-family:var(--font-display),Georgia,serif;font-size:21px;font-weight:600;letter-spacing:0;line-height:1.25;color:var(--ink)}
 .chan-intro{margin:12px 0 6px;font-size:14.5px;line-height:1.5;color:var(--ink-soft)}
 .chan-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:5px 18px;max-width:540px}
 .chan-list li{position:relative;font-size:14.5px;font-weight:600;line-height:1.4;color:var(--ink);padding-left:24px}
-.chan-list li::before{content:"✓";position:absolute;left:0;top:0;color:#1FA855;font-weight:900}
+.chan-list li::before{content:"✓";position:absolute;left:0;top:0;color:#8F6D2F;font-weight:900}
 .chan-tag{margin:12px 0 0;font-size:12px;font-weight:800;letter-spacing:.14em;color:#A07D2C}
 @media(max-width:640px){.chan-list{grid-template-columns:1fr}.chan-headline{font-size:17px}}
 
