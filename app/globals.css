@@ -1803,6 +1803,15 @@ footer.site a.gp-chan-btn{color:#fff}
 .tb-ticket-opt input{accent-color:var(--tb-gold-deep);width:18px;height:18px;flex:none}
 .tb-ticket-name{font-weight:700;font-size:15px;color:var(--tb-navy)}
 .tb-ticket-price{margin-left:auto;font-weight:900;color:var(--tb-gold-deep);font-size:15px}
+/* Audit #15: at <=400px the price column was so narrow that
+   "FREE · Min. 30 min" wrapped word-by-word into a broken stack
+   (label 47-70px tall). The row now wraps deliberately instead:
+   name on the first line, price on its own line beneath it,
+   aligned under the name (28px = 18px input + 10px gap). */
+@media(max-width:400px){
+  .tb-ticket-opt{flex-wrap:wrap}
+  .tb-ticket-price{flex:1 1 100%;margin-left:28px;font-size:13.5px;white-space:nowrap}
+}
 .tb-hint{color:#B3261E;font-weight:700;font-size:14px;margin:0 0 12px}
 .tb-add-btn{width:100%;padding:16px;background:var(--tb-navy);color:#fff;border:0;border-radius:13px;font-size:16.5px;font-weight:900;letter-spacing:.12em;cursor:pointer;font-family:inherit;transition:background .15s ease}
 .tb-add-btn:hover{background:#1B3A56}
