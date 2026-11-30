@@ -491,9 +491,9 @@ function TourModal({
                     value={tier}
                     onChange={(e) => setTier(e.target.value as 'standard' | 'luxury')}
                   >
-                    <option value="standard">{u.tier_standard || 'Standard Yacht — €400'}</option>
+                    <option value="standard">{u.tier_standard || 'Standard Yacht — €500'}</option>
                     <option value="luxury">
-                      {u.tier_luxury || 'Luxury Yacht — €600 (drinks included)'}
+                      {u.tier_luxury || 'Luxury Yacht — €700 (drinks included)'}
                     </option>
                   </select>
                 </div>

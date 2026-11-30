@@ -176,7 +176,7 @@ export default function AddToBooking({
               className={tier === 'standard' ? 'bk-tier-btn is-selected' : 'bk-tier-btn'}
               onClick={() => setTier('standard')}
             >
-              <span>{u.tier_standard || 'Standard Yacht — €400 (2 hrs)'}</span>
+              <span>{u.tier_standard || 'Standard Yacht — €500 (2 hrs)'}</span>
             </button>
             <button
               type="button"
@@ -185,7 +185,7 @@ export default function AddToBooking({
               className={tier === 'luxury' ? 'bk-tier-btn is-selected' : 'bk-tier-btn'}
               onClick={() => setTier('luxury')}
             >
-              <span>{u.tier_luxury || 'Luxury Yacht — €600 (2 hrs, drinks included)'}</span>
+              <span>{u.tier_luxury || 'Luxury Yacht — €700 (2 hrs, drinks included)'}</span>
             </button>
           </div>
         </div>
@@ -315,7 +315,7 @@ export default function AddToBooking({
                       className={oTier === 'standard' ? 'bk-tier-btn is-selected' : 'bk-tier-btn'}
                       onClick={() => setOTier('standard')}
                     >
-                      <span>{u.tier_standard || 'Standard Yacht — €400'}</span>
+                      <span>{u.tier_standard || 'Standard Yacht — €500'}</span>
                     </button>
                     <button
                       type="button"
@@ -324,7 +324,7 @@ export default function AddToBooking({
                       className={oTier === 'luxury' ? 'bk-tier-btn is-selected' : 'bk-tier-btn'}
                       onClick={() => setOTier('luxury')}
                     >
-                      <span>{u.tier_luxury || 'Luxury Yacht — €600 (drinks included)'}</span>
+                      <span>{u.tier_luxury || 'Luxury Yacht — €700 (drinks included)'}</span>
                     </button>
                   </div>
                 </div>
