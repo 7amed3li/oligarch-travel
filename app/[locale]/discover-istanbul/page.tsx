@@ -87,6 +87,18 @@ export default async function DiscoverIstanbulPage({
         </div>
       </section>
 
+      {/* From Byzantium to Istanbul — the city's story in short. */}
+      <section className="di-history-sec">
+        <div className="wrap">
+          <h2 className="sec">{copy.historyTitle}</h2>
+          <div className="di-history">
+            {copy.history.map((p) => (
+              <p key={p.slice(0, 24)}>{p}</p>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* The places — fuller presentation of the homepage cards. */}
       <section className="di-places-sec">
         <div className="wrap">

@@ -49,6 +49,8 @@ export interface DiscoverPageCopy {
   intro: string;
   factsTitle: string;
   facts: { value: string; label: string }[];
+  historyTitle: string;
+  history: string[];
   placesTitle: string;
   placesSub: string;
   cultureTitle: string;
@@ -71,6 +73,11 @@ export const DISCOVER_PAGE: Record<Locale, DiscoverPageCopy> = {
       { value: '3', label: 'empires made it their capital — Roman, Byzantine and Ottoman' },
       { value: '1453', label: 'The Conquest of Istanbul' },
       { value: '537 AD', label: 'Hagia Sophia was completed' },
+    ],
+    historyTitle: 'From Byzantium to Istanbul',
+    history: [
+      'The city began as Byzantium, a Greek settlement of the 7th century BCE. In 330 CE the Roman emperor Constantine made it his capital — first calling it New Rome, then Constantinople, after himself. For almost 1,600 years it remained an imperial capital: Roman and Byzantine first, then Ottoman, after the conquest of 1453.',
+      "In 1923 Ankara became the capital of the new Republic of Türkiye, and in 1930 the city's name was officially changed to Istanbul. Two numbers give its scale: it spreads over some 5,343 km² between two seas — the Black Sea to the north, the Sea of Marmara to the south — and it is the largest city in Europe.",
     ],
     placesTitle: 'Eight places to begin',
     placesSub:
@@ -95,6 +102,11 @@ export const DISCOVER_PAGE: Record<Locale, DiscoverPageCopy> = {
       { value: '1453', label: 'Die Eroberung von Istanbul' },
       { value: '537 n. Chr.', label: 'wurde die Hagia Sophia vollendet' },
     ],
+    historyTitle: 'Von Byzanz nach Istanbul',
+    history: [
+      'Die Stadt begann als Byzanz, eine griechische Siedlung des 7. Jahrhunderts v. Chr. Im Jahr 330 machte der römische Kaiser Konstantin sie zu seiner Hauptstadt — erst nannte er sie Neues Rom, dann, nach sich selbst, Konstantinopel. Fast 1.600 Jahre blieb sie Kaiserstadt: zunächst römisch und byzantinisch, nach der Eroberung von 1453 dann osmanisch.',
+      '1923 wurde Ankara Hauptstadt der neuen Republik Türkei, und 1930 erhielt die Stadt offiziell den Namen Istanbul. Zwei Zahlen zeigen ihre Größe: Sie erstreckt sich über rund 5.343 km² zwischen zwei Meeren — dem Schwarzen Meer im Norden und dem Marmarameer im Süden — und ist die größte Stadt Europas.',
+    ],
     placesTitle: 'Acht Orte für den Anfang',
     placesSub:
       'Von der Altstadt bis zum Goldenen Horn: acht Sehenswürdigkeiten, die zusammen die ganze Geschichte erzählen.',
@@ -117,6 +129,11 @@ export const DISCOVER_PAGE: Record<Locale, DiscoverPageCopy> = {
       { value: '1453 年', label: '征服伊斯坦布尔' },
       { value: '公元 537 年', label: '圣索菲亚大教堂竣工之年' },
     ],
+    historyTitle: '从拜占庭到伊斯坦布尔',
+    history: [
+      '这座城市始于拜占庭——公元前 7 世纪的一处希腊定居点。公元 330 年，罗马皇帝君士坦丁以此为首都：先称新罗马，后以自己的名字改称君士坦丁堡。此后近 1,600 年，它一直是帝国首都：先属罗马与拜占庭，1453 年被征服后归于奥斯曼。',
+      '1923 年，安卡拉成为土耳其共和国的首都；1930 年，这座城市正式更名为伊斯坦布尔。两个数字能说明它的规模：它占地约 5,343 平方公里，夹在两片海之间——北临黑海，南濒马尔马拉海——并且是欧洲最大的城市。',
+    ],
     placesTitle: '从这八处开始',
     placesSub: '从老城到金角湾：八处景观，合在一起讲述完整的故事。',
     cultureTitle: '小品土耳其文化',
@@ -137,6 +154,11 @@ export const DISCOVER_PAGE: Record<Locale, DiscoverPageCopy> = {
       { value: '3', label: 'imparatorluğa başkentlik yaptı — Roma, Bizans ve Osmanlı' },
       { value: '1453', label: "İstanbul'un Fethi" },
       { value: 'MS 537', label: "Ayasofya'nın tamamlandığı yıl" },
+    ],
+    historyTitle: "Bizans'tan İstanbul'a",
+    history: [
+      "Şehir, MÖ 7. yüzyılda bir Yunan yerleşimi olan Bizans olarak başladı. MS 330'da Roma imparatoru Konstantin burayı başkenti yaptı — önce Yeni Roma dedi, sonra kendi adıyla Konstantinopolis. Neredeyse 1.600 yıl imparatorluk başkenti kaldı: önce Roma ve Bizans, 1453'teki fetihten sonra da Osmanlı.",
+      "1923'te Ankara, yeni Türkiye Cumhuriyeti'nin başkenti oldu; 1930'da şehrin adı resmen İstanbul olarak değişti. İki rakam ölçeğini anlatır: kuzeyde Karadeniz, güneyde Marmara Denizi arasında yaklaşık 5.343 km²'ye yayılır ve Avrupa'nın en büyük şehridir.",
     ],
     placesTitle: 'Başlamak için sekiz yer',
     placesSub:
@@ -287,7 +309,7 @@ export const DISCOVER_PLACES: DiscoverPlace[] = [
 // Append new topics here like blog posts; the index cards, article
 // routes and sitemap all read from this list. Every topic carries a
 // hero photo (img) — a site asset or an image generated for the site,
-// never hotlinked; product topics also carry a second in-article
+// never hotlinked; every topic also carries a second in-article
 // photo (img2). Order matters: the products the owner sells lead the
 // grid. Where a topic ends with a bazaar line, it names the bazaar,
 // never a specific shop.
@@ -549,6 +571,7 @@ export const CULTURE_TOPICS: CultureTopic[] = [
   {
     id: 'turkish-baklava',
     img: '/img/di-baklava.webp',
+    img2: '/img/di-baklava-tray.webp',
     title: {
       en: 'What is Turkish baklava?',
       de: 'Was ist türkische Baklava?',
@@ -595,6 +618,7 @@ export const CULTURE_TOPICS: CultureTopic[] = [
   {
     id: 'turkish-coffee',
     img: '/img/di-coffee.webp',
+    img2: '/img/di-coffee-sand.webp',
     title: {
       en: 'What makes Turkish coffee different?',
       de: 'Was macht türkischen Kaffee anders?',
@@ -645,6 +669,7 @@ export const CULTURE_TOPICS: CultureTopic[] = [
   {
     id: 'turkish-delight',
     img: '/img/di-turkish-delight.webp',
+    img2: '/img/di-lokum-box.webp',
     title: {
       en: 'What is Turkish delight (lokum)?',
       de: 'Was ist Turkish Delight (Lokum)?',
@@ -695,6 +720,7 @@ export const CULTURE_TOPICS: CultureTopic[] = [
   {
     id: 'turkish-tea',
     img: '/img/di-turkish-tea.webp',
+    img2: '/img/di-tea-pour.webp',
     title: {
       en: 'How do the Turks drink their tea?',
       de: 'Wie trinken die Türken ihren Tee?',
@@ -741,6 +767,7 @@ export const CULTURE_TOPICS: CultureTopic[] = [
   {
     id: 'iskender-and-doner',
     img: '/img/di-iskender.webp',
+    img2: '/img/di-doner-spit.webp',
     title: {
       en: "İskender and döner: what's the story?",
       de: 'İskender und Döner: Was steckt dahinter?',
@@ -787,6 +814,7 @@ export const CULTURE_TOPICS: CultureTopic[] = [
   {
     id: 'ayran',
     img: '/img/di-ayran.webp',
+    img2: '/img/di-ayran-pour.webp',
     title: {
       en: 'What is ayran?',
       de: 'Was ist Ayran?',
