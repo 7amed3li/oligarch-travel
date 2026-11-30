@@ -297,7 +297,7 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
   const isClosedHidden = (a: (typeof ATTRACTIONS)[number]) =>
     (tourDay === 2 && a.id === 'topkapi') ||
     (tourDay === 0 && a.id === 'grand-bazaar');
-  const visibleAttractions = ATTRACTIONS.filter((a) => !isClosedHidden(a));
+  const visibleAttractions = ATTRACTIONS.filter((a) => !a.addonOnly && !isClosedHidden(a));
 
   useEffect(() => {
     setSel((prev) => {
@@ -326,7 +326,7 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
   const mapAllStops = useMemo(
     () =>
       ATTRACTIONS.filter(
-        (a) => (a.kind === 'ticket' || a.kind === 'free') && !isClosedHidden(a),
+        (a) => (a.kind === 'ticket' || a.kind === 'free') && !a.addonOnly && !isClosedHidden(a),
       ).map((a) => ({
         id: a.id,
         name: a.content[locale].name,
@@ -668,6 +668,11 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
               const open = openId === a.id;
               const added = !!selEntry(a.id);
               const choice = ticketChoice(a.id);
+              const rugC =
+                a.id === 'nakilbent'
+                  ? attractionById('nakkas-rug')!.content[locale]
+                  : null;
+              const rugAdded = !!selEntry('nakkas-rug');
               return (
                 <article className={`tb-card${open ? ' open' : ''}${added ? ' added' : ''}`} key={a.id} id={`tb-card-${a.id}`}>
                   <button
@@ -701,7 +706,7 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
                   {open && (
                     <div className="tb-card-body">
                       <p className="tb-card-full">{c.full}</p>
-                      <p className="tb-card-full">{c.discover}</p>
+                      {c.discover && <p className="tb-card-full">{c.discover}</p>}
                       {a.wish && <p className="tb-wish">{a.wish[locale]}</p>}
                       {a.id === 'sultanahmet' &&
                         (selEntry('nakilbent') ? (
@@ -750,6 +755,38 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
                       )}
                       {a.kind === 'request' && <p className="tb-note">{u.night_note}</p>}
                       {a.kind === 'group' && <p className="tb-note">{u.group_note}</p>}
+                      {rugC && (
+                        <div className="tb-addon">
+                          <p className="tb-addon-tag">{u.optional_add}</p>
+                          <p className="tb-addon-name">
+                            {rugC.name}
+                            <span className="tb-addon-free">{u.free_word}</span>
+                          </p>
+                          <p className="tb-addon-desc">{rugC.full}</p>
+                          {rugAdded ? (
+                            <div className="tb-added-row">
+                              <span className="tb-added-btn">
+                                <CheckIcon /> {u.added_btn}
+                              </span>
+                              <button
+                                type="button"
+                                className="tb-remove-btn"
+                                onClick={() => remove('nakkas-rug')}
+                              >
+                                {u.remove_btn}
+                              </button>
+                            </div>
+                          ) : (
+                            <button
+                              type="button"
+                              className="tb-add-btn"
+                              onClick={() => add('nakkas-rug')}
+                            >
+                              {u.add_btn}
+                            </button>
+                          )}
+                        </div>
+                      )}
                       {hint === a.id && (
                         <p className="tb-hint" role="alert">
                           {u.choose_ticket}

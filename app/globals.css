@@ -1864,6 +1864,12 @@ footer.site a.gp-chan-btn{color:#fff}
 .tb-wish-add{margin-top:8px;background:#10283E;color:#fff;border:none;font-family:inherit;font-weight:700;font-size:13.5px;padding:9px 14px;border-radius:9px;cursor:pointer}
 .tb-wish-added{margin-top:8px;font-size:13.5px;font-weight:800;color:#4E7A3A;display:flex;align-items:center;gap:6px}
 .tb-meeting-card{margin-top:14px}
+.tb-addon{margin-top:14px;border:2px solid #C6A15B;background:#FFFDF6;border-radius:12px;padding:14px}
+.tb-addon-tag{font-size:11.5px;font-weight:800;letter-spacing:.08em;color:#9C7A3F}
+.tb-addon-name{margin-top:4px;font-weight:800;font-size:16.5px;color:#10283E;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tb-addon-free{background:#4E7A3A;color:#fff;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;letter-spacing:.05em}
+.tb-addon-desc{margin-top:6px;font-size:14.5px;line-height:1.55;color:#3D4A5C}
+.tb-addon .tb-add-btn{margin-top:10px}
 .tursab-logos{display:flex;gap:30px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:20px}
 .tursab-logos a{display:inline-flex}
 .tursab-logo-iro{height:46px;width:auto;display:block}

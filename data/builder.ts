@@ -33,6 +33,7 @@ export interface BuilderAttraction {
   lng: number;
   content: Record<Locale, AttractionContent>;
   wish?: Record<Locale, string>; // a guest wish Ergin wants shown on this card
+  addonOnly?: boolean; // never a standalone card: offered inside another card (rug presentation)
 }
 
 export const ATTRACTIONS: BuilderAttraction[] = [
@@ -270,35 +271,71 @@ export const ATTRACTIONS: BuilderAttraction[] = [
   {
     id: 'nakilbent',
     img: '',
-    minutes: 45,
+    minutes: 30,
     countsToTime: true,
     kind: 'free',
     lat: 41.0044,
     lng: 28.97516,
     content: {
       en: {
-        name: 'Nakilbent Cistern',
-        short: 'Add the visit to a hidden Byzantine gem in the heart of Sultanahmet.',
-        full: 'A 5th–6th-century Byzantine water reservoir, often linked to Emperor Justinian’s era, with 18 marble columns and brick arches. You enter via the Nakkaş Rug shop above, on Nakilbent Sokak, and your guide introduces the cistern and its history. Those who wish can also join a rug presentation upstairs at the Nakkaş Rug shop — with free tea and coffee and a few small surprises. Please note: access depends on the shop’s opening hours, and the space is small and quiet, so we keep our voices low.',
-        discover: 'Hidden under a rug shop in Sultanahmet is a small Byzantine cistern from the era of Emperor Justinian: 18 marble columns, brick arches and a calm, quiet air. Very few visitors ever find it — your guide knows the way in.',
+        name: 'Hidden Byzantine Cistern',
+        short: 'A hidden 5th–6th-century Byzantine cistern beneath a rug shop in Sultanahmet.',
+        full: 'A small 5th–6th-century Byzantine cistern hidden beneath a rug shop: 18 marble columns, brick arches, and calm and quiet air. You enter via the Nakkaş Rug shop on Nakilbent Sokak; your guide introduces the cistern and its history. Access depends on shop hours; the space is small and quiet, so we keep our voices low.',
+        discover: '',
       },
       de: {
-        name: 'Nakilbent-Zisterne',
-        short: 'Fügen Sie den Besuch eines verborgenen byzantinischen Juwels im Herzen von Sultanahmet hinzu.',
-        full: 'Ein byzantinisches Wasserreservoir aus dem 5.–6. Jahrhundert, oft mit der Ära Kaiser Justinians verbunden, mit 18 Marmorsäulen und Ziegelbögen. Der Eingang führt über das Teppichgeschäft Nakkaş Rug in der Nakilbent Sokak; Ihr Guide stellt Ihnen die Zisterne und ihre Geschichte vor. Wer möchte, kann oben bei Nakkaş Rug auch an einer Teppichpräsentation teilnehmen — mit kostenlosem Tee und Kaffee und ein paar kleinen Überraschungen. Bitte beachten: Der Zugang hängt von den Öffnungszeiten des Geschäfts ab; der Raum ist klein und ruhig, daher sprechen wir dort leise.',
-        discover: 'Versteckt unter einem Teppichgeschäft in Sultanahmet liegt eine kleine byzantinische Zisterne aus der Zeit Kaiser Justinians: 18 Marmorsäulen, Ziegelbögen und eine ruhige, stille Atmosphäre. Kaum ein Besucher findet sie — Ihr Guide kennt den Weg hinein.',
+        name: 'Verborgene byzantinische Zisterne',
+        short: 'Eine verborgene byzantinische Zisterne aus dem 5.–6. Jahrhundert unter einem Teppichgeschäft in Sultanahmet.',
+        full: 'Eine kleine byzantinische Zisterne aus dem 5.–6. Jahrhundert, verborgen unter einem Teppichgeschäft: 18 Marmorsäulen, Ziegelbögen und eine ruhige, stille Atmosphäre. Der Zugang erfolgt über das Teppichgeschäft Nakkaş in der Nakilbent Sokak; Ihr Guide stellt Ihnen die Zisterne und ihre Geschichte vor. Der Zugang hängt von den Öffnungszeiten des Geschäfts ab; der Raum ist klein und still, deshalb sprechen wir leise.',
+        discover: '',
       },
       zh: {
-        name: '纳克尔本特水宫',
-        short: '加入对苏丹艾哈迈德中心一处隐藏拜占庭瑰宝的参观。',
-        full: '一座 5–6 世纪的拜占庭蓄水池，常与查士丁尼皇帝的时代联系在一起，拥有 18 根大理石柱和砖砌拱顶。入口位于纳克尔本特街上方的 Nakkaş 地毯店内，导游将为您介绍这座水宫及其历史。愿意的客人还可以在楼上的 Nakkaş 地毯店参加地毯展示——有免费的茶和咖啡，还有一些小惊喜。请注意：能否进入取决于店铺的营业时间；空间小而安静，请保持低声。',
-        discover: '在苏丹艾哈迈德的一家地毯店之下，藏着一座查士丁尼皇帝时代的小型拜占庭水宫：18 根大理石柱、砖砌拱顶，氛围宁静。很少有游客能找到它——您的导游知道入口。',
+        name: '隐藏的拜占庭蓄水池',
+        short: '一座隐藏在苏丹艾哈迈德地毯店下方的 5–6 世纪拜占庭蓄水池。',
+        full: '一座隐藏在地毯店下方的小型 5–6 世纪拜占庭蓄水池：18 根大理石柱、砖拱，以及平静安宁的氛围。入口位于 Nakilbent 街的 Nakkaş 地毯店内；您的导游会为您介绍这座蓄水池及其历史。能否参观取决于店铺的营业时间；空间小而安静，所以我们会放低声音。',
+        discover: '',
       },
       tr: {
-        name: 'Nakilbent Sarnıcı',
-        short: 'Sultanahmet’in kalbinde gizli bir Bizans hazinesinin ziyaretini ekleyin.',
-        full: 'Genellikle İmparator Justinianus dönemine bağlanan, 18 mermer sütunu ve tuğla kemerleri bulunan, 5.–6. yüzyıldan kalma bir Bizans su sarnıcı. Giriş, Nakilbent Sokak’taki Nakkaş Halı mağazasının içindendir; rehberiniz sarnıcı ve tarihini size tanıtır. Dileyenler yukarıda, Nakkaş Halı’da ücretsiz çay ve kahve ile birkaç küçük sürpriz eşliğinde bir halı tanıtımına da katılabilir. Lütfen not edin: giriş, mağazanın çalışma saatlerine bağlıdır; mekân küçük ve sessiz olduğundan sesimizi alçak tutarız.',
-        discover: 'Sultanahmet’te bir halı mağazasının altında, İmparator Justinianus döneminden kalma küçük bir Bizans sarnıcı saklıdır: 18 mermer sütun, tuğla kemerler ve sakin, sessiz bir hava. Çok az ziyaretçi onu bulur — rehberiniz girişi bilir.',
+        name: 'Gizli Bizans Sarnıcı',
+        short: 'Sultanahmet’te bir halı dükkânının altında gizli, 5.–6. yüzyıl Bizans sarnıcı.',
+        full: 'Bir halı dükkânının altında gizli, küçük bir 5.–6. yüzyıl Bizans sarnıcı: 18 mermer sütun, tuğla kemerler, sakin ve sessiz bir hava. Giriş, Nakilbent Sokak’taki Nakkaş Halı dükkânındandır; rehberiniz sarnıcı ve tarihini size tanıtır. Giriş, dükkânın çalışma saatlerine bağlıdır; mekân küçük ve sessizdir, bu yüzden sesimizi alçak tutarız.',
+        discover: '',
+      },
+    },
+  },
+  {
+    id: 'nakkas-rug',
+    img: '',
+    minutes: 30,
+    countsToTime: true,
+    kind: 'free',
+    addonOnly: true,
+    lat: 41.0044,
+    lng: 28.97516,
+    content: {
+      en: {
+        name: 'Nakkaş Rug Presentation',
+        short: 'The artistry of Turkish carpets, upstairs at Nakkaş Rug.',
+        full: 'Upstairs, discover the artistry of Turkish carpets — handwoven treasures, rich colors and patterns, and the stories behind them. Enjoy free tea and coffee and a few small surprises. A highlight not to be missed.',
+        discover: '',
+      },
+      de: {
+        name: 'Nakkaş-Teppichpräsentation',
+        short: 'Die Kunst der türkischen Teppiche, oben bei Nakkaş Rug.',
+        full: 'Entdecken Sie oben die Kunst der türkischen Teppiche — handgewebte Schätze, reiche Farben und Muster und die Geschichten dahinter. Genießen Sie kostenlosen Tee und Kaffee und ein paar kleine Überraschungen. Ein Highlight, das Sie nicht verpassen sollten.',
+        discover: '',
+      },
+      zh: {
+        name: 'Nakkaş 地毯展示',
+        short: '在楼上的 Nakkaş 地毯店领略土耳其地毯的艺术。',
+        full: '在楼上探索土耳其地毯的艺术——手工编织的珍品、丰富的色彩与图案，以及它们背后的故事。享用免费的茶和咖啡，还有一些小惊喜。不容错过的亮点。',
+        discover: '',
+      },
+      tr: {
+        name: 'Nakkaş Halı Tanıtımı',
+        short: 'Üst katta, Nakkaş Halı’da Türk halılarının sanatı.',
+        full: 'Üst katta, Türk halılarının sanatını keşfedin — el dokuması hazineler, zengin renkler ve desenler ve arkalarındaki hikâyeler. Ücretsiz çay ve kahvenin ve birkaç küçük sürprizin tadını çıkarın. Kaçırılmaması gereken bir deneyim.',
+        discover: '',
       },
     },
   },
@@ -432,6 +469,7 @@ export const BUILDER_UI: Record<Locale, any> = {
     dur_fee_note: 'Private guide fee · Total price for your party',
     places_word: 'places',
     wish_add_nakilbent: 'Add the Nakilbent Cistern to my tour',
+    optional_add: 'OPTIONAL ADD TO MY TOUR',
     s1: 'YOUR TOUR DETAILS',
     date_label: 'SELECT YOUR TOUR DATE',
     date_hint: 'Select a date',
@@ -550,6 +588,7 @@ export const BUILDER_UI: Record<Locale, any> = {
     dur_fee_note: 'Privater Guide-Preis · Gesamtpreis für Ihre Gruppe',
     places_word: 'Orte',
     wish_add_nakilbent: 'Die Nakilbent-Zisterne zu meiner Tour hinzufügen',
+    optional_add: 'OPTIONAL: ZU MEINER TOUR HINZUFÜGEN',
     s1: 'IHRE TOUR-DETAILS',
     date_label: 'WÄHLEN SIE IHR TOURDATUM',
     date_hint: 'Datum wählen',
@@ -668,6 +707,7 @@ export const BUILDER_UI: Record<Locale, any> = {
     dur_fee_note: '私人导游费用 · 您团队的总价',
     places_word: '个景点',
     wish_add_nakilbent: '将 Nakilbent 蓄水池加入我的行程',
+    optional_add: '可选项目 — 加入我的行程',
     s1: '您的旅程详情',
     date_label: '选择您的出行日期',
     date_hint: '选择日期',
@@ -786,6 +826,7 @@ export const BUILDER_UI: Record<Locale, any> = {
     dur_fee_note: 'Özel rehber ücreti · Grubunuz için toplam fiyat',
     places_word: 'mekân',
     wish_add_nakilbent: 'Nakilbent Sarnıcı’nı turuma ekle',
+    optional_add: 'İSTEĞE BAĞLI — TURUMA EKLE',
     s1: 'TUR DETAYLARINIZ',
     date_label: 'TUR TARİHİNİZİ SEÇİN',
     date_hint: 'Tarih seçin',
