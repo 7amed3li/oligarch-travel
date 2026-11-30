@@ -41,7 +41,7 @@ export default function Flag({ code }: { code: string }) {
             <rect y="10" width="20" height="5" fill="#D52B1E" />
           </>
         )}
-        {code === 'us' && (
+        {(code === 'us' || code === 'en') && (
           <>
             <rect width="20" height="15" fill="#FFFFFF" />
             <rect width="20" height="2.15" fill="#B22234" />
@@ -55,17 +55,6 @@ export default function Flag({ code }: { code: string }) {
             <circle cx="2" cy="4.6" r="0.75" fill="#FFFFFF" />
             <circle cx="4.7" cy="4.6" r="0.75" fill="#FFFFFF" />
             <circle cx="7.4" cy="4.6" r="0.75" fill="#FFFFFF" />
-          </>
-        )}
-        {code === 'en' && (
-          <>
-            <rect width="20" height="15" fill="#012169" />
-            <path d="M0,0 L20,15 M20,0 L0,15" stroke="#FFFFFF" strokeWidth="3" />
-            <path d="M0,0 L20,15 M20,0 L0,15" stroke="#C8102E" strokeWidth="1.1" />
-            <rect x="8.4" width="3.2" height="15" fill="#FFFFFF" />
-            <rect y="5.9" width="20" height="3.2" fill="#FFFFFF" />
-            <rect x="9.2" width="1.6" height="15" fill="#C8102E" />
-            <rect y="6.7" width="20" height="1.6" fill="#C8102E" />
           </>
         )}
       </svg>
