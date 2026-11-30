@@ -336,9 +336,20 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
     if (!y || !mo || !d) return null;
     return new Date(y, mo - 1, d).getDay();
   })();
+  const tourMonth = (() => {
+    if (!date) return null;
+    const mo = Number(date.split('-')[1]);
+    return mo >= 1 && mo <= 12 ? mo : null;
+  })();
   const isClosedHidden = (a: (typeof ATTRACTIONS)[number]) =>
     (tourDay === 2 && a.id === 'topkapi') ||
-    (tourDay === 0 && a.id === 'grand-bazaar');
+    (tourDay === 0 && a.id === 'grand-bazaar') ||
+    // The night tour runs on Saturday nights only, in season
+    // (June–October) — Ergin, 2026-11-30. With a date chosen, it
+    // appears only when that date is an in-season Saturday.
+    (a.id === 'topkapi-night' &&
+      tourDay !== null &&
+      (tourDay !== 6 || tourMonth === null || tourMonth < 6 || tourMonth > 10));
   const visibleAttractions = ATTRACTIONS.filter((a) => !a.addonOnly && !isClosedHidden(a));
 
   useEffect(() => {
@@ -765,7 +776,12 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
                                       onChange={() => toggleAddon(oid)}
                                     />
                                     <span className="tb-ticket-name">{oc.name}</span>
-                                    <span className="tb-ticket-price">{u.free_word}</span>
+                                    <span className="tb-ticket-price">
+                                      {u.free_word}
+                                      {oa.minutes > 0
+                                        ? ` · ${u.approx} ${fmtTime(oa.minutes)}`
+                                        : ''}
+                                    </span>
                                   </label>
                                   <p className="tb-opt-desc">
                                     {oa.addonOnly ? oc.full : oc.short}
