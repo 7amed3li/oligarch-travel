@@ -238,6 +238,28 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
+  // Audit fix: never let the floating cart bar cover the basket
+  // section, the booking form or the footer — it duplicates the
+  // basket's own total/button there. Hide it while any is on screen.
+  const [endVisible, setEndVisible] = useState(false);
+  useEffect(() => {
+    const els: HTMLElement[] = ['tb-basket', 'tb-booking']
+      .map((id) => document.getElementById(id))
+      .filter(Boolean) as HTMLElement[];
+    const foot = document.querySelector('footer');
+    if (foot) els.push(foot as HTMLElement);
+    if (!els.length) return;
+    const seen = new Map<Element, boolean>();
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => seen.set(e.target, e.isIntersecting));
+        setEndVisible([...seen.values()].some(Boolean));
+      },
+      { threshold: 0.04 },
+    );
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
   const firstSel = useRef(true);
   useEffect(() => {
     if (firstSel.current) {
@@ -1161,7 +1183,7 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
         </div>
       </div>
       <div
-        className={`tb-cartbar${pulse && scrolled ? ' pulse' : ''}${scrolled ? ' show' : ''}`}
+        className={`tb-cartbar${pulse && scrolled ? ' pulse' : ''}${scrolled ? ' show' : ''}${endVisible ? ' hide-end' : ''}`}
       >
         <div className="tb-cartbar-info">
           <b key={total} className="tb-total-pop">{fmtMoney('EUR', total)}</b>
