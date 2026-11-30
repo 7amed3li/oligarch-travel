@@ -287,6 +287,26 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
     }
   }
 
+  // Adding or removing a place must never move the guest's view
+  // (Ergin, 2026-11-30: the page used to slide down then back up and
+  // leave him displaced, because the card collapsed on add and the
+  // browser's scroll anchoring fought the height animation). The card
+  // now stays open, and the card head is pinned to its exact viewport
+  // offset across the state update.
+  const withCardAnchor = (id: string, apply: () => void) => {
+    const el = document.getElementById(`tb-card-${id}`);
+    const top = el?.getBoundingClientRect().top;
+    apply();
+    if (el && top !== undefined) {
+      requestAnimationFrame(() =>
+        requestAnimationFrame(() => {
+          const delta = el.getBoundingClientRect().top - top;
+          if (delta) window.scrollBy(0, delta);
+        }),
+      );
+    }
+  };
+
   function add(id: string) {
     const a = attractionById(id);
     if (!a || selEntry(id)) return;
@@ -295,12 +315,18 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
       setHint(id);
       return;
     }
-    setSel((prev) => [...prev, { id, ticket: a.kind === 'ticket' ? ticketChoice(id) : undefined }]);
-    setOpenId(null); // card closes after adding — the view settles back up
+    withCardAnchor(id, () =>
+      setSel((prev) => [
+        ...prev,
+        { id, ticket: a.kind === 'ticket' ? ticketChoice(id) : undefined },
+      ]),
+    );
   }
 
   function remove(id: string) {
-    setSel((prev) => prev.filter((s) => s.id !== id));
+    withCardAnchor(id, () =>
+      setSel((prev) => prev.filter((s) => s.id !== id)),
+    );
   }
 
   // Tapping a map pin lands here: open that attraction's card (so a
@@ -792,7 +818,7 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
                       {a.wish && <p className="tb-wish">{a.wish[locale]}</p>}
                       {a.options && a.options.length > 0 && (
                         <>
-                          <p className="tb-ticket-title">{u.optional_add}</p>
+                          <p className="tb-ticket-title tb-options-title">{u.optional_add}</p>
                           <div className="tb-ticket-opts">
                             {a.options.map((oid) => {
                               const oa = attractionById(oid)!;

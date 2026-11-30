@@ -1845,6 +1845,7 @@ footer.site a.gp-chan-btn{color:#fff}
 .tb-panel .tb-duration-card{background:#FDF9EF}
 .tb-wish{font-size:14.5px;line-height:1.55;color:var(--tb-navy);background:#FBF2DC;border:1.5px solid var(--tb-gold);border-radius:12px;padding:11px 13px;margin:0 0 14px}
 .tb-ticket-title{font-size:13px;font-weight:900;letter-spacing:.08em;color:var(--tb-navy);margin:0 0 9px}
+.tb-options-title{font-weight:800}
 .tb-ft{background:#F4EDDA;border:1.5px solid var(--tb-line);border-radius:12px;padding:13px 15px;margin:0 0 14px}
 .tb-ft-title{font-size:13.5px;font-weight:900;letter-spacing:.05em;color:var(--tb-navy);margin:0 0 8px}
 .tb-ft ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px}
