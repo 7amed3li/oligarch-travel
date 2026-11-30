@@ -3,7 +3,7 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 
-export default function TrustTicker({ items }: { items: [string, string][] }) {
+export default function TrustTicker({ items }: { items: [string, string, string?][] }) {
   const stripRef = useRef<HTMLDivElement>(null);
   const trackWrapRef = useRef<HTMLDivElement>(null);
 
@@ -53,16 +53,18 @@ export default function TrustTicker({ items }: { items: [string, string][] }) {
     <div className="trust-strip" ref={stripRef}>
       <div className="wrap trust-in" ref={trackWrapRef}>
         <div className="trust-track">
-          {items.map(([v, l]) => (
+          {items.map(([v, l, logo]) => (
             <div className="trust-item" key={l}>
+              {logo && <img className="trust-logo" src={logo} alt="" loading="lazy" />}
               <div className="trust-val">{v}</div>
               <div className="trust-lbl">{l}</div>
             </div>
           ))}
         </div>
         <div className="trust-track trust-track-dup" aria-hidden="true">
-          {items.map(([v, l]) => (
+          {items.map(([v, l, logo]) => (
             <div className="trust-item" key={`dup-${l}`}>
+              {logo && <img className="trust-logo" src={logo} alt="" loading="lazy" />}
               <div className="trust-val">{v}</div>
               <div className="trust-lbl">{l}</div>
             </div>
