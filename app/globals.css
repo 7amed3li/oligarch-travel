@@ -686,6 +686,16 @@ h2.sec{font-size:29px;margin-bottom:6px}
   .wa-float-btn{padding:12px;border-radius:50%}
   .wa-float-label{display:none}
 }
+/* Audit #7: on wider screens the full labelled pill (~150px) parks on
+   top of the tour pages' booking widget and covers its price line
+   (reproduced at 1024x768 over the Book now button). Icon-only circle
+   by default; the labelled pill expands back on hover/focus. */
+@media(min-width:561px){
+  .wa-float-btn{padding:13px;border-radius:50%}
+  .wa-float-label{display:none}
+  .wa-float-wrap:hover .wa-float-btn,.wa-float-wrap:focus-within .wa-float-btn{padding:11px 18px 11px 15px;border-radius:999px}
+  .wa-float-wrap:hover .wa-float-label,.wa-float-wrap:focus-within .wa-float-label{display:inline}
+}
 
 /* Lenis smooth scroll */
 html.lenis, html.lenis body { height: auto; }
