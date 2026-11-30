@@ -1307,7 +1307,7 @@ html.splash-done .ss-root{display:none!important}
 .di-fact{background:var(--mist);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:12px;padding:16px 16px 14px}
 .di-fact-value{display:block;font-family:var(--font-display),Georgia,serif;font-size:25px;font-weight:700;color:var(--ink);line-height:1.15}
 .di-fact-label{display:block;color:var(--ink-soft);font-size:13.5px;line-height:1.45;margin-top:5px}
-@media(min-width:900px){.di-facts{grid-template-columns:repeat(5,1fr)}}
+@media(min-width:900px){.di-facts{grid-template-columns:repeat(3,1fr)}}
 .di-places-sec{background:var(--paper);padding:46px 0 6px}
 .di-places{display:grid;grid-template-columns:1fr;gap:18px}
 .di-place{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;box-shadow:var(--shadow)}
