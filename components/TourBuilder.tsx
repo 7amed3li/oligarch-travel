@@ -127,6 +127,10 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
   const [hotelName, setHotelName] = useState('');
   const [hotelAddr, setHotelAddr] = useState('');
   const [hotelCoords, setHotelCoords] = useState<{ lat: number; lng: number } | null>(null);
+  // The guest can also pin the hotel directly on either map; the pin
+  // wins over the geocoded address as the route's start point.
+  const [hotelPin, setHotelPin] = useState<{ lat: number; lng: number } | null>(null);
+  const [picking, setPicking] = useState(false);
   const [suggestions, setSuggestions] = useState<HotelSuggestion[]>([]);
   const [sugOpen, setSugOpen] = useState(false);
   const sugTimer = useRef<number | null>(null);
@@ -209,6 +213,7 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
     setHotelName(s.name);
     if (s.address) setHotelAddr(s.address);
     setHotelCoords({ lat: s.lat, lng: s.lng });
+    setHotelPin(null);
     setSugOpen(false);
   }
 
@@ -396,8 +401,9 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [locale, tourDay],
   );
+  const effHotel = hotelPin ?? hotelCoords;
   const mapStart =
-    meeting === 'hotel' && hotelCoords ? hotelCoords : START_POINT;
+    meeting === 'hotel' && effHotel ? effHotel : START_POINT;
 
   // One-line live summary under the map: the Sultanahmet walking fact
   // before any selection, then the stop count, plus the OSRM walking
@@ -453,6 +459,10 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
       L.push(`Meeting point: guest's hotel (+${fmtMoney('EUR', HOTEL_FEE)} / group)`);
       L.push(`Hotel: ${hotelName || '—'}`);
       L.push(`Hotel address: ${hotelAddr || '—'}`);
+      if (hotelPin)
+        L.push(
+          `Hotel pin: https://maps.google.com/?q=${hotelPin.lat.toFixed(6)},${hotelPin.lng.toFixed(6)}`,
+        );
     } else {
       L.push('Meeting point: In front of Four Seasons Hotel Istanbul at Sultanahmet (free)');
     }
@@ -694,8 +704,22 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
               }
               onRoute={setRouteInfo}
               onFocus={focusAttraction}
+              picking={picking && meeting === 'hotel'}
+              onPick={(p) => {
+                setHotelPin(p);
+                setPicking(false);
+              }}
             />
           </div>
+          {meeting === 'hotel' && (
+            <button
+              type="button"
+              className={`tb-pick-btn${picking ? ' on' : ''}`}
+              onClick={() => setPicking((v) => !v)}
+            >
+              {picking ? u.pin_tap_hint : hotelPin ? u.hotel_pinned : u.set_hotel_map}
+            </button>
+          )}
           {meeting === 'guide' && (
             <div className="tb-meeting-card">
               <FooterMeetingCard
@@ -865,6 +889,15 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
             <span className="tb-sec-num">04</span> {u.s4}
           </h3>
           <p className="tb-sec-sub">{u.s4_sub}</p>
+          {meeting === 'hotel' && (
+            <button
+              type="button"
+              className={`tb-pick-btn${picking ? ' on' : ''}`}
+              onClick={() => setPicking((v) => !v)}
+            >
+              {picking ? u.pin_tap_hint : hotelPin ? u.hotel_pinned : u.set_hotel_map}
+            </button>
+          )}
           <BuilderMap
             stops={mapStops}
             allStops={mapAllStops}
@@ -876,6 +909,11 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
             }
             onRoute={setRouteInfo}
             onFocus={focusAttraction}
+            picking={picking && meeting === 'hotel'}
+            onPick={(p) => {
+              setHotelPin(p);
+              setPicking(false);
+            }}
           />
           <p className="tb-map-summary">{mapSummary}</p>
         </section>

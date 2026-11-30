@@ -38,6 +38,8 @@ export default function BuilderMap({
   startLabel,
   onRoute,
   onFocus,
+  picking,
+  onPick,
 }: {
   stops: MapStop[];
   allStops: MapStop[];
@@ -45,6 +47,8 @@ export default function BuilderMap({
   startLabel: string;
   onRoute?: (info: { minutes: number; meters: number } | null) => void;
   onFocus?: (id: string) => void;
+  picking?: boolean;
+  onPick?: (p: MapPoint) => void;
 }) {
   const elRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<any>(null);
@@ -56,6 +60,10 @@ export default function BuilderMap({
   routeCbRef.current = onRoute;
   const focusRef = useRef(onFocus);
   focusRef.current = onFocus;
+  const pickingRef = useRef(picking);
+  pickingRef.current = picking;
+  const pickRef = useRef(onPick);
+  pickRef.current = onPick;
 
   useEffect(() => {
     let cancelled = false;
@@ -93,6 +101,12 @@ export default function BuilderMap({
       touchMq.addEventListener('change', (e) => {
         if (e.matches) map.dragging.disable();
         else map.dragging.enable();
+      });
+      // Hotel pinning: while the parent arms pick mode, a tap on the
+      // map reports the tapped point as the guest's hotel location.
+      map.on('click', (e: any) => {
+        if (pickingRef.current)
+          pickRef.current?.({ lat: e.latlng.lat, lng: e.latlng.lng });
       });
       layerRef.current = L.layerGroup().addTo(map);
       routeRef.current = L.layerGroup().addTo(map);
@@ -213,5 +227,13 @@ export default function BuilderMap({
     }
   }
 
-  return <div ref={elRef} className="tb-map" role="application" aria-label="Tour map" />;
+  return (
+    <div
+      ref={elRef}
+      className="tb-map"
+      role="application"
+      aria-label="Tour map"
+      style={picking ? { cursor: 'crosshair' } : undefined}
+    />
+  );
 }
