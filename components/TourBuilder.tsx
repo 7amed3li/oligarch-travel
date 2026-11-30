@@ -221,6 +221,44 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
   };
 
   const selEntry = (id: string) => sel.find((s) => s.id === id);
+  // Delight layer (2026-11-30): sections and cards fade up as they
+  // scroll into view; the mobile cart bar pops when the basket
+  // changes. The reveal class is added from JS only, so a page
+  // without JS still shows everything.
+  const [pulse, setPulse] = useState(false);
+  const firstSel = useRef(true);
+  useEffect(() => {
+    if (firstSel.current) {
+      firstSel.current = false;
+      return;
+    }
+    setPulse(true);
+    const t = setTimeout(() => setPulse(false), 520);
+    return () => clearTimeout(t);
+  }, [sel, duration, meeting]);
+
+  useEffect(() => {
+    const els = Array.from(document.querySelectorAll('.tb-sec, .tb-card'));
+    els.forEach((el) => el.classList.add('tb-reveal'));
+    if (!('IntersectionObserver' in window)) {
+      els.forEach((el) => el.classList.add('in'));
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add('in');
+            io.unobserve(e.target);
+          }
+        });
+      },
+      { threshold: 0.06 },
+    );
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+
   const toggleAddon = (id: string) => {
     if (selEntry(id)) setSel((prev) => prev.filter((x) => x.id !== id));
     else setSel((prev) => [...prev, { id }]);
@@ -702,7 +740,10 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
                     </span>
                     <Chevron open={open} />
                   </button>
-                  {open && (
+                  <div
+                    className={`tb-card-bodywrap${open ? ' open' : ''}`}
+                    aria-hidden={!open}
+                  >
                     <div className="tb-card-body">
                       <p className="tb-card-full">{c.full}</p>
                       {c.discover && <p className="tb-card-full">{c.discover}</p>}
@@ -788,7 +829,7 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
                         </button>
                       )}
                     </div>
-                  )}
+                  </div>
                 </article>
               );
             })}
@@ -873,7 +914,7 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
             )}
             <div className="tb-total-row">
               <span>{u.total_label}</span>
-              <span className="tb-total-amt">{fmtMoney('EUR', total)}</span>
+              <span className="tb-total-amt tb-total-pop" key={total}>{fmtMoney('EUR', total)}</span>
             </div>
             <div className="tb-visit-row">
               <span>{u.visit_label}</span>
@@ -1013,16 +1054,16 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
         </section>
         </div>
       </div>
-      <div className="tb-cartbar">
+      <div className={`tb-cartbar${pulse ? ' pulse' : ''}`}>
         <div className="tb-cartbar-info">
-          <b>{fmtMoney('EUR', total)}</b>
+          <b key={total} className="tb-total-pop">{fmtMoney('EUR', total)}</b>
           <span>
             {sel.length} {u.places_word} · {fmtTime(totalMinutes)}
           </span>
         </div>
         <button
           type="button"
-          className="tb-cartbar-btn"
+          className={`tb-cartbar-btn${sel.length > 0 ? ' glow' : ''}`}
           onClick={() =>
             document.getElementById('tb-basket')?.scrollIntoView({ behavior: 'smooth' })
           }
