@@ -1905,10 +1905,6 @@ footer.site a.gp-chan-btn{color:#fff}
 .tb-total-pop,.tb-cartbar.pulse,.tb-cartbar-btn.glow,.tb-line,.tb-pin-all,.tb-hero-title{animation:none}
 .tb-card-bodywrap{transition:none}
 }
-.tursab-logos{display:flex;gap:30px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:20px}
-.tursab-logos a{display:inline-flex}
-.tursab-logo-iro{height:46px;width:auto;display:block}
-.tursab-logo-tureb{height:56px;width:auto;display:block}
 @media (max-width:1023px){
   .tb{padding-bottom:172px}
   .tb-cartbar{display:flex;align-items:center;justify-content:space-between;gap:12px;position:fixed;left:10px;right:10px;bottom:78px;z-index:90;background:#10283E;color:#fff;border-radius:14px;padding:10px 12px 10px 16px;box-shadow:0 12px 30px rgba(16,40,62,.35);transform:translateY(160%);opacity:0;pointer-events:none;transition:transform .45s cubic-bezier(.22,.9,.3,1),opacity .35s ease}
