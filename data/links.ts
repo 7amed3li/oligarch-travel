@@ -6,7 +6,14 @@ export interface ProfileLinkMeta {
   key: PlatformKey;
   name: string;
   href: string;
+  logo: string;
 }
+
+const PLATFORM_LOGOS: Record<PlatformKey, string> = {
+  tripadvisor: '/img/logo-tripadvisor.svg',
+  viator: '/img/logo-viator.png',
+  airbnb: '/img/logo-airbnb.svg',
+};
 
 export const PROFILE_LINKS: Record<PlatformKey, string> = {
   tripadvisor: 'https://www.tripadvisor.co.nz/Attraction_Review-g293974-d17559706-Reviews-or10-SKIPTHELINES_COM_TR-Istanbul.html',
@@ -35,5 +42,5 @@ export function profileMetaFor(text: string): ProfileLinkMeta | null {
   else if (t.includes('viator')) key = 'viator';
   else if (t.includes('airbnb')) key = 'airbnb';
   if (!key || !PROFILE_LINKS[key]) return null;
-  return { key, name: PLATFORM_NAMES[key], href: PROFILE_LINKS[key] };
+  return { key, name: PLATFORM_NAMES[key], href: PROFILE_LINKS[key], logo: PLATFORM_LOGOS[key] };
 }

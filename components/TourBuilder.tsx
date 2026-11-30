@@ -13,6 +13,7 @@ import {
   type TicketKind,
 } from '@/data/builder';
 import { fmtMoney } from '@/lib/cart';
+import Flag from './Flag';
 
 const BuilderMap = dynamic(() => import('./BuilderMap'), {
   ssr: false,
@@ -95,6 +96,14 @@ function CalendarIcon() {
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <rect x="3" y="5" width="18" height="16" rx="2" />
       <path d="M8 3v4M16 3v4M3 10h18" />
+    </svg>
+  );
+}
+function ColumnsIcon() {
+  return (
+    <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M3 10l9-6 9 6z" />
+      <path d="M6 21v-9M10 21v-9M14 21v-9M18 21v-9M4 21h16" />
     </svg>
   );
 }
@@ -404,31 +413,7 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
       <div className="tb-head">
         <div className="wrap">
           <h2 className="tb-hero-title">{u.hero_title}</h2>
-          <p className="tb-hero-sub">{u.hero_sub}</p>
-          <p className="tb-time-q">{u.time_q}</p>
-          <div className="tb-duration-grid">
-            {([3, 6] as const).map((h) => (
-              <button
-                key={h}
-                type="button"
-                className={`tb-duration-card${duration === h ? ' on' : ''}`}
-                onClick={() => setDuration(h)}
-                aria-pressed={duration === h}
-              >
-                {duration === h && (
-                  <span className="tb-selected">
-                    <CheckIcon /> {u.selected}
-                  </span>
-                )}
-                <span className="tb-duration-big">
-                  {h} {u.hours_word}
-                </span>
-                <span className="tb-duration-price">{fmtMoney('EUR', GUIDE_FEES[h])}</span>
-                <span className="tb-duration-tag">{h === 3 ? u.dur3_tag : u.dur6_tag}</span>
-                <span className="tb-duration-desc">{h === 3 ? u.dur3_desc : u.dur6_desc}</span>
-              </button>
-            ))}
-          </div>
+          {u.hero_sub && <p className="tb-hero-sub">{u.hero_sub}</p>}
         </div>
       </div>
 
@@ -439,6 +424,34 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
             <span className="tb-sec-num">01</span> {u.s1}
           </h3>
           <div className="tb-panel">
+            <div>
+              <p className="tb-time-q">{u.time_q}</p>
+              <div className="tb-duration-grid">
+                {([3, 6] as const).map((h) => (
+                  <button
+                    key={h}
+                    type="button"
+                    className={`tb-duration-card${duration === h ? ' on' : ''}`}
+                    onClick={() => setDuration(h)}
+                    aria-pressed={duration === h}
+                  >
+                    {duration === h && (
+                      <span className="tb-selected">
+                        <CheckIcon /> {u.selected}
+                      </span>
+                    )}
+                    <span className="tb-duration-big">
+                      {h} {u.hours_word}
+                    </span>
+                    <span className="tb-duration-price">{fmtMoney('EUR', GUIDE_FEES[h])}</span>
+                    <span className="tb-duration-tag">{u.dur_private}</span>
+                    <span className="tb-duration-desc">{u.dur_own}</span>
+                    <span className="tb-duration-upto">{u.dur_upto}</span>
+                  </button>
+                ))}
+              </div>
+              <p className="tb-note tb-fee-note">{u.dur_fee_note}</p>
+            </div>
             <div className="tb-grid2">
               <div className="tb-field">
                 <label htmlFor="tb-date">{u.date_label}</label>
@@ -492,6 +505,7 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
                     onClick={() => setLang(l.code)}
                     aria-pressed={lang === l.code}
                   >
+                    <Flag code={l.code} />
                     {l.label}
                   </button>
                 ))}
@@ -576,8 +590,23 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
               </div>
             </div>
           )}
+          <div className="tb-hotel-map">
+            <BuilderMap
+              stops={mapStops}
+              allStops={mapAllStops}
+              start={mapStart}
+              startLabel={
+                meeting === 'hotel'
+                  ? hotelName || u.map_start_hotel
+                  : u.map_start_fs
+              }
+              onRoute={setRouteInfo}
+              onFocus={focusAttraction}
+            />
+          </div>
         </section>
 
+        <div className="tb-cols">
         {/* ---------- 03 Itinerary ---------- */}
         <section className="tb-sec" id="itinerary" aria-label={u.s3}>
           <h3 className="tb-sec-title">
@@ -605,7 +634,13 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
                     onClick={() => setOpenId(open ? null : a.id)}
                     aria-expanded={open}
                   >
-                    <img src={`/img/${a.img}`} alt={c.name} loading="lazy" width={112} height={88} />
+                    {a.img ? (
+                      <img src={`/img/${a.img}`} alt={c.name} loading="lazy" width={112} height={88} />
+                    ) : (
+                      <span className="tb-card-noimg" aria-hidden="true">
+                        <ColumnsIcon />
+                      </span>
+                    )}
                     <span className="tb-card-main">
                       <span className="tb-card-name">{c.name}</span>
                       <span className="tb-card-short">{c.short}</span>
@@ -625,7 +660,10 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
                     <div className="tb-card-body">
                       <p className="tb-card-full">{c.full}</p>
                       <p className="tb-card-full">{c.discover}</p>
+                      {a.wish && <p className="tb-wish">{a.wish[locale]}</p>}
                       {a.kind === 'ticket' && a.ticket && (
+                        <>
+                        <p className="tb-ticket-title">{u.choose_ticket_title}</p>
                         <div className="tb-ticket-opts" role="radiogroup" aria-label={c.name}>
                           {(['normal', 'fast'] as TicketKind[]).map((t) => (
                             <label key={t} className={`tb-ticket-opt${choice === t ? ' on' : ''}`}>
@@ -644,6 +682,15 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
                             </label>
                           ))}
                         </div>
+                        <div className="tb-ft">
+                          <p className="tb-ft-title">{u.ft_title}</p>
+                          <ul>
+                            {u.ft_lines.map((l: string, i: number) => (
+                              <li key={i}>{l}</li>
+                            ))}
+                          </ul>
+                        </div>
+                        </>
                       )}
                       {a.kind === 'request' && <p className="tb-note">{u.night_note}</p>}
                       {a.kind === 'group' && <p className="tb-note">{u.group_note}</p>}
@@ -696,7 +743,7 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
         </section>
 
         {/* ---------- 05 Basket ---------- */}
-        <section className="tb-sec" aria-label={u.s5}>
+        <section className="tb-sec" id="tb-basket" aria-label={u.s5}>
           <h3 className="tb-sec-title">
             <span className="tb-sec-num">05</span> {u.s5}
           </h3>
@@ -770,8 +817,12 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
                 </div>
               </>
             )}
-            <p className="tb-note">{u.visit_note}</p>
-            <p className="tb-note">{u.fast_note}</p>
+            <ul className="tb-basket-notes">
+              {u.visit_bullets.map((l: string, i: number) => (
+                <li key={i}>{l}</li>
+              ))}
+              <li>{u.fast_note}</li>
+            </ul>
             {overTime && (
               <p className="tb-warning" role="alert">
                 {u.warn_over
@@ -886,6 +937,24 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
             <p>{u.dur_note}</p>
           </div>
         </section>
+        </div>
+      </div>
+      <div className="tb-cartbar">
+        <div className="tb-cartbar-info">
+          <b>{fmtMoney('EUR', total)}</b>
+          <span>
+            {sel.length} {u.places_word} · {fmtTime(totalMinutes)}
+          </span>
+        </div>
+        <button
+          type="button"
+          className="tb-cartbar-btn"
+          onClick={() =>
+            document.getElementById('tb-basket')?.scrollIntoView({ behavior: 'smooth' })
+          }
+        >
+          {u.review_btn}
+        </button>
       </div>
     </div>
   );

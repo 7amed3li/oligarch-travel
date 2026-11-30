@@ -81,6 +81,14 @@ export default function HomePage({ locale, prices }: { locale: Locale; prices: P
             loading="lazy"
           />
           <p className="tursab-text">{u.tursab_text}</p>
+          <div className="tursab-logos">
+            <a href="https://www.iro.org.tr/" target="_blank" rel="noopener noreferrer" aria-label="İRO — İstanbul Rehberler Odası">
+              <img className="tursab-logo-iro" src="/img/logo-iro.png" alt="İRO — İstanbul Rehberler Odası" loading="lazy" />
+            </a>
+            <a href="https://www.tureb.org.tr/" target="_blank" rel="noopener noreferrer" aria-label="TUREB — Turist Rehberleri Odaları Birliği">
+              <img className="tursab-logo-tureb" src="/img/logo-tureb.png" alt="TUREB — Turist Rehberleri Odaları Birliği" loading="lazy" />
+            </a>
+          </div>
         </div>
       </section>
 
@@ -120,7 +128,15 @@ export default function HomePage({ locale, prices }: { locale: Locale; prices: P
                 <>
                   {meta ? (
                     <div className="rv-stat-head">
-                      <span className="rv-platform">{meta.name}</span>
+                      <span className="rv-platform">
+                        <img
+                          className="rv-platform-logo"
+                          src={meta.logo}
+                          alt=""
+                          loading="lazy"
+                        />
+                        {meta.name}
+                      </span>
                       <span className="rv-ext-icon" aria-hidden="true">
                         <ExternalIcon />
                       </span>
@@ -178,6 +194,12 @@ export default function HomePage({ locale, prices }: { locale: Locale; prices: P
                         target="_blank"
                         rel="noopener noreferrer"
                       >
+                        <img
+                          className="rv-quote-logo"
+                          src={qMeta.logo}
+                          alt=""
+                          loading="lazy"
+                        />
                         <span>{qCta}</span>
                         <ExternalIcon />
                       </a>

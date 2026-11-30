@@ -115,26 +115,6 @@ export default function FooterMeetingCard({
 
   return (
     <div className="ft-place" role="group" aria-label={label}>
-      <div className="ft-map">
-        <iframe
-          className="ft-map-frame"
-          title={t.directionsAria}
-          src="https://maps.google.com/maps?q=41.0065,28.9802&z=16&output=embed"
-          loading="lazy"
-          referrerPolicy="no-referrer-when-downgrade"
-          allowFullScreen
-        />
-        <a
-          className="ft-map-link"
-          href={MAPS_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={t.directionsAria}
-        />
-        <span className="ft-wf-badge ft-wf-hours">{t.hours}</span>
-        <span className="ft-wf-badge ft-wf-dist">{t.landmark}</span>
-      </div>
-
       <div className="ft-place-body">
         <p className="ft-place-addr">{address}</p>
         <p className="ft-meeting-note">{meetingNote}</p>

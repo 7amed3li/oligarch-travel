@@ -2,18 +2,16 @@ import { BUILDER_UI } from '@/data/builder';
 import { UI, type Locale } from '@/data/tours';
 
 // ============================================================
-// TRT tabii feature (Ergin's layout, 2026-11-29): the official TRT
-// tabii logo on top, the FEATURED heading, Ergin's real photo from
-// the programme beside the intro text, the behind-the-scenes photos
-// as a thumbnail strip, and a GOLD button at the bottom that goes
-// DIRECTLY to the episode's official watch page.
+// TRT tabii feature: the official TRT tabii logo on top, the FEATURED
+// heading, Ergin's real photo from the programme beside the intro
+// text, and the behind-the-scenes photos as a thumbnail strip.
+// NO episode link or watch button: Ergin ruled this out on
+// 2026-11-30 — tabii is a paid platform and putting the episode
+// there would cause trouble; the section stays as a credit only.
 // The logo is the OFFICIAL tabii wordmark (green star + white
 // lettering, transparent background) — the old tabii-badge.jpg was a
 // black-box JPG squeezed into a square, which is why it looked wrong.
-// Ergin will supply the direct Episode 7 link later — when he does,
-// change ONLY this constant:
 // ============================================================
-export const OFFICIAL_EPISODE_URL = 'https://www.tabii.com';
 // Ergin's photo from the programme (a still from Episode 7). Swap this
 // path if he sends a different programme photo.
 export const TABII_PROGRAM_PHOTO = '/img/tabii-scene-v2.jpg';
@@ -81,14 +79,6 @@ export default function TabiiFeature({ locale }: { locale: Locale }) {
           </a>
         ))}
       </div>
-      <a
-        className="tf-btn"
-        href={OFFICIAL_EPISODE_URL}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        {u.trt_btn}
-      </a>
     </div>
   );
 }
