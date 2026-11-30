@@ -1107,10 +1107,11 @@ html.splash-done .ss-root{display:none!important}
 .ss-coord-r{left:14px}
 .ss-light-slit{position:absolute;top:14%;bottom:14%;left:50%;width:2px;transform:translateX(-50%) scaleY(0);transform-origin:center;background:linear-gradient(180deg,transparent 0%,rgba(255,85,51,.55) 18%,#FF5533 50%,rgba(255,85,51,.55) 82%,transparent 100%);box-shadow:0 0 22px 2px rgba(255,85,51,.55);pointer-events:none;z-index:3}
 .ss-hud{position:absolute;inset:0;pointer-events:none;z-index:4}
-.ss-presents{position:absolute;left:50%;top:calc(50% - 208px);transform:translateX(-50%);font-size:11px;font-weight:800;letter-spacing:.34em;padding-left:.34em;color:#E8EDF5;white-space:nowrap;text-align:center}
-.ss-brand-top{position:absolute;left:50%;top:calc(50% - 172px);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;white-space:nowrap}
-.ss-brand-top strong{font-size:19px;font-weight:800;letter-spacing:.28em;color:#fff;padding-left:.28em}
-.ss-brand-top small{font-size:9.5px;font-weight:700;letter-spacing:.44em;color:#93A3BC;padding-left:.44em}
+.ss-brand-top{position:absolute;left:50%;top:calc(50% - 198px);transform:translateX(-50%);background:#101F38;border:1px solid rgba(198,161,91,.5);border-radius:16px;padding:16px 26px 14px;box-shadow:0 18px 40px -18px rgba(0,0,0,.55);white-space:nowrap}
+.ss-brand-top .logo{color:#fff}
+.ss-brand-top .logo-mark{width:78px;height:39px}
+.ss-brand-top .logo-text{font-size:19px}
+.ss-brand-top .logo-text small{color:#B6C2D6}
 .ss-year-bar{position:absolute;left:50%;top:calc(50% + 158px);transform:translateX(-50%);display:inline-flex;align-items:center;gap:10px;font-family:ui-monospace,'Cascadia Mono','SFMono-Regular',Menlo,monospace;font-size:11px;font-weight:800;letter-spacing:.16em;color:#B6C2D6;font-variant-numeric:tabular-nums;white-space:nowrap}
 .ss-year-sep{color:#6E819E}
 @media(max-width:480px){
@@ -1121,14 +1122,13 @@ html.splash-done .ss-root{display:none!important}
   .ss-coord{top:calc(50% + 104px);font-size:9.5px;letter-spacing:.1em}
   .ss-coord-l{right:10px}
   .ss-coord-r{left:10px}
-  .ss-presents{top:calc(50% - 178px);font-size:9.5px;letter-spacing:.26em;padding-left:.26em}
-  .ss-brand-top{top:calc(50% - 150px)}
-  .ss-brand-top strong{font-size:16.5px}
+  .ss-brand-top{top:calc(50% - 172px);padding:12px 18px 10px}
+  .ss-brand-top .logo-mark{width:60px;height:30px}
+  .ss-brand-top .logo-text{font-size:16px}
   .ss-year-bar{top:calc(50% + 136px);font-size:10px;letter-spacing:.12em}
 }
 @media(max-height:560px){
-  .ss-presents{top:14px}
-  .ss-brand-top{top:42px}
+  .ss-brand-top{top:14px}
   .ss-year-bar{top:auto;bottom:16px}
 }
 @media(prefers-reduced-motion:reduce){

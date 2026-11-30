@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { DrawSVGPlugin } from 'gsap/DrawSVGPlugin';
+import Logo from './Logo';
 
 export default function SmartSplash() {
   const [visible, setVisible] = useState(true);
@@ -212,7 +213,7 @@ export default function SmartSplash() {
             strokeWidth="1.4"
             strokeLinecap="round"
           />
-          <path d="M 100 6 L 88 26 L 100 26 Z" fill="#FF5533" />
+          <path d="M 100 6 L 88 26 L 100 26 Z" fill="#C6A15B" />
           <rect
             className="ss-pull"
             x="86"
@@ -248,7 +249,7 @@ export default function SmartSplash() {
             strokeWidth="1.4"
             strokeLinecap="round"
           />
-          <path d="M 0 6 L 12 26 L 0 26 Z" fill="#FF5533" />
+          <path d="M 0 6 L 12 26 L 0 26 Z" fill="#C6A15B" />
           <rect
             className="ss-pull"
             x="10"
@@ -266,12 +267,14 @@ export default function SmartSplash() {
       {/* Warm Sunlight Crack Along Center Seam */}
       <div className="ss-light-slit" />
 
-      {/* Top Brand Wordmark & Bottom Live Year Counter */}
+      {/* Current BYZIST logo on a solid plaque (audit #3, Ergin
+          2026-11-30): the retired "OLIGARCH TOURS PRESENTS" line is
+          gone, and the logo sits on one seam-free surface — the door
+          seam and light slit pass behind the plaque, never through
+          the mark. */}
       <div className="ss-hud">
-        <div className="ss-presents">OLIGARCH TOURS PRESENTS</div>
         <div className="ss-brand-top">
-          <strong>BYZIST</strong>
-          <small>ISTANBUL EXPERIENCES</small>
+          <Logo />
         </div>
         <div className="ss-year-bar">
           <span ref={yearRef}>1994</span>
