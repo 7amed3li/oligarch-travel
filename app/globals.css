@@ -1142,6 +1142,7 @@ html.splash-done .ss-root{display:none!important}
 .ss-emblem-stage{position:relative;width:260px;height:172px}
 .ss-emblem{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
 .ss-logowrap{color:#C6A15B;filter:drop-shadow(0 0 12px rgba(198,161,91,.3))}
+.ss-logowrap .logo{color:#C6A15B}
 .ss-logowrap .logo{display:block}
 .ss-logowrap .logo-mark{width:236px;height:120px}
 .ss-ata-svg{width:172px;height:163px;filter:drop-shadow(0 0 12px rgba(198,161,91,.3))}
