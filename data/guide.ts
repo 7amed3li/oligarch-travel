@@ -2,13 +2,6 @@ import type { Locale } from './tours';
 
 export type PersonalLang = 'en' | 'de' | 'zh';
 
-export interface HeritageStop {
-  era: string;
-  title: string;
-  desc: string;
-  tourSlugs: string[];
-}
-
 export interface GuideCopy {
   overline: string;
   coordPlace: string;
@@ -40,11 +33,6 @@ export interface GuideCopy {
     s3Top: string;
     s3Main: string;
     s3Bottom: string;
-  };
-  route: {
-    kicker: string;
-    title: string;
-    stops: HeritageStop[];
   };
   video: {
     kicker: string;
@@ -134,36 +122,6 @@ export const GUIDE_COPY: Record<Locale, GuideCopy> = {
       s3Main: '14988',
       s3Bottom: 'TÜRSAB LICENCE',
     },
-    route: {
-      kicker: 'Three Empires · One Old City',
-      title: 'Areas of heritage mastery',
-      stops: [
-        {
-          era: '330–395',
-          title: 'Roman Constantinople',
-          desc: 'From Constantine to Theodosius — the new capital takes shape around the Hippodrome, where the Egyptian Obelisk still stands over the square today.',
-          tourSlugs: ['sultanahmet-hippodrome'],
-        },
-        {
-          era: '395–1453',
-          title: 'Byzantine Constantinople',
-          desc: 'Justinian’s great dome, the Upper Gallery mosaics, and the subterranean marble forest of the Basilica Cistern.',
-          tourSlugs: ['hagia-sophia', 'basilica-cistern'],
-        },
-        {
-          era: '1453–1922',
-          title: 'Ottoman Imperial Core',
-          desc: 'Topkapi Palace’s four courtyards, imperial statecraft, and artisan workshops thriving inside the historic bazaars.',
-          tourSlugs: ['topkapi-palace', 'bazaars-tour'],
-        },
-        {
-          era: '1994–Present',
-          title: '32 Years in Sultanahmet',
-          desc: 'Unhurried full-day historical walks linking the Hippodrome to the waterfront, plus private Bosphorus charters.',
-          tourSlugs: ['full-day-istanbul', 'bosphorus-yacht'],
-        },
-      ],
-    },
   },
   de: {
     overline: 'Lizenzierter Kulturerbe-Spezialist · Seit 1995',
@@ -213,36 +171,6 @@ export const GUIDE_COPY: Record<Locale, GuideCopy> = {
       s3Top: 'OLIGARCH TOUR',
       s3Main: '14988',
       s3Bottom: 'TÜRSAB LIZENZ',
-    },
-    route: {
-      kicker: 'Drei Imperien · Eine Altstadt',
-      title: 'Fachgebiete im historischen Zentrum',
-      stops: [
-        {
-          era: '330–395',
-          title: 'Römisches Konstantinopel',
-          desc: 'Von Konstantin bis Theodosius — die neue Hauptstadt entsteht rund um das Hippodrom, wo der Ägyptische Obelisk bis heute über dem Platz steht.',
-          tourSlugs: ['sultanahmet-hippodrome'],
-        },
-        {
-          era: '395–1453',
-          title: 'Byzantinisches Konstantinopel',
-          desc: 'Die große Kuppel Justinians, die Mosaike der Oberen Galerie und die Säulenwälder der Cisterna Basilica.',
-          tourSlugs: ['hagia-sophia', 'basilica-cistern'],
-        },
-        {
-          era: '1453–1922',
-          title: 'Osmanisches Kaiserzentrum',
-          desc: 'Die vier Höfe des Topkapi-Palasts, höfische Geschichte und echte Handwerkskunst in den historischen Basaren.',
-          tourSlugs: ['topkapi-palace', 'bazaars-tour'],
-        },
-        {
-          era: '1994–Heute',
-          title: '32 Jahre in Sultanahmet',
-          desc: 'Durchdachte Ganztagstouren vom Hippodrom bis ans Wasser sowie private Bosporus-Yachtfahrten.',
-          tourSlugs: ['full-day-istanbul', 'bosphorus-yacht'],
-        },
-      ],
     },
   },
   zh: {
@@ -294,36 +222,6 @@ export const GUIDE_COPY: Record<Locale, GuideCopy> = {
       s3Main: '14988',
       s3Bottom: 'TÜRSAB 官方牌照',
     },
-    route: {
-      kicker: '三大帝国 · 一座古城',
-      title: '历史遗产专长路线',
-      stops: [
-        {
-          era: '330–395',
-          title: '罗马君士坦丁堡',
-          desc: '从君士坦丁到狄奥多西——新都围绕竞技场拔地而起,埃及方尖碑至今仍矗立在广场之上。',
-          tourSlugs: ['sultanahmet-hippodrome'],
-        },
-        {
-          era: '395–1453',
-          title: '拜占庭帝国君士坦丁堡',
-          desc: '查士丁尼穹顶、二楼珍贵马赛克壁画，以及地下水宫深处庄严的石柱森林。',
-          tourSlugs: ['hagia-sophia', 'basilica-cistern'],
-        },
-        {
-          era: '1453–1922',
-          title: '奥斯曼帝国皇城核心',
-          desc: '托普卡珀皇宫四重庭院、帝国政治脉络，以及百年大巴扎依然活跃的手工工坊。',
-          tourSlugs: ['topkapi-palace', 'bazaars-tour'],
-        },
-        {
-          era: '1994–至今',
-          title: '深耕苏丹艾哈迈德 32 载',
-          desc: '从容深入的全日老城徒步线路，衔接赛马场遗迹与博斯普鲁斯私人游艇巡游。',
-          tourSlugs: ['full-day-istanbul', 'bosphorus-yacht'],
-        },
-      ],
-    },
   },
   tr: {
     overline: 'Lisanslı Kültürel Miras Uzmanı · 1995’ten Beri',
@@ -373,36 +271,6 @@ export const GUIDE_COPY: Record<Locale, GuideCopy> = {
       s3Top: 'OLIGARCH TOUR',
       s3Main: '14988',
       s3Bottom: 'TÜRSAB BELGESİ',
-    },
-    route: {
-      kicker: 'Üç İmparatorluk · Tek Yarımada',
-      title: 'Uzmanlık Alanları ve Tarihi Rota',
-      stops: [
-        {
-          era: '330–395',
-          title: 'Roma Konstantinopolisi',
-          desc: 'Konstantin’den Theodosius’a — yeni başkent Hipodrom çevresinde şekillenir; Mısır Dikilitaşı bugün hâlâ meydanda yükselir.',
-          tourSlugs: ['sultanahmet-hippodrome'],
-        },
-        {
-          era: '395–1453',
-          title: 'Bizans Konstantinopolisi',
-          desc: 'Justinianus’un büyük kubbesi, Üst Galeri mozaikleri ve Yerebatan Sarnıcı’nın yeraltı sütun ormanı.',
-          tourSlugs: ['hagia-sophia', 'basilica-cistern'],
-        },
-        {
-          era: '1453–1922',
-          title: 'Osmanlı İmparatorluk Merkezi',
-          desc: 'Topkapı Sarayı’nın dört avlusu, saray teşkilatı ve tarihi çarşılarda yaşayan el sanatları atölyeleri.',
-          tourSlugs: ['topkapi-palace', 'bazaars-tour'],
-        },
-        {
-          era: '1994–Günümüz',
-          title: 'Sultanahmet’te 32 Yıl',
-          desc: 'Hipodrom’dan kıyıya uzanan tempolu tam gün tarih yürüyüşleri ve özel Boğaz yat gezileri.',
-          tourSlugs: ['full-day-istanbul', 'bosphorus-yacht'],
-        },
-      ],
     },
   },
 };

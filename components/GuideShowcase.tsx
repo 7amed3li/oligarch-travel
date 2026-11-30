@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { DrawSVGPlugin } from 'gsap/DrawSVGPlugin';
 import { GUIDE_BIO, GUIDE_COPY, PERSONAL_GREETINGS, type PersonalLang } from '@/data/guide';
 import type { Locale } from '@/data/tours';
 
@@ -12,7 +11,6 @@ interface GuideShowcaseProps {
   locale: Locale;
   title: string;
   paras: string[];
-  tourNames: Record<string, string>;
   headingAs?: 'h1' | 'h2';
 }
 
@@ -55,7 +53,6 @@ export default function GuideShowcase({
   locale,
   title,
   paras,
-  tourNames,
   headingAs = 'h2',
 }: GuideShowcaseProps) {
   const HeadingTag = headingAs;
@@ -64,12 +61,10 @@ export default function GuideShowcase({
   const [activeLang, setActiveLang] = useState<PersonalLang>(
     locale === 'de' || locale === 'zh' ? locale : 'en',
   );
-  const [activeStop, setActiveStop] = useState(0);
   const [videoOn, setVideoOn] = useState(false);
   const [natgeoOn, setNatgeoOn] = useState(false);
 
   const sectionRef = useRef<HTMLElement>(null);
-  const routePathRef = useRef<SVGPathElement>(null);
 
   useEffect(() => {
     if (locale === 'de' || locale === 'zh' || locale === 'en') {
@@ -81,7 +76,7 @@ export default function GuideShowcase({
     const root = sectionRef.current;
     if (!root || typeof window === 'undefined') return;
 
-    gsap.registerPlugin(ScrollTrigger, DrawSVGPlugin);
+    gsap.registerPlugin(ScrollTrigger);
 
     const mm = gsap.matchMedia();
 
@@ -132,38 +127,6 @@ export default function GuideShowcase({
           scrollTrigger: {
             trigger: '.gs-stamps',
             start: 'top 90%',
-            once: true,
-          },
-        });
-
-        // 4. Heritage Route DrawSVG
-        if (routePathRef.current) {
-          gsap.fromTo(
-            routePathRef.current,
-            { drawSVG: '0% 0%' },
-            {
-              drawSVG: '0% 100%',
-              duration: 1.35,
-              ease: 'power2.inOut',
-              scrollTrigger: {
-                trigger: '.gs-route',
-                start: 'top 86%',
-                once: true,
-              },
-            },
-          );
-        }
-
-        gsap.from('.gs-stop', {
-          y: 18,
-          opacity: 0,
-          duration: 0.55,
-          stagger: 0.12,
-          ease: 'power2.out',
-          clearProps: 'transform,opacity',
-          scrollTrigger: {
-            trigger: '.gs-route',
-            start: 'top 86%',
             once: true,
           },
         });
@@ -508,72 +471,6 @@ export default function GuideShowcase({
             )}
           </div>
           <p className="gs-video-caption">{copy.natgeo.caption}</p>
-        </div>
-
-        {/* Bottom full-width Heritage Route with GSAP DrawSVG */}
-        <div className="gs-route">
-          <div className="gs-route-head">
-            <span className="gs-route-kicker">{copy.route.kicker}</span>
-            <h3 className="gs-route-title">{copy.route.title}</h3>
-          </div>
-
-          {/* Desktop DrawSVG connecting route line */}
-          <svg
-            className="gs-route-svg"
-            viewBox="0 0 900 36"
-            fill="none"
-            preserveAspectRatio="none"
-            aria-hidden="true"
-          >
-            <path
-              d="M 112.5 18 Q 225 4 337.5 18 T 562.5 18 T 787.5 18"
-              stroke="#E3E8EF"
-              strokeWidth="2"
-              strokeLinecap="round"
-            />
-            <path
-              ref={routePathRef}
-              d="M 112.5 18 Q 225 4 337.5 18 T 562.5 18 T 787.5 18"
-              stroke="#C6A15B"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-            />
-            <circle cx="112.5" cy="18" r="5" fill="#1A2B49" />
-            <circle cx="337.5" cy="18" r="5" fill="#1A2B49" />
-            <circle cx="562.5" cy="18" r="5" fill="#1A2B49" />
-            <circle cx="787.5" cy="18" r="5" fill="#1A2B49" />
-          </svg>
-
-          <div className="gs-stops">
-            {copy.route.stops.map((stop, idx) => (
-              <div
-                key={stop.era}
-                className={`gs-stop ${activeStop === idx ? 'is-active' : ''}`}
-                onMouseEnter={() => setActiveStop(idx)}
-                onFocus={() => setActiveStop(idx)}
-              >
-                <div className="gs-stop-era">{stop.era}</div>
-                <h4 className="gs-stop-title">{stop.title}</h4>
-                <p className="gs-stop-desc">{stop.desc}</p>
-                <div className="gs-stop-links">
-                  {stop.tourSlugs.map((slug) =>
-                    tourNames[slug] ? (
-                      <Link
-                        key={slug}
-                        href={`/${locale}/tours/${slug}`}
-                        className="gs-stop-link"
-                      >
-                        <span>{tourNames[slug]}</span>
-                        <span className="gs-stop-arrow" aria-hidden="true">
-                          →
-                        </span>
-                      </Link>
-                    ) : null,
-                  )}
-                </div>
-              </div>
-            ))}
-          </div>
         </div>
       </div>
     </section>

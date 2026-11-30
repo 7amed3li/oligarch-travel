@@ -6,7 +6,7 @@ import TabiiFeature from '@/components/TabiiFeature';
 import ContactForm from '@/components/ContactForm';
 import { PROFILE_LINKS } from '@/data/links';
 import { GUIDE_BIO } from '@/data/guide';
-import { LOCALES, TOUR_ORDER, TOURS, UI, type Locale } from '@/data/tours';
+import { LOCALES, UI, type Locale } from '@/data/tours';
 import { altFor } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
@@ -116,9 +116,6 @@ export default async function GuidePage({
   const u = UI[loc];
   const copy = PAGE_COPY[loc] ?? PAGE_COPY.en;
   const bio = GUIDE_BIO[loc];
-  const tourNames = Object.fromEntries(
-    TOUR_ORDER.map((id) => [id, TOURS[id].content[loc].name]),
-  );
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -163,7 +160,6 @@ export default async function GuidePage({
         locale={loc}
         title={u.about_title}
         paras={bio.paras}
-        tourNames={tourNames}
         headingAs="h1"
       />
 
