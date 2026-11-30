@@ -591,6 +591,7 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
           <div className="tb-panel">
             <div>
               <p className="tb-time-q">{u.time_q}</p>
+              <p className="tb-time-sub">{u.time_sub}</p>
               <div className="tb-duration-grid">
                 {([3, 6] as const).map((h) => (
                   <button
@@ -606,11 +607,9 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
                       </span>
                     )}
                     <span className="tb-duration-big">
-                      {h} {u.hours_word}
+                      {u.max_word} {h} {u.hours_word}
                     </span>
                     <span className="tb-duration-price">{fmtMoney('EUR', GUIDE_FEES[h])}</span>
-                    <span className="tb-duration-tag">{u.dur_private}</span>
-                    <span className="tb-duration-desc">{u.dur_own}</span>
                     <span className="tb-duration-upto">{u.dur_upto}</span>
                   </button>
                 ))}
