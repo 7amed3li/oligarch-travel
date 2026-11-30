@@ -8,6 +8,7 @@ export interface MapStop {
   name: string;
   lat: number;
   lng: number;
+  closed?: boolean;
 }
 
 export interface MapPoint {
@@ -145,8 +146,8 @@ export default function BuilderMap({
       const icon = L.divIcon({
         className: 'tb-pin-wrap',
         html: flip
-          ? `<span class="tb-pin-flip${s.id === 'sultanahmet' ? ' tb-pin-flip-long' : ''}"><span class="tb-pin-all"><span class="tb-pin-name">${s.name}</span><span class="tb-pin-dot"></span></span></span>`
-          : `<span class="tb-pin-all${i % 2 ? ' up' : ''}"><span class="tb-pin-dot"></span><span class="tb-pin-name">${s.name}</span></span>`,
+          ? `<span class="tb-pin-flip${s.id === 'sultanahmet' ? ' tb-pin-flip-long' : ''}"><span class="tb-pin-all${s.closed ? ' closed' : ''}"><span class="tb-pin-name">${s.name}</span><span class="tb-pin-dot"></span></span></span>`
+          : `<span class="tb-pin-all${i % 2 ? ' up' : ''}${s.closed ? ' closed' : ''}"><span class="tb-pin-dot"></span><span class="tb-pin-name">${s.name}</span></span>`,
         iconAnchor: flip ? [0, 0] : [7, 9],
       });
       L.marker([s.lat, s.lng], { icon, zIndexOffset: 0 })

@@ -1886,6 +1886,10 @@ footer.site a.gp-chan-btn{color:#fff}
 .tb-total-pop{display:inline-block;animation:tbPop .45s ease}
 @keyframes tbBarPulse{0%{box-shadow:0 10px 28px rgba(16,40,62,.35)}40%{box-shadow:0 10px 34px rgba(198,161,91,.8)}100%{box-shadow:0 10px 28px rgba(16,40,62,.35)}}
 .tb-cartbar.show.hide-end{transform:translateY(160%);opacity:0;pointer-events:none}
+.tb-card.closed .tb-card-head,.tb-card.closed .tb-card-bodywrap{opacity:.45;filter:grayscale(.65)}
+.tb-closed-line{margin:0;padding:2px 18px 14px;font-size:12.5px;font-weight:800;letter-spacing:.07em;color:#8F6D2F}
+.tb-pin-all.closed{opacity:.45;filter:grayscale(.7)}
+.tb-add-btn:disabled{opacity:.5;cursor:not-allowed}
 .tb-cartbar.pulse{animation:tbBarPulse .52s ease}
 @keyframes tbGlow{0%,100%{box-shadow:0 0 0 0 rgba(198,161,91,.55)}50%{box-shadow:0 0 0 7px rgba(198,161,91,0)}}
 .tb-cartbar-btn.glow{animation:tbGlow 1.8s ease-in-out infinite}

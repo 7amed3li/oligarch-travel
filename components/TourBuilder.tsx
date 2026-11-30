@@ -345,6 +345,8 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
   };
 
   function add(id: string) {
+    const att = attractionById(id);
+    if (att && isClosedDay(att)) return;
     const a = attractionById(id);
     if (!a || selEntry(id)) return;
     if (a.kind === 'ticket' && !ticketChoice(id)) {
@@ -416,16 +418,22 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
     const mo = Number(date.split('-')[1]);
     return mo >= 1 && mo <= 12 ? mo : null;
   })();
-  const isClosedHidden = (a: (typeof ATTRACTIONS)[number]) =>
+  // Closed-day attractions (Topkapı on Tuesdays, Grand Bazaar on
+  // Sundays) STAY VISIBLE but disabled — Ergin, 2026-11-30: the card
+  // must not vanish; it greys out and cannot be selected that day.
+  const isClosedDay = (a: (typeof ATTRACTIONS)[number]) =>
     (tourDay === 2 && a.id === 'topkapi') ||
-    (tourDay === 0 && a.id === 'grand-bazaar') ||
-    // The night tour runs on Saturday nights only, in season
-    // (June–October) — Ergin, 2026-11-30. With a date chosen, it
-    // appears only when that date is an in-season Saturday.
-    (a.id === 'topkapi-night' &&
-      tourDay !== null &&
-      (tourDay !== 6 || tourMonth === null || tourMonth < 6 || tourMonth > 10));
-  const visibleAttractions = ATTRACTIONS.filter((a) => !a.addonOnly && !isClosedHidden(a));
+    (tourDay === 0 && a.id === 'grand-bazaar');
+  // The night tour runs on Saturday nights only, in season
+  // (June–October) — Ergin, 2026-11-30. With a date chosen, it
+  // appears only when that date is an in-season Saturday.
+  const isNightHidden = (a: (typeof ATTRACTIONS)[number]) =>
+    a.id === 'topkapi-night' &&
+    tourDay !== null &&
+    (tourDay !== 6 || tourMonth === null || tourMonth < 6 || tourMonth > 10);
+  const isClosedHidden = (a: (typeof ATTRACTIONS)[number]) =>
+    isClosedDay(a) || isNightHidden(a);
+  const visibleAttractions = ATTRACTIONS.filter((a) => !a.addonOnly && !isNightHidden(a));
 
   useEffect(() => {
     setSel((prev) => {
@@ -450,16 +458,17 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
   );
   // The itinerary attractions are always pinned on the map (the night
   // tour and the yachts have no fixed stop, so they are not pinned);
-  // closed-day attractions disappear from the map too.
+  // closed-day attractions keep their pin, dimmed (Ergin, 2026-11-30).
   const mapAllStops = useMemo(
     () =>
       ATTRACTIONS.filter(
-        (a) => (a.kind === 'ticket' || a.kind === 'free') && !a.addonOnly && !isClosedHidden(a),
+        (a) => (a.kind === 'ticket' || a.kind === 'free') && !a.addonOnly && !isNightHidden(a),
       ).map((a) => ({
         id: a.id,
         name: a.content[locale].name,
         lat: a.lat,
         lng: a.lng,
+        closed: isClosedDay(a),
       })),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [locale, tourDay],
@@ -814,8 +823,9 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
               const open = openId === a.id;
               const added = !!selEntry(a.id);
               const choice = ticketChoice(a.id);
+              const closed = isClosedDay(a);
               return (
-                <article className={`tb-card${open ? ' open' : ''}${added ? ' added' : ''}`} key={a.id} id={`tb-card-${a.id}`}>
+                <article className={`tb-card${open ? ' open' : ''}${added ? ' added' : ''}${closed ? ' closed' : ''}`} key={a.id} id={`tb-card-${a.id}`}>
                   <button
                     type="button"
                     className="tb-card-head"
@@ -838,7 +848,9 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
                             <ClockIcon /> {u.approx} {fmtTime(a.minutes)}
                           </span>
                         )}
-                        <span className="tb-meta-price">{priceLine(a)}</span>
+                        {a.id !== 'grand-bazaar' && (
+                          <span className="tb-meta-price">{priceLine(a)}</span>
+                        )}
                         {a.kind === 'request' && <span className="tb-night-badge">{u.night_badge}</span>}
                       </span>
                     </span>
@@ -870,6 +882,7 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
                                     <input
                                       type="checkbox"
                                       checked={on}
+                                      disabled={closed}
                                       onChange={() => toggleAddon(oid)}
                                     />
                                     <span className="tb-ticket-name">{oc.name}</span>
@@ -899,6 +912,7 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
                                 type="radio"
                                 name={`tb-ticket-${a.id}`}
                                 checked={choice === t}
+                                disabled={closed}
                                 onChange={() => chooseTicket(a.id, t)}
                               />
                               <span className="tb-ticket-name">
@@ -937,12 +951,19 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
                           </button>
                         </div>
                       ) : (
-                        <button type="button" className="tb-add-btn" onClick={() => add(a.id)}>
+                        <button type="button" className="tb-add-btn" disabled={closed} onClick={() => add(a.id)}>
                           {u.add_btn}
                         </button>
                       )}
                     </div>
                   </div>
+                  {(a.id === 'topkapi' || a.id === 'grand-bazaar') && (
+                    <p className="tb-closed-line">
+                      {a.id === 'grand-bazaar'
+                        ? `${u.free_word} · ${u.closed_sun}`
+                        : u.closed_tue}
+                    </p>
+                  )}
                 </article>
               );
             })}
