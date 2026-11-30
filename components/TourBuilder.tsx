@@ -143,6 +143,9 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
   const [suggestions, setSuggestions] = useState<HotelSuggestion[]>([]);
   const [sugOpen, setSugOpen] = useState(false);
   const sugTimer = useRef<number | null>(null);
+  // Sequence guard for the pin's reverse-geocode lookup: typing, picking
+  // a suggestion, or dropping a newer pin invalidates an in-flight one.
+  const pinSeq = useRef(0);
   const [routeInfo, setRouteInfo] = useState<{ minutes: number; meters: number } | null>(null);
   const [openId, setOpenId] = useState<string | null>(null);
   const [pending, setPending] = useState<Record<string, TicketKind>>({});
@@ -176,6 +179,7 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
   // address and stores the coordinates, so the map starts at the hotel.
   // Any failure simply leaves manual text entry — nothing breaks.
   function onHotelNameChange(v: string) {
+    pinSeq.current++;
     setHotelName(v);
     setHotelCoords(null);
     if (sugTimer.current) window.clearTimeout(sugTimer.current);
@@ -219,11 +223,50 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
   }
 
   function pickSuggestion(s: HotelSuggestion) {
+    pinSeq.current++;
     setHotelName(s.name);
     if (s.address) setHotelAddr(s.address);
     setHotelCoords({ lat: s.lat, lng: s.lng });
     setHotelPin(null);
     setSugOpen(false);
+  }
+
+  // Dropping the hotel pin on a map (Ergin, 2026-11-30): the fields
+  // above must reflect the pin at once — before this fix they kept
+  // showing the placeholder, so the guest saw a pin but an unchanged
+  // form. The pin state is written immediately (pinned label + the
+  // pin's Maps link as the address), then a Photon reverse lookup
+  // upgrades both fields with the real place/street name and address
+  // when it answers. Any failure leaves the pinned state in place.
+  function applyPin(p: { lat: number; lng: number }) {
+    setHotelPin(p);
+    setPicking(false);
+    const seq = ++pinSeq.current;
+    const mapsLink = `https://maps.google.com/?q=${p.lat.toFixed(6)},${p.lng.toFixed(6)}`;
+    setHotelName(u.pin_on_map);
+    setHotelAddr(mapsLink);
+    (async () => {
+      try {
+        const res = await fetch(
+          `https://photon.komoot.io/reverse?lat=${p.lat}&lon=${p.lng}`,
+        );
+        if (!res.ok) throw new Error(`photon ${res.status}`);
+        const data = await res.json();
+        if (pinSeq.current !== seq) return; // superseded by newer input
+        const f = (data.features || [])[0];
+        if (!f) return;
+        const pr = f.properties || {};
+        const streetLine = [pr.street, pr.housenumber].filter(Boolean).join(' ');
+        const cityLine = [pr.postcode, pr.city].filter(Boolean).join(' ');
+        const address = [streetLine, pr.district, cityLine]
+          .filter(Boolean)
+          .join(', ');
+        if (address) setHotelAddr(address);
+        if (pr.name || streetLine) setHotelName(pr.name || streetLine);
+      } catch {
+        // The fields already show the pinned state — nothing breaks.
+      }
+    })();
   }
 
   const fmtTime = (min: number) => {
@@ -797,10 +840,7 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
               onRoute={setRouteInfo}
               onFocus={focusAttraction}
               picking={picking && meeting === 'hotel'}
-              onPick={(p) => {
-                setHotelPin(p);
-                setPicking(false);
-              }}
+              onPick={applyPin}
             />
           </div>
           {meeting === 'hotel' && (
@@ -1118,10 +1158,7 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
             onRoute={setRouteInfo}
             onFocus={focusAttraction}
             picking={picking && meeting === 'hotel'}
-            onPick={(p) => {
-              setHotelPin(p);
-              setPicking(false);
-            }}
+            onPick={applyPin}
           />
           <p className="tb-map-summary">{mapSummary}</p>
         </section>
