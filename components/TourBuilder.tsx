@@ -669,7 +669,7 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
               const added = !!selEntry(a.id);
               const choice = ticketChoice(a.id);
               const rugC =
-                a.id === 'nakilbent'
+                a.id === 'nakilbent' || a.id === 'sultanahmet'
                   ? attractionById('nakkas-rug')!.content[locale]
                   : null;
               const rugAdded = !!selEntry('nakkas-rug');
