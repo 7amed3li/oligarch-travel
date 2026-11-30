@@ -1,10 +1,17 @@
 import type { MetadataRoute } from 'next';
+import { CULTURE_TOPICS } from '@/data/discover';
 import { LOCALES, TOURS } from '@/data/tours';
 
 const BASE = 'https://www.byzist.com';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const paths = ['', '/guide', ...Object.keys(TOURS).map((id) => `/tours/${id}`)];
+  const paths = [
+    '',
+    '/guide',
+    '/discover-istanbul',
+    ...CULTURE_TOPICS.map((t) => `/discover-istanbul/${t.id}`),
+    ...Object.keys(TOURS).map((id) => `/tours/${id}`),
+  ];
   const out: MetadataRoute.Sitemap = [];
   for (const p of paths) {
     const languages: Record<string, string> = {};

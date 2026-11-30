@@ -1,0 +1,159 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import {
+  CULTURE_TOPICS,
+  DISCOVER_PAGE,
+  DISCOVER_PLACES,
+  DISCOVER_UI,
+} from '@/data/discover';
+import { LOCALES, type Locale } from '@/data/tours';
+import { altFor } from '@/lib/seo';
+
+export const dynamic = 'force-dynamic';
+
+// Discover Istanbul (Ergin, 2026-11-30): a page that introduces and
+// summarises Istanbul itself — the strait, the scale, the sights —
+// so a visitor stays, reads and gets to know the city. Structure:
+// hero → Istanbul at a glance (facts) → the four places → Turkish
+// Culture article cards (each links to its own article page) → one
+// soft line back to the tour builder. No prices, no booking form.
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  if (!LOCALES.includes(locale as Locale)) return {};
+  const loc = locale as Locale;
+  const title = DISCOVER_UI[loc].title;
+  const description = DISCOVER_PAGE[loc].intro;
+  return {
+    title: `${title} | BYZIST`,
+    description,
+    alternates: altFor('/discover-istanbul', loc),
+    openGraph: {
+      title,
+      description,
+      images: ['/img/tour-hs-guided.webp'],
+    },
+  };
+}
+
+export default async function DiscoverIstanbulPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  if (!LOCALES.includes(locale as Locale)) notFound();
+  const loc = locale as Locale;
+  const ui = DISCOVER_UI[loc];
+  const copy = DISCOVER_PAGE[loc];
+
+  return (
+    <>
+      {/* Hero — Hagia Sophia under a navy scrim, title + intro. */}
+      <section className="di-hero">
+        <img
+          className="di-hero-bg"
+          src="/img/tour-hs-guided.webp"
+          alt={ui.title}
+        />
+        <div className="di-hero-scrim" aria-hidden="true" />
+        <div className="wrap di-hero-in">
+          <nav className="crumb di-crumb" aria-label="Breadcrumb">
+            <Link href={`/${loc}`}>{copy.home}</Link>
+            <span className="crumb-sep" aria-hidden="true" />
+            <span className="di-crumb-current">{ui.title}</span>
+          </nav>
+          <h1>{ui.title}</h1>
+          <p className="di-intro">{copy.intro}</p>
+        </div>
+      </section>
+
+      {/* Istanbul at a glance — the facts block. */}
+      <section className="di-facts-sec">
+        <div className="wrap">
+          <h2 className="sec">{copy.factsTitle}</h2>
+          <div className="di-facts">
+            {copy.facts.map((f) => (
+              <div className="di-fact" key={f.label}>
+                <span className="di-fact-value">{f.value}</span>
+                <span className="di-fact-label">{f.label}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* The places — fuller presentation of the homepage cards. */}
+      <section className="di-places-sec">
+        <div className="wrap">
+          <h2 className="sec">{copy.placesTitle}</h2>
+          <p className="disc-sub">{copy.placesSub}</p>
+          <div className="di-places">
+            {DISCOVER_PLACES.map((p) => (
+              <article className="di-place" key={p.id}>
+                <img src={p.img} alt={p.name[loc]} loading="lazy" />
+                <div className="di-place-body">
+                  <h3>{p.name[loc]}</h3>
+                  <p>{p.text[loc]}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Turkish Culture — article cards linking to the blog pages. */}
+      <section className="di-culture-sec">
+        <div className="wrap">
+          <h2 className="sec">{copy.cultureTitle}</h2>
+          <p className="disc-sub">{copy.cultureSub}</p>
+          <div className="di-topics">
+            {CULTURE_TOPICS.map((t) => (
+              <Link
+                className="di-topic"
+                key={t.id}
+                href={`/${loc}/discover-istanbul/${t.id}`}
+              >
+                {t.img ? (
+                  <img src={t.img} alt={t.title[loc]} loading="lazy" />
+                ) : null}
+                <div className="di-topic-body">
+                  <h3>{t.title[loc]}</h3>
+                  <p>{t.teaser[loc]}</p>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Soft close — one line, one link back to the builder. */}
+      <section className="di-cta-sec">
+        <div className="wrap di-cta">
+          <p>{copy.ctaLine}</p>
+          <Link href={`/${loc}#builder`} className="gp-btn-primary">
+            <span>{copy.ctaLink}</span>
+            <svg
+              width="15"
+              height="15"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M5 12h14" />
+              <path d="M13 6l6 6-6 6" />
+            </svg>
+          </Link>
+        </div>
+      </section>
+    </>
+  );
+}

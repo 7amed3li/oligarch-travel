@@ -1312,6 +1312,54 @@ html.splash-done .ss-root{display:none!important}
 .disc-body p{color:var(--ink-soft);font-size:14.5px;line-height:1.55;margin:6px 0 0}
 @media(min-width:720px){.disc-grid{grid-template-columns:1fr 1fr}}
 @media(min-width:1100px){.disc-grid{grid-template-columns:repeat(4,1fr)}}
+.disc-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.disc-more{display:inline-flex;align-items:center;gap:7px;margin-bottom:12px;font-size:14.5px;font-weight:700;color:var(--accent-deep);text-decoration:none;border-bottom:2px solid var(--accent);padding-bottom:2px;transition:color .15s ease}
+.disc-more:hover{color:var(--accent-deep-hover)}
+/* ===== Discover Istanbul page + culture articles (2026-11-30) ===== */
+.di-hero{position:relative;color:#fff;overflow:hidden;background:var(--ink)}
+.di-hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.di-hero-scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,26,46,.52) 0%,rgba(16,26,46,.42) 40%,rgba(16,26,46,.82) 100%)}
+.di-hero-in{position:relative;padding:64px 0 58px}
+.di-crumb a{color:rgba(255,255,255,.75)}
+.di-crumb a:hover{color:#fff}
+.di-crumb-current{color:#fff}
+.di-hero h1{font-size:clamp(32px,5.2vw,52px);margin:10px 0 0;max-width:720px}
+.di-intro{font-size:clamp(16px,2vw,19px);line-height:1.55;color:rgba(255,255,255,.93);max-width:620px;margin:14px 0 0}
+.di-facts-sec{background:var(--paper);padding:52px 0 6px}
+.di-facts{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.di-fact{background:var(--mist);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:12px;padding:16px 16px 14px}
+.di-fact-value{display:block;font-family:var(--font-display),Georgia,serif;font-size:25px;font-weight:700;color:var(--ink);line-height:1.15}
+.di-fact-label{display:block;color:var(--ink-soft);font-size:13.5px;line-height:1.45;margin-top:5px}
+@media(min-width:900px){.di-facts{grid-template-columns:repeat(5,1fr)}}
+.di-places-sec{background:var(--paper);padding:46px 0 6px}
+.di-places{display:grid;grid-template-columns:1fr;gap:18px}
+.di-place{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;box-shadow:var(--shadow)}
+.di-place img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.di-place-body{padding:18px 20px 20px}
+.di-place-body h3{font-size:21px;margin:0}
+.di-place-body p{color:var(--ink-soft);font-size:15.5px;line-height:1.6;margin:7px 0 0}
+@media(min-width:720px){.di-places{grid-template-columns:1fr 1fr}}
+.di-culture-sec{background:var(--mist);padding:52px 0 58px;margin-top:52px}
+.di-topics{display:grid;grid-template-columns:1fr;gap:14px}
+.di-topic{display:block;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;box-shadow:var(--shadow);text-decoration:none;color:var(--ink);transition:transform .15s ease,box-shadow .15s ease}
+.di-topic:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+.di-topic img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.di-topic-body{padding:16px 18px 18px}
+.di-topic-body h3{font-size:18.5px;margin:0;line-height:1.3}
+.di-topic-body p{color:var(--ink-soft);font-size:14.5px;line-height:1.55;margin:6px 0 0}
+@media(min-width:720px){.di-topics{grid-template-columns:1fr 1fr}}
+@media(min-width:1100px){.di-topics{grid-template-columns:repeat(4,1fr)}}
+.di-cta-sec{background:var(--paper);padding:52px 0 64px}
+.di-cta{text-align:center}
+.di-cta p{font-family:var(--font-display),Georgia,serif;font-size:clamp(19px,2.6vw,24px);font-weight:600;color:var(--ink);max-width:560px;margin:0 auto 20px;line-height:1.4}
+.di-article{background:var(--paper);padding:8px 0 64px}
+.di-article-in{max-width:760px}
+.di-article h1{font-size:clamp(28px,4.6vw,40px);line-height:1.2;margin:14px 0 0}
+.di-article-img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px;display:block;margin:22px 0 4px}
+.di-article-in>p{font-size:16.5px;line-height:1.7;color:#33415C;margin:18px 0 0}
+.di-article-foot{margin-top:38px;padding-top:24px;border-top:1px solid var(--line);text-align:center}
+.di-back{display:inline-flex;align-items:center;gap:7px;font-size:14.5px;font-weight:700;color:var(--accent-deep);text-decoration:none;border-bottom:2px solid var(--accent);padding-bottom:2px}
+.di-article-cta-line{font-family:var(--font-display),Georgia,serif;font-size:19px;font-weight:600;color:var(--ink);line-height:1.4;max-width:520px;margin:26px auto 16px}
 .legal-strip{background:var(--ink);color:#d7e1ee;padding:13px 0;font-size:14.5px;line-height:1.55;text-align:center}
 .mrow-body{flex:1;min-width:0}
 

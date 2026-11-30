@@ -9,10 +9,13 @@ import type { TourPrice } from '@/lib/prices';
 
 // Fixed bottom bar, Lucky Sushi style (Ergin, 2026-11-20: "Menü cart
 // WhatsApp meerting point — en alttaki bu süper oturmuş"): Booking
-// (cart, with count badge) · Discover Istanbul (the guide's own page,
-// added 2026-11-21) · WhatsApp · Meeting Point. The Menu item was
-// removed on 2026-11-24 at the owner's request. Mobile only — on
-// desktop the header already carries the same entries.
+// (cart, with count badge) · Your Guide · WhatsApp · Discover
+// Istanbul. The Menu item was removed on 2026-11-24 at the owner's
+// request, and the Meeting Point tab was replaced by Discover
+// Istanbul on 2026-11-30 — Ergin circled it himself: "Bu kalksın,
+// onun yerine Discover İstanbul." The builder's Step-02 meeting
+// card is functional and untouched. Mobile only — on desktop the
+// header already carries the same entries.
 export default function BottomBar({ locale, u }: { locale: Locale; u: any }) {
   const { items, count, currency } = useCart();
   void currency; // re-render on currency change; amounts format via fmtMoneyD
@@ -26,6 +29,9 @@ export default function BottomBar({ locale, u }: { locale: Locale; u: any }) {
   // still links to /booking, and tour pages keep the live total.
   const isHome = pathname === `/${locale}` || pathname === `/${locale}/`;
   const activeGuide = pathname === `/${locale}/guide`;
+  const activeDiscover =
+    pathname === `/${locale}/discover-istanbul` ||
+    pathname.startsWith(`/${locale}/discover-istanbul/`);
   const navRef = useRef<HTMLElement>(null);
   const [priceMap, setPriceMap] = useState<{ byId: Record<string, TourPrice>; dep: number } | null>(null);
 
@@ -131,15 +137,20 @@ export default function BottomBar({ locale, u }: { locale: Locale; u: any }) {
         </svg>
         <span>WhatsApp</span>
       </a>
-      {/* Meeting Point tab (Ergin, 2026-11-30): no longer opens
-          Google Maps — it takes the guest to the builder's
-          meeting-point step (02), where both meeting choices live. */}
-      <Link className="otq-item" href={`/${locale}#tb-meeting`}>
+      {/* Discover Istanbul tab (Ergin, 2026-11-30): replaces the
+          Meeting Point tab — links to the Discover Istanbul page
+          (city facts, the four places, Turkish-culture articles).
+          Landmark icon, distinct from the guide tab's compass. */}
+      <Link className={`otq-item${activeDiscover ? ' is-active' : ''}`} href={`/${locale}/discover-istanbul`}>
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z" />
-          <circle cx="12" cy="10" r="2.6" />
+          <line x1="3" x2="21" y1="22" y2="22" />
+          <line x1="6" x2="6" y1="18" y2="11" />
+          <line x1="10" x2="10" y1="18" y2="11" />
+          <line x1="14" x2="14" y1="18" y2="11" />
+          <line x1="18" x2="18" y1="18" y2="11" />
+          <polygon points="12 2 20 7 4 7" />
         </svg>
-        <span>{u.meeting_label}</span>
+        <span>{u.discover_label}</span>
       </Link>
     </nav>
     </>
