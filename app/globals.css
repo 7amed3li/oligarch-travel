@@ -1139,14 +1139,14 @@ html.splash-done .ss-root{display:none!important}
 .ss-cross{position:absolute;left:50%;top:50%;width:168px;height:202px;opacity:0;filter:drop-shadow(0 0 16px rgba(198,161,91,.35));pointer-events:none}
 .ss-reveal{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none}
 .ss-reveal-in{display:flex;flex-direction:column;align-items:center;text-align:center;opacity:0}
-.ss-tugra{width:158px;height:119px;filter:drop-shadow(0 0 12px rgba(198,161,91,.3))}
+.ss-tugra{width:218px;height:164px;filter:drop-shadow(0 0 12px rgba(198,161,91,.3))}
 .ss-word{font-family:var(--font-brand),Georgia,serif;font-weight:700;font-size:33px;letter-spacing:.3em;text-indent:.3em;color:#fff;margin-top:16px;line-height:1.1}
 .ss-sub{font-family:var(--font-brand),Georgia,serif;font-weight:600;font-size:11px;letter-spacing:.4em;text-indent:.4em;color:#C6A15B;margin-top:7px}
 @media(max-width:480px){
   .ss-stage{height:320px}
   .ss-cross{width:142px;height:171px}
   .ss-seam{height:200px}
-  .ss-tugra{width:134px;height:101px}
+  .ss-tugra{width:186px;height:140px}
   .ss-word{font-size:28px}
   .ss-sub{font-size:10px}
 }

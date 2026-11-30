@@ -51,39 +51,34 @@ function CrossArt() {
 function TugraArt() {
   return (
     <g fill="none" stroke={GOLD} strokeLinecap="round">
-      {/* beyze — the oval loop, left */}
+      {/* beyze — one bold oval loop + one inner loop (kept simple so
+          the silhouette reads at phone size) */}
       <path
-        d="M58 118 C34 116 28 84 44 68 C58 55 76 62 76 84 C76 104 74 120 58 118 Z"
-        strokeWidth="5"
+        d="M62 124 C34 122 20 96 26 70 C32 44 56 30 80 36 C102 42 112 66 106 92 C100 114 88 125 62 124 Z"
+        strokeWidth="9"
       />
       <path
-        d="M58 106 C46 104 43 86 51 76 C59 67 68 72 68 86 C68 98 66 107 58 106 Z"
-        strokeWidth="2.6"
-        opacity="0.8"
+        d="M64 108 C48 106 38 90 42 72 C46 55 62 46 78 50 C92 54 98 68 94 86 C90 100 82 109 64 108 Z"
+        strokeWidth="6"
       />
-      {/* three tuğ standards with waving flags */}
-      <g strokeWidth="5">
-        <path d="M98 122 L98 30" />
-        <path d="M118 124 L118 20" />
-        <path d="M138 122 L138 30" />
+      {/* three tuğ standards — tall and bold, with solid pennants */}
+      <g strokeWidth="9">
+        <path d="M104 118 L104 26" />
+        <path d="M128 120 L128 14" />
+        <path d="M152 118 L152 26" />
       </g>
-      <g strokeWidth="3.4">
-        <path d="M98 30 C106 24 114 24 121 29" />
-        <path d="M118 20 C126 14 134 14 141 19" />
-        <path d="M138 30 C146 24 154 24 161 29" />
+      <g fill={GOLD} stroke="none">
+        <path d="M104 26 L82 33 L104 42 Z" />
+        <path d="M128 14 L106 21 L128 30 Z" />
+        <path d="M152 26 L130 33 L152 42 Z" />
       </g>
-      {/* inner strokes */}
-      <g strokeWidth="3" opacity="0.85">
-        <path d="M124 96 C138 88 152 88 163 94" />
-        <path d="M120 109 C136 101 152 101 165 107" />
-      </g>
+      {/* hançer — one bold inner sweep to the right */}
+      <path d="M112 92 C136 80 162 80 184 92" strokeWidth="7" />
       {/* sere — the long base sweep curling up at the right */}
       <path
-        d="M30 128 C80 141 148 139 182 114 C195 104 192 86 179 88 C168 90 168 104 177 106"
-        strokeWidth="5"
+        d="M16 130 C70 146 148 144 180 118 C194 106 192 84 176 86 C164 88 163 104 174 107"
+        strokeWidth="9"
       />
-      <circle cx="86" cy="58" r="2.6" fill={GOLD} stroke="none" />
-      <circle cx="86" cy="72" r="2.6" fill={GOLD} stroke="none" />
     </g>
   );
 }
@@ -125,18 +120,21 @@ export default function SmartSplash() {
       const tl = gsap.timeline({ onComplete: finishSplash });
       tlRef.current = tl;
 
-      // 1) The cross appears at the centre and stands (0 → ~1.15s)
-      tl.to('.ss-cross', { opacity: 1, scale: 1, duration: 0.55, ease: 'power2.out' }, 0)
-        // 2) It splits down the middle — halves slide away and fade (~1.18 → 1.9s)
-        .to('.ss-seam', { opacity: 1, duration: 0.16, ease: 'power1.out' }, 1.08)
-        .to('.ss-cross-l', { x: -88, opacity: 0, duration: 0.72, ease: 'power2.inOut' }, 1.18)
-        .to('.ss-cross-r', { x: 88, opacity: 0, duration: 0.72, ease: 'power2.inOut' }, 1.18)
-        .to('.ss-seam', { opacity: 0, duration: 0.4, ease: 'power1.out' }, 1.5)
-        // 3) From the revealed centre: the tuğra + centred wordmark (~1.5 → 2.6s)
-        .to('.ss-reveal', { opacity: 1, duration: 0.1 }, 1.5)
-        .to('.ss-reveal-in', { opacity: 1, scale: 1, duration: 0.62, ease: 'power3.out' }, 1.5)
-        // Fade the whole splash out (≈3.0s total)
-        .to(root, { opacity: 0, duration: 0.38, ease: 'power1.out' }, 2.62);
+      // 1) The cross appears at the centre and stands (0 → ~1.0s)
+      tl.to('.ss-cross', { opacity: 1, scale: 1, duration: 0.5, ease: 'power2.out' }, 0)
+        // 2) It splits down the middle — halves slide away and fade (~1.05 → 1.75s)
+        .to('.ss-seam', { opacity: 1, duration: 0.16, ease: 'power1.out' }, 0.95)
+        .to('.ss-cross-l', { x: -88, opacity: 0, duration: 0.7, ease: 'power2.inOut' }, 1.05)
+        .to('.ss-cross-r', { x: 88, opacity: 0, duration: 0.7, ease: 'power2.inOut' }, 1.05)
+        .to('.ss-seam', { opacity: 0, duration: 0.4, ease: 'power1.out' }, 1.35)
+        // 3) From the revealed centre: the tuğra + centred wordmark
+        //    (~1.35 → 1.9s), then HELD on screen until ~2.85s so a
+        //    first-time viewer can actually read the emblem
+        .to('.ss-reveal', { opacity: 1, duration: 0.1 }, 1.35)
+        .to('.ss-reveal-in', { opacity: 1, scale: 1, duration: 0.55, ease: 'power3.out' }, 1.35)
+        // Fade the whole splash out (≈3.25s total; the 3.4s CSS
+        // failsafe and the 3.6s JS safety timer still bound it)
+        .to(root, { opacity: 0, duration: 0.38, ease: 'power1.out' }, 2.85);
     }, root);
 
     const safetyTimer = setTimeout(finishSplash, 3600);
