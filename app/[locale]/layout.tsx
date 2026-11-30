@@ -23,8 +23,10 @@ export default async function LocaleLayout({
   const segment = pathname.replace(new RegExp(`^/${loc}/?`), '');
   return (
     <>
-      <Header locale={loc} u={UI[loc]} segment={segment} />
-      <TopStrip />
+      <div className="site-top">
+        <Header locale={loc} u={UI[loc]} segment={segment} />
+        <TopStrip />
+      </div>
       <main>{children}</main>
       <Footer locale={loc} u={UI[loc]} />
       <BottomBar locale={loc} u={UI[loc]} />

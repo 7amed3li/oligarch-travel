@@ -18,8 +18,10 @@ export default function RootPage() {
   const prices = getPrices();
   return (
     <>
-      <Header locale="en" u={UI.en} segment="" />
-      <TopStrip />
+      <div className="site-top">
+        <Header locale="en" u={UI.en} segment="" />
+        <TopStrip />
+      </div>
       <main>
         <HomePage locale="en" prices={prices} />
       </main>
