@@ -149,7 +149,7 @@ export const ATTRACTIONS: BuilderAttraction[] = [
   },
   {
     id: 'sultanahmet',
-    options: ['nakilbent', 'nakkas-rug'],
+    options: ['cistern-carpet'],
     img: 'gal-hippodrome-obelisk.webp',
     minutes: 45,
     countsToTime: true,
@@ -342,6 +342,49 @@ export const ATTRACTIONS: BuilderAttraction[] = [
         name: 'Halı Tanıtımı',
         short: 'Üst katta, halı dükkânında Türk halılarının sanatı.',
         full: 'Üst katta, Türk halılarının sanatını keşfedin — el dokuması hazineler, zengin renkler ve desenler ve arkalarındaki hikâyeler. Ücretsiz çay ve kahvenin ve birkaç küçük sürprizin tadını çıkarın. Kaçırılmaması gereken bir deneyim.',
+        discover: '',
+      },
+    },
+  },
+  {
+    // Sultanahmet's combined option (Ergin, 2026-11-30): the cistern
+    // and the carpet presentation are given together, so the card
+    // offers them as ONE row; toggling it adds/removes both real
+    // entries (nakilbent + nakkas-rug) together. This entry itself is
+    // never selected — its 30 minutes are display only; the time is
+    // counted once by the cistern entry.
+    id: 'cistern-carpet',
+    img: '',
+    minutes: 30,
+    countsToTime: false,
+    minTime: true,
+    kind: 'free',
+    addonOnly: true,
+    lat: 41.0044,
+    lng: 28.97516,
+    content: {
+      en: {
+        name: 'Hidden Byzantine Cistern & Carpet Presentation',
+        short: 'A hidden 5th–6th-century Byzantine cistern beneath a rug shop in Sultanahmet — and upstairs, the artistry of Turkish carpets: handwoven treasures, rich colors and patterns, and the stories behind them, with free tea and coffee.',
+        full: 'A hidden 5th–6th-century Byzantine cistern beneath a rug shop in Sultanahmet — and upstairs, the artistry of Turkish carpets: handwoven treasures, rich colors and patterns, and the stories behind them, with free tea and coffee.',
+        discover: '',
+      },
+      de: {
+        name: 'Verborgene byzantinische Zisterne & Teppichpräsentation',
+        short: 'Eine verborgene byzantinische Zisterne aus dem 5.–6. Jahrhundert unter einem Teppichgeschäft in Sultanahmet — und oben die Kunst der türkischen Teppiche: handgewebte Schätze, reiche Farben und Muster und die Geschichten dahinter, mit kostenlosem Tee und Kaffee.',
+        full: 'Eine verborgene byzantinische Zisterne aus dem 5.–6. Jahrhundert unter einem Teppichgeschäft in Sultanahmet — und oben die Kunst der türkischen Teppiche: handgewebte Schätze, reiche Farben und Muster und die Geschichten dahinter, mit kostenlosem Tee und Kaffee.',
+        discover: '',
+      },
+      zh: {
+        name: '隐藏的拜占庭蓄水池与地毯展示',
+        short: '一座隐藏在苏丹艾哈迈德地毯店下方的 5–6 世纪拜占庭蓄水池——楼上还有土耳其地毯的艺术：手工编织的珍品、丰富的色彩与图案，以及它们背后的故事，并有免费茶和咖啡。',
+        full: '一座隐藏在苏丹艾哈迈德地毯店下方的 5–6 世纪拜占庭蓄水池——楼上还有土耳其地毯的艺术：手工编织的珍品、丰富的色彩与图案，以及它们背后的故事，并有免费茶和咖啡。',
+        discover: '',
+      },
+      tr: {
+        name: 'Gizli Bizans Sarnıcı ve Halı Tanıtımı',
+        short: 'Sultanahmet’te bir halı dükkânının altında gizli, 5.–6. yüzyıl Bizans sarnıcı — ve üst katta Türk halılarının sanatı: el dokuması hazineler, zengin renkler ve desenler ve arkalarındaki hikâyeler, ücretsiz çay ve kahve ile.',
+        full: 'Sultanahmet’te bir halı dükkânının altında gizli, 5.–6. yüzyıl Bizans sarnıcı — ve üst katta Türk halılarının sanatı: el dokuması hazineler, zengin renkler ve desenler ve arkalarındaki hikâyeler, ücretsiz çay ve kahve ile.',
         discover: '',
       },
     },

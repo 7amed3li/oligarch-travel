@@ -272,6 +272,21 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
   }, []);
 
   const toggleAddon = (id: string) => {
+    // Sultanahmet's combined option (Ergin, 2026-11-30): one row
+    // toggles the cistern and the carpet presentation together.
+    if (id === 'cistern-carpet') {
+      const pair = ['nakilbent', 'nakkas-rug'];
+      const both = pair.every((p) => selEntry(p));
+      setSel((prev) =>
+        both
+          ? prev.filter((x) => !pair.includes(x.id))
+          : [
+              ...prev.filter((x) => !pair.includes(x.id)),
+              ...pair.map((p) => ({ id: p })),
+            ],
+      );
+      return;
+    }
     if (selEntry(id)) setSel((prev) => prev.filter((x) => x.id !== id));
     else setSel((prev) => [...prev, { id }]);
   };
@@ -823,7 +838,11 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
                             {a.options.map((oid) => {
                               const oa = attractionById(oid)!;
                               const oc = oa.content[locale];
-                              const on = !!selEntry(oid);
+                              const on =
+                                oid === 'cistern-carpet'
+                                  ? !!selEntry('nakilbent') &&
+                                    !!selEntry('nakkas-rug')
+                                  : !!selEntry(oid);
                               return (
                                 <div key={oid}>
                                   <label className={`tb-ticket-opt${on ? ' on' : ''}`}>
