@@ -26,7 +26,10 @@ h1,h2,h3{line-height:1.15;margin:0;font-weight:800;letter-spacing:-.01em}
 .small{font-size:13px;color:var(--ink-soft)}
 /* header */
 header.site{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line)}
-.header-in{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:12px 0}
+/* Audit #8: .header-in must not zero the horizontal padding .wrap
+   supplies — padding shorthands here reset it to 0, gluing the logo to
+   the left edge at <=1100px. Vertical padding only; .wrap owns the sides. */
+.header-in{display:flex;align-items:center;justify-content:space-between;gap:18px;padding-top:12px;padding-bottom:12px}
 .header-logo-link{text-decoration:none}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
 .logo-mark{flex:none;display:inline-flex}
@@ -1072,7 +1075,7 @@ footer.site a.ft-btn-maps:active,.ft-btn-copy:active{transform:scale(.98)}
 
 @media(max-width:480px){
   .wrap{padding:0 16px}
-  .header-in{gap:5px;padding:10px 0}
+  .header-in{gap:5px;padding-top:10px;padding-bottom:10px}
   .logo{gap:7px}
   .logo-mark{width:44px;height:22px}
   .logo-text{font-size:13px;letter-spacing:.1em}
@@ -1313,7 +1316,7 @@ html.splash-done .ss-root{display:none!important}
      widths = 14 top pad + 42 content + 14 bottom pad + 1 border = 71px;
      the <=640px hero min-height calc below subtracts exactly this. */
   header.site{box-shadow:0 10px 24px -16px rgba(26,43,73,.45)}
-  .header-in{gap:10px;padding:14px 0}
+  .header-in{gap:10px;padding-top:14px;padding-bottom:14px}
   .header-actions{gap:7px;margin-left:auto}
   .logo{gap:8px}
   .logo-mark{width:48px;height:24px}
