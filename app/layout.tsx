@@ -5,7 +5,6 @@ import './globals.css';
 import CartProvider from '@/components/CartProvider';
 import FloatingWhatsApp from '@/components/FloatingWhatsApp';
 import SmartSplash from '@/components/SmartSplash';
-import TopStrip from '@/components/TopStrip';
 import SmoothScroll from '@/components/SmoothScroll';
 import { Analytics } from '@vercel/analytics/next';
 import ClickTracker from '@/components/ClickTracker';
@@ -72,7 +71,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       </head>
       <body>
         <SmartSplash />
-        <TopStrip />
         <CartProvider>
           <SmoothScroll>
             {children}

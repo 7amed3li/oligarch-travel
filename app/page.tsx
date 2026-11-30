@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Header from '@/components/Header';
+import TopStrip from '@/components/TopStrip';
 import Footer from '@/components/Footer';
 import HomePage from '@/components/HomePage';
 import { UI } from '@/data/tours';
@@ -18,6 +19,7 @@ export default function RootPage() {
   return (
     <>
       <Header locale="en" u={UI.en} segment="" />
+      <TopStrip />
       <main>
         <HomePage locale="en" prices={prices} />
       </main>

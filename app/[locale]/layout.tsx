@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { headers } from 'next/headers';
 import { notFound } from 'next/navigation';
 import Header from '@/components/Header';
+import TopStrip from '@/components/TopStrip';
 import Footer from '@/components/Footer';
 import BottomBar from '@/components/BottomBar';
 import { LOCALES, UI, type Locale } from '@/data/tours';
@@ -23,6 +24,7 @@ export default async function LocaleLayout({
   return (
     <>
       <Header locale={loc} u={UI[loc]} segment={segment} />
+      <TopStrip />
       <main>{children}</main>
       <Footer locale={loc} u={UI[loc]} />
       <BottomBar locale={loc} u={UI[loc]} />
