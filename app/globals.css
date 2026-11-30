@@ -1832,10 +1832,13 @@ footer.site a.gp-chan-btn{color:#fff}
 .tb-line{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--tb-line);font-size:15.5px;color:var(--tb-navy)}
 .tb-line-name{font-weight:700}
 .tb-line-detail{font-weight:600;color:#5D6B82;font-size:14px}
-.tb-line-select{margin-left:10px;padding:5px 8px;border:1.5px solid var(--tb-line);border-radius:8px;font-family:inherit;font-size:13.5px;color:var(--tb-navy)}
+.tb-line-select{margin-left:10px;padding:10px 8px;min-height:44px;border:1.5px solid var(--tb-line);border-radius:8px;font-family:inherit;font-size:13.5px;color:var(--tb-navy)}
 .tb-line-right{display:inline-flex;align-items:center;gap:10px;flex:none}
 .tb-line-amt{font-weight:900;white-space:nowrap}
-.tb-line-x{background:none;border:0;font-size:21px;line-height:1;color:#B3261E;cursor:pointer;padding:2px 4px}
+/* Audit #13: the glyph stays small but the hit area becomes 44x44
+   (was 20x25); negative margins keep the row's height and the visual
+   position of the x exactly where they were. */
+.tb-line-x{background:none;border:0;font-size:21px;line-height:1;color:#B3261E;cursor:pointer;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0;margin:-10px -12px -10px 0;flex:none}
 .tb-total-row{display:flex;justify-content:space-between;align-items:baseline;padding:16px 0 4px;font-size:15px;font-weight:800;letter-spacing:.12em;color:var(--tb-navy)}
 .tb-total-amt{font-size:27px;font-weight:900;color:var(--tb-gold-deep);letter-spacing:0}
 .tb-visit-row{display:flex;justify-content:space-between;align-items:baseline;padding:6px 0 2px;font-size:13.5px;font-weight:700;letter-spacing:.06em;color:#5D6B82}
