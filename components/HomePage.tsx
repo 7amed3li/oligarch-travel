@@ -135,7 +135,16 @@ export default function HomePage({ locale, prices }: { locale: Locale; prices: P
                     </div>
                   ) : null}
                   <div className="rv-stat-body">
-                    {value ? <div className="rv-stat-value">{value}</div> : null}
+                    {value ? (
+                      <div className="rv-stat-value">{value}</div>
+                    ) : meta ? (
+                      <img
+                        className="rv-stat-badge-logo"
+                        src={meta.logo}
+                        alt=""
+                        loading="lazy"
+                      />
+                    ) : null}
                     <div className={value ? 'rv-stat-label' : 'rv-stat-label rv-stat-solo'}>
                       {label}
                     </div>
