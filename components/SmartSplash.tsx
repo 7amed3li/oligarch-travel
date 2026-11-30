@@ -20,8 +20,10 @@ import Logo from './Logo';
    filled tonal silhouette, which thin outline art at ~150px cannot
    reproduce; Ergin's verdict on the profile was "Bu kim?". The splash
    therefore ends on the logo. Total ≈3.5s; the 4.2s CSS failsafe in
-   globals.css remains the hard backstop. The intro plays ONCE per
-   session (sessionStorage guard) so a second load never replays it. */
+   globals.css remains the hard backstop. The intro plays on EVERY
+   page load (owner ruling, 2026-11-30: the earlier once-per-session
+   sessionStorage guard was removed — reviewers reopening the site
+   must always see it). Tap-to-skip still applies per load. */
 
 const GOLD = '#C6A15B';
 
@@ -111,9 +113,6 @@ export default function SmartSplash() {
 
   const finishSplash = useCallback(() => {
     document.documentElement.classList.add('splash-done');
-    try {
-      sessionStorage.setItem('byzist-splash-seen', '1');
-    } catch {}
     setVisible(false);
   }, []);
 
