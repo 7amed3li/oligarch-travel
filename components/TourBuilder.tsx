@@ -779,7 +779,7 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
                                     <span className="tb-ticket-price">
                                       {u.free_word}
                                       {oa.minutes > 0
-                                        ? ` · ${u.approx} ${fmtTime(oa.minutes)}`
+                                        ? ` · ${oa.minTime ? u.min_word : u.approx} ${fmtTime(oa.minutes)}`
                                         : ''}
                                     </span>
                                   </label>

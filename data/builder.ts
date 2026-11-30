@@ -35,6 +35,7 @@ export interface BuilderAttraction {
   wish?: Record<Locale, string>; // a guest wish Ergin wants shown on this card
   addonOnly?: boolean; // never a standalone card: offered inside another card (rug presentation)
   options?: string[]; // add-on ids offered as ticket-style option rows inside this card
+  minTime?: boolean; // the option's minutes are a minimum, shown as "Min." and never added to the tour total
 }
 
 export const ATTRACTIONS: BuilderAttraction[] = [
@@ -312,7 +313,8 @@ export const ATTRACTIONS: BuilderAttraction[] = [
     id: 'nakkas-rug',
     img: '',
     minutes: 30,
-    countsToTime: true,
+    countsToTime: false,
+    minTime: true,
     kind: 'free',
     addonOnly: true,
     lat: 41.0044,
@@ -347,8 +349,9 @@ export const ATTRACTIONS: BuilderAttraction[] = [
   {
     id: 'bazaar-carpets',
     img: '',
-    minutes: 0,
+    minutes: 30,
     countsToTime: false,
+    minTime: true,
     kind: 'free',
     addonOnly: true,
     lat: 41.0106,
@@ -547,6 +550,7 @@ export const BUILDER_UI: Record<Locale, any> = {
     places_word: 'places',
     wish_add_nakilbent: 'Add the Nakilbent Cistern to my tour',
     optional_add: 'OPTIONAL ADD TO MY TOUR',
+    min_word: 'Min.',
     s1: 'YOUR TOUR DETAILS',
     date_label: 'SELECT YOUR TOUR DATE',
     date_hint: 'Select a date',
@@ -666,6 +670,7 @@ export const BUILDER_UI: Record<Locale, any> = {
     places_word: 'Orte',
     wish_add_nakilbent: 'Die Nakilbent-Zisterne zu meiner Tour hinzufügen',
     optional_add: 'OPTIONAL: ZU MEINER TOUR HINZUFÜGEN',
+    min_word: 'Mind.',
     s1: 'IHRE TOUR-DETAILS',
     date_label: 'WÄHLEN SIE IHR TOURDATUM',
     date_hint: 'Datum wählen',
@@ -785,6 +790,7 @@ export const BUILDER_UI: Record<Locale, any> = {
     places_word: '个景点',
     wish_add_nakilbent: '将 Nakilbent 蓄水池加入我的行程',
     optional_add: '可选项目 — 加入我的行程',
+    min_word: '至少',
     s1: '您的旅程详情',
     date_label: '选择您的出行日期',
     date_hint: '选择日期',
@@ -904,6 +910,7 @@ export const BUILDER_UI: Record<Locale, any> = {
     places_word: 'mekân',
     wish_add_nakilbent: 'Nakilbent Sarnıcı’nı turuma ekle',
     optional_add: 'İSTEĞE BAĞLI — TURUMA EKLE',
+    min_word: 'En az',
     s1: 'TUR DETAYLARINIZ',
     date_label: 'TUR TARİHİNİZİ SEÇİN',
     date_hint: 'Tarih seçin',
