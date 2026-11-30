@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next';
-import { CULTURE_TOPICS } from '@/data/discover';
+import { CULTURE_TOPICS, DISCOVER_PLACES } from '@/data/discover';
 import { LOCALES, TOURS } from '@/data/tours';
 
 const BASE = 'https://www.byzist.com';
@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/guide',
     '/discover-istanbul',
     ...CULTURE_TOPICS.map((t) => `/discover-istanbul/${t.id}`),
+    ...DISCOVER_PLACES.map((p) => `/discover-istanbul/place/${p.id}`),
     ...Object.keys(TOURS).map((id) => `/tours/${id}`),
   ];
   const out: MetadataRoute.Sitemap = [];

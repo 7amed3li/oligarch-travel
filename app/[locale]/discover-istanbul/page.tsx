@@ -106,13 +106,34 @@ export default async function DiscoverIstanbulPage({
           <p className="disc-sub">{copy.placesSub}</p>
           <div className="di-places">
             {DISCOVER_PLACES.map((p) => (
-              <article className="di-place" key={p.id}>
+              <Link
+                className="di-place"
+                key={p.id}
+                href={`/${loc}/discover-istanbul/place/${p.id}`}
+              >
                 <img src={p.img} alt={p.name[loc]} loading="lazy" />
                 <div className="di-place-body">
                   <h3>{p.name[loc]}</h3>
                   <p>{p.text[loc]}</p>
+                  <span className="di-card-cue">
+                    <span>{ui.cardCta}</span>
+                    <svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.4"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M5 12h14" />
+                      <path d="M13 6l6 6-6 6" />
+                    </svg>
+                  </span>
                 </div>
-              </article>
+              </Link>
             ))}
           </div>
         </div>
@@ -136,6 +157,23 @@ export default async function DiscoverIstanbulPage({
                 <div className="di-topic-body">
                   <h3>{t.title[loc]}</h3>
                   <p>{t.teaser[loc]}</p>
+                  <span className="di-card-cue">
+                    <span>{ui.cardCta}</span>
+                    <svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.4"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M5 12h14" />
+                      <path d="M13 6l6 6-6 6" />
+                    </svg>
+                  </span>
                 </div>
               </Link>
             ))}
