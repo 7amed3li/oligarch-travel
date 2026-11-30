@@ -1262,7 +1262,7 @@ html.splash-done .ss-root{display:none!important}
 .hero{min-height:86vh;min-height:86svh;display:flex;flex-direction:column}
 .hero-content{flex:1;display:flex;padding:0}
 .hero-wrap{flex:1;display:flex;flex-direction:column;justify-content:space-between;padding-top:24px;padding-bottom:28px;width:100%}
-.hero-topline{text-align:center;font-size:13px;font-weight:700;letter-spacing:.34em;text-transform:uppercase;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.5);margin:0}
+.hero-topline{text-align:center;font-size:clamp(21px,3.6vw,32px);line-height:1.25;font-weight:700;letter-spacing:.34em;text-transform:uppercase;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.5);margin:0}
 .hero-bottom{text-align:center}
 .hero-bottom h1{font-size:clamp(21px,3.6vw,32px);line-height:1.2;margin:0 auto 6px;text-shadow:0 2px 14px rgba(0,0,0,.55)}
 .hero-sub{font-size:15px;text-shadow:0 1px 8px rgba(0,0,0,.5)}
@@ -1345,7 +1345,7 @@ html.splash-done .ss-root{display:none!important}
      padding so neither glues to the hero's edges (Hamed). */
   .hero{min-height:calc(100vh - 71px);min-height:calc(100svh - 71px)}
   .hero-wrap{padding-top:52px;padding-bottom:60px}
-  .hero-topline{font-size:11px;letter-spacing:.18em;line-height:1.4}
+  .hero-topline{font-size:clamp(22px,6.2vw,30px);letter-spacing:.18em;line-height:1.3}
   .hero-bottom h1{font-size:clamp(22px,6.2vw,30px);line-height:1.2;margin-bottom:8px}
   .hero-sub{font-size:14.5px;line-height:1.5;margin-top:0}
 
