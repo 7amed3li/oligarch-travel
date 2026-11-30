@@ -1309,7 +1309,7 @@ html.splash-done .ss-root{display:none!important}
 .bk-phone-row input{flex:1;min-width:0;width:auto}
 
 /* ===== Booking phone: searchable country-code picker ===== */
-.bk-cc{position:relative;width:172px;flex:none}
+.bk-cc{position:relative;width:118px;flex:none}
 .bk-cc-btn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;font:inherit;min-height:44px;cursor:pointer;text-align:left;color:var(--ink)}
 .bk-cc-label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .bk-cc-chev{color:var(--muted);font-size:12px;flex:none}
@@ -1424,7 +1424,7 @@ html.splash-done .ss-root{display:none!important}
   .cart-inputs-grid{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:10px}
   .cart-field input{min-width:0;max-width:100%}
   .bk-phone-row{gap:7px}
-  .bk-cc{width:136px}
+  .bk-cc{width:106px}
   .bk-cc-btn{padding:10px 8px;font-size:14.5px}
   .bk-phone-row input{font-size:16px;min-height:44px}
   .line-total{white-space:normal;font-size:15.5px}
@@ -1963,7 +1963,10 @@ footer.site a.gp-chan-btn{color:#fff}
   .tf-photo{height:auto;max-height:none;aspect-ratio:4/3;object-position:82% 50%}
   .tf-bts{flex-wrap:wrap}
   .tf-bts a{flex:1 1 30%}
-  .tb-phone-row select{flex-basis:132px;width:132px}
+  /* Audit #12 (builder form): the native select showed "Turkey +90"
+     in 132px and the chevron clipped the last digit; widen to 150px
+     with a smaller font so the closed text fits whole. */
+  .tb-phone-row select{flex-basis:150px;width:150px;font-size:14px}
   .tb-line-select{margin-left:0;margin-top:6px;display:block}
 }
 

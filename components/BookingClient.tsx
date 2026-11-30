@@ -280,14 +280,18 @@ export default function BookingClient({
                 className="bk-cc-btn"
                 aria-haspopup="listbox"
                 aria-expanded={ccOpen}
+                aria-label={`${country.name} ${country.dial}`}
+                title={`${country.name} ${country.dial}`}
                 onClick={() => {
                   setCcOpen((o) => !o);
                   setCcQuery('');
                 }}
               >
-                <span className="bk-cc-label">
-                  {country.name} {country.dial}
-                </span>
+                {/* Audit #12: the closed button shows the dial code
+                    only — "Turkey +90" was clipped to "+9" by the
+                    chevron at phone widths. Full names live in the
+                    panel (and in the aria-label/title). */}
+                <span className="bk-cc-label">{country.dial}</span>
                 <span className="bk-cc-chev" aria-hidden="true">
                   ▾
                 </span>
