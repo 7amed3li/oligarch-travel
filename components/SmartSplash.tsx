@@ -2,15 +2,20 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
+import Logo from './Logo';
 
 /* Ergin's splash, final spec agreed 2026-11-30: "From Byzantium to
    Istanbul" — a gold line-art HAGIA SOPHIA in its Byzantine form (great
    dome, cascading semi-domes, exedra domes, NO minarets) stands at the
    centre; the four minarets then rise at its corners (the Ottoman
    transformation); the whole emblem splits down the middle, halves
-   slide away, and from the revealed centre the tuğra emerges with the
-   BYZIST wordmark centred beneath it. No cross anywhere. Total ≈3.25s;
-   the 3.4s CSS failsafe in globals.css remains the hard backstop. */
+   slide away, and from the revealed centre the official BYZIST logo
+   emerges with the wordmark centred beneath it — then the Republic
+   beat: the logo crossfades to Atatürk in profile. No cross anywhere,
+   no hand-drawn tuğra (Hamed, 2026-11-30: illegible on a phone — the
+   official logo replaces it). Total ≈4.35s; the 4.8s CSS failsafe in
+   globals.css remains the hard backstop. The intro plays ONCE per
+   session (sessionStorage guard) so a second load never replays it. */
 
 const GOLD = '#C6A15B';
 
@@ -93,40 +98,24 @@ function HagiaSophiaArt() {
   );
 }
 
-/* Decorative tuğra-style emblem drawn with paths — an original
-   calligraphic composition (beyze loop, three tuğ standards with
-   flags, sweeping kavis tail), not a copy of any sultan's tuğra. */
-function TugraArt() {
+/* Atatürk in profile — the splash's final beat (Ergin, 2026-11-30):
+   church -> mosque -> Republic. A dignified gold line-art silhouette
+   facing left: the kalpak, the strong brow and nose, the firm jaw and
+   the high collar of the Republic-era portraits. Original drawing in
+   the same stroke language as the rest of the splash. */
+function AtaArt() {
   return (
-    <g fill="none" stroke={GOLD} strokeLinecap="round">
-      {/* beyze — one bold oval loop + one inner loop (kept simple so
-          the silhouette reads at phone size) */}
+    <g fill="none" stroke={GOLD} strokeLinecap="round" strokeLinejoin="round">
       <path
-        d="M62 124 C34 122 20 96 26 70 C32 44 56 30 80 36 C102 42 112 66 106 92 C100 114 88 125 62 124 Z"
-        strokeWidth="9"
+        d="M138,30 C112,20 78,22 60,38 C50,48 46,58 47,68 C43,80 42,90 44,99 C36,108 32,116 35,122 C41,126 45,126 46,130 C43,135 43,139 46,142 C42,149 45,157 53,160 C66,165 84,163 95,155 C100,164 101,172 100,180 C116,186 138,189 160,190 L186,190 C172,182 162,168 158,150 C154,132 156,112 155,92 C154,80 155,72 155,66 C156,52 150,38 138,30 Z"
+        strokeWidth="4.5"
       />
-      <path
-        d="M64 108 C48 106 38 90 42 72 C46 55 62 46 78 50 C92 54 98 68 94 86 C90 100 82 109 64 108 Z"
-        strokeWidth="6"
-      />
-      {/* three tuğ standards — tall and bold, with solid pennants */}
-      <g strokeWidth="9">
-        <path d="M104 118 L104 26" />
-        <path d="M128 120 L128 14" />
-        <path d="M152 118 L152 26" />
-      </g>
-      <g fill={GOLD} stroke="none">
-        <path d="M104 26 L82 33 L104 42 Z" />
-        <path d="M128 14 L106 21 L128 30 Z" />
-        <path d="M152 26 L130 33 L152 42 Z" />
-      </g>
-      {/* hançer — one bold inner sweep to the right */}
-      <path d="M112 92 C136 80 162 80 184 92" strokeWidth="7" />
-      {/* sere — the long base sweep curling up at the right */}
-      <path
-        d="M16 130 C70 146 148 144 180 118 C194 106 192 84 176 86 C164 88 163 104 174 107"
-        strokeWidth="9"
-      />
+      {/* kalpak band line across the forehead */}
+      <path d="M47,68 C76,78 116,78 142,66" strokeWidth="3.5" />
+      {/* ear */}
+      <path d="M118,88 C126,88 128,98 121,104" strokeWidth="3" />
+      {/* shirt V + tie hint at the collar */}
+      <path d="M100,166 L112,182 L123,164" strokeWidth="3.5" />
     </g>
   );
 }
@@ -138,6 +127,9 @@ export default function SmartSplash() {
 
   const finishSplash = useCallback(() => {
     document.documentElement.classList.add('splash-done');
+    try {
+      sessionStorage.setItem('byzist-splash-seen', '1');
+    } catch {}
     setVisible(false);
   }, []);
 
@@ -165,6 +157,7 @@ export default function SmartSplash() {
       gsap.set('.ss-seam', { opacity: 0 });
       gsap.set('.ss-reveal', { opacity: 0 });
       gsap.set('.ss-reveal-in', { opacity: 0, scale: 0.84, transformOrigin: '50% 50%' });
+      gsap.set('.ss-ata', { opacity: 0, scale: 0.94, transformOrigin: '50% 50%' });
 
       const tl = gsap.timeline({ onComplete: finishSplash });
       tlRef.current = tl;
@@ -180,15 +173,20 @@ export default function SmartSplash() {
         .to('.ss-hs-l', { x: -100, opacity: 0, duration: 0.65, ease: 'power2.inOut' }, 1.55)
         .to('.ss-hs-r', { x: 100, opacity: 0, duration: 0.65, ease: 'power2.inOut' }, 1.55)
         .to('.ss-seam', { opacity: 0, duration: 0.35, ease: 'power1.out' }, 1.85)
-        // 4) From the revealed centre: the tuğra + centred wordmark
-        //    (~1.95 → 2.45s), held until ~2.9s
+        // 4) From the revealed centre: the official BYZIST logo mark
+        //    + centred wordmark (~1.95 → 2.45s)
         .to('.ss-reveal', { opacity: 1, duration: 0.1 }, 1.95)
         .to('.ss-reveal-in', { opacity: 1, scale: 1, duration: 0.5, ease: 'power3.out' }, 1.95)
-        // Fade the whole splash out (≈3.25s total)
-        .to(root, { opacity: 0, duration: 0.35, ease: 'power1.out' }, 2.9);
+        // 5) The Republic beat: the logo crossfades to Atatürk in
+        //    profile above the same wordmark (~2.85 → 3.3s), held
+        //    until ~3.95s
+        .to('.ss-emblem-logo', { opacity: 0, duration: 0.35, ease: 'power1.inOut' }, 2.85)
+        .to('.ss-ata', { opacity: 1, scale: 1, duration: 0.45, ease: 'power2.out' }, 3.0)
+        // Fade the whole splash out (≈4.35s total)
+        .to(root, { opacity: 0, duration: 0.4, ease: 'power1.out' }, 3.95);
     }, root);
 
-    const safetyTimer = setTimeout(finishSplash, 3600);
+    const safetyTimer = setTimeout(finishSplash, 4900);
 
     return () => {
       clearTimeout(safetyTimer);
@@ -226,9 +224,18 @@ export default function SmartSplash() {
         </svg>
         <div className="ss-reveal">
           <div className="ss-reveal-in">
-            <svg className="ss-tugra" viewBox="0 0 200 150" aria-hidden="true">
-              <TugraArt />
-            </svg>
+            <div className="ss-emblem-stage">
+              <div className="ss-emblem ss-emblem-logo">
+                <span className="ss-logowrap">
+                  <Logo withText={false} />
+                </span>
+              </div>
+              <div className="ss-emblem ss-ata">
+                <svg className="ss-ata-svg" viewBox="0 0 200 190" aria-hidden="true">
+                  <AtaArt />
+                </svg>
+              </div>
+            </div>
             <div className="ss-word">BYZIST</div>
             <div className="ss-sub">ISTANBUL EXPERIENCES</div>
           </div>

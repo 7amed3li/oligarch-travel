@@ -5,6 +5,7 @@ import './globals.css';
 import CartProvider from '@/components/CartProvider';
 import FloatingWhatsApp from '@/components/FloatingWhatsApp';
 import SmartSplash from '@/components/SmartSplash';
+import TopStrip from '@/components/TopStrip';
 import SmoothScroll from '@/components/SmoothScroll';
 import { Analytics } from '@vercel/analytics/next';
 import ClickTracker from '@/components/ClickTracker';
@@ -65,12 +66,13 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{var r=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;var p=location.pathname;var skip=p.indexOf('/admin')===0||p.indexOf('/design-board')===0;if(r||skip){document.documentElement.classList.add('splash-done');}}catch(e){}`,
+            __html: `try{var r=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;var p=location.pathname;var skip=p.indexOf('/admin')===0||p.indexOf('/design-board')===0;var seen=false;try{seen=!!sessionStorage.getItem('byzist-splash-seen');}catch(e){}if(r||skip||seen){document.documentElement.classList.add('splash-done');}}catch(e){}`,
           }}
         />
       </head>
       <body>
         <SmartSplash />
+        <TopStrip />
         <CartProvider>
           <SmoothScroll>
             {children}
