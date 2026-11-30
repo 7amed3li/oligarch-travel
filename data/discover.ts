@@ -11,31 +11,41 @@ export interface DiscoverPlace {
   img: string;
   name: Record<Locale, string>;
   text: Record<Locale, string>;
+  // Dedicated page at /[locale]/discover-istanbul/place/[id]
+  // (2026-11-30): own meta per locale, like the culture articles,
+  // plus a small gallery of honest site photos of the same place.
+  seoTitle: Record<Locale, string>;
+  seoDesc: Record<Locale, string>;
+  gallery: string[];
 }
 
 export const DISCOVER_UI: Record<
   Locale,
-  { title: string; sub: string; pageLink: string }
+  { title: string; sub: string; pageLink: string; cardCta: string }
 > = {
   en: {
     title: 'Discover Istanbul',
     sub: 'Eight corners of the Old City and the Golden Horn — get to know them before you build your tour.',
     pageLink: 'More about Istanbul',
+    cardCta: 'Discover',
   },
   de: {
     title: 'Istanbul entdecken',
     sub: 'Acht Ecken der Altstadt und des Goldenen Horns — lernen Sie sie kennen, bevor Sie Ihre Tour zusammenstellen.',
     pageLink: 'Mehr über Istanbul',
+    cardCta: 'Entdecken',
   },
   zh: {
     title: '探索伊斯坦布尔',
     sub: '老城与金角湾的八处风景——在规划您的旅程之前，先来认识它们。',
     pageLink: '了解更多伊斯坦布尔',
+    cardCta: '探索',
   },
   tr: {
     title: "İstanbul'u Keşfedin",
     sub: "Eski Şehir ve Haliç'in sekiz köşesi — turunuzu kurmadan önce onları tanıyın.",
     pageLink: 'İstanbul hakkında daha fazlası',
+    cardCta: 'Keşfet',
   },
 };
 
@@ -188,6 +198,19 @@ export const DISCOVER_PLACES: DiscoverPlace[] = [
       zh: '奥斯曼苏丹近 400 年的居所——林荫庭院、璀璨的珍宝馆与后宫，高踞博斯普鲁斯海峡之上。',
       tr: "Osmanlı sultanlarının yaklaşık 400 yıl evi — gölgeli avlular, göz kamaştıran hazine ve Harem, Boğaz'ın tam üzerinde.",
     },
+    seoTitle: {
+      en: 'Topkapı Palace: Home of the Ottoman Sultans | Discover Istanbul',
+      de: 'Topkapi-Palast: Sitz der osmanischen Sultane | Istanbul entdecken',
+      zh: '托普卡珀宫：奥斯曼苏丹的居所 | 探索伊斯坦布尔',
+      tr: "Topkapı Sarayı: Osmanlı Sultanlarının Evi | İstanbul'u Keşfedin",
+    },
+    seoDesc: {
+      en: 'Home of the Ottoman sultans for nearly 400 years — shaded courtyards, a glittering treasury and the Harem, high above the Bosphorus.',
+      de: 'Fast 400 Jahre der Sitz der osmanischen Sultane — schattige Höfe, eine glitzernde Schatzkammer und der Harem, hoch über dem Bosporus.',
+      zh: '奥斯曼苏丹近 400 年的居所——林荫庭院、璀璨的珍宝馆与后宫，高踞博斯普鲁斯海峡之上。',
+      tr: "Osmanlı sultanlarının yaklaşık 400 yıl evi — gölgeli avlular, göz kamaştıran hazine ve Harem, Boğaz'ın tam üzerinde.",
+    },
+    gallery: ['/img/gal-topkapi-gate.webp', '/img/tour-topkapi-night.webp'],
   },
   {
     id: 'hagia-sophia',
@@ -204,6 +227,19 @@ export const DISCOVER_PLACES: DiscoverPlace[] = [
       zh: '建于 537 年，至今仍耸立于巨大的穹顶之下——大教堂、清真寺与奇迹，跨越十五个世纪。',
       tr: "537'de yükseldi ve dev kubbesinin altında hâlâ ayakta — katedral, cami ve mucize; on beş yüzyıllık bir hikâye.",
     },
+    seoTitle: {
+      en: 'Hagia Sophia: Cathedral, Mosque and Marvel | Discover Istanbul',
+      de: 'Hagia Sophia: Kathedrale, Moschee und Wunderwerk | Istanbul entdecken',
+      zh: '圣索菲亚大教堂：大教堂、清真寺与奇迹 | 探索伊斯坦布尔',
+      tr: "Ayasofya: Katedral, Cami ve Mucize | İstanbul'u Keşfedin",
+    },
+    seoDesc: {
+      en: 'Raised in 537 and still standing beneath its immense dome — cathedral, mosque and marvel, fifteen centuries in the making.',
+      de: 'Erbaut 537 und noch immer unter ihrer gewaltigen Kuppel — Kathedrale, Moschee und Wunderwerk, fünfzehn Jahrhunderte alt.',
+      zh: '建于 537 年，至今仍耸立于巨大的穹顶之下——大教堂、清真寺与奇迹，跨越十五个世纪。',
+      tr: "537'de yükseldi ve dev kubbesinin altında hâlâ ayakta — katedral, cami ve mucize; on beş yüzyıllık bir hikâye.",
+    },
+    gallery: ['/img/tour-hs-private.webp', '/img/gal-hs-mosaic1.webp'],
   },
   {
     id: 'sultanahmet',
@@ -220,6 +256,19 @@ export const DISCOVER_PLACES: DiscoverPlace[] = [
       zh: '1609–1616 年为苏丹艾哈迈德一世而建，与圣索菲亚隔广场相望——六座宣礼塔，内部饰有两万多块蓝色伊兹尼克瓷砖，郁金香纹样超过 50 种。其建筑师塞德夫卡尔·穆罕默德阿迦是锡南的弟子，他将拜占庭与伊斯兰形式编织成五座主穹顶与八座小穹顶的层叠冠冕。清真寺建在拜占庭皇帝大宫殿的旧址上，紧邻竞技场——在与波斯苦战之后，艾哈迈德以此重申奥斯曼的威权。内部请留意精雕的大理石米哈拉布、带华盖的宣礼台，以及透过威尼斯赠送的彩色玻璃落下的光线。艾哈迈德的陵墓、经学院与医院构成完整的库里耶建筑群；入夜后，泛光灯把穹顶浸成蓝色——这正是它那个著名名字的由来。',
       tr: "Sultan I. Ahmed için 1609–1616'da yapıldı; meydanın karşısında Ayasofya'ya bakar — altı minare ve 50'den fazla lale desenine sahip 20.000'den fazla mavi İznik çinisiyle kaplı bir iç mekân. Mimarı, Sinan'ın öğrencisi Sedefkâr Mehmed Ağa, Bizans ve İslam biçimlerini beş ana kubbe ve sekiz küçük kubbeden oluşan basamaklı bir taçta birleştirdi. Cami, Bizans imparatorlarının Büyük Saray'ının arazisinde, Hipodrom'un yanında yükseldi; Ahmed, Perslerle zorlu bir savaşın ardından Osmanlı gücünü yeniden ilan ediyordu. İçeride ince oymalı mermer mihrap, kubbeli minber ve bir zamanlar Venedik'in hediyesi olan vitraylardan düşen ışık dikkat çeker. Ahmed'in türbesi, medrese ve darüşşifa, külliyesini tamamlar; hava karardığında projektörler kubbeleri maviye boyar — caminin ünlü adını aldığı renk.",
     },
+    seoTitle: {
+      en: "Sultanahmet: Istanbul's Blue Mosque | Discover Istanbul",
+      de: 'Sultanahmet: Die Blaue Moschee von Istanbul | Istanbul entdecken',
+      zh: '苏丹艾哈迈德清真寺：伊斯坦布尔的蓝色清真寺 | 探索伊斯坦布尔',
+      tr: "Sultanahmet Camii: İstanbul'un Mavi Camisi | İstanbul'u Keşfedin",
+    },
+    seoDesc: {
+      en: 'Built for Sultan Ahmed I in 1609–1616, facing Hagia Sophia across the square — six minarets and an interior lined with over 20,000 blue İznik tiles.',
+      de: 'Erbaut für Sultan Ahmed I. 1609–1616, der Hagia Sophia über den Platz gegenüber — sechs Minarette und über 20.000 blaue İznik-Fliesen im Inneren.',
+      zh: '1609–1616 年为苏丹艾哈迈德一世而建，与圣索菲亚隔广场相望——六座宣礼塔，内部饰有两万多块蓝色伊兹尼克瓷砖。',
+      tr: "Sultan I. Ahmed için 1609–1616'da yapıldı; meydanın karşısında Ayasofya'ya bakar — altı minare ve 20.000'den fazla mavi İznik çinisiyle kaplı bir iç mekân.",
+    },
+    gallery: ['/img/tour-bluemosque.webp', '/img/gal-hippodrome-obelisk.webp'],
   },
   {
     id: 'basilica-cistern',
@@ -236,6 +285,19 @@ export const DISCOVER_PLACES: DiscoverPlace[] = [
       zh: '查士丁尼时代的地下世界：336 根大理石柱静静立于老城之下的清凉水面之中。',
       tr: "Justinianus döneminden yeraltında bir dünya: Eski Şehir'in altında, serin ve durgun suda duran 336 mermer sütun.",
     },
+    seoTitle: {
+      en: "Basilica Cistern: Justinian's Sunken Palace | Discover Istanbul",
+      de: 'Basilika-Zisterne: Justinians versunkener Palast | Istanbul entdecken',
+      zh: '地下水宫：查士丁尼的沉没宫殿 | 探索伊斯坦布尔',
+      tr: "Yerebatan Sarnıcı: Justinianus'un Batık Sarayı | İstanbul'u Keşfedin",
+    },
+    seoDesc: {
+      en: 'An underground forest of 336 marble columns from the age of Justinian, standing in cool, still water beneath the Old City.',
+      de: 'Ein unterirdischer Wald aus 336 Marmorsäulen aus der Zeit Justinians, in kühlem, stillem Wasser unter der Altstadt.',
+      zh: '查士丁尼时代的地下世界：336 根大理石柱静静立于老城之下的清凉水面之中。',
+      tr: "Justinianus döneminden yeraltında bir dünya: Eski Şehir'in altında, serin ve durgun suda duran 336 mermer sütun.",
+    },
+    gallery: ['/img/gal-cistern-columns.webp', '/img/gal-cistern-medusa.webp'],
   },
   {
     id: 'archaeology-museum',
@@ -252,6 +314,19 @@ export const DISCOVER_PLACES: DiscoverPlace[] = [
       zh: '位于托普卡珀宫下方的花园中：帝国第一座博物馆，1891 年开放——一百万件文物，以及奥斯曼·哈姆迪贝伊发掘的亚历山大石棺。',
       tr: "Topkapı'nın altındaki bahçelerde: imparatorluğun ilk müzesi, 1891'de açıldı — bir milyon eser ve Osman Hamdi Bey'in İskender Lahdi.",
     },
+    seoTitle: {
+      en: 'Istanbul Archaeology Museum: A Million Artefacts | Discover Istanbul',
+      de: 'Archäologisches Museum Istanbul: Eine Million Artefakte | Istanbul entdecken',
+      zh: '伊斯坦布尔考古博物馆：一百万件文物 | 探索伊斯坦布尔',
+      tr: "İstanbul Arkeoloji Müzesi: Bir Milyon Eser | İstanbul'u Keşfedin",
+    },
+    seoDesc: {
+      en: "In the gardens below Topkapı: the empire's first museum, opened in 1891 — a million artefacts, and Osman Hamdi Bey's Alexander Sarcophagus.",
+      de: 'In den Gärten unterhalb des Topkapi: das erste Museum des Reiches, eröffnet 1891 — eine Million Artefakte und Osman Hamdi Beys Alexander-Sarkophag.',
+      zh: '位于托普卡珀宫下方的花园中：帝国第一座博物馆，1891 年开放——一百万件文物，以及奥斯曼·哈姆迪贝伊发掘的亚历山大石棺。',
+      tr: "Topkapı'nın altındaki bahçelerde: imparatorluğun ilk müzesi, 1891'de açıldı — bir milyon eser ve Osman Hamdi Bey'in İskender Lahdi.",
+    },
+    gallery: [],
   },
   {
     id: 'galata-tower',
@@ -268,6 +343,19 @@ export const DISCOVER_PLACES: DiscoverPlace[] = [
       zh: '热那亚人于 1348 年建起这座石塔——近 63 米高，是当时全城最高的建筑。它的观景台至今仍坐拥金角湾的景色。',
       tr: "Cenevizliler bu taş kuleyi 1348'de yükseltti — yaklaşık 63 metresiyle o zaman şehrin en yükseğiydi. Seyir terası, Haliç manzarasının hâlâ sahibidir.",
     },
+    seoTitle: {
+      en: 'Galata Tower: The Genoese Tower of 1348 | Discover Istanbul',
+      de: 'Galataturm: Der Genueser Turm von 1348 | Istanbul entdecken',
+      zh: '加拉塔塔：1348 年的热那亚石塔 | 探索伊斯坦布尔',
+      tr: "Galata Kulesi: 1348'in Ceneviz Kulesi | İstanbul'u Keşfedin",
+    },
+    seoDesc: {
+      en: "The Genoese raised this stone tower in 1348 — then the city's tallest, at nearly 63 metres. Its observation deck still owns the view over the Golden Horn.",
+      de: 'Die Genuesen errichteten diesen Steinturm 1348 — damals mit fast 63 Metern der höchste der Stadt. Seine Aussichtsplattform besitzt bis heute den Blick über das Goldene Horn.',
+      zh: '热那亚人于 1348 年建起这座石塔——近 63 米高，是当时全城最高的建筑。它的观景台至今仍坐拥金角湾的景色。',
+      tr: "Cenevizliler bu taş kuleyi 1348'de yükseltti — yaklaşık 63 metresiyle o zaman şehrin en yükseğiydi. Seyir terası, Haliç manzarasının hâlâ sahibidir.",
+    },
+    gallery: [],
   },
   {
     id: 'suleymaniye',
@@ -284,6 +372,19 @@ export const DISCOVER_PLACES: DiscoverPlace[] = [
       zh: '锡南于 1550–1557 年为苏莱曼大帝建造了苏莱曼尼耶清真寺，它雄踞金角湾上方的第三座山丘。穹顶在祈祷大厅上方升起 47 米，由两座大半穹顶承托；四座宣礼塔标示着庭院的四角，院中石柱由大理石、花岗岩与斑岩制成。朝向墙之后安息着苏莱曼与妻子许蕾姆的陵墓——捐建者与他那个时代最有权势的女人，葬在他们统治过的城市的视野之内。462 年里，它一直是伊斯坦布尔最大的清真寺，直到 2019 年被查姆利贾清真寺超越。1660 年的火灾、1766 年的地震与一战期间的大火都曾伤害它，直到 1956 年才全面修复。锡南把它列为自己的杰作——黄昏时站在它的平台上，整个金角湾都会同意。',
       tr: "Sinan, Süleymaniye'yi 1550–1557'de Kanuni Sultan Süleyman için yaptı; cami, Haliç'in üzerindeki üçüncü tepeyi taçlandırır. Kubbesi, iki büyük yarım kubbenin taşıdığı ibadet mekânının üzerinde 47 metre yükselir; dört minare, sütunları mermer, granit ve porfir olan avlunun köşelerini işaretler. Kıble duvarının ardında Süleyman ile eşi Hürrem'in kubbeli türbeleri yatar — bani ile çağının en güçlü kadını, yönettikleri şehrin görüş alanında gömülüdür. 462 yıl boyunca İstanbul'un en büyük camisiydi; 2019'da Çamlıca Camisi onu geçti. 1660 yangını, 1766 depremi ve Dünya Savaşı'ndaki bir yangın onu yaraladı; tam restorasyonu ancak 1956'da geldi. Sinan onu şaheserleri arasında sayardı — gün batımında terasında durun, bütün Haliç size hak verir.",
     },
+    seoTitle: {
+      en: "Süleymaniye Mosque: Sinan's Crown Above the Golden Horn | Discover Istanbul",
+      de: 'Süleymaniye-Moschee: Sinans Krone über dem Goldenen Horn | Istanbul entdecken',
+      zh: '苏莱曼尼耶清真寺：锡南在金角湾之上的冠冕 | 探索伊斯坦布尔',
+      tr: "Süleymaniye Camii: Sinan'ın Haliç Üzerindeki Tacı | İstanbul'u Keşfedin",
+    },
+    seoDesc: {
+      en: "Sinan built the Süleymaniye in 1550–1557 for Süleyman the Magnificent — a dome climbing 47 metres above the Golden Horn, and for 462 years Istanbul's largest mosque.",
+      de: 'Sinan erbaute die Süleymaniye 1550–1557 für Süleyman den Prächtigen — eine Kuppel, die 47 Meter über dem Goldenen Horn steigt, und 462 Jahre lang Istanbuls größte Moschee.',
+      zh: '锡南于 1550–1557 年为苏莱曼大帝建造此寺——穹顶在金角湾上方升起 47 米，它曾是伊斯坦布尔最大的清真寺，长达 462 年。',
+      tr: "Sinan, Süleymaniye'yi 1550–1557'de Kanuni Sultan Süleyman için yaptı — Haliç'in üzerinde 47 metre yükselen bir kubbe ve 462 yıl boyunca İstanbul'un en büyük camisi.",
+    },
+    gallery: ['/img/tour-istanbul-day.webp'],
   },
   {
     id: 'grand-bazaar',
@@ -300,6 +401,19 @@ export const DISCOVER_PLACES: DiscoverPlace[] = [
       zh: '世界上最古老的有顶市场之一，自 1461 年贸易至今——61 条街道，遍布地毯、陶瓷、珠宝与香料。',
       tr: "1461'den beri ticaretin sürdüğü, dünyanın en eski kapalı çarşılarından biri — halı, seramik, mücevher ve baharatla dolu 61 sokak.",
     },
+    seoTitle: {
+      en: 'Grand Bazaar: 61 Streets of Trade Since 1461 | Discover Istanbul',
+      de: 'Großer Basar: 61 Gassen Handel seit 1461 | Istanbul entdecken',
+      zh: '大巴扎：自 1461 年贸易至今的 61 条街道 | 探索伊斯坦布尔',
+      tr: "Kapalıçarşı: 1461'den Beri Ticaretin 61 Sokağı | İstanbul'u Keşfedin",
+    },
+    seoDesc: {
+      en: "One of the world's oldest covered markets, trading since 1461 — 61 streets of carpets, ceramics, jewellery and spice.",
+      de: 'Einer der ältesten überdachten Märkte der Welt, seit 1461 — 61 Gassen mit Teppichen, Keramik, Schmuck und Gewürzen.',
+      zh: '世界上最古老的有顶市场之一，自 1461 年贸易至今——61 条街道，遍布地毯、陶瓷、珠宝与香料。',
+      tr: "1461'den beri ticaretin sürdüğü, dünyanın en eski kapalı çarşılarından biri — halı, seramik, mücevher ve baharatla dolu 61 sokak.",
+    },
+    gallery: ['/img/gal-bazaar-gold.webp', '/img/gal-tiles.webp'],
   },
 ];
 

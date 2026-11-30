@@ -1,0 +1,135 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { DISCOVER_PAGE, DISCOVER_PLACES, DISCOVER_UI } from '@/data/discover';
+import { LOCALES, type Locale } from '@/data/tours';
+import { altFor } from '@/lib/seo';
+
+export const dynamic = 'force-dynamic';
+
+// Discover Istanbul place pages (2026-11-30): one real page per
+// place under /[locale]/discover-istanbul/place/[slug], mirroring
+// the culture article pages — breadcrumb, hero, the place's full
+// text, a small gallery of honest site photos of the same place,
+// and the same soft "Plan your day" close. No booking controls on
+// the page itself; the builder link is the generic closing only.
+function findPlace(slug: string) {
+  return DISCOVER_PLACES.find((p) => p.id === slug);
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string; slug: string }>;
+}): Promise<Metadata> {
+  const { locale, slug } = await params;
+  if (!LOCALES.includes(locale as Locale)) return {};
+  const place = findPlace(slug);
+  if (!place) return {};
+  const loc = locale as Locale;
+  return {
+    title: place.seoTitle[loc],
+    description: place.seoDesc[loc],
+    alternates: altFor(`/discover-istanbul/place/${slug}`, loc),
+    openGraph: {
+      title: place.seoTitle[loc],
+      description: place.seoDesc[loc],
+      images: [place.img],
+    },
+  };
+}
+
+export default async function DiscoverPlacePage({
+  params,
+}: {
+  params: Promise<{ locale: string; slug: string }>;
+}) {
+  const { locale, slug } = await params;
+  if (!LOCALES.includes(locale as Locale)) notFound();
+  const place = findPlace(slug);
+  if (!place) notFound();
+  const loc = locale as Locale;
+  const ui = DISCOVER_UI[loc];
+  const copy = DISCOVER_PAGE[loc];
+
+  return (
+    <>
+      <div className="gp-head">
+        <div className="wrap">
+          <nav className="crumb" aria-label="Breadcrumb">
+            <Link href={`/${loc}`}>{copy.home}</Link>
+            <span className="crumb-sep" aria-hidden="true" />
+            <Link href={`/${loc}/discover-istanbul`}>{ui.title}</Link>
+            <span className="crumb-sep" aria-hidden="true" />
+            <span className="crumb-current">{place.name[loc]}</span>
+          </nav>
+        </div>
+      </div>
+
+      <article className="di-article">
+        <div className="wrap di-article-in">
+          <h1>{place.name[loc]}</h1>
+          <img
+            className="di-article-img"
+            src={place.img}
+            alt={place.name[loc]}
+          />
+          <p>{place.text[loc]}</p>
+
+          {place.gallery.length > 0 ? (
+            <div
+              className={
+                place.gallery.length === 1 ? 'di-gallery one' : 'di-gallery'
+              }
+            >
+              {place.gallery.map((g) => (
+                <img key={g} src={g} alt={place.name[loc]} loading="lazy" />
+              ))}
+            </div>
+          ) : null}
+
+          <div className="di-article-foot">
+            <Link
+              className="di-back"
+              href={`/${loc}/discover-istanbul`}
+            >
+              <svg
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M19 12H5" />
+                <path d="M11 18l-6-6 6-6" />
+              </svg>
+              <span>{copy.backToIndex}</span>
+            </Link>
+            <p className="di-article-cta-line">{copy.ctaLine}</p>
+            <Link href={`/${loc}#builder`} className="gp-btn-primary">
+              <span>{copy.ctaLink}</span>
+              <svg
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M5 12h14" />
+                <path d="M13 6l6 6-6 6" />
+              </svg>
+            </Link>
+          </div>
+        </div>
+      </article>
+    </>
+  );
+}
