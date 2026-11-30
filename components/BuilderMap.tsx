@@ -27,9 +27,10 @@ export interface MapPoint {
 // 4,702 m / 605 s for a 400 m hop, so it is not used); if the routing
 // server is unreachable it degrades to straight stop-to-stop lines
 // and reports no route info.
-// Tiles: Esri World Street Map (free, with attribution) — CARTO
-// basemaps were tested and now return "API KEY REQUIRED" placeholder
-// tiles, so they are not used.
+// Tiles: Google Maps roadmap tiles (the owner asked for Google Maps
+// by name, 2026-11-30; Esri World Street Map looked too plain to him).
+// CARTO basemaps were tested and now return "API KEY REQUIRED"
+// placeholder tiles, so they are not used.
 export default function BuilderMap({
   stops,
   allStops,
@@ -78,11 +79,12 @@ export default function BuilderMap({
       }).setView([start.lat, start.lng], 14);
       map.attributionControl.setPrefix(false);
       L.tileLayer(
-        'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
+        'https://mt{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}',
         {
           attribution:
-            'Tiles &copy; Esri &mdash; Source: Esri, i-cubed, USDA, USGS, AEX, GeoEye, Getmapping, Aerogrid, IGN, IGP, UPR-EGP, and the GIS User Community | Routing &copy; OpenStreetMap contributors',
-          maxZoom: 19,
+            'Map data &copy; Google | Routing &copy; OpenStreetMap contributors',
+          subdomains: '0123',
+          maxZoom: 20,
         },
       ).addTo(map);
       mapRef.current = map;

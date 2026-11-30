@@ -9,7 +9,7 @@ import type { Locale } from './tours';
 export const GUIDE_FEES: Record<number, number> = { 3: 180, 6: 235 };
 export const HOTEL_FEE = 25;
 // Four Seasons Hotel Istanbul at Sultanahmet — the standard start point.
-export const START_POINT = { lat: 41.0063, lng: 28.9744 };
+export const START_POINT = { lat: 41.0065, lng: 28.9802 };
 
 export type TicketKind = 'normal' | 'fast';
 export type AttractionKind = 'ticket' | 'free' | 'group' | 'request';
@@ -373,6 +373,42 @@ export const ATTRACTIONS: BuilderAttraction[] = [
       },
     },
   },
+  {
+    id: 'bosphorus-vip',
+    img: 'gal-bosphorus-bridge.webp',
+    minutes: 120,
+    countsToTime: true,
+    kind: 'group',
+    groupPrice: 600,
+    lat: 41.0478,
+    lng: 29.0267,
+    content: {
+      en: {
+        name: 'Bosphorus VIP Yacht Tour',
+        short: 'The luxury yacht: two hours on the water, drinks included.',
+        full: 'Two hours on a luxury private yacht, for your group only, with drinks included: palaces, fortresses and wooden waterfront mansions pass on both the European and Asian shores. The finest way to see Istanbul from the water — and the perfect finish to a day in the Old City.',
+        discover: 'The VIP yacht is the luxury way to cruise the Bosphorus: two hours between Europe and Asia, drinks on board, passing palaces, old wooden houses and two great bridges, with the Old City behind you.',
+      },
+      de: {
+        name: 'VIP-Bosporus-Yachttour',
+        short: 'Die Luxusyacht: zwei Stunden auf dem Wasser, Getränke inklusive.',
+        full: 'Zwei Stunden auf einer luxuriösen privaten Yacht, nur für Ihre Gruppe, Getränke inklusive: Paläste, Festungen und hölzerne Ufervillen ziehen an den europäischen und asiatischen Ufern vorbei. Die feinste Art, Istanbul vom Wasser aus zu sehen — und der perfekte Abschluss eines Tages in der Altstadt.',
+        discover: 'Die VIP-Yacht ist die luxuriöse Art, den Bosporus zu befahren: zwei Stunden zwischen Europa und Asien, Getränke an Bord, vorbei an Palästen, alten Holzhäusern und zwei großen Brücken, die Altstadt hinter sich.',
+      },
+      zh: {
+        name: '博斯普鲁斯 VIP 游艇之旅',
+        short: '豪华游艇：两小时水上之旅，含饮品。',
+        full: '两小时的豪华私人游艇之旅，只属于您的团队，含饮品：欧洲和亚洲两岸的宫殿、城堡和木质水岸豪宅一一掠过。这是从水上看伊斯坦布尔的最佳方式——也是老城一日游的完美收尾。',
+        discover: 'VIP 游艇是游览博斯普鲁斯海峡的豪华方式：两小时航行于欧洲和亚洲之间，船上含饮品，经过宫殿、古老的木屋和两座大桥，身后是老城。',
+      },
+      tr: {
+        name: 'VIP Boğaz Yat Turu',
+        short: 'Lüks yat: suda iki saat, içecekler dahil.',
+        full: 'Sadece grubunuza özel lüks bir yatta, içecekler dahil iki saat: Avrupa ve Asya kıyılarında saraylar, kaleler ve ahşap yalılar önünüzden geçer. İstanbul’u sudan görmenin en seçkin yolu — ve Eski Şehir’de geçen bir günün mükemmel finali.',
+        discover: 'VIP yat, Boğaz’ı gezmenin lüks yoludur: Avrupa ile Asya arasında iki saat, teknede içecekler, sarayların, eski ahşap evlerin ve iki büyük köprünün önünden geçiş, Eski Şehir arkanızda.',
+      },
+    },
+  },
 ];
 
 export const attractionById = (id: string) => ATTRACTIONS.find((a) => a.id === id);
@@ -395,6 +431,7 @@ export const BUILDER_UI: Record<Locale, any> = {
     dur_upto: 'For up to 8 people',
     dur_fee_note: 'Private guide fee · Total price for your party',
     places_word: 'places',
+    wish_add_nakilbent: 'Add the Nakilbent Cistern to my tour',
     s1: 'YOUR TOUR DETAILS',
     date_label: 'SELECT YOUR TOUR DATE',
     date_hint: 'Select a date',
@@ -512,6 +549,7 @@ export const BUILDER_UI: Record<Locale, any> = {
     dur_upto: 'Für bis zu 8 Personen',
     dur_fee_note: 'Privater Guide-Preis · Gesamtpreis für Ihre Gruppe',
     places_word: 'Orte',
+    wish_add_nakilbent: 'Die Nakilbent-Zisterne zu meiner Tour hinzufügen',
     s1: 'IHRE TOUR-DETAILS',
     date_label: 'WÄHLEN SIE IHR TOURDATUM',
     date_hint: 'Datum wählen',
@@ -629,6 +667,7 @@ export const BUILDER_UI: Record<Locale, any> = {
     dur_upto: '最多 8 人',
     dur_fee_note: '私人导游费用 · 您团队的总价',
     places_word: '个景点',
+    wish_add_nakilbent: '将 Nakilbent 蓄水池加入我的行程',
     s1: '您的旅程详情',
     date_label: '选择您的出行日期',
     date_hint: '选择日期',
@@ -746,6 +785,7 @@ export const BUILDER_UI: Record<Locale, any> = {
     dur_upto: 'En fazla 8 kişiye kadar',
     dur_fee_note: 'Özel rehber ücreti · Grubunuz için toplam fiyat',
     places_word: 'mekân',
+    wish_add_nakilbent: 'Nakilbent Sarnıcı’nı turuma ekle',
     s1: 'TUR DETAYLARINIZ',
     date_label: 'TUR TARİHİNİZİ SEÇİN',
     date_hint: 'Tarih seçin',

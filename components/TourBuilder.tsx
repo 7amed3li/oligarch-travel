@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useRef, useState } from 'react';
+import { useMemo, useRef, useState, useEffect } from 'react';
 import dynamic from 'next/dynamic';
 import type { Locale } from '@/data/tours';
 import {
@@ -14,6 +14,8 @@ import {
 } from '@/data/builder';
 import { fmtMoney } from '@/lib/cart';
 import Flag from './Flag';
+import FooterMeetingCard from './FooterMeetingCard';
+import { MEETING_DEFAULT, UI as TOURS_UI } from '@/data/tours';
 
 const BuilderMap = dynamic(() => import('./BuilderMap'), {
   ssr: false,
@@ -282,6 +284,32 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
   const totalMinutes = visitMinutes + (walkMinutes ?? 0);
   const overTime = totalMinutes > duration * 60;
 
+  // Closed days (Ergin, 2026-11-30): Topkapı Palace is closed on
+  // Tuesdays and the Grand Bazaar on Sundays — on those weekdays the
+  // cards disappear completely (and off the map), and a selection made
+  // earlier is dropped when the date changes onto a closed day.
+  const tourDay = (() => {
+    if (!date) return null;
+    const [y, mo, d] = date.split('-').map(Number);
+    if (!y || !mo || !d) return null;
+    return new Date(y, mo - 1, d).getDay();
+  })();
+  const isClosedHidden = (a: (typeof ATTRACTIONS)[number]) =>
+    (tourDay === 2 && a.id === 'topkapi') ||
+    (tourDay === 0 && a.id === 'grand-bazaar');
+  const visibleAttractions = ATTRACTIONS.filter((a) => !isClosedHidden(a));
+
+  useEffect(() => {
+    setSel((prev) => {
+      const next = prev.filter((entry) => {
+        const a = attractionById(entry.id);
+        return !a || !isClosedHidden(a);
+      });
+      return next.length === prev.length ? prev : next;
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [tourDay]);
+
   const mapStops = useMemo(
     () =>
       lines.map((l) => ({
@@ -292,17 +320,21 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
       })),
     [lines, locale],
   );
-  // The 6 itinerary attractions are always pinned on the map (the night
-  // tour and the yacht have no fixed stop, so they are not pinned).
+  // The itinerary attractions are always pinned on the map (the night
+  // tour and the yachts have no fixed stop, so they are not pinned);
+  // closed-day attractions disappear from the map too.
   const mapAllStops = useMemo(
     () =>
-      ATTRACTIONS.filter((a) => a.kind === 'ticket' || a.kind === 'free').map((a) => ({
+      ATTRACTIONS.filter(
+        (a) => (a.kind === 'ticket' || a.kind === 'free') && !isClosedHidden(a),
+      ).map((a) => ({
         id: a.id,
         name: a.content[locale].name,
         lat: a.lat,
         lng: a.lng,
       })),
-    [locale],
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [locale, tourDay],
   );
   const mapStart =
     meeting === 'hotel' && hotelCoords ? hotelCoords : START_POINT;
@@ -604,6 +636,16 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
               onFocus={focusAttraction}
             />
           </div>
+          {meeting === 'guide' && (
+            <div className="tb-meeting-card">
+              <FooterMeetingCard
+                locale={locale}
+                address={MEETING_DEFAULT[locale]}
+                meetingNote={TOURS_UI[locale].meeting}
+                label={TOURS_UI[locale].meeting_label}
+              />
+            </div>
+          )}
         </section>
 
         <div className="tb-cols">
@@ -621,7 +663,7 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
           </div>
           <p className="tb-note">{u.tap_hint}</p>
           <div className="tb-cards">
-            {ATTRACTIONS.map((a) => {
+            {visibleAttractions.map((a) => {
               const c = a.content[locale];
               const open = openId === a.id;
               const added = !!selEntry(a.id);
@@ -661,6 +703,20 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
                       <p className="tb-card-full">{c.full}</p>
                       <p className="tb-card-full">{c.discover}</p>
                       {a.wish && <p className="tb-wish">{a.wish[locale]}</p>}
+                      {a.id === 'sultanahmet' &&
+                        (selEntry('nakilbent') ? (
+                          <p className="tb-wish-added">
+                            <CheckIcon /> {u.added_btn}
+                          </p>
+                        ) : (
+                          <button
+                            type="button"
+                            className="tb-wish-add"
+                            onClick={() => add('nakilbent')}
+                          >
+                            {u.wish_add_nakilbent}
+                          </button>
+                        ))}
                       {a.kind === 'ticket' && a.ticket && (
                         <>
                         <p className="tb-ticket-title">{u.choose_ticket_title}</p>
