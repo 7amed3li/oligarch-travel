@@ -19,6 +19,7 @@ export interface AttractionContent {
   short: string;
   full: string;
   discover: string;
+  pin?: string; // short map-pin label when the full name is too long (audit #6)
 }
 
 export interface BuilderAttraction {
@@ -159,24 +160,28 @@ export const ATTRACTIONS: BuilderAttraction[] = [
     content: {
       en: {
         name: 'Sultanahmet Square & Hippodrome',
+        pin: 'Hippodrome',
         short: 'Discover the open-air monuments at the heart of ancient Constantinople.',
         full: 'This square was the Hippodrome — the sports and social centre of Constantinople for a thousand years. Walking it with your guide, you pass the Egyptian Obelisk, the Serpent Column and the German Fountain, with Hagia Sophia and the Blue Mosque on either side.',
         discover: 'Sultanahmet Square was once the Hippodrome, where Constantinople watched chariot races. Very old monuments still stand here in the open air: an Egyptian obelisk more than 3,000 years old, the Serpent Column and the German Fountain — all between Hagia Sophia and the Blue Mosque.',
       },
       de: {
         name: 'Sultanahmet-Platz & Hippodrom',
+        pin: 'Hippodrom',
         short: 'Entdecken Sie die Freiluft-Monumente im Herzen des alten Konstantinopel.',
         full: 'Dieser Platz war das Hippodrom — tausend Jahre lang das Sport- und Gesellschaftszentrum von Konstantinopel. Mit Ihrem Guide gehen Sie am Ägyptischen Obelisken, der Schlangensäule und dem Deutschen Brunnen vorbei, mit der Hagia Sophia und der Blauen Moschee zu beiden Seiten.',
         discover: 'Der Sultanahmet-Platz war einst das Hippodrom, wo Konstantinopel Wagenrennen zusah. Sehr alte Monumente stehen hier noch unter freiem Himmel: ein über 3.000 Jahre alter ägyptischer Obelisk, die Schlangensäule und der Deutsche Brunnen — alles zwischen Hagia Sophia und der Blauen Moschee.',
       },
       zh: {
         name: '苏丹艾哈迈德广场与竞技场',
+        pin: '古竞技场',
         short: '探索古代君士坦丁堡中心地带的露天古迹。',
         full: '这座广场曾是竞技场——一千年间君士坦丁堡的体育与社交中心。在导游的带领下漫步于此，您将经过埃及方尖碑、蛇柱和德国喷泉，两侧分别是圣索菲亚大教堂和蓝色清真寺。',
         discover: '苏丹艾哈迈德广场曾经是竞技场，君士坦丁堡的居民在这里观看战车比赛。非常古老的纪念碑至今仍露天矗立于此：一座有 3,000 多年历史的埃及方尖碑、蛇柱和德国喷泉——全部位于圣索菲亚大教堂和蓝色清真寺之间。',
       },
       tr: {
         name: 'Sultanahmet Meydanı ve Hipodrom',
+        pin: 'Hipodrom',
         short: 'Antik Konstantinopolis’in kalbindeki açık hava anıtlarını keşfedin.',
         full: 'Bu meydan, bin yıl boyunca Konstantinopolis’in spor ve sosyal merkezi olan Hipodrom’du. Rehberinizle yürürken Mısır Dikilitaşı, Yılanlı Sütun ve Alman Çeşmesi’nin önünden geçersiniz; iki yanınızda Ayasofya ve Sultanahmet Camii yükselir.',
         discover: 'Sultanahmet Meydanı bir zamanlar Konstantinopolis’in araba yarışlarını izlediği Hipodrom’du. Çok eski anıtlar hâlâ burada açık havada duruyor: 3.000 yıldan eski bir Mısır dikilitaşı, Yılanlı Sütun ve Alman Çeşmesi — hepsi Ayasofya ile Sultanahmet Camii arasında.',

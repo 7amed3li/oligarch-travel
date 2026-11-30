@@ -1805,6 +1805,7 @@ footer.site a.gp-chan-btn{color:#fff}
 .tb-pin-dot{flex:none;width:13px;height:13px;border-radius:50%;background:#8A97A8;border:2px solid #fff;box-shadow:0 1px 4px rgba(16,40,62,.35)}
 .tb-pin-name{font-size:11px;font-weight:700;color:#40506B;background:rgba(255,255,255,.88);padding:2px 7px;border-radius:999px;white-space:nowrap;box-shadow:0 1px 4px rgba(16,40,62,.18)}
 .tb-pin-all.up .tb-pin-name{transform:translateY(-13px)}
+.tb-pin-all.down .tb-pin-name{transform:translateY(13px)}
 .tb-pin-flip{position:relative;display:block;width:0;height:0}
 .tb-pin-flip .tb-pin-all{position:absolute;right:-7px;top:-9px}
 .tb-pin-flip-long .tb-pin-name{white-space:normal;max-width:118px;text-align:right;line-height:1.25}

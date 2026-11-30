@@ -465,7 +465,10 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
         (a) => (a.kind === 'ticket' || a.kind === 'free') && !a.addonOnly && !isNightHidden(a),
       ).map((a) => ({
         id: a.id,
-        name: a.content[locale].name,
+        // Map pins use the short label when one exists (audit #6):
+        // the full Hippodrome name wrapped over three lines and
+        // covered its own pin.
+        name: a.content[locale].pin ?? a.content[locale].name,
         lat: a.lat,
         lng: a.lng,
         closed: isClosedDay(a),

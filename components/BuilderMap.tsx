@@ -135,19 +135,29 @@ export default function BuilderMap({
     routeLayer.clearLayers();
     const selectedIds = new Set(stops.map((s) => s.id));
     // Every itinerary attraction is pinned from the start; unselected
-    // ones are small muted pins labelled with the place name. The
-    // easternmost pin's label flips to the left of its dot so it is
-    // not clipped by the map edge — and so does Sultanahmet Square's,
-    // whose long name pill overflows the right edge from its pin.
-    const maxLng = Math.max(...allStops.map((s) => s.lng));
-    allStops.forEach((s, i) => {
+    // ones are small muted pins labelled with the place name. Label
+    // placement is fixed per pin (audit #6): in the Sultanahmet
+    // cluster the old parity alternation let the pills collide —
+    // Hagia Sophia over the Basilica Cistern, Grand Bazaar into
+    // Topkapı. Western anchors read to the left of their dot, Hagia
+    // Sophia's label is raised and the Cistern's lowered, so no two
+    // pills touch; the rest read to the right as before.
+    const LABEL_SIDE: Record<string, 'left' | 'up' | 'down'> = {
+      topkapi: 'left',
+      'grand-bazaar': 'left',
+      sultanahmet: 'left',
+      'hagia-sophia': 'up',
+      'basilica-cistern': 'down',
+    };
+    allStops.forEach((s) => {
       if (selectedIds.has(s.id)) return;
-      const flip = s.lng >= maxLng - 0.0005 || s.id === 'sultanahmet';
+      const side = LABEL_SIDE[s.id];
+      const flip = side === 'left';
       const icon = L.divIcon({
         className: 'tb-pin-wrap',
         html: flip
-          ? `<span class="tb-pin-flip${s.id === 'sultanahmet' ? ' tb-pin-flip-long' : ''}"><span class="tb-pin-all${s.closed ? ' closed' : ''}"><span class="tb-pin-name">${s.name}</span><span class="tb-pin-dot"></span></span></span>`
-          : `<span class="tb-pin-all${i % 2 ? ' up' : ''}${s.closed ? ' closed' : ''}"><span class="tb-pin-dot"></span><span class="tb-pin-name">${s.name}</span></span>`,
+          ? `<span class="tb-pin-flip"><span class="tb-pin-all${s.closed ? ' closed' : ''}"><span class="tb-pin-name">${s.name}</span><span class="tb-pin-dot"></span></span></span>`
+          : `<span class="tb-pin-all${side === 'up' ? ' up' : ''}${side === 'down' ? ' down' : ''}${s.closed ? ' closed' : ''}"><span class="tb-pin-dot"></span><span class="tb-pin-name">${s.name}</span></span>`,
         iconAnchor: flip ? [0, 0] : [7, 9],
       });
       L.marker([s.lat, s.lng], { icon, zIndexOffset: 0 })
