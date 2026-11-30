@@ -2,10 +2,10 @@ import type { Locale } from './tours';
 
 // Discover Istanbul (Ergin, 2026-11-30): a pure browsing section on
 // the homepage — photo + a short introduction per place, no booking
-// buttons. The list is data-driven so more places can be added later
-// (the owner mentioned the Archaeology Museum and a food tour as
-// future entries — not added yet). Images reuse the builder's
-// attraction photos.
+// buttons. The list is data-driven so more places can be added later.
+// Place facts are sourced from the Vakko Istanbul City Guide and
+// reworked into original copy; images are site assets or generated
+// for the site — never taken from the guide.
 export interface DiscoverPlace {
   id: string;
   img: string;
@@ -19,22 +19,22 @@ export const DISCOVER_UI: Record<
 > = {
   en: {
     title: 'Discover Istanbul',
-    sub: 'Four corners of the Old City, each a few minutes from the next — get to know them before you build your tour.',
+    sub: 'Eight corners of the Old City and the Golden Horn — get to know them before you build your tour.',
     pageLink: 'More about Istanbul',
   },
   de: {
     title: 'Istanbul entdecken',
-    sub: 'Vier Ecken der Altstadt, nur wenige Minuten voneinander entfernt — lernen Sie sie kennen, bevor Sie Ihre Tour zusammenstellen.',
+    sub: 'Acht Ecken der Altstadt und des Goldenen Horns — lernen Sie sie kennen, bevor Sie Ihre Tour zusammenstellen.',
     pageLink: 'Mehr über Istanbul',
   },
   zh: {
     title: '探索伊斯坦布尔',
-    sub: '老城的四个角落，彼此相距仅几分钟——在规划您的旅程之前，先来认识它们。',
+    sub: '老城与金角湾的八处风景——在规划您的旅程之前，先来认识它们。',
     pageLink: '了解更多伊斯坦布尔',
   },
   tr: {
     title: "İstanbul'u Keşfedin",
-    sub: "Eski Şehir'in birbirine birkaç dakika uzaklıktaki dört köşesi — turunuzu kurmadan önce onları tanıyın.",
+    sub: "Eski Şehir ve Haliç'in sekiz köşesi — turunuzu kurmadan önce onları tanıyın.",
     pageLink: 'İstanbul hakkında daha fazlası',
   },
 };
@@ -72,9 +72,9 @@ export const DISCOVER_PAGE: Record<Locale, DiscoverPageCopy> = {
       { value: '1453', label: 'The Conquest of Istanbul' },
       { value: '537 AD', label: 'Hagia Sophia was completed' },
     ],
-    placesTitle: 'Four places to begin',
+    placesTitle: 'Eight places to begin',
     placesSub:
-      'The heart of the Old City: four sights, each a few minutes from the next, that together tell the whole story.',
+      'From the Old City to the Golden Horn: eight sights that together tell the whole story.',
     cultureTitle: 'Turkish culture, in small bites',
     cultureSub:
       'Short reads on the tastes and crafts you will meet in the bazaars — from baklava to ayran.',
@@ -95,9 +95,9 @@ export const DISCOVER_PAGE: Record<Locale, DiscoverPageCopy> = {
       { value: '1453', label: 'Die Eroberung von Istanbul' },
       { value: '537 n. Chr.', label: 'wurde die Hagia Sophia vollendet' },
     ],
-    placesTitle: 'Vier Orte für den Anfang',
+    placesTitle: 'Acht Orte für den Anfang',
     placesSub:
-      'Das Herz der Altstadt: vier Sehenswürdigkeiten, nur wenige Minuten voneinander entfernt, die zusammen die ganze Geschichte erzählen.',
+      'Von der Altstadt bis zum Goldenen Horn: acht Sehenswürdigkeiten, die zusammen die ganze Geschichte erzählen.',
     cultureTitle: 'Türkische Kultur in kleinen Häppchen',
     cultureSub:
       'Kurze Texte über die Geschmäcker und Handwerke, die Ihnen in den Basaren begegnen — von Baklava bis Ayran.',
@@ -117,10 +117,10 @@ export const DISCOVER_PAGE: Record<Locale, DiscoverPageCopy> = {
       { value: '1453 年', label: '征服伊斯坦布尔' },
       { value: '公元 537 年', label: '圣索菲亚大教堂竣工之年' },
     ],
-    placesTitle: '从这四处开始',
-    placesSub: '老城的心脏：四处景观彼此相距仅几分钟，合在一起讲述完整的故事。',
+    placesTitle: '从这八处开始',
+    placesSub: '从老城到金角湾：八处景观，合在一起讲述完整的故事。',
     cultureTitle: '小品土耳其文化',
-    cultureSub: '八篇短文，介绍您将在巴扎遇到的味道与工艺——从果仁蜜饼到咸酸奶。',
+    cultureSub: '短篇小文，介绍您将在巴扎遇到的味道与工艺——从果仁蜜饼到咸酸奶。',
     backToIndex: '返回探索伊斯坦布尔',
     ctaLine: '看得差不多了？把这些地方排进属于您自己的一天。',
     ctaLink: '规划您的一天',
@@ -138,9 +138,9 @@ export const DISCOVER_PAGE: Record<Locale, DiscoverPageCopy> = {
       { value: '1453', label: "İstanbul'un Fethi" },
       { value: 'MS 537', label: "Ayasofya'nın tamamlandığı yıl" },
     ],
-    placesTitle: 'Başlamak için dört yer',
+    placesTitle: 'Başlamak için sekiz yer',
     placesSub:
-      "Eski Şehir'in kalbi: birbirine birkaç dakika uzaklıkta, birlikte bütün hikâyeyi anlatan dört eser.",
+      "Eski Şehir'den Haliç'e: birlikte bütün hikâyeyi anlatan sekiz eser.",
     cultureTitle: 'Küçük lokmalarla Türk kültürü',
     cultureSub:
       'Çarşılarda karşılaşacağınız tatlar ve zanaatlar üzerine kısa yazılar — baklavadan ayrana.',
@@ -184,6 +184,22 @@ export const DISCOVER_PLACES: DiscoverPlace[] = [
     },
   },
   {
+    id: 'sultanahmet',
+    img: '/img/tour-bazaars.webp',
+    name: {
+      en: 'Sultanahmet (Blue Mosque)',
+      de: 'Sultanahmet (Blaue Moschee)',
+      zh: '苏丹艾哈迈德清真寺（蓝色清真寺）',
+      tr: 'Sultanahmet Camii',
+    },
+    text: {
+      en: 'Built for Sultan Ahmed I in 1609–1616, facing Hagia Sophia across the square — six minarets, and an interior lined with over 20,000 blue İznik tiles.',
+      de: 'Erbaut für Sultan Ahmed I. 1609–1616, der Hagia Sophia über den Platz gegenüber — sechs Minarette und ein Inneres mit über 20.000 blauen İznik-Fliesen.',
+      zh: '1609–1616 年为苏丹艾哈迈德一世而建，与圣索菲亚隔广场相望——六座宣礼塔，内部饰有两万多块蓝色伊兹尼克瓷砖。',
+      tr: "Sultan I. Ahmed için 1609–1616'da yapıldı, meydanın karşısında Ayasofya'ya bakar — altı minare ve içini kaplayan 20.000'den fazla mavi İznik çinisi.",
+    },
+  },
+  {
     id: 'basilica-cistern',
     img: '/img/tour-cistern.webp',
     name: {
@@ -200,8 +216,56 @@ export const DISCOVER_PLACES: DiscoverPlace[] = [
     },
   },
   {
+    id: 'archaeology-museum',
+    img: '/img/di-archaeology-museum.webp',
+    name: {
+      en: 'Archaeology Museum',
+      de: 'Archäologisches Museum',
+      zh: '考古博物馆',
+      tr: 'Arkeoloji Müzesi',
+    },
+    text: {
+      en: "In the gardens below Topkapı: the empire's first museum, opened in 1891 — a million artefacts, and Osman Hamdi Bey's Alexander Sarcophagus.",
+      de: 'In den Gärten unterhalb des Topkapi: das erste Museum des Reiches, eröffnet 1891 — eine Million Artefakte und Osman Hamdi Beys Alexander-Sarkophag.',
+      zh: '位于托普卡珀宫下方的花园中：帝国第一座博物馆，1891 年开放——一百万件文物，以及奥斯曼·哈姆迪贝伊发掘的亚历山大石棺。',
+      tr: "Topkapı'nın altındaki bahçelerde: imparatorluğun ilk müzesi, 1891'de açıldı — bir milyon eser ve Osman Hamdi Bey'in İskender Lahdi.",
+    },
+  },
+  {
+    id: 'galata-tower',
+    img: '/img/di-galata-tower.webp',
+    name: {
+      en: 'Galata Tower',
+      de: 'Galataturm',
+      zh: '加拉塔塔',
+      tr: 'Galata Kulesi',
+    },
+    text: {
+      en: "The Genoese raised this stone tower in 1348 — then the city's tallest, at nearly 63 metres. Its observation deck still owns the view over the Golden Horn.",
+      de: 'Die Genuesen errichteten diesen Steinturm 1348 — damals mit fast 63 Metern der höchste der Stadt. Seine Aussichtsplattform besitzt bis heute den Blick über das Goldene Horn.',
+      zh: '热那亚人于 1348 年建起这座石塔——近 63 米高，是当时全城最高的建筑。它的观景台至今仍坐拥金角湾的景色。',
+      tr: "Cenevizliler bu taş kuleyi 1348'de yükseltti — yaklaşık 63 metresiyle o zaman şehrin en yükseğiydi. Seyir terası, Haliç manzarasının hâlâ sahibidir.",
+    },
+  },
+  {
+    id: 'suleymaniye',
+    img: '/img/di-suleymaniye.webp',
+    name: {
+      en: 'Süleymaniye Mosque',
+      de: 'Süleymaniye-Moschee',
+      zh: '苏莱曼尼耶清真寺',
+      tr: 'Süleymaniye Camii',
+    },
+    text: {
+      en: "Sinan's Süleymaniye (1550–1557) crowns the hill above the Golden Horn — a dome rising 47 metres, four minarets, and the tombs of Süleyman and Hürrem behind it.",
+      de: 'Sinans Süleymaniye (1550–1557) krönt den Hügel über dem Goldenen Horn — eine 47 Meter hohe Kuppel, vier Minarette und dahinter die Gräber von Süleyman und Hürrem.',
+      zh: '锡南的苏莱曼尼耶清真寺（1550–1557）雄踞金角湾上方的山丘——穹顶高 47 米，四座宣礼塔，其后是苏莱曼与许蕾姆的陵墓。',
+      tr: "Sinan'ın Süleymaniye'si (1550–1557), Haliç'in üzerindeki tepeyi taçlandırır — 47 metre yükselen kubbe, dört minare ve ardında Süleyman ile Hürrem'in türbeleri.",
+    },
+  },
+  {
     id: 'grand-bazaar',
-    img: '/img/gal-bazaar-gold.webp',
+    img: '/img/di-grand-bazaar.webp',
     name: {
       en: 'Grand Bazaar',
       de: 'Großer Basar',
@@ -221,13 +285,16 @@ export const DISCOVER_PLACES: DiscoverPlace[] = [
 // 2026-11-30): each topic is a real article page at
 // /[locale]/discover-istanbul/[id], written to be found on Google.
 // Append new topics here like blog posts; the index cards, article
-// routes and sitemap all read from this list. Photos only where an
-// honest site asset exists (img: '' renders a text-led card) — never
-// hotlink external images. Where a topic ends with a bazaar line, it
-// names the bazaar, never a specific shop.
+// routes and sitemap all read from this list. Every topic carries a
+// hero photo (img) — a site asset or an image generated for the site,
+// never hotlinked; product topics also carry a second in-article
+// photo (img2). Order matters: the products the owner sells lead the
+// grid. Where a topic ends with a bazaar line, it names the bazaar,
+// never a specific shop.
 export interface CultureTopic {
   id: string; // URL slug, English
   img: string;
+  img2?: string; // optional second photo, rendered inside the article
   title: Record<Locale, string>;
   teaser: Record<Locale, string>;
   seoTitle: Record<Locale, string>;
@@ -237,8 +304,251 @@ export interface CultureTopic {
 
 export const CULTURE_TOPICS: CultureTopic[] = [
   {
+    id: 'turkish-carpets',
+    img: '/img/tour-carpet.webp',
+    img2: '/img/tour-handicrafts.webp',
+    title: {
+      en: 'What makes a Turkish carpet special?',
+      de: 'Was macht einen türkischen Teppich besonders?',
+      zh: '土耳其地毯有何特别之处？',
+      tr: 'Türk halısını özel kılan ne?',
+    },
+    teaser: {
+      en: 'Millions of knots — each carpet a story in wool and silk.',
+      de: 'Millionen von Knoten — jeder Teppich eine Geschichte aus Wolle und Seide.',
+      zh: '数百万个绳结——每张地毯都是羊毛与丝线织成的故事。',
+      tr: 'Milyonlarca düğüm — her halı, yün ve ipekten bir hikâye.',
+    },
+    seoTitle: {
+      en: 'Turkish Carpets: Knots, Dyes and Motifs | Discover Istanbul',
+      de: 'Türkische Teppiche: Knoten, Farben und Motive | Istanbul entdecken',
+      zh: '土耳其地毯：绳结、染料与纹样 | 探索伊斯坦布尔',
+      tr: "Türk Halıları: Düğüm, Boya ve Motif | İstanbul'u Keşfedin",
+    },
+    seoDesc: {
+      en: 'Turkish carpets explained: hand-knotted in wool or silk, dyed with roots and plants, patterned with motifs that speak of protection, abundance and home.',
+      de: 'Türkische Teppiche erklärt: von Hand geknüpft aus Wolle oder Seide, gefärbt mit Wurzeln und Pflanzen, gemustert mit Motiven, die von Schutz, Fülle und Heimat erzählen.',
+      zh: '土耳其地毯详解：以羊毛或丝线手工打结，用根茎与植物染色，纹样诉说着守护、丰饶与家园。',
+      tr: 'Türk halıları anlatılıyor: yün ya da ipekten elle düğümlenir, kök ve bitkilerle boyanır; motifleri korumayı, bereketi ve yuvayı anlatır.',
+    },
+    body: {
+      en: [
+        'A hand-knotted carpet is thousands — sometimes millions — of individual knots tied on a loom, in wool or silk. The work of months or years sits in a single piece, and no two are ever alike.',
+        'Anatolia has woven carpets for centuries, from the flat kilims of nomads to the court carpets of the Ottoman palace. Their motifs are a language of their own — signs for protection, abundance and home, passed from weaver to weaver.',
+        'The tour includes a carpet presentation where guests learn to read that language — knots, natural dyes and motifs — with real pieces in their hands.',
+      ],
+      de: [
+        'Ein handgeknüpfter Teppich besteht aus Tausenden — manchmal Millionen — einzelner Knoten, die an einem Webstuhl aus Wolle oder Seide geknüpft werden. In einem einzigen Stück steckt die Arbeit von Monaten oder Jahren, und keine zwei sind je gleich.',
+        'Anatolien webt seit Jahrhunderten Teppiche, von den flachen Kilims der Nomaden bis zu den Hofteppichen des osmanischen Palastes. Ihre Motive sind eine eigene Sprache — Zeichen für Schutz, Fülle und Heimat, von Weberin zu Weberin weitergegeben.',
+        'Die Tour umfasst eine Teppichpräsentation, bei der Gäste diese Sprache lesen lernen — Knoten, Naturfarben und Motive — mit echten Stücken in den Händen.',
+      ],
+      zh: [
+        '一张手工打结地毯由成千上万——有时是数百万——个绳结组成，在织机上以羊毛或丝线织就。一件作品凝聚着数月乃至数年的心血，而世上没有两张完全相同。',
+        '安纳托利亚织毯已有数百年历史，从游牧民族的平织基里姆到奥斯曼宫廷地毯。纹样自成一种语言——象征守护、丰饶与家园的符号，在织工之间代代相传。',
+        '行程中包含一场专门的地毯讲解，客人可以亲手触摸真品，学习读懂这门语言——绳结、天然染料与纹样。',
+      ],
+      tr: [
+        'El dokuması bir halı, tezgahta yün ya da ipekle atılmış binlerce — bazen milyonlarca — tek tek düğümden oluşur. Tek bir parçada ayların, yılların emeği vardır ve hiçbiri diğerinin aynısı değildir.',
+        'Anadolu yüzyıllardır halı dokur; göçerlerin düz kilimlerinden Osmanlı sarayının halılarına. Motifleri başlı başına bir dildir — korumayı, bereketi ve yuvayı anlatan işaretler, dokuyucudan dokuyucuya aktarılır.',
+        'Turda, misafirlerin bu dili okumayı öğrendiği bir halı tanıtımı vardır — düğümler, kök boyalar ve motifler, gerçek parçalar ellerindeyken.',
+      ],
+    },
+  },
+  {
+    id: 'iznik-tiles',
+    img: '/img/gal-tiles.webp',
+    img2: '/img/di-iznik-workshop.webp',
+    title: {
+      en: 'Why are İznik tiles so blue?',
+      de: 'Warum sind İznik-Fliesen so blau?',
+      zh: '伊兹尼克瓷砖为何如此之蓝？',
+      tr: 'İznik çinileri neden bu kadar mavi?',
+    },
+    teaser: {
+      en: 'Cobalt, turquoise and a famous raised red — the tiles of the imperial mosques.',
+      de: 'Kobalt, Türkis und ein berühmtes erhabenes Rot — die Fliesen der kaiserlichen Moscheen.',
+      zh: '钴蓝、绿松石与著名的凸红——皇家清真寺的瓷砖。',
+      tr: 'Kobalt, turkuaz ve meşhur kabarık kırmızı — imparatorluk camilerinin çinileri.',
+    },
+    seoTitle: {
+      en: 'İznik Tiles & Pottery: The Blue of the Mosques | Discover Istanbul',
+      de: 'İznik-Fliesen & Keramik: Das Blau der Moscheen | Istanbul entdecken',
+      zh: '伊兹尼克瓷砖与陶器：清真寺的蓝色 | 探索伊斯坦布尔',
+      tr: "İznik Çinileri ve Seramiği: Camilerin Mavisi | İstanbul'u Keşfedin",
+    },
+    seoDesc: {
+      en: 'İznik ceramics explained: quartz-rich pottery painted under the glaze in cobalt, turquoise and raised red — and the 20,000 handmade tiles inside the Blue Mosque.',
+      de: 'İznik-Keramik erklärt: quarzreiche Ware, unter der Glasur in Kobalt, Türkis und erhabenem Rot bemalt — und die 20.000 handgemachten Fliesen in der Blauen Moschee.',
+      zh: '伊兹尼克陶瓷详解：富含石英的陶胎，釉下绘以钴蓝、绿松石与凸红——以及蓝色清真寺内的两万块手工瓷砖。',
+      tr: 'İznik seramiği anlatılıyor: kuvarsça zengin hamur, sır altında kobalt, turkuaz ve kabarık kırmızı — ve Sultanahmet Camii\u2019ndeki 20.000 el yapımı çini.',
+    },
+    body: {
+      en: [
+        'In the 16th century the potters of İznik, a lakeside town southeast of Istanbul, perfected a quartz-rich ceramic painted beneath the glaze — first in deep cobalt blue, then turquoise and green, and finally a raised coral red that no other workshop could fire. The imperial court ordered their work by the thousand, for mosques and palaces across the empire.',
+        'The Blue Mosque alone holds more than 20,000 handmade İznik tiles, in over fifty different tulip designs. Workshops in İznik and Kütahya still paint plates, bowls and tile panels by hand today — and in the Grand Bazaar, the ceramic shops are where the tour\u2019s guests meet the patterns up close.',
+      ],
+      de: [
+        'Im 16. Jahrhundert vollendeten die Töpfer von İznik, einer Seestadt südöstlich von Istanbul, eine quarzreiche Keramik, die unter der Glasur bemalt wird — zuerst in tiefem Kobaltblau, dann Türkis und Grün und schließlich in einem erhabenen Korallenrot, das keine andere Werkstatt brennen konnte. Der kaiserliche Hof bestellte ihre Arbeiten zu Tausenden, für Moscheen und Paläste im ganzen Reich.',
+        'Allein die Blaue Moschee besitzt mehr als 20.000 handgemachte İznik-Fliesen in über fünfzig verschiedenen Tulpenmustern. Werkstätten in İznik und Kütahya bemalen Teller, Schalen und Fliesentafeln bis heute von Hand — und im Großen Basar sind die Keramikgeschäfte der Ort, an dem die Gäste der Tour die Muster aus der Nähe erleben.',
+      ],
+      zh: [
+        '16 世纪，伊斯坦布尔东南湖畔小镇伊兹尼克的陶工完善了一种富含石英的陶瓷：釉下彩绘，先是深邴蓝，继而绿松石与绿色，最后是一种其他作坊烧不出的凸起珊瑚红。皇家宫廷成千上万地订购它们，用于帝国各地的清真寺与宫殿。',
+        '仅蓝色清真寺一处，就有两万多块手工伊兹尼克瓷砖，五十多种郁金香纹样。如今伊兹尼克与屈塔希亚的作坊仍在手工绘制盘、碗与瓷砖画板——在大巴扎，陶瓷店正是行程中客人近距离接触这些纹样的地方。',
+      ],
+      tr: [
+        "16. yüzyılda, İstanbul'un güneydoğusundaki göl kıyısı kasabası İznik'in çömlekçileri, sır altında boyanan kuvarsça zengin bir seramiği mükemmelleştirdi — önce derin kobalt mavisi, sonra turkuaz ve yeşil, sonunda da başka hiçbir atölyenin pişiremediği kabarık mercan kırmızısı. Saray, işlerini imparatorluğun dört yanındaki camiler ve saraylar için binlerce sipariş etti.",
+        "Yalnızca Sultanahmet Camii'nde, elliden fazla farklı lale deseninde 20.000'den fazla el yapımı İznik çinisi vardır. İznik ve Kütahya atölyeleri bugün hâlâ tabak, kâse ve çini panoları elle boyar — Kapalıçarşı'da seramik dükkânları, turun misafirlerinin desenlerle yakından tanıştığı yerdir.",
+      ],
+    },
+  },
+  {
+    id: 'bazaar-gold',
+    img: '/img/gal-bazaar-gold.webp',
+    img2: '/img/di-goldsmith.webp',
+    title: {
+      en: 'Why is the Grand Bazaar full of gold?',
+      de: 'Warum ist der Große Basar voller Gold?',
+      zh: '大巴扎为何满是黄金？',
+      tr: 'Kapalıçarşı neden altınla dolu?',
+    },
+    teaser: {
+      en: 'Goldsmiths have worked the bazaar\u2019s streets since its first stone hall rose.',
+      de: 'Goldschmiede arbeiten in den Gassen des Basars, seit seine erste Steinhalle stand.',
+      zh: '自巴扎第一座石厅建起，金匠们就在它的街道上工作。',
+      tr: 'Çarşının ilk taş hanı yükseldiğinden beri kuyumcular sokaklarında çalışır.',
+    },
+    seoTitle: {
+      en: 'Gold of the Grand Bazaar: The Kuyumcu Goldsmiths | Discover Istanbul',
+      de: 'Das Gold des Großen Basars: Die Kuyumcu-Goldschmiede | Istanbul entdecken',
+      zh: '大巴扎的黄金：kuyumcu 金匠 | 探索伊斯坦布尔',
+      tr: "Kapalıçarşı'nın Altını: Kuyumcular | İstanbul'u Keşfedin",
+    },
+    seoDesc: {
+      en: 'Bazaar gold explained: the bedesten where valuables were stored, streets of kuyumcu goldsmiths, and how gold is priced by weight plus the maker\u2019s work.',
+      de: 'Basar-Gold erklärt: der Bedesten, in dem Wertsachen lagerten, Gassen voller Kuyumcu-Goldschmiede — und wie Gold nach Gewicht plus Handwerksarbeit berechnet wird.',
+      zh: '巴扎黄金详解：存放贵重物品的 bedesten 石厅、满街的 kuyumcu 金匠，以及黄金如何按重量加手工费计价。',
+      tr: 'Çarşı altını anlatılıyor: kıymetli eşyanın saklandığı bedesten, kuyumcu sokakları ve altının ağırlık artı işçilikle fiyatlanması.',
+    },
+    body: {
+      en: [
+        'Gold has been traded in the Grand Bazaar since its core, the stone bedesten, rose in 1455–1461 — the vaulted hall where merchants locked away their most valuable goods. Around it grew whole streets of kuyumcu, goldsmiths, and the trade never left: gold and jewellery still fill street after street of the bazaar\u2019s sixty-one.',
+        'A piece is priced by its weight in gold plus the craftsman\u2019s work, and the shopkeeper will weigh it in front of you on request. In the small ateliers in and around the bazaar, jewellers still make and repair by hand — on the tour, the gold streets are where guests see how Istanbul buys gold for weddings, gifts and savings.',
+      ],
+      de: [
+        'Gold wird im Großen Basar gehandelt, seit sein Kern, der steinerne Bedesten, 1455–1461 entstand — die gewölbte Halle, in der Händler ihre wertvollsten Waren einschlossen. Um ihn herum wuchsen ganze Gassen von Kuyumcu, Goldschmieden, und das Handwerk ging nie fort: Gold und Schmuck füllen bis heute Gasse um Gasse der einundsechzig des Basars.',
+        'Ein Stück wird nach seinem Goldgewicht plus der Arbeit des Handwerkers berechnet, und der Händler wiegt es auf Wunsch vor Ihren Augen. In den kleinen Ateliers im und um den Basar fertigen und reparieren Juweliere noch von Hand — auf der Tour sind die Goldgassen der Ort, an dem Gäste sehen, wie Istanbul Gold für Hochzeiten, Geschenke und Ersparnisse kauft.',
+      ],
+      zh: [
+        '自大巴扎的核心——石砌 bedesten 于 1455–1461 年建起以来，黄金就在这里交易：那是商人们锁存最贵重货物的拱顶大厅。在它周围，一整条街一整条街的 kuyumcu（金匠）成长起来，这门生意从未离开：黄金与珠宝至今仍填满巴扎六十一条街道中的许多条。',
+        '一件金饰按黄金重量加工匠的手工费计价，只要您要求，店主会当面称给您看。在巴扎内外的小作坊里，珠宝匠仍在手工制作与修理——在行程中，黄金街正是客人了解伊斯坦布尔人如何为婚礼、礼物与储蓄购买黄金的地方。',
+      ],
+      tr: [
+        "Kapalıçarşı'da altın, çekirdeği olan taş bedestenin 1455–1461'de yükselmesinden beri alınıp satılır — tüccarların en kıymetli mallarını kilitlediği kubbeli han. Çevresinde kuyumcu sokakları büyüdü ve bu ticaret hiç gitmedi: altın ve mücevher, çarşının altmış bir sokağının pek çoğunu hâlâ doldurur.",
+        'Bir parça, altın ağırlığı artı ustanın işçiliğiyle fiyatlanır; isterseniz dükkân sahibi önünüzde tartar. Çarşının içindeki ve çevresindeki küçük atölyelerde kuyumcular hâlâ elle üretir ve onarır — turda altın sokakları, misafirlerin İstanbul\u2019un düğün, hediye ve birikim için altını nasıl aldığını gördüğü yerdir.',
+      ],
+    },
+  },
+  {
+    id: 'saffron',
+    img: '/img/di-saffron.webp',
+    img2: '/img/di-saffron-hands.webp',
+    title: {
+      en: 'Why is saffron so precious?',
+      de: 'Warum ist Safran so kostbar?',
+      zh: '藏红花为何如此珍贵？',
+      tr: 'Safran neden bu kadar değerli?',
+    },
+    teaser: {
+      en: 'Three red threads in every flower, gathered by hand.',
+      de: 'Drei rote Fäden in jeder Blüte, von Hand geerntet.',
+      zh: '每朵花只有三根红色花丝，全靠手工采摘。',
+      tr: 'Her çiçekte üç kırmızı tel, hepsi elle toplanır.',
+    },
+    seoTitle: {
+      en: 'Saffron: The Spice of Safranbolu | Discover Istanbul',
+      de: 'Safran: Das Gewürz von Safranbolu | Istanbul entdecken',
+      zh: '藏红花：萨夫兰博卢的香料 | 探索伊斯坦布尔',
+      tr: "Safran: Safranbolu'nun Baharatı | İstanbul'u Keşfedin",
+    },
+    seoDesc: {
+      en: 'Saffron explained: three hand-picked threads per crocus flower, a harvest of patience — and the Black Sea town of Safranbolu that carries its name.',
+      de: 'Safran erklärt: drei handgepflückte Fäden pro Krokusblüte, eine Ernte der Geduld — und die Schwarzmeerstadt Safranbolu, die seinen Namen trägt.',
+      zh: '藏红花详解：每朵番红花只有三根花丝，全靠手工采摘，是一场耐心的收获——以及以它命名的黑海小镇萨夫兰博卢。',
+      tr: "Safran anlatılıyor: her çiğdem çiçeğinde elle toplanan üç tel, sabır isteyen bir hasat — ve adını ondan alan Karadeniz kasabası Safranbolu.",
+    },
+    body: {
+      en: [
+        'Saffron is the dried red stigma of a small purple crocus. Each flower offers just three threads, and they must be picked by hand, so it takes well over a hundred thousand flowers to make a single kilogram — which is why saffron ranks among the most expensive spices on earth.',
+        'In Türkiye, saffron belongs to Safranbolu, the Black Sea town that takes its name from the flower and still gathers the harvest each autumn. A pinch is enough: it perfumes rice and desserts with a deep gold colour and a honeyed, earthy scent.',
+        'At the Spice Bazaar, guests see the real threads up close — and learn how to tell them from the imitations.',
+      ],
+      de: [
+        'Safran ist die getrocknete rote Narbe eines kleinen violetten Krokus. Jede Blüte gibt nur drei Fäden her, und sie müssen von Hand gepflückt werden — für ein einziges Kilogramm braucht es weit über hunderttausend Blüten. Darum zählt Safran zu den teuersten Gewürzen der Welt.',
+        'In der Türkei gehört Safran zu Safranbolu, der Schwarzmeerstadt, die ihren Namen von der Blüte trägt und die Ernte bis heute jeden Herbst einbringt. Eine Prise genügt: Sie gibt Reis und Desserts eine tiefe Goldfarbe und einen honigartigen, erdigen Duft.',
+        'Im Gewürzbasar sehen Gäste die echten Fäden aus der Nähe — und lernen, sie von Imitationen zu unterscheiden.',
+      ],
+      zh: [
+        '藏红花取自紫色小番红花的红色柱头，晒干而成。每朵花只有三根花丝，必须手工采摘——要凑齐一公斤，需要十几万朵花。这正是它位列世界上最昂贵香料之列的原因。',
+        '在土耳其，藏红花属于萨夫兰博卢——这座黑海小镇以这种花命名，至今每年秋天仍在收获。只需一小撮，就能为米饭和甜点染上深金色，带来蜜一般的泥土香气。',
+        '在香料巴扎，客人可以近距离看到真正的花丝——并学会如何分辨仿冒品。',
+      ],
+      tr: [
+        'Safran, küçük mor bir çiğdemin kurutulmuş kırmızı tepeciğidir. Her çiçek yalnızca üç tel verir ve bunlar elle toplanmak zorundadır; tek bir kilo için yüz binden fazla çiçek gerekir. Safranın dünyanın en pahalı baharatları arasında olmasının sebebi budur.',
+        "Türkiye'de safran, adını bu çiçekten alan ve hasadı hâlâ her sonbahar toplayan Karadeniz kasabası Safranbolu'nundur. Bir tutamı yeter: pilava ve tatlılara derin bir altın rengi ve balımsı, topraksı bir koku verir.",
+        "Mısır Çarşısı'nda misafirler gerçek telleri yakından görür — taklitlerinden nasıl ayırt edileceğini de öğrenir.",
+      ],
+    },
+  },
+  {
+    id: 'bazaar-spices',
+    img: '/img/di-spices.webp',
+    img2: '/img/di-spices-scale.webp',
+    title: {
+      en: 'What are the spice mounds of the bazaars?',
+      de: 'Was sind die Gewürzhügel der Basare?',
+      zh: '巴扎里的香料堆是什么？',
+      tr: 'Çarşıların baharat tepeleri nedir?',
+    },
+    teaser: {
+      en: 'Pul biber, sumac, isot — colour first, then the tasting.',
+      de: 'Pul Biber, Sumach, Isot — erst die Farbe, dann das Probieren.',
+      zh: '辣椒片、漆树粉、isot——先看颜色，再品尝。',
+      tr: 'Pul biber, sumak, isot — önce renk, sonra tadım.',
+    },
+    seoTitle: {
+      en: 'Spices of the Bazaars: Pul Biber, Sumac & Isot | Discover Istanbul',
+      de: 'Gewürze der Basare: Pul Biber, Sumach & Isot | Istanbul entdecken',
+      zh: '巴扎的香料：辣椒片、漆树粉与 isot | 探索伊斯坦布尔',
+      tr: "Çarşıların Baharatları: Pul Biber, Sumak ve İsot | İstanbul'u Keşfedin",
+    },
+    seoDesc: {
+      en: 'Bazaar spices explained: the colourful mounds of the Spice Bazaar (opened 1664) — pul biber, isot, sumac and dried herbs, sold by weight and tasted first.',
+      de: 'Basar-Gewürze erklärt: die farbigen Hügel des Gewürzbasars (eröffnet 1664) — Pul Biber, Isot, Sumach und getrocknete Kräuter, nach Gewicht verkauft und zuerst probiert.',
+      zh: '巴扎香料详解：香料巴扎（1664 年开业）色彩斑斓的香料堆——辣椒片、isot、漆树粉与干香草，按重量出售，先尝后买。',
+      tr: 'Çarşı baharatları anlatılıyor: Mısır Çarşısı\u2019nın (1664) rengârenk tepeleri — pul biber, isot, sumak ve kuru otlar; tartıyla satılır, önce tadılır.',
+    },
+    body: {
+      en: [
+        'The mounds are a spice shop\u2019s wealth, piled into cones: red pul biber flakes, dark isot from Urfa, purple sumac, dried mint and thyme, and teas of a dozen kinds. Their home is the Spice Bazaar — the Mısır Çarşısı, opened in 1664 as part of the New Mosque complex, whose shop rents once paid for the mosque\u2019s upkeep.',
+        'Spices here are sold by weight and tasted before buying — a pinch offered on the palm is the shopkeeper\u2019s invitation. The tour\u2019s Spice Bazaar stop is a tasting stop: guests try, compare, and only then decide what goes into the suitcase.',
+      ],
+      de: [
+        'Die Hügel sind der Reichtum eines Gewürzgeschäfts, zu Kegeln gehäuft: rote Pul-Biber-Flocken, dunkler Isot aus Urfa, violetter Sumach, getrocknete Minze und Thymian und Tees in einem Dutzend Sorten. Ihr Zuhause ist der Gewürzbasar — der Mısır Çarşısı, 1664 als Teil des Komplexes der Neuen Moschee eröffnet, dessen Ladenmieten einst den Unterhalt der Moschee bezahlten.',
+        'Gewürze werden hier nach Gewicht verkauft und vor dem Kauf probiert — eine Prise auf der Handfläche ist die Einladung des Händlers. Der Gewürzbasar-Stopp der Tour ist ein Probier-Stopp: Gäste kosten, vergleichen und entscheiden erst dann, was in den Koffer kommt.',
+      ],
+      zh: [
+        '这些香料堆是香料店的财富，堆成圆锥：红色的辣椒片、乌尔法深色 isot、紫色漆树粉、干薄荷与百里香，还有十几种茶。它们之家是香料巴扎——Mısır Çarşısı，1664 年作为新清真寺建筑群的一部分开业，其店铺租金曾用于清真寺的维护。',
+        '这里的香料按重量出售，买前先尝——店主把一小撮放在您掌心，就是邀请。在行程中，香料巴扎这一站是品尝站：客人先尝、比较，然后才决定什么装进行李箱。',
+      ],
+      tr: [
+        "Tepeler, bir baharatçının servetidir; koniler hâlinde yığılır: kırmızı pul biber, Urfa'nın koyu isotu, mor sumak, kuru nane ve kekik, bir düzine çeşit çay. Evleri Mısır Çarşısı'dır — 1664'te Yeni Cami külliyesinin parçası olarak açılan, dükkân kiraları bir zamanlar caminin bakımını karşılayan çarşı.",
+        "Baharat burada tartıyla satılır ve almadan önce tadılır — avuca uzatılan bir tutam, dükkân sahibinin davetidir. Turun Mısır Çarşısı durağı bir tadım durağıdır: misafirler tadar, karşılaştırır, ancak ondan sonra bavula ne gireceğine karar verir.",
+      ],
+    },
+  },
+  {
     id: 'turkish-baklava',
-    img: '',
+    img: '/img/di-baklava.webp',
     title: {
       en: 'What is Turkish baklava?',
       de: 'Was ist türkische Baklava?',
@@ -284,7 +594,7 @@ export const CULTURE_TOPICS: CultureTopic[] = [
   },
   {
     id: 'turkish-coffee',
-    img: '',
+    img: '/img/di-coffee.webp',
     title: {
       en: 'What makes Turkish coffee different?',
       de: 'Was macht türkischen Kaffee anders?',
@@ -334,7 +644,7 @@ export const CULTURE_TOPICS: CultureTopic[] = [
   },
   {
     id: 'turkish-delight',
-    img: '',
+    img: '/img/di-turkish-delight.webp',
     title: {
       en: 'What is Turkish delight (lokum)?',
       de: 'Was ist Turkish Delight (Lokum)?',
@@ -383,58 +693,8 @@ export const CULTURE_TOPICS: CultureTopic[] = [
     },
   },
   {
-    id: 'saffron',
-    img: '',
-    title: {
-      en: 'Why is saffron so precious?',
-      de: 'Warum ist Safran so kostbar?',
-      zh: '藏红花为何如此珍贵？',
-      tr: 'Safran neden bu kadar değerli?',
-    },
-    teaser: {
-      en: 'Three red threads in every flower, gathered by hand.',
-      de: 'Drei rote Fäden in jeder Blüte, von Hand geerntet.',
-      zh: '每朵花只有三根红色花丝，全靠手工采摘。',
-      tr: 'Her çiçekte üç kırmızı tel, hepsi elle toplanır.',
-    },
-    seoTitle: {
-      en: 'Saffron: The Spice of Safranbolu | Discover Istanbul',
-      de: 'Safran: Das Gewürz von Safranbolu | Istanbul entdecken',
-      zh: '藏红花：萨夫兰博卢的香料 | 探索伊斯坦布尔',
-      tr: "Safran: Safranbolu'nun Baharatı | İstanbul'u Keşfedin",
-    },
-    seoDesc: {
-      en: 'Saffron explained: three hand-picked threads per crocus flower, a harvest of patience — and the Black Sea town of Safranbolu that carries its name.',
-      de: 'Safran erklärt: drei handgepflückte Fäden pro Krokusblüte, eine Ernte der Geduld — und die Schwarzmeerstadt Safranbolu, die seinen Namen trägt.',
-      zh: '藏红花详解：每朵番红花只有三根花丝，全靠手工采摘，是一场耐心的收获——以及以它命名的黑海小镇萨夫兰博卢。',
-      tr: "Safran anlatılıyor: her çiğdem çiçeğinde elle toplanan üç tel, sabır isteyen bir hasat — ve adını ondan alan Karadeniz kasabası Safranbolu.",
-    },
-    body: {
-      en: [
-        'Saffron is the dried red stigma of a small purple crocus. Each flower offers just three threads, and they must be picked by hand, so it takes well over a hundred thousand flowers to make a single kilogram — which is why saffron ranks among the most expensive spices on earth.',
-        'In Türkiye, saffron belongs to Safranbolu, the Black Sea town that takes its name from the flower and still gathers the harvest each autumn. A pinch is enough: it perfumes rice and desserts with a deep gold colour and a honeyed, earthy scent.',
-        'At the Spice Bazaar, guests see the real threads up close — and learn how to tell them from the imitations.',
-      ],
-      de: [
-        'Safran ist die getrocknete rote Narbe eines kleinen violetten Krokus. Jede Blüte gibt nur drei Fäden her, und sie müssen von Hand gepflückt werden — für ein einziges Kilogramm braucht es weit über hunderttausend Blüten. Darum zählt Safran zu den teuersten Gewürzen der Welt.',
-        'In der Türkei gehört Safran zu Safranbolu, der Schwarzmeerstadt, die ihren Namen von der Blüte trägt und die Ernte bis heute jeden Herbst einbringt. Eine Prise genügt: Sie gibt Reis und Desserts eine tiefe Goldfarbe und einen honigartigen, erdigen Duft.',
-        'Im Gewürzbasar sehen Gäste die echten Fäden aus der Nähe — und lernen, sie von Imitationen zu unterscheiden.',
-      ],
-      zh: [
-        '藏红花取自紫色小番红花的红色柱头，晒干而成。每朵花只有三根花丝，必须手工采摘——要凑齐一公斤，需要十几万朵花。这正是它位列世界上最昂贵香料之列的原因。',
-        '在土耳其，藏红花属于萨夫兰博卢——这座黑海小镇以这种花命名，至今每年秋天仍在收获。只需一小撮，就能为米饭和甜点染上深金色，带来蜜一般的泥土香气。',
-        '在香料巴扎，客人可以近距离看到真正的花丝——并学会如何分辨仿冒品。',
-      ],
-      tr: [
-        'Safran, küçük mor bir çiğdemin kurutulmuş kırmızı tepeciğidir. Her çiçek yalnızca üç tel verir ve bunlar elle toplanmak zorundadır; tek bir kilo için yüz binden fazla çiçek gerekir. Safranın dünyanın en pahalı baharatları arasında olmasının sebebi budur.',
-        "Türkiye'de safran, adını bu çiçekten alan ve hasadı hâlâ her sonbahar toplayan Karadeniz kasabası Safranbolu'nundur. Bir tutamı yeter: pilava ve tatlılara derin bir altın rengi ve balımsı, topraksı bir koku verir.",
-        "Mısır Çarşısı'nda misafirler gerçek telleri yakından görür — taklitlerinden nasıl ayırt edileceğini de öğrenir.",
-      ],
-    },
-  },
-  {
     id: 'turkish-tea',
-    img: '',
+    img: '/img/di-turkish-tea.webp',
     title: {
       en: 'How do the Turks drink their tea?',
       de: 'Wie trinken die Türken ihren Tee?',
@@ -479,58 +739,8 @@ export const CULTURE_TOPICS: CultureTopic[] = [
     },
   },
   {
-    id: 'turkish-carpets',
-    img: '/img/tour-carpet.webp',
-    title: {
-      en: 'What makes a Turkish carpet special?',
-      de: 'Was macht einen türkischen Teppich besonders?',
-      zh: '土耳其地毯有何特别之处？',
-      tr: 'Türk halısını özel kılan ne?',
-    },
-    teaser: {
-      en: 'Millions of knots — each carpet a story in wool and silk.',
-      de: 'Millionen von Knoten — jeder Teppich eine Geschichte aus Wolle und Seide.',
-      zh: '数百万个绳结——每张地毯都是羊毛与丝线织成的故事。',
-      tr: 'Milyonlarca düğüm — her halı, yün ve ipekten bir hikâye.',
-    },
-    seoTitle: {
-      en: 'Turkish Carpets: Knots, Dyes and Motifs | Discover Istanbul',
-      de: 'Türkische Teppiche: Knoten, Farben und Motive | Istanbul entdecken',
-      zh: '土耳其地毯：绳结、染料与纹样 | 探索伊斯坦布尔',
-      tr: "Türk Halıları: Düğüm, Boya ve Motif | İstanbul'u Keşfedin",
-    },
-    seoDesc: {
-      en: 'Turkish carpets explained: hand-knotted in wool or silk, dyed with roots and plants, patterned with motifs that speak of protection, abundance and home.',
-      de: 'Türkische Teppiche erklärt: von Hand geknüpft aus Wolle oder Seide, gefärbt mit Wurzeln und Pflanzen, gemustert mit Motiven, die von Schutz, Fülle und Heimat erzählen.',
-      zh: '土耳其地毯详解：以羊毛或丝线手工打结，用根茎与植物染色，纹样诉说着守护、丰饶与家园。',
-      tr: 'Türk halıları anlatılıyor: yün ya da ipekten elle düğümlenir, kök ve bitkilerle boyanır; motifleri korumayı, bereketi ve yuvayı anlatır.',
-    },
-    body: {
-      en: [
-        'A hand-knotted carpet is thousands — sometimes millions — of individual knots tied on a loom, in wool or silk. The work of months or years sits in a single piece, and no two are ever alike.',
-        'Anatolia has woven carpets for centuries, from the flat kilims of nomads to the court carpets of the Ottoman palace. Their motifs are a language of their own — signs for protection, abundance and home, passed from weaver to weaver.',
-        'The tour includes a carpet presentation where guests learn to read that language — knots, natural dyes and motifs — with real pieces in their hands.',
-      ],
-      de: [
-        'Ein handgeknüpfter Teppich besteht aus Tausenden — manchmal Millionen — einzelner Knoten, die an einem Webstuhl aus Wolle oder Seide geknüpft werden. In einem einzigen Stück steckt die Arbeit von Monaten oder Jahren, und keine zwei sind je gleich.',
-        'Anatolien webt seit Jahrhunderten Teppiche, von den flachen Kilims der Nomaden bis zu den Hofteppichen des osmanischen Palastes. Ihre Motive sind eine eigene Sprache — Zeichen für Schutz, Fülle und Heimat, von Weberin zu Weberin weitergegeben.',
-        'Die Tour umfasst eine Teppichpräsentation, bei der Gäste diese Sprache lesen lernen — Knoten, Naturfarben und Motive — mit echten Stücken in den Händen.',
-      ],
-      zh: [
-        '一张手工打结地毯由成千上万——有时是数百万——个绳结组成，在织机上以羊毛或丝线织就。一件作品凝聚着数月乃至数年的心血，而世上没有两张完全相同。',
-        '安纳托利亚织毯已有数百年历史，从游牧民族的平织基里姆到奥斯曼宫廷地毯。纹样自成一种语言——象征守护、丰饶与家园的符号，在织工之间代代相传。',
-        '行程中包含一场专门的地毯讲解，客人可以亲手触摸真品，学习读懂这门语言——绳结、天然染料与纹样。',
-      ],
-      tr: [
-        'El dokuması bir halı, tezgahta yün ya da ipekle atılmış binlerce — bazen milyonlarca — tek tek düğümden oluşur. Tek bir parçada ayların, yılların emeği vardır ve hiçbiri diğerinin aynısı değildir.',
-        'Anadolu yüzyıllardır halı dokur; göçerlerin düz kilimlerinden Osmanlı sarayının halılarına. Motifleri başlı başına bir dildir — korumayı, bereketi ve yuvayı anlatan işaretler, dokuyucudan dokuyucuya aktarılır.',
-        'Turda, misafirlerin bu dili okumayı öğrendiği bir halı tanıtımı vardır — düğümler, kök boyalar ve motifler, gerçek parçalar ellerindeyken.',
-      ],
-    },
-  },
-  {
     id: 'iskender-and-doner',
-    img: '',
+    img: '/img/di-iskender.webp',
     title: {
       en: "İskender and döner: what's the story?",
       de: 'İskender und Döner: Was steckt dahinter?',
@@ -576,7 +786,7 @@ export const CULTURE_TOPICS: CultureTopic[] = [
   },
   {
     id: 'ayran',
-    img: '',
+    img: '/img/di-ayran.webp',
     title: {
       en: 'What is ayran?',
       de: 'Was ist Ayran?',

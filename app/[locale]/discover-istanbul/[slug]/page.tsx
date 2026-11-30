@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -75,7 +76,16 @@ export default async function CultureArticlePage({
             />
           ) : null}
           {topic.body[loc].map((para, i) => (
-            <p key={i}>{para}</p>
+            <Fragment key={i}>
+              <p>{para}</p>
+              {i === 0 && topic.img2 ? (
+                <img
+                  className="di-article-img"
+                  src={topic.img2}
+                  alt={topic.title[loc]}
+                />
+              ) : null}
+            </Fragment>
           ))}
 
           <div className="di-article-foot">
