@@ -34,6 +34,7 @@ export interface BuilderAttraction {
   content: Record<Locale, AttractionContent>;
   wish?: Record<Locale, string>; // a guest wish Ergin wants shown on this card
   addonOnly?: boolean; // never a standalone card: offered inside another card (rug presentation)
+  options?: string[]; // add-on ids offered as ticket-style option rows inside this card
 }
 
 export const ATTRACTIONS: BuilderAttraction[] = [
@@ -147,6 +148,7 @@ export const ATTRACTIONS: BuilderAttraction[] = [
   },
   {
     id: 'sultanahmet',
+    options: ['nakilbent', 'nakkas-rug'],
     img: 'gal-hippodrome-obelisk.webp',
     minutes: 45,
     countsToTime: true,
@@ -188,6 +190,7 @@ export const ATTRACTIONS: BuilderAttraction[] = [
   },
   {
     id: 'grand-bazaar',
+    options: ['bazaar-carpets'],
     img: 'gal-bazaar-gold.webp',
     minutes: 90,
     countsToTime: true,
@@ -229,6 +232,7 @@ export const ATTRACTIONS: BuilderAttraction[] = [
   },
   {
     id: 'spice-bazaar',
+    options: ['spice-tasting'],
     img: 'tour-bazaars.webp',
     minutes: 45,
     countsToTime: true,
@@ -270,6 +274,7 @@ export const ATTRACTIONS: BuilderAttraction[] = [
   },
   {
     id: 'nakilbent',
+    options: ['nakkas-rug'],
     img: '',
     minutes: 30,
     countsToTime: true,
@@ -335,6 +340,78 @@ export const ATTRACTIONS: BuilderAttraction[] = [
         name: 'Nakkaş Halı Tanıtımı',
         short: 'Üst katta, Nakkaş Halı’da Türk halılarının sanatı.',
         full: 'Üst katta, Türk halılarının sanatını keşfedin — el dokuması hazineler, zengin renkler ve desenler ve arkalarındaki hikâyeler. Ücretsiz çay ve kahvenin ve birkaç küçük sürprizin tadını çıkarın. Kaçırılmaması gereken bir deneyim.',
+        discover: '',
+      },
+    },
+  },
+  {
+    id: 'bazaar-carpets',
+    img: '',
+    minutes: 0,
+    countsToTime: false,
+    kind: 'free',
+    addonOnly: true,
+    lat: 41.0106,
+    lng: 28.968,
+    content: {
+      en: {
+        name: 'Grand Bazaar: Carpets & İznik Tiles',
+        short: 'Carpets and İznik tiles with your guide.',
+        full: 'With your guide: handwoven carpets and İznik tiles at the bazaar’s trusted shops.',
+        discover: '',
+      },
+      de: {
+        name: 'Großer Basar: Teppiche & İznik-Fliesen',
+        short: 'Teppiche und İznik-Fliesen mit Ihrem Guide.',
+        full: 'Mit Ihrem Guide: handgewebte Teppiche und İznik-Fliesen in den vertrauenswürdigen Geschäften des Basars.',
+        discover: '',
+      },
+      zh: {
+        name: '大巴扎：地毯与伊兹尼克瓷砖',
+        short: '在导游陪同下看地毯与伊兹尼克瓷砖。',
+        full: '在导游的陪同下：在巴扎值得信赖的店铺里欣赏手工地毯和伊兹尼克瓷砖。',
+        discover: '',
+      },
+      tr: {
+        name: 'Kapalı Çarşı: Halı ve İznik Çinileri',
+        short: 'Rehberinizle halı ve İznik çinileri.',
+        full: 'Rehberinizle: çarşının güvenilir dükkânlarında el dokuması halılar ve İznik çinileri.',
+        discover: '',
+      },
+    },
+  },
+  {
+    id: 'spice-tasting',
+    img: '',
+    minutes: 0,
+    countsToTime: false,
+    kind: 'free',
+    addonOnly: true,
+    lat: 41.0165,
+    lng: 28.9706,
+    content: {
+      en: {
+        name: 'Spice Bazaar: Turkish Delight & Tea',
+        short: 'Turkish delight tasting and tea at the Spice Bazaar.',
+        full: 'Taste Turkish delight and enjoy a tea on the house at the Spice Bazaar, with your guide.',
+        discover: '',
+      },
+      de: {
+        name: 'Gewürzbasar: Lokum & Tee aufs Haus',
+        short: 'Lokum-Verkostung und Tee im Gewürzbasar.',
+        full: 'Kosten Sie im Gewürzbasar Lokum und genießen Sie einen Tee aufs Haus, mit Ihrem Guide.',
+        discover: '',
+      },
+      zh: {
+        name: '香料巴扎：软糖与茶款待',
+        short: '在香料巴扎品尝软糖并喝茶。',
+        full: '在香料巴扎品尝土耳其软糖，并享用免费茶水，导游全程陪同。',
+        discover: '',
+      },
+      tr: {
+        name: 'Mısır Çarşısı: Lokum ve Çay İkramı',
+        short: 'Mısır Çarşısı’nda lokum ve çay ikramı.',
+        full: 'Mısır Çarşısı’nda rehberinizle lokum tadın ve çay ikramının tadını çıkarın.',
         discover: '',
       },
     },

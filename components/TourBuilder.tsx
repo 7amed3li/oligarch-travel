@@ -221,6 +221,10 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
   };
 
   const selEntry = (id: string) => sel.find((s) => s.id === id);
+  const toggleAddon = (id: string) => {
+    if (selEntry(id)) setSel((prev) => prev.filter((x) => x.id !== id));
+    else setSel((prev) => [...prev, { id }]);
+  };
   const ticketChoice = (id: string): TicketKind | undefined =>
     selEntry(id)?.ticket ?? pending[id];
 
@@ -668,11 +672,6 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
               const open = openId === a.id;
               const added = !!selEntry(a.id);
               const choice = ticketChoice(a.id);
-              const rugC =
-                a.id === 'nakilbent' || a.id === 'sultanahmet'
-                  ? attractionById('nakkas-rug')!.content[locale]
-                  : null;
-              const rugAdded = !!selEntry('nakkas-rug');
               return (
                 <article className={`tb-card${open ? ' open' : ''}${added ? ' added' : ''}`} key={a.id} id={`tb-card-${a.id}`}>
                   <button
@@ -708,20 +707,34 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
                       <p className="tb-card-full">{c.full}</p>
                       {c.discover && <p className="tb-card-full">{c.discover}</p>}
                       {a.wish && <p className="tb-wish">{a.wish[locale]}</p>}
-                      {a.id === 'sultanahmet' &&
-                        (selEntry('nakilbent') ? (
-                          <p className="tb-wish-added">
-                            <CheckIcon /> {u.added_btn}
-                          </p>
-                        ) : (
-                          <button
-                            type="button"
-                            className="tb-wish-add"
-                            onClick={() => add('nakilbent')}
-                          >
-                            {u.wish_add_nakilbent}
-                          </button>
-                        ))}
+                      {a.options && a.options.length > 0 && (
+                        <>
+                          <p className="tb-ticket-title">{u.optional_add}</p>
+                          <div className="tb-ticket-opts">
+                            {a.options.map((oid) => {
+                              const oa = attractionById(oid)!;
+                              const oc = oa.content[locale];
+                              const on = !!selEntry(oid);
+                              return (
+                                <div key={oid}>
+                                  <label className={`tb-ticket-opt${on ? ' on' : ''}`}>
+                                    <input
+                                      type="checkbox"
+                                      checked={on}
+                                      onChange={() => toggleAddon(oid)}
+                                    />
+                                    <span className="tb-ticket-name">{oc.name}</span>
+                                    <span className="tb-ticket-price">{u.free_word}</span>
+                                  </label>
+                                  <p className="tb-opt-desc">
+                                    {oa.addonOnly ? oc.full : oc.short}
+                                  </p>
+                                </div>
+                              );
+                            })}
+                          </div>
+                        </>
+                      )}
                       {a.kind === 'ticket' && a.ticket && (
                         <>
                         <p className="tb-ticket-title">{u.choose_ticket_title}</p>
@@ -755,38 +768,6 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
                       )}
                       {a.kind === 'request' && <p className="tb-note">{u.night_note}</p>}
                       {a.kind === 'group' && <p className="tb-note">{u.group_note}</p>}
-                      {rugC && (
-                        <div className="tb-addon">
-                          <p className="tb-addon-tag">{u.optional_add}</p>
-                          <p className="tb-addon-name">
-                            {rugC.name}
-                            <span className="tb-addon-free">{u.free_word}</span>
-                          </p>
-                          <p className="tb-addon-desc">{rugC.full}</p>
-                          {rugAdded ? (
-                            <div className="tb-added-row">
-                              <span className="tb-added-btn">
-                                <CheckIcon /> {u.added_btn}
-                              </span>
-                              <button
-                                type="button"
-                                className="tb-remove-btn"
-                                onClick={() => remove('nakkas-rug')}
-                              >
-                                {u.remove_btn}
-                              </button>
-                            </div>
-                          ) : (
-                            <button
-                              type="button"
-                              className="tb-add-btn"
-                              onClick={() => add('nakkas-rug')}
-                            >
-                              {u.add_btn}
-                            </button>
-                          )}
-                        </div>
-                      )}
                       {hint === a.id && (
                         <p className="tb-hint" role="alert">
                           {u.choose_ticket}
