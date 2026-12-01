@@ -160,7 +160,7 @@ export const ATTRACTIONS: BuilderAttraction[] = [
   },
   {
     id: 'sultanahmet',
-    options: ['cistern-carpet'],
+    options: ['cistern-carpet', 'sultanahmet-carpets'],
     img: 'tour-hippodrome-card.webp',
     minutes: 45,
     countsToTime: true,
@@ -170,6 +170,13 @@ export const ATTRACTIONS: BuilderAttraction[] = [
     content: {
       en: {
         name: 'Sultanahmet Square & Hippodrome',
+        expTitle: 'OPTIONAL EXPERIENCES',
+        expSubtitle: 'SUPPORT LOCAL ARTISANS',
+        expHeading: 'Discover Traditional Turkish Crafts & Culture',
+        expIntro: 'Meet local artisans, discover their traditional crafts and enjoy complimentary Turkish tea or coffee while experiencing their stories and hospitality.',
+        expNote: 'Your visit and interest are already valuable support. No purchase is expected.',
+        expChoose: 'Choose the experiences you’d like to discover during your visit.',
+        expClosing: 'Experience authentic Turkish hospitality while supporting the people who keep its traditions alive.',
         pin: 'Hippodrome',
         short: 'Discover the open-air monuments at the heart of ancient Constantinople.',
         full: 'This square was the Hippodrome — the sports and social centre of Constantinople for a thousand years. Walking it with your guide, you pass the Egyptian Obelisk, the Serpent Column and the German Fountain, with Hagia Sophia and the Blue Mosque on either side.',
@@ -177,6 +184,13 @@ export const ATTRACTIONS: BuilderAttraction[] = [
       },
       de: {
         name: 'Sultanahmet-Platz & Hippodrom',
+        expTitle: 'OPTIONALE ERLEBNISSE',
+        expSubtitle: 'UNTERSTÜTZEN SIE LOKALE HANDWERKER',
+        expHeading: 'Entdecken Sie traditionelles türkisches Handwerk und Kultur',
+        expIntro: 'Lernen Sie lokale Handwerker kennen, entdecken Sie ihr traditionelles Handwerk und genießen Sie kostenlosen türkischen Tee oder Kaffee, während Sie ihre Geschichten und Gastfreundschaft erleben.',
+        expNote: 'Ihr Besuch und Ihr Interesse sind bereits wertvolle Unterstützung. Ein Kauf wird nicht erwartet.',
+        expChoose: 'Wählen Sie die Erlebnisse, die Sie während Ihres Besuchs entdecken möchten.',
+        expClosing: 'Erleben Sie echte türkische Gastfreundschaft und unterstützen Sie die Menschen, die ihre Traditionen lebendig halten.',
         pin: 'Hippodrom',
         short: 'Entdecken Sie die Freiluft-Monumente im Herzen des alten Konstantinopel.',
         full: 'Dieser Platz war das Hippodrom — tausend Jahre lang das Sport- und Gesellschaftszentrum von Konstantinopel. Mit Ihrem Guide gehen Sie am Ägyptischen Obelisken, der Schlangensäule und dem Deutschen Brunnen vorbei, mit der Hagia Sophia und der Blauen Moschee zu beiden Seiten.',
@@ -184,6 +198,13 @@ export const ATTRACTIONS: BuilderAttraction[] = [
       },
       zh: {
         name: '苏丹艾哈迈德广场与竞技场',
+        expTitle: '可选体验',
+        expSubtitle: '支持本地手工艺人',
+        expHeading: '探索土耳其传统工艺与文化',
+        expIntro: '结识本地手工艺人，探索他们的传统工艺，品尝免费的土耳其茶或咖啡，聆听他们的故事，感受他们的热情好客。',
+        expNote: '您的到访和兴趣本身就是宝贵的支持。我们不期望您购买任何东西。',
+        expChoose: '选择您想在参观期间体验的项目。',
+        expClosing: '体验地道的土耳其热情好客，同时支持那些让传统延续至今的人们。',
         pin: '古竞技场',
         short: '探索古代君士坦丁堡中心地带的露天古迹。',
         full: '这座广场曾是竞技场——一千年间君士坦丁堡的体育与社交中心。在导游的带领下漫步于此，您将经过埃及方尖碑、蛇柱和德国喷泉，两侧分别是圣索菲亚大教堂和蓝色清真寺。',
@@ -191,17 +212,18 @@ export const ATTRACTIONS: BuilderAttraction[] = [
       },
       tr: {
         name: 'Sultanahmet Meydanı ve Hipodrom',
+        expTitle: 'İSTEĞE BAĞLI DENEYİMLER',
+        expSubtitle: 'YEREL ZANAATKÂRLARI DESTEKLEYİN',
+        expHeading: 'Geleneksel Türk El Sanatlarını ve Kültürünü Keşfedin',
+        expIntro: 'Yerel zanaatkârlarla tanışın, geleneksel el sanatlarını keşfedin; hikâyelerini ve misafirperverliklerini yaşarken ücretsiz Türk çayı veya kahvesinin tadını çıkarın.',
+        expNote: 'Ziyaretiniz ve ilginiz başlı başına değerli bir destektir. Satın alma beklentisi yoktur.',
+        expChoose: 'Ziyaretiniz sırasında keşfetmek istediğiniz deneyimleri seçin.',
+        expClosing: 'Geleneklerini yaşatan insanları desteklerken gerçek Türk misafirperverliğini yaşayın.',
         pin: 'Hipodrom',
         short: 'Antik Konstantinopolis’in kalbindeki açık hava anıtlarını keşfedin.',
         full: 'Bu meydan, bin yıl boyunca Konstantinopolis’in spor ve sosyal merkezi olan Hipodrom’du. Rehberinizle yürürken Mısır Dikilitaşı, Yılanlı Sütun ve Alman Çeşmesi’nin önünden geçersiniz; iki yanınızda Ayasofya ve Sultanahmet Camii yükselir.',
         discover: 'Sultanahmet Meydanı bir zamanlar Konstantinopolis’in araba yarışlarını izlediği Hipodrom’du. Çok eski anıtlar hâlâ burada açık havada duruyor: 3.000 yıldan eski bir Mısır dikilitaşı, Yılanlı Sütun ve Alman Çeşmesi — hepsi Ayasofya ile Sultanahmet Camii arasında.',
       },
-    },
-    wish: {
-      en: 'Guest wish: “On the Hippodrome tour, I also want to see the Nakilbent Cistern — and I would like a carpet presentation as well.”',
-      de: 'Gästewunsch: „Auf der Hippodrom-Tour möchte ich auch die Nakilbent-Zisterne sehen — und zusätzlich eine Teppichpräsentation.“',
-      zh: '客人心愿：“在竞技场之旅中，我还想看看纳克尔本特水宫——另外还想要一场地毯展示。”',
-      tr: 'Misafir isteği: “Hipodrom turunda Nakilbent Sarnıcı’nı da görmek istiyorum; ilaveten halı tanıtımı da istiyorum.”',
     },
   },
   {
@@ -570,6 +592,47 @@ export const ATTRACTIONS: BuilderAttraction[] = [
         name: 'Lokum ve Baharat Tadımı',
         short: 'Gerçek Türk lokumunu tadın ve geleneksel Türk baharatlarının zengin aromalarını keşfedin.',
         full: 'Gerçek Türk lokumunu tadın ve geleneksel Türk baharatlarının zengin aromalarını keşfedin.',
+        discover: '',
+      },
+    },
+  },
+  {
+    // Sultanahmet card's own carpet row (Hamed, 2026-12-01): the same
+    // experience as the Grand Bazaar panel's carpet option, scoped to
+    // this card so the two selections stay independent. Display
+    // minutes only, like the bazaar version.
+    id: 'sultanahmet-carpets',
+    img: '',
+    minutes: 30,
+    countsToTime: false,
+    minTime: true,
+    kind: 'free',
+    addonOnly: true,
+    lat: 41.0064,
+    lng: 28.9755,
+    content: {
+      en: {
+        name: 'Traditional Carpet Presentation',
+        short: 'Discover the art of Turkish carpet weaving, traditional patterns and the stories behind handmade rugs.',
+        full: 'Discover the art of Turkish carpet weaving, traditional patterns and the stories behind handmade rugs.',
+        discover: '',
+      },
+      de: {
+        name: 'Traditionelle Teppichpräsentation',
+        short: 'Entdecken Sie die Kunst der türkischen Teppichweberei, traditionelle Muster und die Geschichten hinter handgeknüpften Teppichen.',
+        full: 'Entdecken Sie die Kunst der türkischen Teppichweberei, traditionelle Muster und die Geschichten hinter handgeknüpften Teppichen.',
+        discover: '',
+      },
+      zh: {
+        name: '传统地毯展示',
+        short: '探索土耳其地毯编织艺术、传统图案，以及手工地毯背后的故事。',
+        full: '探索土耳其地毯编织艺术、传统图案，以及手工地毯背后的故事。',
+        discover: '',
+      },
+      tr: {
+        name: 'Geleneksel Halı Sunumu',
+        short: 'Türk halı dokumacılığı sanatını, geleneksel desenleri ve el yapımı halıların ardındaki hikâyeleri keşfedin.',
+        full: 'Türk halı dokumacılığı sanatını, geleneksel desenleri ve el yapımı halıların ardındaki hikâyeleri keşfedin.',
         discover: '',
       },
     },
