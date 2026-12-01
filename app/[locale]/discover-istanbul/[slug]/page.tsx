@@ -77,6 +77,13 @@ export default async function CultureArticlePage({
           ) : null}
           {topic.body[loc].map((para, i) => (
             <Fragment key={i}>
+              {topic.sectionImgs?.[i] ? (
+                <img
+                  className="di-article-img"
+                  src={topic.sectionImgs[i].src}
+                  alt={topic.sectionImgs[i].alt[loc]}
+                />
+              ) : null}
               <p>{para}</p>
               {i === 0 && topic.img2 ? (
                 <img

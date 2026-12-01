@@ -431,6 +431,9 @@ export interface CultureTopic {
   id: string; // URL slug, English
   img: string;
   img2?: string; // optional second photo, rendered inside the article
+  // Photos placed inside the article body: the key is the paragraph
+  // index BEFORE which the photo renders (a section's first paragraph).
+  sectionImgs?: Record<number, { src: string; alt: Record<Locale, string> }>;
   title: Record<Locale, string>;
   teaser: Record<Locale, string>;
   seoTitle: Record<Locale, string>;
@@ -1031,6 +1034,48 @@ export const CULTURE_TOPICS: CultureTopic[] = [
     id: 'mosques-of-istanbul',
     img: '/img/di-mosques.webp',
     img2: '/img/gal-hs-mosaic1.webp',
+    // One photo per mosque, at its own section (Ergin, 2026-12-01).
+    // Paragraph indices are identical in all four locales: Hagia
+    // Sophia starts at 1, Rüstem Pasha at 4, the New Mosque at 7 and
+    // Ortaköy at 10. All four photos are Wikimedia Commons (CC/FAL).
+    sectionImgs: {
+      1: {
+        src: '/img/di-mosque-hagia-sophia.webp',
+        alt: {
+          en: 'Hagia Sophia at dusk, Istanbul',
+          de: 'Die Hagia Sophia in der Abenddämmerung, Istanbul',
+          zh: '黄昏时分的圣索菲亚大教堂，伊斯坦布尔',
+          tr: 'Akşam alacakaranlığında Ayasofya, İstanbul',
+        },
+      },
+      4: {
+        src: '/img/di-mosque-rustem-pasha.webp',
+        alt: {
+          en: 'Inside Rüstem Pasha Mosque — İznik tiles beneath the dome',
+          de: 'Im Inneren der Rüstem-Pascha-Moschee — İznik-Fliesen unter der Kuppel',
+          zh: '吕斯泰姆帕夏清真寺内部——穹顶之下的伊兹尼克瓷砖',
+          tr: "Rüstem Paşa Camii'nin içi — kubbenin altında İznik çinileri",
+        },
+      },
+      7: {
+        src: '/img/di-mosque-new-mosque.webp',
+        alt: {
+          en: 'The New Mosque (Yeni Cami) on the Eminönü waterfront',
+          de: 'Die Neue Moschee (Yeni Cami) an der Uferpromenade von Eminönü',
+          zh: '埃米诺努水岸边的新清真寺（耶尼清真寺）',
+          tr: "Eminönü kıyısında Yeni Cami",
+        },
+      },
+      10: {
+        src: '/img/di-mosque-ortakoy.webp',
+        alt: {
+          en: 'Ortaköy Mosque on the Bosphorus, with the bridge behind',
+          de: 'Die Ortaköy-Moschee am Bosporus, dahinter die Brücke',
+          zh: '博斯普鲁斯岸边的奥塔科伊清真寺，身后是大桥',
+          tr: "Boğaz kıyısında Ortaköy Camii, arkasında köprü",
+        },
+      },
+    },
     title: {
       en: 'The great mosques of Istanbul',
       de: 'Die großen Moscheen von Istanbul',
