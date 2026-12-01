@@ -160,7 +160,7 @@ export const ATTRACTIONS: BuilderAttraction[] = [
   },
   {
     id: 'sultanahmet',
-    options: ['cistern-carpet', 'sultanahmet-carpets'],
+    options: ['cistern-carpet'],
     img: 'tour-hippodrome-card.webp',
     minutes: 45,
     countsToTime: true,
@@ -614,47 +614,6 @@ export const ATTRACTIONS: BuilderAttraction[] = [
         name: 'Lokum ve Baharat Tadımı',
         short: 'Gerçek Türk lokumunu tadın ve geleneksel Türk baharatlarının zengin aromalarını keşfedin.',
         full: 'Gerçek Türk lokumunu tadın ve geleneksel Türk baharatlarının zengin aromalarını keşfedin.',
-        discover: '',
-      },
-    },
-  },
-  {
-    // Sultanahmet card's own carpet row (Hamed, 2026-12-01): the same
-    // experience as the Grand Bazaar panel's carpet option, scoped to
-    // this card so the two selections stay independent. Display
-    // minutes only, like the bazaar version.
-    id: 'sultanahmet-carpets',
-    img: '',
-    minutes: 30,
-    countsToTime: false,
-    minTime: true,
-    kind: 'free',
-    addonOnly: true,
-    lat: 41.0064,
-    lng: 28.9755,
-    content: {
-      en: {
-        name: 'Traditional Carpet Presentation',
-        short: 'Discover the art of Turkish carpet weaving, traditional patterns and the stories behind handmade rugs.',
-        full: 'Discover the art of Turkish carpet weaving, traditional patterns and the stories behind handmade rugs.',
-        discover: '',
-      },
-      de: {
-        name: 'Traditionelle Teppichpräsentation',
-        short: 'Entdecken Sie die Kunst der türkischen Teppichweberei, traditionelle Muster und die Geschichten hinter handgeknüpften Teppichen.',
-        full: 'Entdecken Sie die Kunst der türkischen Teppichweberei, traditionelle Muster und die Geschichten hinter handgeknüpften Teppichen.',
-        discover: '',
-      },
-      zh: {
-        name: '传统地毯展示',
-        short: '探索土耳其地毯编织艺术、传统图案，以及手工地毯背后的故事。',
-        full: '探索土耳其地毯编织艺术、传统图案，以及手工地毯背后的故事。',
-        discover: '',
-      },
-      tr: {
-        name: 'Geleneksel Halı Sunumu',
-        short: 'Türk halı dokumacılığı sanatını, geleneksel desenleri ve el yapımı halıların ardındaki hikâyeleri keşfedin.',
-        full: 'Türk halı dokumacılığı sanatını, geleneksel desenleri ve el yapımı halıların ardındaki hikâyeleri keşfedin.',
         discover: '',
       },
     },
