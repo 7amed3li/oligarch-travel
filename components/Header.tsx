@@ -80,6 +80,7 @@ export default function Header({
         </Link>
         <nav className="main">
           <Link href={`${base}#builder`}>{u.nav_tours}</Link>
+          <Link href={`${base}/discover-istanbul`}>{u.discover_label}</Link>
           <Link href={`${base}/guide`}>{u.nav_about}</Link>
           <Link href={`${base}#reviews`}>{u.nav_reviews}</Link>
           <Link href={`${base}#contact`}>{u.nav_contact}</Link>
@@ -194,6 +195,9 @@ export default function Header({
           <div className="wrap mobile-nav-in">
             <Link href={`${base}#builder`} onClick={() => setMobileMenuOpen(false)}>
               {u.nav_tours}
+            </Link>
+            <Link href={`${base}/discover-istanbul`} onClick={() => setMobileMenuOpen(false)}>
+              {u.discover_label}
             </Link>
             <Link href={`${base}/guide`} onClick={() => setMobileMenuOpen(false)}>
               {u.nav_about}
