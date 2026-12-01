@@ -237,7 +237,7 @@ export const ATTRACTIONS: BuilderAttraction[] = [
     lng: 28.968,
     content: {
       en: {
-        name: 'Grand Bazaar',
+        name: 'Grand Bazaar with Traditional Turkish Crafts & Culture',
         expTitle: 'OPTIONAL EXPERIENCES',
         expSubtitle: 'SUPPORT LOCAL ARTISANS',
         expHeading: 'Grand Bazaar with Traditional Turkish Crafts & Culture',
@@ -250,7 +250,7 @@ export const ATTRACTIONS: BuilderAttraction[] = [
         discover: 'The Grand Bazaar is one of the oldest covered markets in the world, with thousands of shops in 61 streets. People have traded here for more than 550 years — carpets, jewellery, ceramics, leather and spices. It is like a small city of shopping.',
       },
       de: {
-        name: 'Großer Basar',
+        name: 'Großer Basar mit traditioneller türkischer Handwerkskunst und Kultur',
         expTitle: 'OPTIONALE ERLEBNISSE',
         expSubtitle: 'UNTERSTÜTZEN SIE LOKALE HANDWERKER',
         expHeading: 'Großer Basar mit traditioneller türkischer Handwerkskunst und Kultur',
@@ -263,7 +263,7 @@ export const ATTRACTIONS: BuilderAttraction[] = [
         discover: 'Der Große Basar ist einer der ältesten überdachten Märkte der Welt, mit Tausenden Geschäften in 61 Straßen. Seit mehr als 550 Jahren wird hier gehandelt — Teppiche, Schmuck, Keramik, Leder und Gewürze. Er ist wie eine kleine Stadt des Einkaufens.',
       },
       zh: {
-        name: '大巴扎',
+        name: '大巴扎与土耳其传统工艺文化',
         expTitle: '可选体验',
         expSubtitle: '支持本地手工艺人',
         expHeading: '大巴扎与土耳其传统工艺文化',
@@ -276,7 +276,7 @@ export const ATTRACTIONS: BuilderAttraction[] = [
         discover: '大巴扎是世界上最古老的室内市场之一，61 条街道上有数千家店铺。550 多年来人们一直在这里交易——地毯、珠宝、陶瓷、皮革和香料。它就像一座购物小城。',
       },
       tr: {
-        name: 'Kapalıçarşı',
+        name: 'Geleneksel Türk El Sanatları ve Kültürü ile Kapalıçarşı',
         expTitle: 'İSTEĞE BAĞLI DENEYİMLER',
         expSubtitle: 'YEREL ZANAATKÂRLARI DESTEKLEYİN',
         expHeading: 'Geleneksel Türk El Sanatları ve Kültürü ile Kapalıçarşı',
