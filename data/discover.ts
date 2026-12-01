@@ -433,7 +433,22 @@ export interface CultureTopic {
   img2?: string; // optional second photo, rendered inside the article
   // Photos placed inside the article body: the key is the paragraph
   // index BEFORE which the photo renders (a section's first paragraph).
-  sectionImgs?: Record<number, { src: string; alt: Record<Locale, string> }>;
+  sectionImgs?: Record<
+    number,
+    {
+      src: string;
+      alt: Record<Locale, string>;
+      // Photographer attribution for CC/FAL photos, rendered as a
+      // small credit line under the photo. Factual data — identical
+      // in every locale.
+      credit?: {
+        author: string;
+        licence: string;
+        licenceUrl: string;
+        sourceUrl: string;
+      };
+    }
+  >;
   title: Record<Locale, string>;
   teaser: Record<Locale, string>;
   seoTitle: Record<Locale, string>;
@@ -1041,6 +1056,13 @@ export const CULTURE_TOPICS: CultureTopic[] = [
     sectionImgs: {
       1: {
         src: '/img/di-mosque-hagia-sophia.webp',
+        credit: {
+          author: 'Arild Vågen',
+          licence: 'CC BY-SA 3.0',
+          licenceUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
+          sourceUrl:
+            'https://commons.wikimedia.org/wiki/File:Hagia_Sophia_February_2013_02.jpg',
+        },
         alt: {
           en: 'Hagia Sophia at dusk, Istanbul',
           de: 'Die Hagia Sophia in der Abenddämmerung, Istanbul',
@@ -1050,6 +1072,13 @@ export const CULTURE_TOPICS: CultureTopic[] = [
       },
       4: {
         src: '/img/di-mosque-rustem-pasha.webp',
+        credit: {
+          author: 'Alvesgaspar',
+          licence: 'CC BY-SA 4.0',
+          licenceUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+          sourceUrl:
+            'https://commons.wikimedia.org/wiki/File:Rustem_pacha_mosque_Istanbul_July_2022-1.jpg',
+        },
         alt: {
           en: 'Inside Rüstem Pasha Mosque — İznik tiles beneath the dome',
           de: 'Im Inneren der Rüstem-Pascha-Moschee — İznik-Fliesen unter der Kuppel',
@@ -1059,6 +1088,13 @@ export const CULTURE_TOPICS: CultureTopic[] = [
       },
       7: {
         src: '/img/di-mosque-new-mosque.webp',
+        credit: {
+          author: 'Till Niermann',
+          licence: 'CC BY 3.0',
+          licenceUrl: 'https://creativecommons.org/licenses/by/3.0/',
+          sourceUrl:
+            'https://commons.wikimedia.org/wiki/File:New_Mosque,_Istanbul,_from_Bosphorus.jpg',
+        },
         alt: {
           en: 'The New Mosque (Yeni Cami) on the Eminönü waterfront',
           de: 'Die Neue Moschee (Yeni Cami) an der Uferpromenade von Eminönü',
@@ -1068,6 +1104,13 @@ export const CULTURE_TOPICS: CultureTopic[] = [
       },
       10: {
         src: '/img/di-mosque-ortakoy.webp',
+        credit: {
+          author: 'A.Savin',
+          licence: 'Free Art License',
+          licenceUrl: 'http://artlibre.org/licence/lal/en/',
+          sourceUrl:
+            'https://commons.wikimedia.org/wiki/File:Istanbul_asv2020-02_img61_Ortak%C3%B6y_Mosque.jpg',
+        },
         alt: {
           en: 'Ortaköy Mosque on the Bosphorus, with the bridge behind',
           de: 'Die Ortaköy-Moschee am Bosporus, dahinter die Brücke',

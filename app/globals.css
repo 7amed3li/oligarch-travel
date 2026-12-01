@@ -1327,6 +1327,10 @@ html.splash-done .ss-root{display:none!important}
 .di-article-in{max-width:760px}
 .di-article h1{font-size:clamp(28px,4.6vw,40px);line-height:1.2;margin:14px 0 0}
 .di-article-img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px;display:block;margin:22px 0 4px}
+.di-article-fig{margin:0}
+.di-article-fig .di-article-img{margin-bottom:0}
+.di-article-credit{font-size:12px;line-height:1.5;color:var(--ink-soft);margin:5px 2px 0}
+.di-article-credit a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 .di-article-in>p{font-size:16.5px;line-height:1.7;color:#33415C;margin:18px 0 0}
 .di-gallery{display:grid;grid-template-columns:1fr;gap:14px;margin-top:22px}
 .di-gallery img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px;display:block}
