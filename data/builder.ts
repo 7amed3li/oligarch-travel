@@ -21,6 +21,15 @@ export interface AttractionContent {
   discover: string;
   pin?: string;
   optionsLead?: string; // a question shown above this card's option rows // short map-pin label when the full name is too long (audit #6)
+  // Optional Experiences block (Ergin, 2026-12-01): a headed intro
+  // shown above this card's option rows, with a closing line below.
+  expTitle?: string;
+  expSubtitle?: string;
+  expHeading?: string;
+  expIntro?: string;
+  expNote?: string;
+  expChoose?: string;
+  expClosing?: string;
 }
 
 export interface BuilderAttraction {
@@ -197,7 +206,7 @@ export const ATTRACTIONS: BuilderAttraction[] = [
   },
   {
     id: 'grand-bazaar',
-    options: ['bazaar-carpets', 'bazaar-iznik'],
+    options: ['bazaar-carpets', 'bazaar-iznik', 'bazaar-jewelry', 'bazaar-tasting'],
     img: 'gal-bazaar-gold.webp',
     minutes: 90,
     countsToTime: true,
@@ -207,38 +216,56 @@ export const ATTRACTIONS: BuilderAttraction[] = [
     content: {
       en: {
         name: 'Grand Bazaar',
-        optionsLead: 'Would you like to experience the art of Turkish carpet weaving and the timeless craft of İznik tiles and pottery?',
+        expTitle: 'OPTIONAL EXPERIENCES',
+        expSubtitle: 'SUPPORT LOCAL ARTISANS',
+        expHeading: 'Discover Traditional Turkish Crafts & Culture',
+        expIntro: 'Meet local artisans, discover their traditional crafts and enjoy complimentary Turkish tea or coffee while experiencing their stories and hospitality.',
+        expNote: 'Your visit and interest are already valuable support. No purchase is expected.',
+        expChoose: 'Choose the experiences you’d like to discover during your visit.',
+        expClosing: 'Experience authentic Turkish hospitality while supporting the people who keep its traditions alive.',
         short: 'Explore the colourful lanes of one of the world’s most famous historic markets.',
         full: 'One of the oldest and largest covered markets in the world: 61 streets and thousands of shops under painted vaults. Your guide leads you beyond the tourist rows — to the old hans, the jewellers’ street and the workshops where Istanbul still makes things by hand.',
         discover: 'The Grand Bazaar is one of the oldest covered markets in the world, with thousands of shops in 61 streets. People have traded here for more than 550 years — carpets, jewellery, ceramics, leather and spices. It is like a small city of shopping.',
       },
       de: {
         name: 'Großer Basar',
-        optionsLead: 'Möchten Sie die Kunst der türkischen Teppichweberei und das zeitlose Handwerk der İznik-Fliesen und -Keramik erleben?',
+        expTitle: 'OPTIONALE ERLEBNISSE',
+        expSubtitle: 'UNTERSTÜTZEN SIE LOKALE HANDWERKER',
+        expHeading: 'Entdecken Sie traditionelles türkisches Handwerk und Kultur',
+        expIntro: 'Lernen Sie lokale Handwerker kennen, entdecken Sie ihr traditionelles Handwerk und genießen Sie kostenlosen türkischen Tee oder Kaffee, während Sie ihre Geschichten und Gastfreundschaft erleben.',
+        expNote: 'Ihr Besuch und Ihr Interesse sind bereits wertvolle Unterstützung. Ein Kauf wird nicht erwartet.',
+        expChoose: 'Wählen Sie die Erlebnisse, die Sie während Ihres Besuchs entdecken möchten.',
+        expClosing: 'Erleben Sie echte türkische Gastfreundschaft und unterstützen Sie die Menschen, die ihre Traditionen lebendig halten.',
         short: 'Erkunden Sie die farbenfrohen Gassen eines der berühmtesten historischen Märkte der Welt.',
         full: 'Einer der ältesten und größten überdachten Märkte der Welt: 61 Straßen und Tausende Geschäfte unter bemalten Gewölben. Ihr Guide führt Sie abseits der Touristenreihen — zu den alten Hans, der Juwelierstraße und den Werkstätten, in denen Istanbul noch von Hand fertigt.',
         discover: 'Der Große Basar ist einer der ältesten überdachten Märkte der Welt, mit Tausenden Geschäften in 61 Straßen. Seit mehr als 550 Jahren wird hier gehandelt — Teppiche, Schmuck, Keramik, Leder und Gewürze. Er ist wie eine kleine Stadt des Einkaufens.',
       },
       zh: {
         name: '大巴扎',
-        optionsLead: '您想体验土耳其地毯编织艺术，以及伊兹尼克瓷砖与陶器的永恒工艺吗？',
+        expTitle: '可选体验',
+        expSubtitle: '支持本地手工艺人',
+        expHeading: '探索土耳其传统工艺与文化',
+        expIntro: '结识本地手工艺人，探索他们的传统工艺，品尝免费的土耳其茶或咖啡，聆听他们的故事，感受他们的热情好客。',
+        expNote: '您的到访和兴趣本身就是宝贵的支持。我们不期望您购买任何东西。',
+        expChoose: '选择您想在参观期间体验的项目。',
+        expClosing: '体验地道的土耳其热情好客，同时支持那些让传统延续至今的人们。',
         short: '探索世界上最著名的历史市场之一的缤纷巷道。',
         full: '大巴扎是世界上最古老、最大的室内市场之一：61 条街道、数千家店铺，头顶是彩绘拱顶。导游将带您走出游客主道——去看古老的商队客栈、珠宝街，以及伊斯坦布尔至今仍在手工制作的作坊。',
         discover: '大巴扎是世界上最古老的室内市场之一，61 条街道上有数千家店铺。550 多年来人们一直在这里交易——地毯、珠宝、陶瓷、皮革和香料。它就像一座购物小城。',
       },
       tr: {
         name: 'Kapalıçarşı',
-        optionsLead: 'Türk halı dokumacılığı sanatını ve İznik çini ile seramiğinin zamansız zanaatını deneyimlemek ister misiniz?',
+        expTitle: 'İSTEĞE BAĞLI DENEYİMLER',
+        expSubtitle: 'YEREL ZANAATKÂRLARI DESTEKLEYİN',
+        expHeading: 'Geleneksel Türk El Sanatlarını ve Kültürünü Keşfedin',
+        expIntro: 'Yerel zanaatkârlarla tanışın, geleneksel el sanatlarını keşfedin; hikâyelerini ve misafirperverliklerini yaşarken ücretsiz Türk çayı veya kahvesinin tadını çıkarın.',
+        expNote: 'Ziyaretiniz ve ilginiz başlı başına değerli bir destektir. Satın alma beklentisi yoktur.',
+        expChoose: 'Ziyaretiniz sırasında keşfetmek istediğiniz deneyimleri seçin.',
+        expClosing: 'Geleneklerini yaşatan insanları desteklerken gerçek Türk misafirperverliğini yaşayın.',
         short: 'Dünyanın en ünlü tarihî çarşılarından birinin renkli sokaklarını keşfedin.',
         full: 'Dünyanın en eski ve en büyük kapalı çarşılarından biri: boyalı tonozların altında 61 sokak ve binlerce dükkân. Rehberiniz sizi turist sıralarının ötesine götürür — eski hanlara, kuyumcular sokağına ve İstanbul’un hâlâ el emeğiyle ürettiği atölyelere.',
         discover: 'Kapalıçarşı, 61 sokakta binlerce dükkânıyla dünyanın en eski kapalı çarşılarından biridir. 550 yıldan uzun süredir burada ticaret yapılır — halılar, mücevherler, seramikler, deri ve baharatlar. Alışverişin küçük bir şehri gibidir.',
       },
-    },
-    wish: {
-      en: 'Guest wish: “In the Grand Bazaar, I want to see carpets and İznik tiles.”',
-      de: 'Gästewunsch: „Im Großen Basar möchte ich Teppiche und İznik-Fliesen sehen.“',
-      zh: '客人心愿：“在大巴扎，我想看看地毯和伊兹尼克瓷砖。”',
-      tr: 'Misafir isteği: “Kapalıçarşı’da halı ve çini görmek istiyorum.”',
     },
   },
   {
@@ -411,27 +438,27 @@ export const ATTRACTIONS: BuilderAttraction[] = [
     lng: 28.968,
     content: {
       en: {
-        name: 'Add a Carpet Presentation',
-        short: 'Discover the art of Turkish carpets — weaving traditions, patterns, and craftsmanship.',
-        full: 'Discover the art of Turkish carpets — weaving traditions, patterns, and craftsmanship.',
+        name: 'Traditional Carpet Presentation',
+        short: 'Discover the art of Turkish carpet weaving, traditional patterns and the stories behind handmade rugs.',
+        full: 'Discover the art of Turkish carpet weaving, traditional patterns and the stories behind handmade rugs.',
         discover: '',
       },
       de: {
-        name: 'Eine Teppich-Präsentation hinzufügen',
-        short: 'Entdecken Sie die Kunst türkischer Teppiche — Webtraditionen, Muster und Handwerkskunst.',
-        full: 'Entdecken Sie die Kunst türkischer Teppiche — Webtraditionen, Muster und Handwerkskunst.',
+        name: 'Traditionelle Teppichpräsentation',
+        short: 'Entdecken Sie die Kunst der türkischen Teppichweberei, traditionelle Muster und die Geschichten hinter handgeknüpften Teppichen.',
+        full: 'Entdecken Sie die Kunst der türkischen Teppichweberei, traditionelle Muster und die Geschichten hinter handgeknüpften Teppichen.',
         discover: '',
       },
       zh: {
-        name: '添加地毯展示',
-        short: '探索土耳其地毯的艺术——编织传统、图案与工艺。',
-        full: '探索土耳其地毯的艺术——编织传统、图案与工艺。',
+        name: '传统地毯展示',
+        short: '探索土耳其地毯编织艺术、传统图案，以及手工地毯背后的故事。',
+        full: '探索土耳其地毯编织艺术、传统图案，以及手工地毯背后的故事。',
         discover: '',
       },
       tr: {
-        name: 'Halı Sunumu Ekle',
-        short: 'Türk halılarının sanatını keşfedin — dokuma gelenekleri, desenler ve ustalık.',
-        full: 'Türk halılarının sanatını keşfedin — dokuma gelenekleri, desenler ve ustalık.',
+        name: 'Geleneksel Halı Sunumu',
+        short: 'Türk halı dokumacılığı sanatını, geleneksel desenleri ve el yapımı halıların ardındaki hikâyeleri keşfedin.',
+        full: 'Türk halı dokumacılığı sanatını, geleneksel desenleri ve el yapımı halıların ardındaki hikâyeleri keşfedin.',
         discover: '',
       },
     },
@@ -439,7 +466,7 @@ export const ATTRACTIONS: BuilderAttraction[] = [
   {
     id: 'bazaar-iznik',
     img: '',
-    minutes: 30,
+    minutes: 20,
     countsToTime: false,
     minTime: true,
     kind: 'free',
@@ -448,27 +475,101 @@ export const ATTRACTIONS: BuilderAttraction[] = [
     lng: 28.968,
     content: {
       en: {
-        name: 'Add a İznik Tile & Pottery Demonstration',
-        short: 'Watch the timeless craft of İznik tiles and pottery come to life before your eyes.',
-        full: 'Watch the timeless craft of İznik tiles and pottery come to life before your eyes.',
+        name: 'Turkish Tile & Ceramic Art',
+        short: 'Discover the magnificent colors, patterns and centuries-old techniques of traditional Turkish ceramics.',
+        full: 'Discover the magnificent colors, patterns and centuries-old techniques of traditional Turkish ceramics.',
         discover: '',
       },
       de: {
-        name: 'Eine İznik-Fliesen- und Keramik-Vorführung hinzufügen',
-        short: 'Erleben Sie, wie das zeitlose Handwerk der İznik-Fliesen und -Keramik vor Ihren Augen lebendig wird.',
-        full: 'Erleben Sie, wie das zeitlose Handwerk der İznik-Fliesen und -Keramik vor Ihren Augen lebendig wird.',
+        name: 'Türkische Fliesen- und Keramikkunst',
+        short: 'Entdecken Sie die prächtigen Farben, Muster und jahrhundertealten Techniken der traditionellen türkischen Keramik.',
+        full: 'Entdecken Sie die prächtigen Farben, Muster und jahrhundertealten Techniken der traditionellen türkischen Keramik.',
         discover: '',
       },
       zh: {
-        name: '添加伊兹尼克瓷砖与陶器演示',
-        short: '观看伊兹尼克瓷砖与陶器的永恒工艺在您眼前鲜活呈现。',
-        full: '观看伊兹尼克瓷砖与陶器的永恒工艺在您眼前鲜活呈现。',
+        name: '土耳其瓷砖与陶瓷艺术',
+        short: '探索土耳其传统陶瓷绚丽的色彩、图案和数百年的工艺技法。',
+        full: '探索土耳其传统陶瓷绚丽的色彩、图案和数百年的工艺技法。',
         discover: '',
       },
       tr: {
-        name: 'İznik Çini ve Seramik Gösterimi Ekle',
-        short: 'İznik çini ve seramiğinin zamansız zanaatının gözlerinizin önünde canlanışını izleyin.',
-        full: 'İznik çini ve seramiğinin zamansız zanaatının gözlerinizin önünde canlanışını izleyin.',
+        name: 'Türk Çini ve Seramik Sanatı',
+        short: 'Geleneksel Türk seramiğinin muhteşem renklerini, desenlerini ve yüzyıllara dayanan tekniklerini keşfedin.',
+        full: 'Geleneksel Türk seramiğinin muhteşem renklerini, desenlerini ve yüzyıllara dayanan tekniklerini keşfedin.',
+        discover: '',
+      },
+    },
+  },
+  {
+    id: 'bazaar-jewelry',
+    img: '',
+    minutes: 20,
+    countsToTime: false,
+    minTime: true,
+    kind: 'free',
+    addonOnly: true,
+    lat: 41.0106,
+    lng: 28.968,
+    content: {
+      en: {
+        name: 'Traditional Jewelry & Silver Filigree',
+        short: 'Witness the delicate craftsmanship of Turkish jewelry and the fascinating art of silver filigree (Telkari).',
+        full: 'Witness the delicate craftsmanship of Turkish jewelry and the fascinating art of silver filigree (Telkari).',
+        discover: '',
+      },
+      de: {
+        name: 'Traditioneller Schmuck und Silberfiligran',
+        short: 'Erleben Sie die feine Handwerkskunst des türkischen Schmucks und die faszinierende Kunst des Silberfiligrans (Telkari).',
+        full: 'Erleben Sie die feine Handwerkskunst des türkischen Schmucks und die faszinierende Kunst des Silberfiligrans (Telkari).',
+        discover: '',
+      },
+      zh: {
+        name: '传统珠宝与银丝细工',
+        short: '见证土耳其珠宝的精湛工艺和迷人的银丝细工（Telkari）艺术。',
+        full: '见证土耳其珠宝的精湛工艺和迷人的银丝细工（Telkari）艺术。',
+        discover: '',
+      },
+      tr: {
+        name: 'Geleneksel Takı ve Gümüş Telkâri',
+        short: 'Türk takılarının zarif işçiliğine ve gümüş telkârinin büyüleyici sanatına tanık olun.',
+        full: 'Türk takılarının zarif işçiliğine ve gümüş telkârinin büyüleyici sanatına tanık olun.',
+        discover: '',
+      },
+    },
+  },
+  {
+    id: 'bazaar-tasting',
+    img: '',
+    minutes: 20,
+    countsToTime: false,
+    minTime: true,
+    kind: 'free',
+    addonOnly: true,
+    lat: 41.0106,
+    lng: 28.968,
+    content: {
+      en: {
+        name: 'Turkish Delight & Spice Tasting',
+        short: 'Taste authentic Turkish delight and discover the rich aromas of traditional Turkish spices.',
+        full: 'Taste authentic Turkish delight and discover the rich aromas of traditional Turkish spices.',
+        discover: '',
+      },
+      de: {
+        name: 'Lokum- und Gewürzverkostung',
+        short: 'Kosten Sie echten türkischen Lokum und entdecken Sie die reichen Aromen traditioneller türkischer Gewürze.',
+        full: 'Kosten Sie echten türkischen Lokum und entdecken Sie die reichen Aromen traditioneller türkischer Gewürze.',
+        discover: '',
+      },
+      zh: {
+        name: '土耳其软糖与香料品尝',
+        short: '品尝地道的土耳其软糖，探索土耳其传统香料的浓郁香气。',
+        full: '品尝地道的土耳其软糖，探索土耳其传统香料的浓郁香气。',
+        discover: '',
+      },
+      tr: {
+        name: 'Lokum ve Baharat Tadımı',
+        short: 'Gerçek Türk lokumunu tadın ve geleneksel Türk baharatlarının zengin aromalarını keşfedin.',
+        full: 'Gerçek Türk lokumunu tadın ve geleneksel Türk baharatlarının zengin aromalarını keşfedin.',
         discover: '',
       },
     },

@@ -1978,6 +1978,14 @@ footer.site a.gp-chan-btn{color:#fff}
 .tb-pick-btn.on{background:#C6A15B;color:#10283E}
 .tb-hotel-map + .tb-pick-btn{margin:12px 0 0}
 .tb-opt-desc{font-size:13px;color:#5A6B84;margin:4px 2px 2px;line-height:1.45}
+.tb-exp{background:#FDF9EF;border:1.5px solid var(--tb-gold);border-radius:12px;padding:14px 15px;margin:0 0 14px;text-align:center}
+.tb-exp-title{font-size:16.5px;font-weight:900;letter-spacing:.1em;color:var(--tb-navy);margin:0}
+.tb-exp-subtitle{font-size:11.5px;font-weight:800;letter-spacing:.22em;color:var(--tb-gold-deep);margin:3px 0 0}
+.tb-exp-heading{font-size:16.5px;line-height:1.3;font-weight:600;color:var(--tb-navy);margin:10px 0 0;font-style:italic}
+.tb-exp-intro{font-size:14px;line-height:1.55;color:#33456B;margin:8px 0 0}
+.tb-exp-note{font-size:14px;line-height:1.55;color:var(--tb-navy);font-weight:700;margin:8px 0 0}
+.tb-exp-choose{font-size:13.5px;color:#5A6B84;margin:-3px 0 10px;line-height:1.45}
+.tb-exp-closing{font-size:14px;line-height:1.55;color:var(--tb-navy);font-style:italic;text-align:center;margin:12px 0 2px}
 /* ---- delight layer: motion that guides and rewards (2026-11-30) ---- */
 .tb-reveal{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease}
 .tb-reveal.in{opacity:1;transform:none}
@@ -2093,13 +2101,14 @@ h3{font-family:var(--font-display),Georgia,'Times New Roman',serif;font-weight:6
 /* Audit #22: the remaining kickers and card titles still rendered in
    heavy Inter — bring them into the Cinzel label system (weights are
    deliberately untouched: Ergin set the OPTIONAL heading at 800). */
-.hero-topline,.tb-time-q,.tb-ticket-title,.tb-attractions-head,.tb-meet-title,.tb-duration-big{font-family:var(--font-brand),Georgia,serif}
+.hero-topline,.tb-time-q,.tb-ticket-title,.tb-attractions-head,.tb-meet-title,.tb-duration-big,.tb-exp-title,.tb-exp-subtitle{font-family:var(--font-brand),Georgia,serif}
+.tb-exp-heading{font-family:var(--font-display),Georgia,serif}
 
 /* Footer Discover block: data-driven article links (CULTURE_TOPICS) */
 .ft-disc-list{display:grid;grid-template-columns:1fr 1fr;gap:3px 16px;margin-top:10px}
 .ft-disc-list a{font-size:13px;line-height:1.45;color:var(--ink-soft);text-decoration:none}
 .ft-disc-list a:hover{color:var(--gold-deep,#8a6d2f)}
-/* Builder option lead question (Grand Bazaar) */
+/* Builder option lead question (generic; Grand Bazaar uses the .tb-exp block since 2026-12-01) */
 .tb-options-lead{font-size:14.5px;line-height:1.55;color:var(--ink);margin:0 0 8px;font-style:italic}
 /* Top utility strip: Istanbul date / ticking time / temperature */
 .topstrip{background:#0E192E;color:#E7DCC3;display:flex;align-items:center;justify-content:center;gap:10px;padding:7px 12px;font-size:11px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;flex-wrap:wrap}

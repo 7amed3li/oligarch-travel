@@ -940,8 +940,18 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
                       {a.wish && <p className="tb-wish">{a.wish[locale]}</p>}
                       {a.options && a.options.length > 0 && (
                         <>
+                          {c.expTitle && (
+                            <div className="tb-exp">
+                              <p className="tb-exp-title">{c.expTitle}</p>
+                              <p className="tb-exp-subtitle">{c.expSubtitle}</p>
+                              <p className="tb-exp-heading">{c.expHeading}</p>
+                              <p className="tb-exp-intro">{c.expIntro}</p>
+                              <p className="tb-exp-note">{c.expNote}</p>
+                            </div>
+                          )}
                           {c.optionsLead && <p className="tb-options-lead">{c.optionsLead}</p>}
                           <p className="tb-ticket-title tb-options-title">{u.optional_add}</p>
+                          {c.expChoose && <p className="tb-exp-choose">{c.expChoose}</p>}
                           <div className="tb-ticket-opts">
                             {a.options.map((oid) => {
                               const oa = attractionById(oid)!;
@@ -975,6 +985,7 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
                               );
                             })}
                           </div>
+                          {c.expClosing && <p className="tb-exp-closing">{c.expClosing}</p>}
                         </>
                       )}
                       {a.kind === 'ticket' && a.ticket && (
