@@ -100,7 +100,7 @@ export const GUIDE_COPY: Record<Locale, GuideCopy> = {
       flipToFront: 'Front',
       backTitle: 'Official Credentials',
       rows: [
-        ['Agency', 'Oligarch Tour · TÜRSAB No. 14988'],
+        ['Agency', 'Oligarch Tour · TÜRSAB No. 14998'],
         ['Chamber', 'Founding Delegate, Chamber of Turkey Guides'],
         ['Languages', 'EN · DE · 中文 (+6 licensed team)'],
         ['Daily Desk', 'Hagia Sophia Ticket Office, 09:00–17:00'],
@@ -119,7 +119,7 @@ export const GUIDE_COPY: Record<Locale, GuideCopy> = {
       s2Main: 'FOUNDING',
       s2Bottom: 'DELEGATE · TURKEY',
       s3Top: 'OLIGARCH TOUR',
-      s3Main: '14988',
+      s3Main: '14998',
       s3Bottom: 'TÜRSAB LICENCE',
     },
   },
@@ -150,7 +150,7 @@ export const GUIDE_COPY: Record<Locale, GuideCopy> = {
       flipToFront: 'Vorderseite',
       backTitle: 'Offizielle Zulassung',
       rows: [
-        ['Agentur', 'Oligarch Tour · TÜRSAB Nr. 14988'],
+        ['Agentur', 'Oligarch Tour · TÜRSAB Nr. 14998'],
         ['Kammer', 'Gründungsdelegierter der Guides-Kammer'],
         ['Sprachen', 'EN · DE · 中文 (+6 im Team)'],
         ['Täglicher Treffpunkt', 'Kasse der Hagia Sophia, 09:00–17:00'],
@@ -169,7 +169,7 @@ export const GUIDE_COPY: Record<Locale, GuideCopy> = {
       s2Main: 'GRÜNDER',
       s2Bottom: 'DELEGIERTER · TR',
       s3Top: 'OLIGARCH TOUR',
-      s3Main: '14988',
+      s3Main: '14998',
       s3Bottom: 'TÜRSAB LIZENZ',
     },
   },
@@ -200,7 +200,7 @@ export const GUIDE_COPY: Record<Locale, GuideCopy> = {
       flipToFront: '正面',
       backTitle: '官方资质档案',
       rows: [
-        ['机构', 'Oligarch Tour · TÜRSAB 牌照 14988'],
+        ['机构', 'Oligarch Tour · TÜRSAB 牌照 14998'],
         ['协会', '土耳其导游协会创始代表'],
         ['语言', 'EN · DE · 中文（团队共 9 语）'],
         ['每日接待点', '圣索菲亚大教堂售票处 09:00–17:00'],
@@ -219,7 +219,7 @@ export const GUIDE_COPY: Record<Locale, GuideCopy> = {
       s2Main: '创始代表',
       s2Bottom: 'CHAMBER DELEGATE',
       s3Top: 'OLIGARCH TOUR',
-      s3Main: '14988',
+      s3Main: '14998',
       s3Bottom: 'TÜRSAB 官方牌照',
     },
   },
@@ -250,7 +250,7 @@ export const GUIDE_COPY: Record<Locale, GuideCopy> = {
       flipToFront: 'Ön yüz',
       backTitle: 'Resmi Yetki Bilgileri',
       rows: [
-        ['Acenta', 'Oligarch Tour · TÜRSAB No: 14988'],
+        ['Acenta', 'Oligarch Tour · TÜRSAB No: 14998'],
         ['Oda', 'Türkiye Rehberler Odası Kurucu Delegesi'],
         ['Diller', 'EN · DE · 中文 (+6 ekip dili)'],
         ['Günlük Buluşma', 'Ayasofya Gişesi, 09:00–17:00'],
@@ -269,7 +269,7 @@ export const GUIDE_COPY: Record<Locale, GuideCopy> = {
       s2Main: 'KURUCU',
       s2Bottom: 'DELEGE · TÜRKİYE',
       s3Top: 'OLIGARCH TOUR',
-      s3Main: '14988',
+      s3Main: '14998',
       s3Bottom: 'TÜRSAB BELGESİ',
     },
   },
@@ -284,7 +284,7 @@ export const GUIDE_COPY: Record<Locale, GuideCopy> = {
     "rows": [
      [
       "Агентство",
-      "Oligarch Tour · TÜRSAB № 14988"
+      "Oligarch Tour · TÜRSAB № 14998"
      ],
      [
       "Палата",
@@ -325,7 +325,7 @@ export const GUIDE_COPY: Record<Locale, GuideCopy> = {
     "s2Main": "ОСНОВАТЕЛЬ",
     "s2Top": "ПАЛАТА ГИДОВ",
     "s3Bottom": "ЛИЦЕНЗИЯ TÜRSAB",
-    "s3Main": "14988",
+    "s3Main": "14998",
     "s3Top": "OLIGARCH TOUR"
    },
    "video": {

@@ -12,7 +12,7 @@ const WBD_META: Record<
 > = {
   en: {
     overline: 'Direct Booking Advantage',
-    badges: ['0% Fee', 'Direct WhatsApp', 'TÜRSAB 14988'],
+    badges: ['0% Fee', 'Direct WhatsApp', 'TÜRSAB 14998'],
     directLabel: 'Oligarch Direct',
     otaLabel: 'Booking Platforms',
     rows: [
@@ -23,7 +23,7 @@ const WBD_META: Record<
   },
   de: {
     overline: 'Direktbuchungsvorteil',
-    badges: ['0 % Provision', 'Direkt per WhatsApp', 'TÜRSAB 14988'],
+    badges: ['0 % Provision', 'Direkt per WhatsApp', 'TÜRSAB 14998'],
     directLabel: 'Direkt bei Oligarch',
     otaLabel: 'Buchungsplattformen',
     rows: [
@@ -34,7 +34,7 @@ const WBD_META: Record<
   },
   zh: {
     overline: '直订专属优势',
-    badges: ['0% 平台佣金', 'WhatsApp 直连', 'TÜRSAB 14988'],
+    badges: ['0% 平台佣金', 'WhatsApp 直连', 'TÜRSAB 14998'],
     directLabel: 'Oligarch 直订',
     otaLabel: '第三方平台 (OTA)',
     rows: [
@@ -45,7 +45,7 @@ const WBD_META: Record<
   },
   tr: {
     overline: 'Doğrudan Rezervasyon Avantajı',
-    badges: ['%0 Komisyon', 'Doğrudan WhatsApp', 'TÜRSAB 14988'],
+    badges: ['%0 Komisyon', 'Doğrudan WhatsApp', 'TÜRSAB 14998'],
     directLabel: 'Doğrudan Oligarch',
     otaLabel: 'Aracı Platformlar',
     rows: [
@@ -58,7 +58,7 @@ const WBD_META: Record<
    "badges": [
     "0% комиссии",
     "WhatsApp напрямую",
-    "TÜRSAB 14988"
+    "TÜRSAB 14998"
    ],
    "directLabel": "Oligarch Direct",
    "otaLabel": "Платформы бронирования",
@@ -110,7 +110,7 @@ export default function WhyBookDirect({
                   <span className="wbd-num-dot" aria-hidden="true" />
                   <span>{`0${idx + 1}`}</span>
                 </span>
-                <span className="wbd-badge">{t.badges[idx] || 'TÜRSAB 14988'}</span>
+                <span className="wbd-badge">{t.badges[idx] || 'TÜRSAB 14998'}</span>
               </div>
               <h3>{heading}</h3>
               <p>{desc}</p>

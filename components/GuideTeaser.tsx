@@ -21,7 +21,7 @@ const TEASER: Record<
     stats: [
       ['32 yrs', 'Sultanahmet'],
       ['EN · DE · 中文', '9 team langs'],
-      ['TÜRSAB 14988', 'Official licence'],
+      ['TÜRSAB 14998', 'Official licence'],
     ],
     cta: 'Meet Ergin & view credentials',
   },
@@ -34,7 +34,7 @@ const TEASER: Record<
     stats: [
       ['32 Jahre', 'Sultanahmet'],
       ['DE · EN · 中文', '9 Team-Sprachen'],
-      ['TÜRSAB 14988', 'Offizielle Lizenz'],
+      ['TÜRSAB 14998', 'Offizielle Lizenz'],
     ],
     cta: 'Ergin kennenlernen & Lizenz ansehen',
   },
@@ -47,7 +47,7 @@ const TEASER: Record<
     stats: [
       ['32 年', '深耕老城区'],
       ['中文 · EN · DE', '团队 9 语种'],
-      ['TÜRSAB 14988', '官方牌照'],
+      ['TÜRSAB 14998', '官方牌照'],
     ],
     cta: '认识 Ergin 并查看官方资质',
   },
@@ -60,7 +60,7 @@ const TEASER: Record<
     stats: [
       ['32 Yıl', 'Sultanahmet'],
       ['EN · DE · 中文', 'Ekipte 9 Dil'],
-      ['TÜRSAB 14988', 'Resmi Belge'],
+      ['TÜRSAB 14998', 'Resmi Belge'],
     ],
     cta: 'Ergin’i tanıyın & belgeleri görün',
   },
@@ -80,7 +80,7 @@ const TEASER: Record<
      "9 языков команды"
     ],
     [
-     "TÜRSAB 14988",
+     "TÜRSAB 14998",
      "Официальная лицензия"
     ]
    ]

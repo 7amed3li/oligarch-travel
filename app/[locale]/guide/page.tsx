@@ -33,7 +33,7 @@ const PAGE_COPY: Record<
 > = {
   en: {
     home: 'Home',
-    ctaKicker: 'Direct with your guide · TÜRSAB 14988',
+    ctaKicker: 'Direct with your guide · TÜRSAB 14998',
     ctaHeadline: 'Ready to walk Istanbul with Ergin?',
     ctaSub: 'Browse private tours across Sultanahmet or confirm dates personally on WhatsApp.',
     chanKicker: "BEST WHATSAPP CHANNEL",
@@ -46,7 +46,7 @@ const PAGE_COPY: Record<
   },
   de: {
     home: 'Startseite',
-    ctaKicker: 'Direkt beim Guide · TÜRSAB 14988',
+    ctaKicker: 'Direkt beim Guide · TÜRSAB 14998',
     ctaHeadline: 'Bereit für Istanbul mit Ergin?',
     ctaSub: 'Entdecken Sie private Touren durch Sultanahmet oder stimmen Sie Ihren Wunschtermin direkt per WhatsApp ab.',
     chanKicker: 'BESTER WHATSAPP-KANAL',
@@ -59,7 +59,7 @@ const PAGE_COPY: Record<
   },
   zh: {
     home: '首页',
-    ctaKicker: '导游直订 · TÜRSAB 14988',
+    ctaKicker: '导游直订 · TÜRSAB 14998',
     ctaHeadline: '准备好与 Ergin 一起探索伊斯坦布尔了吗？',
     ctaSub: '浏览苏丹艾哈迈德私人深度游线路，或直接通过 WhatsApp 与 Ergin 确认日期。',
     chanKicker: '最佳 WHATSAPP 频道',
@@ -72,7 +72,7 @@ const PAGE_COPY: Record<
   },
   tr: {
     home: 'Ana Sayfa',
-    ctaKicker: 'Doğrudan rehberinizle · TÜRSAB 14988',
+    ctaKicker: 'Doğrudan rehberinizle · TÜRSAB 14998',
     ctaHeadline: 'İstanbul’u Ergin ile keşfetmeye hazır mısınız?',
     ctaSub: 'Sultanahmet özel turlarını inceleyin veya tarihinizi doğrudan WhatsApp üzerinden netleştirin.',
     chanKicker: "EN İYİ WHATSAPP KANALI",
@@ -85,7 +85,7 @@ const PAGE_COPY: Record<
   },
   ru: {
     home: 'Главная',
-    ctaKicker: 'Напрямую с вашим гидом · TÜRSAB 14988',
+    ctaKicker: 'Напрямую с вашим гидом · TÜRSAB 14998',
     ctaHeadline: 'Готовы прогуляться по Стамбулу с Эргином?',
     ctaSub: 'Посмотрите частные туры по Султанахмету или подтвердите даты лично в WhatsApp.',
     chanKicker: "ЛУЧШИЙ WHATSAPP-КАНАЛ",
@@ -143,7 +143,7 @@ export default async function GuidePage({
     worksFor: {
       '@type': 'TravelAgency',
       name: 'Oligarch Tour',
-      identifier: 'TÜRSAB 14988',
+      identifier: 'TÜRSAB 14998',
     },
     sameAs: [
       WHATSAPP_CHANNEL_URL,

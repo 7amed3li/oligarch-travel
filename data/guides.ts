@@ -103,7 +103,7 @@ export const BEST_GUIDE_PAGE: GuidePageDef = {
           'Guiding visitors inside Istanbul’s museums and palaces is a licensed profession in Türkiye. Before the superlatives, check the basics — they separate a professional from a tout with a flag:',
         ],
         bullets: [
-          'A real guide licence, and a licensed operator behind the tour (here: Oligarch Tour, TÜRSAB document no. 14988).',
+          'A real guide licence, and a licensed operator behind the tour (here: Oligarch Tour, TÜRSAB document no. 14998).',
           'Reviews on independent platforms you can open yourself — not screenshots on a sales page.',
           'Published prices, stated per group or per person, before you commit to anything.',
           'The person you book is the person who guides you — not a substitute sent on the day.',
@@ -143,7 +143,7 @@ export const BEST_GUIDE_PAGE: GuidePageDef = {
           'Besucher durch Istanbuls Museen und Paläste zu führen, ist in der Türkei ein lizenzierter Beruf. Prüfen Sie vor den Superlativen die Grundlagen — sie trennen den Profi vom Schlepper mit Fähnchen:',
         ],
         bullets: [
-          'Eine echte Guide-Lizenz und ein lizenzierter Veranstalter hinter der Tour (hier: Oligarch Tour, TÜRSAB-Dokument Nr. 14988).',
+          'Eine echte Guide-Lizenz und ein lizenzierter Veranstalter hinter der Tour (hier: Oligarch Tour, TÜRSAB-Dokument Nr. 14998).',
           'Bewertungen auf unabhängigen Plattformen, die Sie selbst öffnen können — keine Screenshots auf einer Verkaufsseite.',
           'Veröffentlichte Preise, pro Gruppe oder pro Person ausgewiesen, bevor Sie sich zu irgendetwas verpflichten.',
           'Die Person, die Sie buchen, führt Sie auch — kein Ersatz, der am Tag geschickt wird.',
@@ -183,7 +183,7 @@ export const BEST_GUIDE_PAGE: GuidePageDef = {
           '在土耳其,带游客参观伊斯坦布尔的博物馆与宫殿是持证职业。在看最高级形容词之前,先核对基本项——它们能区分专业导游和举小旗的拉客者:',
         ],
         bullets: [
-          '真实的导游执照,以及行程背后的持证运营商(此处为 Oligarch Tour,TÜRSAB 文件号 14988)。',
+          '真实的导游执照,以及行程背后的持证运营商(此处为 Oligarch Tour,TÜRSAB 文件号 14998)。',
           '可在独立平台上自行打开核实的评价——而非销售页面上的截图。',
           '预订前公布的价格,并注明按组还是按人计价。',
           '您预订的人就是带队的人——不会当天换替补。',
@@ -223,7 +223,7 @@ export const BEST_GUIDE_PAGE: GuidePageDef = {
           'İstanbul’un müze ve saraylarında ziyaretçi gezdirmek, Türkiye’de lisanslı bir meslektir. Övgülerden önce temellere bakın — profesyoneli bayraklı çekiciden ayıranlar onlardır:',
         ],
         bullets: [
-          'Gerçek bir rehber lisansı ve turun arkasında lisanslı bir işletme (burada: Oligarch Tour, TÜRSAB belge no. 14988).',
+          'Gerçek bir rehber lisansı ve turun arkasında lisanslı bir işletme (burada: Oligarch Tour, TÜRSAB belge no. 14998).',
           'Kendi açıp bakabileceğiniz bağımsız platform yorumları — satış sayfasındaki ekran görüntüleri değil.',
           'Herhangi bir şeye söz vermeden önce, grup başına mı kişi başı mı olduğu belirtilerek yayınlanmış fiyatlar.',
           'Rezerve ettiğiniz kişi, size rehberlik eden kişidir — gününde gönderilen bir yedek değil.',
@@ -259,7 +259,7 @@ export const BEST_GUIDE_PAGE: GuidePageDef = {
     ru: [
      {
       "bullets": [
-       "Настоящая лицензия гида и лицензированный оператор за туром (здесь: Oligarch Tour, документ TÜRSAB № 14988).",
+       "Настоящая лицензия гида и лицензированный оператор за туром (здесь: Oligarch Tour, документ TÜRSAB № 14998).",
        "Отзывы на независимых платформах, которые вы можете открыть сами, — а не скриншоты на странице продаж.",
        "Опубликованные цены — за группу или за человека — до того, как вы на что-либо соглашаетесь.",
        "Человек, которого вы бронируете, — это человек, который вас ведёт, а не замена, присланная в день тура.",
@@ -305,7 +305,7 @@ export const BEST_GUIDE_PAGE: GuidePageDef = {
       },
       {
         q: 'Is Ergin Karakoyun a licensed guide?',
-        a: 'Yes. Ergin Karakoyun is a licensed professional tourist guide and a founding delegate of the Chamber of Turkey Guides. The tours are operated by Oligarch Tour, TÜRSAB document no. 14988.',
+        a: 'Yes. Ergin Karakoyun is a licensed professional tourist guide and a founding delegate of the Chamber of Turkey Guides. The tours are operated by Oligarch Tour, TÜRSAB document no. 14998.',
       },
       {
         q: 'Which languages does he guide in?',
@@ -327,7 +327,7 @@ export const BEST_GUIDE_PAGE: GuidePageDef = {
       },
       {
         q: 'Ist Ergin Karakoyun ein lizenzierter Guide?',
-        a: 'Ja. Ergin Karakoyun ist lizenzierter professioneller Touristenguide und Gründungsdelegierter der türkischen Guide-Kammer. Veranstalter der Touren ist Oligarch Tour, TÜRSAB-Dokument Nr. 14988.',
+        a: 'Ja. Ergin Karakoyun ist lizenzierter professioneller Touristenguide und Gründungsdelegierter der türkischen Guide-Kammer. Veranstalter der Touren ist Oligarch Tour, TÜRSAB-Dokument Nr. 14998.',
       },
       {
         q: 'In welchen Sprachen führt er?',
@@ -349,7 +349,7 @@ export const BEST_GUIDE_PAGE: GuidePageDef = {
       },
       {
         q: 'Ergin Karakoyun 是持证导游吗?',
-        a: '是的。Ergin Karakoyun 是持证专业导游,也是土耳其导游协会创始代表。行程由 Oligarch Tour 运营,TÜRSAB 文件号 14988。',
+        a: '是的。Ergin Karakoyun 是持证专业导游,也是土耳其导游协会创始代表。行程由 Oligarch Tour 运营,TÜRSAB 文件号 14998。',
       },
       {
         q: '他提供哪些语言的讲解?',
@@ -371,7 +371,7 @@ export const BEST_GUIDE_PAGE: GuidePageDef = {
       },
       {
         q: 'Ergin Karakoyun lisanslı bir rehber mi?',
-        a: 'Evet. Ergin Karakoyun lisanslı profesyonel turist rehberidir ve Türkiye Rehberler Odası kurucu delegesidir. Turlar, TÜRSAB belge no. 14988 ile Oligarch Tour tarafından düzenlenir.',
+        a: 'Evet. Ergin Karakoyun lisanslı profesyonel turist rehberidir ve Türkiye Rehberler Odası kurucu delegesidir. Turlar, TÜRSAB belge no. 14998 ile Oligarch Tour tarafından düzenlenir.',
       },
       {
         q: 'Hangi dillerde rehberlik yapıyor?',
@@ -392,7 +392,7 @@ export const BEST_GUIDE_PAGE: GuidePageDef = {
       "q": "Сколько стоит частный гид в Стамбуле?"
      },
      {
-      "a": "Да. Эргин Каракоюн — лицензированный профессиональный туристический гид и делегат-основатель Палаты гидов Турции. Туры организует Oligarch Tour, документ TÜRSAB № 14988.",
+      "a": "Да. Эргин Каракоюн — лицензированный профессиональный туристический гид и делегат-основатель Палаты гидов Турции. Туры организует Oligarch Tour, документ TÜRSAB № 14998.",
       "q": "Эргин Каракоюн — лицензированный гид?"
      },
      {

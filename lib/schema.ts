@@ -40,7 +40,7 @@ export function travelAgencyNode() {
       '@type': 'PropertyValue',
       propertyID: 'TÜRSAB',
       name: 'TÜRSAB licence',
-      value: '14988',
+      value: '14998',
     },
     // Real profile URLs only — the same links the site itself publishes
     // on its review cards (data/links.ts).

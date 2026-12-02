@@ -57,7 +57,7 @@ const PAGE_COPY: Record<
   en: {
     experienceKicker: 'The Experience',
     guideKicker: 'Your Licensed Guide',
-    guideMeta: '32 yrs in Sultanahmet · Founding Delegate · TÜRSAB 14988',
+    guideMeta: '32 yrs in Sultanahmet · Founding Delegate · TÜRSAB 14998',
     guideLink: 'Meet Ergin',
     openMaps: 'Open in Google Maps',
     moreKicker: 'Continue Exploring',
@@ -71,7 +71,7 @@ const PAGE_COPY: Record<
   de: {
     experienceKicker: 'Das Erlebnis',
     guideKicker: 'Ihr lizenzierter Guide',
-    guideMeta: '32 Jahre in Sultanahmet · Gründungsdelegierter · TÜRSAB 14988',
+    guideMeta: '32 Jahre in Sultanahmet · Gründungsdelegierter · TÜRSAB 14998',
     guideLink: 'Ergin kennenlernen',
     openMaps: 'In Google Maps öffnen',
     moreKicker: 'Weitere private Touren',
@@ -85,7 +85,7 @@ const PAGE_COPY: Record<
   zh: {
     experienceKicker: '行程体验',
     guideKicker: '您的持证导游',
-    guideMeta: '苏丹艾哈迈德 32 年深耕 · 协会创始代表 · TÜRSAB 14988',
+    guideMeta: '苏丹艾哈迈德 32 年深耕 · 协会创始代表 · TÜRSAB 14998',
     guideLink: '认识 Ergin',
     openMaps: '在地图中查看',
     moreKicker: '探索更多私人行程',
@@ -99,7 +99,7 @@ const PAGE_COPY: Record<
   tr: {
     experienceKicker: 'Tur Deneyimi',
     guideKicker: 'Lisanslı Rehberiniz',
-    guideMeta: 'Sultanahmet’te 32 yıl · Kurucu Delege · TÜRSAB 14988',
+    guideMeta: 'Sultanahmet’te 32 yıl · Kurucu Delege · TÜRSAB 14998',
     guideLink: 'Ergin’i Tanıyın',
     openMaps: 'Haritada aç',
     moreKicker: 'Keşfetmeye Devam Edin',
@@ -116,7 +116,7 @@ const PAGE_COPY: Record<
    "experienceKicker": "Впечатления",
    "guideKicker": "Ваш лицензированный гид",
    "guideLink": "Познакомиться с Эргином",
-   "guideMeta": "32 года в Султанахмете · Делегат-основатель · TÜRSAB 14988",
+   "guideMeta": "32 года в Султанахмете · Делегат-основатель · TÜRSAB 14998",
    "home": "Главная",
    "moreKicker": "Продолжить знакомство",
    "moreTitle": "Дополните другой стамбульской экскурсией",

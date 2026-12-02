@@ -1056,7 +1056,7 @@ export const UI: Record<Locale, any> = {
    ],
    [
     "Licensed & local",
-    "A licensed professional guide and founding delegate of the Chamber of Turkey Guides. Operated by Oligarch Tour, TÜRSAB travel agency licence No. 14988."
+    "A licensed professional guide and founding delegate of the Chamber of Turkey Guides. Operated by Oligarch Tour, TÜRSAB travel agency licence No. 14998."
    ]
   ],
   "about_title": "Your guide: Ergin Karakoyun",
@@ -1096,7 +1096,7 @@ export const UI: Record<Locale, any> = {
   "phone_label": "WhatsApp / Phone",
   "email_label": "Email",
   "instagram_label": "Instagram",
-  "footer_line": "BYZIST — Byzantine & Ottoman tours in Istanbul. Operated by Oligarch Tour, TÜRSAB licence No. 14988.",
+  "footer_line": "BYZIST — Byzantine & Ottoman tours in Istanbul. Operated by Oligarch Tour, TÜRSAB licence No. 14998.",
     "legal_line": "Book direct here and get your confirmation personally on WhatsApp.",
   "per_person": "/ person",
   "per_group": "/ group",
@@ -1123,7 +1123,7 @@ export const UI: Record<Locale, any> = {
   "chan_intro": "The up-to-date information you need while planning your Istanbul trip is here:",
   "chan_items": ["Museums and mosques", "Visiting hours and entry information", "Temporary closures", "Official announcements", "Latest news from the Historic Peninsula"],
   "chan_tag": "FOLLOW • STAY UP TO DATE • SHARE",
-  "tursab_text": "All tours are operated by Oligarch Tour, a member of TÜRSAB — the Association of Turkish Travel Agencies. Licence No. 14988.",
+  "tursab_text": "All tours are operated by Oligarch Tour, a member of TÜRSAB — the Association of Turkish Travel Agencies. Licence No. 14998.",
   "add_to_booking": "Add to booking",
   "added": "Added ✓",
   "your_booking": "Your booking",
@@ -1212,7 +1212,7 @@ export const UI: Record<Locale, any> = {
    ],
    [
     "Lizenziert & vor Ort",
-    "Ein lizenzierter professioneller Guide und Gründungsdelegierter der türkischen Guides-Kammer. Betrieben von Oligarch Tour, TÜRSAB-Reisebürolizenz Nr. 14988."
+    "Ein lizenzierter professioneller Guide und Gründungsdelegierter der türkischen Guides-Kammer. Betrieben von Oligarch Tour, TÜRSAB-Reisebürolizenz Nr. 14998."
    ]
   ],
   "about_title": "Ihr Guide: Ergin Karakoyun",
@@ -1252,7 +1252,7 @@ export const UI: Record<Locale, any> = {
   "phone_label": "WhatsApp / Telefon",
   "email_label": "E-Mail",
   "instagram_label": "Instagram",
-  "footer_line": "BYZIST — Byzanz- und Osmanen-Touren in Istanbul. Betrieben von Oligarch Tour, TÜRSAB-Lizenz Nr. 14988.",
+  "footer_line": "BYZIST — Byzanz- und Osmanen-Touren in Istanbul. Betrieben von Oligarch Tour, TÜRSAB-Lizenz Nr. 14998.",
     "legal_line": "Buchen Sie direkt hier und erhalten Sie Ihre Bestätigung persönlich per WhatsApp.",
   "per_person": "/ Person",
   "per_group": "/ Gruppe",
@@ -1279,7 +1279,7 @@ export const UI: Record<Locale, any> = {
   "chan_intro": "Die aktuellen Informationen, die Sie zur Planung Ihrer Istanbul-Reise brauchen, finden Sie hier:",
   "chan_items": ["Museen und Moscheen", "Öffnungszeiten und Eintrittsinformationen", "Vorübergehende Schließungen", "Offizielle Ankündigungen", "Aktuelle Nachrichten von der Historischen Halbinsel"],
   "chan_tag": "FOLGEN • AKTUELL BLEIBEN • TEILEN",
-  "tursab_text": "Alle Touren werden von Oligarch Tour durchgeführt, einem Mitglied von TÜRSAB — dem Verband türkischer Reisebüros. Lizenz Nr. 14988.",
+  "tursab_text": "Alle Touren werden von Oligarch Tour durchgeführt, einem Mitglied von TÜRSAB — dem Verband türkischer Reisebüros. Lizenz Nr. 14998.",
   "add_to_booking": "Zur Buchung hinzufügen",
   "added": "Hinzugefügt ✓",
   "your_booking": "Ihre Buchung",
@@ -1368,7 +1368,7 @@ export const UI: Record<Locale, any> = {
    ],
    [
     "持证本地导游",
-    "持证专业导游，土耳其导游协会创始代表。由 Oligarch Tour 运营，TÜRSAB 旅行社许可证编号 14988。"
+    "持证专业导游，土耳其导游协会创始代表。由 Oligarch Tour 运营，TÜRSAB 旅行社许可证编号 14998。"
    ]
   ],
   "about_title": "您的导游：Ergin Karakoyun",
@@ -1408,7 +1408,7 @@ export const UI: Record<Locale, any> = {
   "phone_label": "WhatsApp / 电话",
   "email_label": "电子邮箱",
   "instagram_label": "Instagram",
-  "footer_line": "BYZIST——伊斯坦布尔拜占庭与奥斯曼主题导览。由 Oligarch Tour 运营，TÜRSAB 许可证编号 14988。",
+  "footer_line": "BYZIST——伊斯坦布尔拜占庭与奥斯曼主题导览。由 Oligarch Tour 运营，TÜRSAB 许可证编号 14998。",
     "legal_line": "在此直接预订，并通过 WhatsApp 获得本人确认。",
   "per_person": "/ 人",
   "per_group": "/ 组",
@@ -1435,7 +1435,7 @@ export const UI: Record<Locale, any> = {
   "chan_intro": "规划伊斯坦布尔之旅所需的最新信息都在这里:",
   "chan_items": ["博物馆与清真寺", "开放时间与入场信息", "临时关闭通知", "官方公告", "历史半岛最新消息"],
   "chan_tag": "关注 • 保持更新 • 分享",
-  "tursab_text": "所有行程均由 Oligarch Tour 运营，该公司是土耳其旅行社协会 TÜRSAB 的成员。许可证号 14988。",
+  "tursab_text": "所有行程均由 Oligarch Tour 运营，该公司是土耳其旅行社协会 TÜRSAB 的成员。许可证号 14998。",
   "add_to_booking": "加入预订",
   "added": "已加入 ✓",
   "your_booking": "您的预订",
@@ -1524,7 +1524,7 @@ export const UI: Record<Locale, any> = {
      ],
      [
        "Lisanslı ve Yerel Rehber",
-       "Lisanslı profesyonel turist rehberi, Türkiye Rehberler Odası kurucu delegesi. Oligarch Tour tarafından işletilmektedir — TÜRSAB Belge No: 14988."
+       "Lisanslı profesyonel turist rehberi, Türkiye Rehberler Odası kurucu delegesi. Oligarch Tour tarafından işletilmektedir — TÜRSAB Belge No: 14998."
      ]
    ],
    "about_title": "Rehberiniz: Ergin Karakoyun",
@@ -1564,7 +1564,7 @@ export const UI: Record<Locale, any> = {
    "phone_label": "WhatsApp / Telefon",
    "email_label": "E-posta",
    "instagram_label": "Instagram",
-   "footer_line": "BYZIST — İstanbul'da Bizans ve Osmanlı turları. Oligarch Tour tarafından işletilmektedir, TÜRSAB Belge No: 14988.",
+   "footer_line": "BYZIST — İstanbul'da Bizans ve Osmanlı turları. Oligarch Tour tarafından işletilmektedir, TÜRSAB Belge No: 14998.",
    "legal_line": "Doğrudan buradan rezerve edin, teyidinizi WhatsApp üzerinden bizzat alın.",
    "per_person": "/ kişi",
    "per_group": "/ grup",
@@ -1591,7 +1591,7 @@ export const UI: Record<Locale, any> = {
    "chan_intro": "İstanbul gezinizi planlarken ihtiyacınız olan güncel bilgiler burada:",
    "chan_items": ["Müzeler ve camiler", "Ziyaret saatleri ve giriş bilgileri", "Geçici kapanışlar", "Resmî duyurular", "Tarihi Yarımada'dan güncel haberler"],
    "chan_tag": "TAKİP EDİN • GÜNCEL KALIN • PAYLAŞIN",
-   "tursab_text": "Tüm turlar, TÜRSAB — Türkiye Seyahat Acentaları Birliği üyesi Oligarch Tour tarafından düzenlenmektedir. Belge No: 14988.",
+   "tursab_text": "Tüm turlar, TÜRSAB — Türkiye Seyahat Acentaları Birliği üyesi Oligarch Tour tarafından düzenlenmektedir. Belge No: 14998.",
    "add_to_booking": "Rezervasyona Ekle",
    "added": "Eklendi ✓",
    "your_booking": "Rezervasyonunuz",
@@ -1670,7 +1670,7 @@ export const UI: Record<Locale, any> = {
   "empty_cart": "Ваше бронирование пусто. Добавьте тур, чтобы начать.",
   "facts": "Полезно знать",
   "footer_form": "Форма связи",
-  "footer_line": "BYZIST — туры по Византии и Османской империи в Стамбуле. Организатор: Oligarch Tour, лицензия TÜRSAB № 14988.",
+  "footer_line": "BYZIST — туры по Византии и Османской империи в Стамбуле. Организатор: Oligarch Tour, лицензия TÜRSAB № 14998.",
   "form_error": "К сожалению, отправка не удалась. Пожалуйста, попробуйте ещё раз.",
   "form_msg": "Ваше сообщение",
   "form_name": "Ваше имя",
@@ -1757,7 +1757,7 @@ export const UI: Record<Locale, any> = {
   "tour_lang": "Язык тура",
   "tours_sub": "Каждый тур — одна фиксированная цена за вашу группу (до 8 человек). Нужны входные билеты? Добавьте их при бронировании из расчёта на человека — всегда билет без очереди по обычной цене + €2,50.",
   "tours_title": "Туры по Стамбулу",
-  "tursab_text": "Все туры организует Oligarch Tour, член TÜRSAB — Ассоциации турецких туристических агентств. Лицензия № 14988.",
+  "tursab_text": "Все туры организует Oligarch Tour, член TÜRSAB — Ассоциации турецких туристических агентств. Лицензия № 14998.",
   "view_booking": "Смотреть бронирование",
   "view_on": "Смотреть на {platform}",
   "who_is": "Кто такой Эргин Каракоюн?",
@@ -1772,7 +1772,7 @@ export const UI: Record<Locale, any> = {
    ],
    [
     "Лицензированный и местный",
-    "Лицензированный профессиональный гид и делегат-основатель Палаты гидов Турции. Организатор: Oligarch Tour, лицензия туристического агентства TÜRSAB № 14988."
+    "Лицензированный профессиональный гид и делегат-основатель Палаты гидов Турции. Организатор: Oligarch Tour, лицензия туристического агентства TÜRSAB № 14998."
    ]
   ],
   "why_title": "Почему бронировать напрямую",

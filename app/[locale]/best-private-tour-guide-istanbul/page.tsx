@@ -9,7 +9,7 @@ export const dynamic = 'force-dynamic';
 
 // "Best private tour guide in Istanbul" (batch C): the organic answer
 // to the query the local pack owns — grounded only in verifiable
-// BYZIST facts (licence, 32 years, TÜRSAB 14988, published review
+// BYZIST facts (licence, 32 years, TÜRSAB 14998, published review
 // scores with source links, published per-group prices).
 const def = BEST_GUIDE_PAGE;
 

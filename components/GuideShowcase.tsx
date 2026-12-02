@@ -184,7 +184,7 @@ export default function GuideShowcase({
                   <span className="gs-coord-num">41.0065° N · 28.9802° E</span>
                   <span className="gs-coord-place">{copy.coordPlace}</span>
                 </div>
-                <span className="gs-coord-seal">TÜRSAB 14988</span>
+                <span className="gs-coord-seal">TÜRSAB 14998</span>
               </div>
             </div>
 
@@ -209,7 +209,7 @@ export default function GuideShowcase({
                       <span className="gs-cred-role">{copy.cred.frontRole}</span>
                     </span>
                     <span className="gs-cred-foot">
-                      <span className="gs-cred-meta">1995 · 32 YRS · TÜRSAB 14988</span>
+                      <span className="gs-cred-meta">1995 · 32 YRS · TÜRSAB 14998</span>
                       <span className="gs-cred-flip-cue">
                         <FlipIcon />
                         <span>{copy.cred.flipToBack}</span>
@@ -369,10 +369,10 @@ export default function GuideShowcase({
                   </div>
                 </div>
 
-                {/* Stamp 3: Framed TÜRSAB 14988 Seal */}
+                {/* Stamp 3: Framed TÜRSAB 14998 Seal */}
                 <div className="gs-stamp">
                   <div className="gs-stamp-inner gs-tilt-3">
-                    <svg viewBox="0 0 156 106" className="gs-stamp-svg gs-stamp-rect" aria-label="TÜRSAB 14988">
+                    <svg viewBox="0 0 156 106" className="gs-stamp-svg gs-stamp-rect" aria-label="TÜRSAB 14998">
                       <rect x="3" y="3" width="150" height="100" rx="4" fill="none" stroke="#1A2B49" strokeWidth="2.2" />
                       <rect x="9" y="9" width="138" height="88" rx="2" fill="none" stroke="#C6A15B" strokeWidth="1.2" strokeDasharray="5 3" />
                       <text x="78" y="34" textAnchor="middle" fill="#5D6B82" fontSize="8.2" fontWeight="800" letterSpacing="1.4">
