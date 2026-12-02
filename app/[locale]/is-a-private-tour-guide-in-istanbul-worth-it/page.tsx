@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import GuideArticle, { SplitTable } from '@/components/GuideArticle';
+import GuideArticle, { GuideCrossLink, SplitTable } from '@/components/GuideArticle';
 import { WORTH_IT_PAGE } from '@/data/guides';
 import { LOCALES, type Locale } from '@/data/tours';
 import { altFor } from '@/lib/seo';
@@ -45,7 +45,10 @@ export default async function WorthItPage({
     <GuideArticle
       locale={loc}
       def={def}
-      slots={{ [def.splitTableAfter ?? 0]: <SplitTable locale={loc} /> }}
+      slots={{
+        [def.splitTableAfter ?? 0]: <SplitTable locale={loc} />,
+        4: <GuideCrossLink locale={loc} target="book-direct-vs-platforms" />,
+      }}
     />
   );
 }

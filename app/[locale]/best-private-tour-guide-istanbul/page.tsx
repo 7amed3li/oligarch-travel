@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import GuideArticle, { ReviewsBlock, TourPriceTable } from '@/components/GuideArticle';
+import GuideArticle, { GuideCrossLink, ReviewsBlock, TourPriceTable } from '@/components/GuideArticle';
 import { BEST_GUIDE_PAGE } from '@/data/guides';
 import { LOCALES, type Locale } from '@/data/tours';
 import { altFor } from '@/lib/seo';
@@ -48,6 +48,7 @@ export default async function BestGuidePage({
       slots={{
         [def.reviewsAfter ?? 2]: <ReviewsBlock locale={loc} />,
         [def.priceTableAfter ?? 3]: <TourPriceTable locale={loc} />,
+        4: <GuideCrossLink locale={loc} target="book-direct-vs-platforms" />,
       }}
     />
   );
