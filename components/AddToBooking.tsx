@@ -55,9 +55,9 @@ const COPY: Record<
   },
   ru: {
    "decGuests": "Уменьшить число гостей",
-   "estimatedTotal": "Предварительный итог",
+   "estimatedTotal": "Предварительная сумма",
    "incGuests": "Увеличить число гостей",
-   "trustNote": "Онлайн-карта не требуется · Подтверждение лично в WhatsApp"
+   "trustNote": "Карта онлайн не нужна · Подтверждение лично в WhatsApp"
   },
 };
 
