@@ -102,7 +102,7 @@ const PAGE_COPY: Record<
     guideMeta: 'Sultanahmet’te 32 yıl · Kurucu Delege · TÜRSAB 14998',
     guideLink: 'Ergin’i Tanıyın',
     openMaps: 'Haritada aç',
-    moreKicker: 'Keşfetmeye Devam Edin',
+    moreKicker: 'Devamı',
     moreTitle: 'Diğer özel İstanbul turları',
     allTours: 'Tüm turlar',
     directLine: 'Özel · Doğrudan Ergin ile',

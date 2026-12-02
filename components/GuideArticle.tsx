@@ -286,7 +286,7 @@ const CROSS_LINK: Record<
       after: '：同一趟行程,两张很不同的账单。',
     },
     tr: {
-      text: 'Bu rehberi rezerve edecek misiniz? Ödemeden önce ',
+      text: 'Bu rehberle tur yapacak mısınız? Ödemeden önce ',
       link: 'doğrudan rezervasyon ile platform rezervasyonunu karşılaştırın',
       after: ': aynı tur, iki çok farklı fatura.',
     },
@@ -313,9 +313,9 @@ const CROSS_LINK: Record<
       after: ':这笔费用买到了什么：以及什么时候可以省下它。',
     },
     tr: {
-      text: 'Özel rehberin değer olup olmadığından hâlâ emin değil misiniz? ',
+      text: 'Özel rehber tutmaya değer mi, hâlâ kararsız mısınız? ',
       link: 'İşte dürüst hesap',
-      after: ': ücret neyi satın alır: ve ne zaman vazgeçmeli.',
+      after: ': ücret neyi karşılar, ne zaman hiç tutmamalı.',
     },
     ru: {
       text: 'Всё ещё не уверены, стоит ли вообще брать частного гида? ',

@@ -53,7 +53,7 @@ const TEASER: Record<
   },
   tr: {
     kicker: 'Lisanslı Rehberiniz · 1995’ten Beri',
-    headline: 'Konstantinopolis’in kapıları ardında otuz iki yıl.',
+    headline: 'Otuz iki yıldır aynı sokaklarda: Sultanahmet’te rehberlik.',
     pitch:
       'Türkiye Rehberler Odası Kurucu Delegesi Ergin Karakoyun, turlara İngilizce, Almanca ve Çince bizzat rehberlik eder; lisanslı ekibiyle toplam 9 dilde hizmet verir.',
     caption: 'Ergin Karakoyun · Sultanahmet',
