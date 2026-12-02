@@ -30,7 +30,7 @@ const COPY: Record<
   },
   de: {
     hours: 'Täglich · 09:00–17:00',
-    landmark: 'Herz von Sultanahmet',
+    landmark: 'Mitten in Sultanahmet',
     directions: 'Route',
     directionsAria: 'Treffpunkt in Google Maps öffnen',
     copy: 'Kopieren',

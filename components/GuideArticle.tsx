@@ -305,7 +305,7 @@ const CROSS_LINK: Record<
     de: {
       text: 'Noch unsicher, ob sich ein privater Guide überhaupt lohnt? ',
       link: 'Hier ist die ehrliche Rechnung',
-      after: ', was die Gebühr kauft: und wann Sie sie sich sparen können.',
+      after: ': was die Gebühr kauft, und wann Sie sie sich sparen können.',
     },
     zh: {
       text: '还不确定私人导游到底值不值得?',

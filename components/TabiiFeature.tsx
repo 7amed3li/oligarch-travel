@@ -28,7 +28,7 @@ const INTRO: Record<Locale, { title: string; text: string }> = {
   },
   de: {
     title: 'Ergin Karakoyun auf dem Bildschirm',
-    text: 'Die Geschichten Istanbuls jenseits der geführten Touren. Mit über 32 Jahren Erfahrung in der Geschichte und dem kulturellen Erbe Istanbuls war Ergin Karakoyun auch in der TRT-tabii-Serie „Like a Dream: Istanbul“ zu sehen. Sehen Sie seinen Auftritt in Folge 7, gedreht auf Büyükada, und entdecken Sie eine andere Seite Istanbuls durch seine Augen.',
+    text: 'Istanbuls Geschichten, auch abseits der geführten Touren: Mit über 32 Jahren Erfahrung in der Geschichte und im kulturellen Erbe der Stadt war Ergin Karakoyun auch in der TRT-tabii-Serie „Like a Dream: Istanbul“ zu sehen. Schauen Sie sich seinen Auftritt in Folge 7 an, gedreht auf Büyükada, und sehen Sie eine andere Seite Istanbuls mit seinen Augen.',
   },
   zh: {
     title: '荧屏上的 Ergin Karakoyun',

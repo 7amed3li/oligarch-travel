@@ -69,7 +69,7 @@ export const BEST_GUIDE_PAGE: GuidePageDef = {
   },
   seoDesc: {
     en: 'What makes the best private tour guide in Istanbul, and how Ergin Karakoyun measures up: licensed guide, founding delegate of the Chamber of Turkey Guides, 32 years in Sultanahmet, TripAdvisor 4.7/5 (58 reviews), Airbnb 4.86 (36). Private tours from €50 per group.',
-    de: 'Was den besten privaten Tourguide in Istanbul ausmacht, und wie Ergin Karakoyun abschneidet: lizenzierter Guide, Gründungsdelegierter der türkischen Guide-Kammer, 32 Jahre in Sultanahmet, TripAdvisor 4,7/5 (58 Bewertungen), Airbnb 4,86 (36). Private Touren ab €50 pro Gruppe.',
+    de: 'Was einen guten privaten Guide in Istanbul ausmacht, und wo Ergin Karakoyun steht: lizenzierter Guide, Gründungsdelegierter der türkischen Guide-Kammer, 32 Jahre in Sultanahmet, TripAdvisor 4,7/5 (58 Bewertungen), Airbnb 4,86 (36). Private Touren ab €50 pro Gruppe.',
     zh: '伊斯坦布尔最佳私人导游的标准是什么，Ergin Karakoyun 如何达标:持证导游、土耳其导游协会创始代表、苏丹艾哈迈德 32 年经验、TripAdvisor 4.7/5(58 条评价)、Airbnb 4.86(36 条)。私人游每组 €50 起。',
     tr: 'İstanbul’un en iyi özel tur rehberini ne belirler, ve Ergin Karakoyun bu ölçütlere nasıl uyar: lisanslı rehber, Türkiye Rehberler Odası kurucu delegesi, Sultanahmet’te 32 yıl, TripAdvisor 4,7/5 (58 yorum), Airbnb 4,86 (36). Özel turlar grup başına €50’den başlar.',
     ru: "Что делает частного гида в Стамбуле лучшим, и как Эргин Каракоюн соответствует этим критериям: лицензированный гид, делегат-основатель Палаты гидов Турции, 32 года в Султанахмете, TripAdvisor 4,7/5 (58 отзывов), Airbnb 4,86 (36). Частные туры от €50 за группу.",
@@ -90,7 +90,7 @@ export const BEST_GUIDE_PAGE: GuidePageDef = {
   },
   intro: {
     en: 'If you’re comparing private guides in Istanbul, the honest answer is that “best” is a checklist, not a slogan: a real licence, decades on these streets, reviews you can verify on independent platforms, and prices published before you book. Ergin Karakoyun ticks every line, licensed professional tourist guide, founding delegate of the Chamber of Turkey Guides, 32 years guiding in Sultanahmet, and the guide who led the very first Topkapi Palace night tour on 29 June 2024.',
-    de: 'Wenn Sie private Guides in Istanbul vergleichen, ist die ehrliche Antwort: „Bester“ ist eine Checkliste, kein Werbespruch, eine echte Lizenz, Jahrzehnte auf diesen Straßen, Bewertungen, die Sie auf unabhängigen Plattformen prüfen können, und Preise, die vor der Buchung veröffentlicht sind. Ergin Karakoyun erfüllt jeden Punkt: lizenzierter professioneller Touristenguide, Gründungsdelegierter der türkischen Guide-Kammer, 32 Jahre in Sultanahmet, und der Guide, der am 29. Juni 2024 die allererste Topkapi-Palast-Nachttour führte.',
+    de: 'Wenn Sie private Guides in Istanbul vergleichen, ist die ehrliche Antwort: „Bester“ ist kein Werbespruch, sondern eine Checkliste. Echte Lizenz, Jahrzehnte auf diesen Straßen, Bewertungen, die Sie auf unabhängigen Plattformen selbst prüfen können, und Preise, die vor der Buchung offenstehen. Ergin Karakoyun erfüllt jeden Punkt: lizenzierter Guide, Gründungsdelegierter der türkischen Guide-Kammer, 32 Jahre in Sultanahmet, und der Guide, der am 29. Juni 2024 die allererste Nachttour im Topkapi-Palast führte.',
     zh: '如果您正在比较伊斯坦布尔的私人导游,诚实的答案是:“最佳”是一份清单,不是一句口号，真实的执照、在这些街道上数十年的经验、可在独立平台上核实的评价,以及预订前就公布的价格。Ergin Karakoyun 每一项都达标:持证专业导游、土耳其导游协会创始代表、在苏丹艾哈迈德执业 32 年,并且是 2024 年 6 月 29 日托普卡珀宫首次夜游的带队导游。',
     tr: 'İstanbul’da özel rehberleri karşılaştırıyorsanız dürüst cevap şu: “en iyi” bir slogan değil, bir kontrol listesidir, gerçek bir lisans, bu sokaklarda on yıllar, bağımsız platformlarda doğrulayabileceğiniz yorumlar ve rezervasyondan önce yayınlanmış fiyatlar. Ergin Karakoyun her maddeyi karşılar: lisanslı profesyonel turist rehberi, Türkiye Rehberler Odası kurucu delegesi, Sultanahmet’te 32 yıl, ve 29 Haziran 2024’te ilk Topkapı Sarayı gece turunu yöneten rehber.',
     ru: "Если вы сравниваете частных гидов в Стамбуле, честный ответ таков: «лучший», это контрольный список, а не лозунг: настоящая лицензия, десятилетия на этих улицах, отзывы, которые можно проверить на независимых платформах, и цены, опубликованные до бронирования. Эргин Каракоюн отмечает каждую строку, лицензированный профессиональный туристический гид, делегат-основатель Палаты гидов Турции, 32 года работы гидом в Султанахмете и гид, который провёл самый первый ночной тур во дворце Топкапы 29 июня 2024 года.",
@@ -140,11 +140,11 @@ export const BEST_GUIDE_PAGE: GuidePageDef = {
       {
         heading: 'Was Sie prüfen sollten, bevor Sie jemanden „den Besten“ nennen',
         paras: [
-          'Besucher durch Istanbuls Museen und Paläste zu führen, ist in der Türkei ein lizenzierter Beruf. Prüfen Sie vor den Superlativen die Grundlagen, sie trennen den Profi vom Schlepper mit Fähnchen:',
+          'In der Türkei ist das Führen durch Museen und Paläste ein lizenzierter Beruf. Prüfen Sie also zuerst die Grundlagen, bevor Sie Superlativen glauben. Sie trennen den Profi vom Schlepper mit Fähnchen:',
         ],
         bullets: [
-          'Eine echte Guide-Lizenz und ein lizenzierter Veranstalter hinter der Tour (hier: Oligarch Tour, TÜRSAB-Dokument Nr. 14998).',
-          'Bewertungen auf unabhängigen Plattformen, die Sie selbst öffnen können, keine Screenshots auf einer Verkaufsseite.',
+          'Echte Guide-Lizenz und ein lizenzierter Veranstalter hinter der Tour (hier: Oligarch Tour, TÜRSAB-Dokument Nr. 14998).',
+          'Bewertungen auf unabhängigen Plattformen, die Sie selbst öffnen können, statt Screenshots auf einer Verkaufsseite.',
           'Veröffentlichte Preise, pro Gruppe oder pro Person ausgewiesen, bevor Sie sich zu irgendetwas verpflichten.',
           'Die Person, die Sie buchen, führt Sie auch: kein Ersatz, der am Tag geschickt wird.',
           'Führung in Ihrer Sprache, durch den Guide selbst.',
@@ -153,26 +153,26 @@ export const BEST_GUIDE_PAGE: GuidePageDef = {
       {
         heading: 'Ergin Karakoyuns Qualifikationen',
         paras: [
-          'Ergin führt seit 32 Jahren durch Sultanahmet und ist Gründungsdelegierter der türkischen Guide-Kammer, des Berufsverbands, den er mit aufgebaut hat. Er führte in der ersten Nacht, in der der Topkapi-Palast je nach Einbruch der Dunkelheit öffnete, am 29. Juni 2024, und leitet diese Nachttour seitdem in jeder Saison. Kameras begleiten ihn schon lange: National Geographic filmte ihn 1996 als Guide im Topkapi-Palast, und er ist der Guide in Episode 7 der TRT-tabii-Serie “Like a Dream: Istanbul”.',
-          'Die Touren laufen auf Englisch, Deutsch, Chinesisch und Türkisch, den vier Sprachen, in denen diese Website erscheint, und jede Tour ist privat: nur Ihre Gruppe, bis zu 8 Gäste.',
+          'Ergin führt seit 32 Jahren durch Sultanahmet und ist Gründungsdelegierter der türkischen Guide-Kammer, des Berufsverbands, den er mit aufgebaut hat. In der ersten Nacht, in der der Topkapi-Palast je nach Einbruch der Dunkelheit öffnete, am 29. Juni 2024, war er als Guide dabei, und er leitet diese Nachttour seitdem in jeder Saison. Vor der Kamera steht er schon lange: National Geographic filmte ihn 1996 als Guide im Topkapi-Palast, und er ist der Guide in Folge 7 der TRT-tabii-Serie “Like a Dream: Istanbul”.',
+          'Geführt wird auf Englisch, Deutsch, Chinesisch und Türkisch, den vier Sprachen dieser Website. Und jede Tour ist privat: nur Ihre Gruppe, bis 8 Gäste.',
         ],
       },
       {
         heading: 'Bewertungen, die Sie selbst prüfen können',
         paras: [
-          'Glauben Sie den Werten nicht, weil diese Seite sie nennt, öffnen Sie die Profile. Dieselben Bewertungen stehen überall auf dieser Website, und sie leben auf Plattformen, die BYZIST nicht kontrolliert:',
+          'Glauben Sie den Werten nicht, nur weil diese Seite sie nennt. Öffnen Sie die Profile selbst. Dieselben Bewertungen stehen überall auf dieser Website, und sie stehen auf Plattformen, die BYZIST nicht kontrolliert:',
         ],
       },
       {
         heading: 'Touren und Preise: veröffentlicht, pro Gruppe',
         paras: [
-          'Jede feste Tour ist ein Pauschalpreis pro privater Gruppe von bis zu 8 Gästen; Eintrittstickets sind pro Person und auf jeder Tour-Seite separat ausgewiesen. Keine Anfrageformulare, kein „Preis auf Anfrage“ für die Standardtouren:',
+          'Jede feste Tour kostet einen Pauschalpreis pro privater Gruppe von bis zu 8 Gästen. Die Eintrittstickets sind pro Person und auf jeder Tour-Seite separat ausgewiesen. Keine Anfrageformulare, kein „Preis auf Anfrage“ bei den Standardtouren:',
         ],
       },
       {
         heading: 'So funktioniert die Buchung',
         paras: [
-          'Wählen Sie unten eine feste Tour oder stellen Sie auf der Startseite Ihre eigene Route zusammen: Ein privater Guide kostet €180 für 3 Stunden oder €235 für 6 Stunden, Hotelabholung für €25 pro Gruppe möglich. Eine Anzahlung von 25% bestätigt die Buchung, Ergin bestätigt persönlich per WhatsApp, und die Altstadt-Touren treffen sich vor dem Four Seasons Hotel in Sultanahmet. Der Guide, den Sie buchen, ist der Guide, der Sie trifft.',
+          'Wählen Sie unten eine feste Tour oder stellen Sie auf der Startseite Ihre eigene Route zusammen. Ein privater Guide kostet €180 für 3 Stunden oder €235 für 6 Stunden, die Hotelabholung ist für €25 pro Gruppe möglich. Eine Anzahlung von 25% bestätigt die Buchung, Ergin bestätigt persönlich per WhatsApp, und die Altstadt-Touren starten vor dem Four Seasons Hotel in Sultanahmet. Der Guide, den Sie buchen, ist auch der Guide, der Sie dort trifft.',
         ],
       },
     ],
@@ -323,15 +323,15 @@ export const BEST_GUIDE_PAGE: GuidePageDef = {
     de: [
       {
         q: 'Was kostet ein privater Tourguide in Istanbul?',
-        a: 'Bei BYZIST kosten die festen privaten Touren €50 bis €235 pro Gruppe von bis zu 8 Gästen: Basilika-Zisterne und Sultanahmet & Hippodrom €50, Hagia Sophia €75, die Basare €80, Topkapi-Palast €135, ein halber Tag €150 und ein ganzer Tag €235. Eine eigene Route kostet €180 für 3 Stunden oder €235 für 6 Stunden Führung. Die private Bosporus-Yacht kostet €500 pro Gruppe, die Luxus-Yacht mit Getränken €700. Eintrittstickets sind pro Person und kommen hinzu.',
+        a: 'Bei BYZIST kosten die festen privaten Touren €50 bis €235 pro Gruppe von bis zu 8 Gästen: Basilika-Zisterne und Sultanahmet & Hippodrom €50, Hagia Sophia €75, die Basare €80, Topkapi-Palast €135, ein halber Tag €150, ein ganzer Tag €235. Eine eigene Route kostet €180 für 3 Stunden oder €235 für 6 Stunden Führung. Die private Bosporus-Yacht kostet €500 pro Gruppe, die Luxus-Yacht mit Getränken €700. Die Eintrittstickets sind pro Person und kommen hinzu.',
       },
       {
         q: 'Ist Ergin Karakoyun ein lizenzierter Guide?',
-        a: 'Ja. Ergin Karakoyun ist lizenzierter professioneller Touristenguide und Gründungsdelegierter der türkischen Guide-Kammer. Veranstalter der Touren ist Oligarch Tour, TÜRSAB-Dokument Nr. 14998.',
+        a: 'Ja. Ergin Karakoyun ist lizenzierter Guide und Gründungsdelegierter der türkischen Guide-Kammer. Veranstalter der Touren ist Oligarch Tour, TÜRSAB-Dokument Nr. 14998.',
       },
       {
         q: 'In welchen Sprachen führt er?',
-        a: 'Die Touren laufen auf Englisch, Deutsch, Chinesisch und Türkisch, diese Website erscheint in allen vier Sprachen.',
+        a: 'Geführt wird auf Englisch, Deutsch, Chinesisch und Türkisch. Diese Website gibt es in allen vier Sprachen.',
       },
       {
         q: 'Wo beginnen die Touren?',
@@ -339,7 +339,7 @@ export const BEST_GUIDE_PAGE: GuidePageDef = {
       },
       {
         q: 'Wie buche ich?',
-        a: 'Wählen Sie eine Tour oder stellen Sie Ihre eigene Route auf dieser Website zusammen und bestätigen Sie mit einer Anzahlung von 25%. Ergin bestätigt persönlich per WhatsApp, der Guide, den Sie buchen, ist der Guide, der Sie trifft.',
+        a: 'Wählen Sie eine Tour oder stellen Sie hier Ihre eigene Route zusammen, und bestätigen Sie mit einer Anzahlung von 25%. Ergin bestätigt persönlich per WhatsApp. Der Guide, den Sie buchen, ist der Guide, der Sie trifft.',
       },
     ],
     zh: [
@@ -425,7 +425,7 @@ export const WORTH_IT_PAGE: GuidePageDef = {
   },
   seoDesc: {
     en: 'An honest answer from a licensed Istanbul guide: when a private guide is worth it (per-group pricing from €50, €75 split 8 ways is €9.38 per person) and when it is not (solo budget trips, ticket-only visits), with real BYZIST prices.',
-    de: 'Eine ehrliche Antwort von einem lizenzierten Istanbul-Guide: Wann sich ein privater Guide lohnt (Gruppenpreise ab €50, €75 durch 8 sind €9,38 pro Person) und wann nicht (Solo-Reisen mit kleinem Budget, reine Ticket-Besuche), mit echten BYZIST-Preisen.',
+    de: 'Die ehrliche Antwort eines lizenzierten Istanbul-Guides: Wann sich ein privater Guide lohnt (Gruppenpreise ab €50, €75 durch 8 sind €9,38 pro Person) und wann nicht (allein unterwegs mit kleinem Budget, reine Ticket-Besuche), mit den echten BYZIST-Preisen.',
     zh: '一位伊斯坦布尔持证导游的诚实回答:私人导游什么时候值得(每组 €50 起，€75 八人分摊每人 €9.38),什么时候不值得(独自穷游、只买票参观),附 BYZIST 真实价格。',
     tr: 'Lisanslı bir İstanbul rehberinden dürüst cevap: özel rehber ne zaman değer (grup fiyatı €50’den başlar, €75, 8’e bölününce kişi başı €9,38) ve ne zaman değmez (tek başına bütçe gezisi, sadece biletli ziyaret), gerçek BYZIST fiyatlarıyla.',
     ru: "Честный ответ лицензированного стамбульского гида: когда частный гид стоит своих денег (цены за группу от €50, €75, разделённые на 8, дают €9,38 с человека), а когда нет (одиночные бюджетные поездки, визиты только за билетами), с настоящими ценами BYZIST.",
@@ -446,7 +446,7 @@ export const WORTH_IT_PAGE: GuidePageDef = {
   },
   intro: {
     en: 'Short answer: for two or more people who want the Old City explained, yes, a private guide’s fee is flat per group, not per person, so it’s often cheaper per head than people expect. For a solo traveller on a tight budget who mainly wants to get inside and look around, honestly, no, buy the ticket, take the audio guide, and save the money. The long answer, with real numbers from a working guide’s own price list, is below.',
-    de: 'Kurze Antwort: Für zwei oder mehr Personen, die sich die Altstadt erklären lassen möchten, ja, die Gebühr eines privaten Guides ist pauschal pro Gruppe, nicht pro Person, und damit pro Kopf oft günstiger als erwartet. Für Alleinreisende mit kleinem Budget, die vor allem hineinkommen und sich umsehen möchten, ehrlich gesagt: nein, kaufen Sie das Ticket, nehmen Sie den Audioguide und sparen Sie das Geld. Die lange Antwort mit echten Zahlen aus der Preisliste eines arbeitenden Guides steht unten.',
+    de: 'Die kurze Antwort: Zu zweit oder in der Gruppe, wenn Sie sich die Altstadt erklären lassen möchten, ja. Die Gebühr eines privaten Guides gilt pauschal pro Gruppe, nicht pro Person, und ist pro Kopf oft günstiger als erwartet. Allein unterwegs mit kleinem Budget, wenn Sie vor allem hineinkommen und sich umsehen möchten? Ehrlich gesagt: nein. Kaufen Sie das Ticket, nehmen Sie den Audioguide und sparen Sie das Geld. Die lange Antwort mit echten Zahlen aus der Preisliste eines Guides, der damit arbeitet, steht unten.',
     zh: '简短回答:如果是两位或以上想听讲解的游客,值得，私人导游按组收费而非按人收费,人均往往比想象中便宜。如果您是独自出行、预算紧张、主要只想进去看看,说实话,不值得，买张票,租个语音导览,把钱省下来。下面是带真实数字的完整回答,数字来自一位在职导游自己的价目表。',
     tr: 'Kısa cevap: Eski Şehir’i anlatımla gezmek isteyen iki veya daha fazla kişi için evet, özel rehber ücreti kişi başı değil, grup başına sabittir; kişi başı maliyeti çoğu kişinin beklediğinden düşüktür. Bütçesi kısıtlı, tek başına gezen ve asıl amacı içeri girip bakmak olan biri içinse dürüstçe söyleyelim: hayır, bileti alın, sesli rehberi kiralayın, paranız cebinizde kalsın. Çalışan bir rehberin kendi fiyat listesinden gerçek rakamlarla uzun cevap aşağıda.',
     ru: "Короткий ответ: для двух и более человек, которые хотят, чтобы им объяснили Старый город, да: стоимость гида фиксирована за группу, а не за человека, поэтому в пересчёте на человека она часто дешевле, чем люди ожидают. Для одиночного путешественника с ограниченным бюджетом, который в основном хочет попасть внутрь и осмотреться, честно говоря, нет: купите билет, возьмите аудиогид и сэкономьте деньги. Длинный ответ, с настоящими цифрами из прайса работающего гида, ниже.",
@@ -494,26 +494,26 @@ export const WORTH_IT_PAGE: GuidePageDef = {
     ],
     de: [
       {
-        heading: 'Die Rechnung: Pro Gruppe schlägt pro Person früher, als Sie denken',
+        heading: 'Die Rechnung: Pro Gruppe schlägt pro Person, früher als gedacht',
         paras: [
-          'Eine Gruppentour berechnet jeden Kopf, jedes Mal. Ein privater Guide berechnet einmal für die Gruppe, bei BYZIST deckt ein Pauschalpreis bis zu 8 Gäste. Allein dieser Unterschied dreht den Vergleich, sobald Sie nicht allein sind:',
+          'Eine Gruppentour rechnet jeden Kopf ab, jedes Mal. Ein privater Guide rechnet einmal für die ganze Gruppe, bei BYZIST deckt ein Pauschalpreis bis zu 8 Gäste. Allein das dreht den Vergleich, sobald Sie nicht allein unterwegs sind:',
         ],
       },
       {
-        heading: 'Was das Geld tatsächlich kauft',
-        paras: ['Die Gebühr ist nicht für Gesellschaft; sie kauft vier konkrete Dinge:'],
+        heading: 'Was das Geld wirklich kauft',
+        paras: ['Die Gebühr zahlt nicht für Gesellschaft. Sie kauft vier konkrete Dinge:'],
         bullets: [
-          'Einen lizenzierten Spezialisten: Ergin Karakoyun führt seit 32 Jahren durch Sultanahmet und ist Gründungsdelegierter der türkischen Guide-Kammer, das Gebäude erklärt Ihnen jemand, der weiß, welches Mosaik, welche Reliquie und welcher Hof wirklich zählt.',
-          'Ihr eigenes Tempo und Ihre Startzeit: kein Fähnchen, kein Warten auf dreißig Fremde, und bei Touren wie der Hagia Sophia können Sie nach dem geführten Teil bis zur Schließung drinnen bleiben.',
-          'Ticket-Abwicklung: Ohne-Anstehen-Tickets können bei der Buchung hinzugefügt werden, die Warteschlange ist nicht Ihr Problem.',
-          'Eine direkte Leitung: Sie buchen beim Guide selbst und bestätigen per WhatsApp, Fragen vorher und nachher gehen an die Person, die mit Ihnen gegangen ist.',
+          'Einen lizenzierten Spezialisten: Ergin Karakoyun führt seit 32 Jahren durch Sultanahmet und ist Gründungsdelegierter der türkischen Guide-Kammer. Das Gebäude erklärt Ihnen jemand, der weiß, welches Mosaik, welche Reliquie und welcher Hof wirklich zählt.',
+          'Ihr eigenes Tempo und Ihre Startzeit: kein Fähnchen, kein Warten auf dreißig Fremde. Und bei Touren wie der Hagia Sophia bleiben Sie nach dem geführten Teil einfach drinnen, bis geschlossen wird.',
+          'Tickets ohne Stress: Die Tickets ohne Anstehen buchen Sie bei der Buchung dazu, die Warteschlange ist dann nicht Ihr Problem.',
+          'Direkter Draht: Sie buchen beim Guide selbst und bestätigen per WhatsApp. Fragen vorher und nachher gehen an die Person, die mit Ihnen unterwegs war.',
         ],
       },
       {
         heading: 'Wann sich ein privater Guide NICHT lohnt',
-        paras: ['Ehrlichkeit ist der Zweck dieser Seite, also hier die andere Seite:'],
+        paras: ['Diese Seite soll ehrlich sein, also hier die andere Seite:'],
         bullets: [
-          'Sie reisen allein mit kleinem Budget. Die ganze Gruppengebühr landet auf einer Person, die Hagia Sophia kostet allein €75, gegenüber €9,38 pro Person in einer vollen Achtergruppe. Ticket und Audioguide dienen Ihnen besser.',
+          'Sie reisen allein mit kleinem Budget. Die ganze Gruppengebühr bleibt an einer Person hängen: Die Hagia Sophia kostet allein €75, gegenüber €9,38 pro Person in einer vollen Achtergruppe. Mit Ticket und Audioguide sind Sie besser dran.',
           'Sie wollen vor allem Eintritt und Fotos. Wenn die Geschichte nicht der Grund Ihres Kommens ist, ist die Erklärung eines Guides ein Kostenfaktor, kein Gewinn.',
           'Sie mögen große Gruppentouren. Manche Reisende schätzen die Geselligkeit und den festen Ablauf, eine private Tour ist bewusst das Gegenteil.',
           'Sie haben eine Stunde und ein Gebäude. Für einen einzigen kurzen Blick ist der Audioguide an der Tür die vernünftige Wahl.',
@@ -522,13 +522,13 @@ export const WORTH_IT_PAGE: GuidePageDef = {
       {
         heading: 'Privater Guide, Gruppentour oder Audioguide?',
         paras: [
-          'Gruppentouren kosten pro Person, laufen nach dem Zeitplan des Veranstalters auf fester Route; der Guide mag exzellent sein, aber das Tempo gehört dem langsamsten Fremden. Audioguides sind die günstigste Option und für Fakten im eigenen Tempo in Ordnung, aber sie beantworten keine Frage, treffen keine Warteschlangen-Entscheidung und sagen Ihnen nicht, vor welchem der vierzig Mosaike Sie stehen sollten. Ein privater Guide ist die einzige Option, bei der sich Preis, Tempo und Route um Ihre Gruppe drehen, genau deshalb zählt die Gruppenrechnung oben mehr als die Schlagzeilen-Gebühr.',
+          'Gruppentouren kosten pro Person und laufen auf fester Route nach dem Zeitplan des Veranstalters. Der Guide mag sehr gut sein, aber das Tempo bestimmt der langsamste Fremde. Audioguides sind die günstigste Option und für Fakten im eigenen Tempo in Ordnung. Aber sie beantworten keine Frage, entscheiden nicht an der Warteschlange und sagen Ihnen nicht, vor welchem der vierzig Mosaike Sie stehen bleiben sollten. Ein privater Guide ist die einzige Option, bei der sich Preis, Tempo und Route nach Ihrer Gruppe richten. Genau deshalb zählt die Gruppenrechnung oben mehr als die Gebühr in der Schlagzeile.',
         ],
       },
       {
         heading: 'Das Fazit',
         paras: [
-          'Es lohnt sich: Gruppen von 2–8, Erstbesucher, alle mit wenigen Tagen, die möchten, dass Hagia Sophia, Topkapi und die Altstadt wirklich Sinn ergeben. Es lohnt sich nicht: allein reisende Budget-Gäste, Wiederholungsbesucher mit einem einzigen Ziel und alle, die lieber ungeführt streifen. Wenn Sie zur ersten Gruppe gehören: Touren und Preise stehen auf jeder Seite dieser Website, ab €50 pro Gruppe, und der Guide, den Sie buchen, ist der Guide, der Sie trifft.',
+          'Es lohnt sich für Gruppen von 2–8, für Erstbesucher und für alle mit wenigen Tagen, die möchten, dass Hagia Sophia, Topkapi und die Altstadt wirklich einen Sinn ergeben. Es lohnt sich nicht für Alleinreisende mit kleinem Budget, für Wiederholungsbesucher mit einem einzigen Ziel und für alle, die lieber auf eigene Faust losziehen. Gehören Sie zur ersten Gruppe: Touren und Preise stehen auf jeder Seite dieser Website, ab €50 pro Gruppe. Und der Guide, den Sie buchen, ist der Guide, der Sie trifft.',
         ],
       },
     ],
@@ -683,15 +683,15 @@ export const WORTH_IT_PAGE: GuidePageDef = {
     de: [
       {
         q: 'Was kostet ein privater Guide in Istanbul?',
-        a: 'Bei BYZIST kosten die festen privaten Touren €50 bis €235 pro Gruppe von bis zu 8 Gästen, von der Basilika-Zisterne für €50 bis zum ganzen Tag für €235. Eine eigene Route kostet €180 für 3 Stunden oder €235 für 6 Stunden. Eintrittstickets sind pro Person und kommen hinzu.',
+        a: 'Bei BYZIST kosten die festen privaten Touren €50 bis €235 pro Gruppe von bis zu 8 Gästen, von der Basilika-Zisterne für €50 bis zum ganzen Tag für €235. Eine eigene Route kostet €180 für 3 Stunden oder €235 für 6 Stunden. Die Eintrittstickets sind pro Person und kommen hinzu.',
       },
       {
         q: 'Ist die Guide-Gebühr pro Person oder pro Gruppe?',
-        a: 'Pro Gruppe. Ein Pauschalpreis deckt Ihre ganze private Gruppe von bis zu 8 Gästen, der Pro-Person-Teil eines Ausflugs sind die Eintrittstickets, nicht die Führung.',
+        a: 'Pro Gruppe. Ein Pauschalpreis deckt Ihre ganze private Gruppe von bis zu 8 Gästen. Pro Person zahlen Sie nur die Eintrittstickets, nicht die Führung.',
       },
       {
         q: 'Zahle ich die Eintrittstickets trotzdem?',
-        a: 'Ja, Führung und Eintritt sind in Istanbul getrennt. Hagia-Sophia-Tickets kosten €25 pro Person (€27,50 ohne Anstehen), der Topkapi-Palast ₺2.750 pro Person (Ohne-Anstehen-Aufschlag €2,50 pro Ticket) und die Basilika-Zisterne €40 pro Person (€42,50 ohne Anstehen). Ohne-Anstehen-Tickets können bei der Buchung hinzugefügt werden.',
+        a: 'Ja, Führung und Eintritt sind in Istanbul getrennt. Hagia-Sophia-Tickets kosten €25 pro Person (€27,50 ohne Anstehen), der Topkapi-Palast ₺2.750 pro Person (Aufschlag für ohne Anstehen €2,50 pro Ticket) und die Basilika-Zisterne €40 pro Person (€42,50 ohne Anstehen). Die Tickets ohne Anstehen können Sie bei der Buchung dazubuchen.',
       },
       {
         q: 'Ist Trinkgeld enthalten?',
@@ -699,7 +699,7 @@ export const WORTH_IT_PAGE: GuidePageDef = {
       },
       {
         q: 'Wie viele Personen können an einer privaten Tour teilnehmen?',
-        a: 'Private Touren sind für Gruppen von bis zu 8 Gästen zu einem Pauschalpreis kalkuliert, die Kosten pro Person sinken einfach, je größer die Gruppe ist.',
+        a: 'Private Touren sind für Gruppen von bis zu 8 Gästen mit einem Pauschalpreis kalkuliert. Je größer die Gruppe, desto weniger zahlt jeder Einzelne.',
       },
     ],
     zh: [
@@ -806,7 +806,7 @@ export const BOOK_DIRECT_PAGE: GuidePageDef = {
   },
   seoDesc: {
     en: 'The same private Istanbul tour, two ways to book: direct on BYZIST is one flat price per group (full day €235, no commission, 25% deposit, the guide himself on WhatsApp); platforms price per person and typically keep 25–30%. The maths, and when a platform is honestly better.',
-    de: 'Dieselbe private Istanbul-Tour, zwei Buchungswege: Direkt bei BYZIST ein Pauschalpreis pro Gruppe (ganzer Tag €235, keine Provision, 25% Anzahlung, der Guide selbst per WhatsApp); Plattformen rechnen pro Person und behalten typischerweise 25–30%. Die Rechnung, und wann eine Plattform ehrlich besser ist.',
+    de: 'Dieselbe private Istanbul-Tour, zwei Buchungswege: Direkt bei BYZIST zahlen Sie einen Pauschalpreis pro Gruppe (ganzer Tag €235, keine Provision, 25% Anzahlung, der Guide selbst per WhatsApp). Plattformen rechnen pro Person und behalten typischerweise 25–30%. Hier die Rechnung, und die Fälle, in denen eine Plattform ehrlich besser ist.',
     zh: '同一趟伊斯坦布尔私人行程,两种预订方式:在 BYZIST 直接预订是每组一个固定价格(全日 €235,无佣金,25% 定金,导游本人通过 WhatsApp 回复);平台按人计价,通常抽取 25–30%。这里有完整的账，以及平台什么时候确实更合适。',
     tr: 'Aynı özel İstanbul turu, iki rezervasyon yolu: BYZIST’te doğrudan rezervasyon grup başına tek sabit fiyattır (tam gün €235, komisyon yok, %25 kapora, WhatsApp’ta rehberin kendisi); platformlar kişi başı ücret alır ve tipik olarak %25–30 keser. Hesap, ve platformun dürüstçe ne zaman daha iyi olduğu.',
     ru: 'Тот же частный тур по Стамбулу, два способа бронирования: напрямую на BYZIST, одна фиксированная цена за группу (весь день €235, без комиссии, депозит 25%, сам гид в WhatsApp); платформы берут цену с человека и обычно удерживают 25–30%. Математика, и когда платформа честно лучше.',
@@ -827,7 +827,7 @@ export const BOOK_DIRECT_PAGE: GuidePageDef = {
   },
   intro: {
     en: 'Same guide, same tour, two very different receipts. Booking platforms like Viator and GetYourGuide are convenient, and they earn their cut, typically 25–30% of what you pay. Booking direct on this site removes that layer: one flat price per private group, a 25% deposit, and the guide himself answering your messages. This page shows the maths and, honestly, the cases where the platform is still the better choice.',
-    de: 'Derselbe Guide, dieselbe Tour, zwei sehr unterschiedliche Rechnungen. Buchungsplattformen wie Viator und GetYourGuide sind bequem, und sie verdienen ihren Anteil: typischerweise 25–30% von dem, was Sie zahlen. Direkt auf dieser Website fällt diese Schicht weg: ein Pauschalpreis pro privater Gruppe, 25% Anzahlung und der Guide selbst, der Ihre Nachrichten beantwortet. Diese Seite zeigt die Rechnung und, ehrlich, die Fälle, in denen die Plattform trotzdem die bessere Wahl ist.',
+    de: 'Derselbe Guide, dieselbe Tour, zwei sehr unterschiedliche Rechnungen. Buchungsplattformen wie Viator und GetYourGuide sind bequem, und sie verdienen ihren Anteil: typischerweise 25–30% von dem, was Sie zahlen. Direkt auf dieser Website fällt diese Schicht weg: ein Pauschalpreis pro privater Gruppe, 25% Anzahlung und der Guide selbst, der Ihre Nachrichten beantwortet. Diese Seite zeigt die Rechnung und auch, ehrlich gesagt, die Fälle, in denen die Plattform trotzdem die bessere Wahl ist.',
     zh: '同一位导游,同一趟行程,两张很不同的账单。Viator、GetYourGuide 这类预订平台很方便,它们也赚取自己的分成，通常是您付款的 25–30%。在本网站直接预订则去掉这一层:每组一个固定价格、25% 定金,回复您消息的是导游本人。本页给出完整的计算,并且诚实地说明:哪些情况下平台仍是更好的选择。',
     tr: 'Aynı rehber, aynı tur, iki çok farklı fatura. Viator ve GetYourGuide gibi rezervasyon platformları kullanışlıdır ve paylarını kazanırlar, tipik olarak ödediğinizin %25–30’u. Bu siteden doğrudan rezervasyon bu katmanı kaldırır: özel grup başına tek sabit fiyat, %25 kapora ve mesajlarınıza cevap veren rehberin kendisi. Bu sayfa hesabı gösterir ve, dürüstçe, platformun hâlâ daha iyi seçim olduğu durumları da.',
     ru: 'Тот же гид, тот же тур, два очень разных чека. Платформы бронирования, такие как Viator и GetYourGuide, удобны, и они зарабатывают свою долю: обычно 25–30% от того, что вы платите. Бронирование напрямую на этом сайте убирает этот слой: одна фиксированная цена за частную группу, депозит 25% и сам гид, отвечающий на ваши сообщения. На этой странице, математика и, честно, случаи, когда платформа всё же является лучшим выбором.',
@@ -889,29 +889,29 @@ export const BOOK_DIRECT_PAGE: GuidePageDef = {
       {
         heading: 'Zwei Wege, dieselbe Tour zu kaufen',
         paras: [
-          'Jede BYZIST-Tour ist auf zwei Wegen erreichbar. Direkt: Sie buchen hier, beim lizenzierten Veranstalter hinter den Touren, Oligarch Tour, TÜRSAB-Dokument Nr. 14998 (A-Gruppe), und der Preis ist der veröffentlichte Gruppenpreis, Punkt. Über eine Plattform: Sie buchen das Angebot des Guides in einer Marktplatz-App, berechnet pro Person; die Plattform behält ihre Provision und steht bis zur Bestätigung zwischen Ihnen und dem Guide.',
+          'Jede BYZIST-Tour bekommen Sie auf zwei Wegen. Direkt: Sie buchen hier, beim lizenzierten Veranstalter hinter den Touren, Oligarch Tour, TÜRSAB-Dokument Nr. 14998 (A-Gruppe), und der Preis ist der veröffentlichte Gruppenpreis, Punkt. Über eine Plattform: Sie buchen das Angebot des Guides in einer Marktplatz-App, berechnet pro Person. Die Plattform behält ihre Provision und steht bis zur Bestätigung zwischen Ihnen und dem Guide.',
         ],
         bullets: [
-          'Preisbasis: ein Pauschalpreis pro privater Gruppe von bis zu 8, gegen Pro-Person-Preise, die sich mit jedem Reisenden vervielfachen.',
-          'Provision: 0% direkt, gegen die 25–30%, die Plattformen typischerweise von Ihrer Zahlung behalten.',
-          'Kontakt vor der Tour: WhatsApp mit Ergin Karakoyun selbst, gegen Plattform-Nachrichten, die sich erst nach der Buchung öffnen.',
-          'Zahlung: Eine Anzahlung von 25% bestätigt eine Direktbuchung, Plattformen nehmen typischerweise den vollen Betrag im Voraus.',
-          'Start und Route: mit dem Guide vereinbart, am Tag flexibel, gegen feste Zeitfenster und eine feste Angebotsbeschreibung.',
+          'Preisbasis: ein Pauschalpreis pro privater Gruppe von bis zu 8, gegenüber Preisen pro Person, die sich mit jedem Reisenden vervielfachen.',
+          'Provision: 0% direkt, gegenüber den 25–30%, die Plattformen typischerweise von Ihrer Zahlung behalten.',
+          'Kontakt vor der Tour: WhatsApp mit Ergin Karakoyun selbst, gegenüber Plattform-Nachrichten, die sich erst nach der Buchung öffnen.',
+          'Zahlung: Eine Anzahlung von 25% bestätigt eine Direktbuchung. Plattformen nehmen typischerweise den vollen Betrag im Voraus.',
+          'Start und Route: mit dem Guide vereinbart und am Tag flexibel, gegenüber festen Zeitfenstern und einer festen Angebotsbeschreibung.',
         ],
       },
       {
         heading: 'Die Rechnung für eine Vierergruppe',
         paras: [
-          'Plattformen zeigen Ihnen ihre Provision nicht, sie steckt im Preis. Diese Tabelle rechnet daher rückwärts: Sie nimmt die direkte Gruppengebühr und fragt, was eine Plattformbuchung insgesamt kosten müsste, damit der Guide nach einem Abzug von 25–30% denselben Betrag erhält. Pro-Person-Angebote teilen diese höhere Summe dann durch Ihre Gruppengröße:',
+          'Plattformen zeigen Ihnen ihre Provision nicht, sie steckt im Preis. Diese Tabelle rechnet darum rückwärts: Sie nimmt die direkte Gruppengebühr und fragt, was eine Plattformbuchung insgesamt kosten müsste, damit der Guide nach einem Abzug von 25–30% denselben Betrag erhält. Angebote pro Person teilen diese höhere Summe dann durch Ihre Gruppengröße:',
         ],
       },
       {
         heading: 'Was die Direktbuchung über den Preis hinaus ändert',
         paras: ['Die Ersparnis ist nur der erste Unterschied:'],
         bullets: [
-          'Sie sprechen mit dem Guide, bevor Sie irgendetwas zahlen: Treffpunkt, Tempo, ein Museum, das Ihnen wichtig ist, geklärt mit der Person, die mit Ihnen läuft.',
-          'Die Anzahlung von 25% ist alles, was den Termin bestätigt; der Restbetrag ist nicht Monate im Voraus in einer Plattform gebunden.',
-          'Änderungen sind ein Gespräch, kein Support-Ticket: Verspätung, ein Halt getauscht, die Basare hinzugefügt, eine WhatsApp-Nachricht.',
+          'Sie sprechen mit dem Guide, bevor Sie irgendetwas zahlen: Treffpunkt, Tempo, ein Museum, das Ihnen wichtig ist, alles geklärt mit der Person, die mit Ihnen unterwegs ist.',
+          'Die Anzahlung von 25% ist alles, was den Termin bestätigt. Der Restbetrag ist nicht Monate im Voraus bei einer Plattform gebunden.',
+          'Änderungen sind ein Gespräch, kein Support-Ticket: Verspätung, ein Halt wird getauscht, die Basare kommen dazu, eine WhatsApp-Nachricht genügt.',
           'Ihr Geld bleibt beim lizenzierten Veranstalter vor Ort, Oligarch Tour, TÜRSAB-Dokument Nr. 14998, statt den Anteil eines Marktplatzes zu finanzieren.',
           'Der Guide, den Sie buchen, ist der Guide, der Sie trifft: Ergin bestätigt jede Direktbuchung persönlich.',
         ],
@@ -919,11 +919,11 @@ export const BOOK_DIRECT_PAGE: GuidePageDef = {
       {
         heading: 'Wann eine Plattform ehrlich besser ist',
         paras: [
-          'Plattformen verdienen ihre Provision auf echte Weise. Buchen Sie dort, ohne zu zögern, wenn:',
+          'Plattformen verdienen ihre Provision durchaus. Buchen Sie dort, ohne zu zögern, wenn:',
         ],
         bullets: [
           'Sie den Käuferschutz eines großen Unternehmens möchten: Rückerstattungen und Streitfälle regelt die Plattform in ihrem Verfahren, nicht ein kleiner Veranstalter.',
-          'Sie um 3 Uhr nachts sofortige Bestätigung brauchen, ein Marktplatz schläft nie; eine Direktbuchung bestätigt eine Person.',
+          'Sie um 3 Uhr nachts eine sofortige Bestätigung brauchen. Ein Marktplatz schläft nie, eine Direktbuchung bestätigt ein Mensch.',
           'Sie lieber in einer App zahlen, der Sie bereits vertrauen, in Ihrer Heimatwährung, mit einer bereits gespeicherten Karte.',
           'Sie die Treuepunkte der Plattform sammeln oder Guthaben in Ihrem Konto haben.',
           'Sie den Veranstalter noch nicht geprüft haben: Ein Plattformangebot bündelt Bewertungen, Bedingungen und Zahlung auf einem vertrauten Bildschirm.',
@@ -932,8 +932,8 @@ export const BOOK_DIRECT_PAGE: GuidePageDef = {
       {
         heading: 'Das Fazit',
         paras: [
-          'Ein ehrlicher Hinweis vor dem Fazit: Die Bewertungen, die Sie diesem Guide vertrauen lassen, leben auf genau diesen Plattformen, TripAdvisor 4,7/5 aus 58 Bewertungen, Airbnb 4,86 aus 36. Lesen Sie sie dort; dann entscheiden Sie, wo Sie buchen.',
-          'Wenn Sie den Guide bereits gefunden, die Bewertungen gelesen und das Datum festgelegt haben, ist die Direktbuchung dieselbe Tour ohne die 25–30% des Vermittlers, zum Gruppenpreis, bestätigt mit 25% Anzahlung und direkt mit dem Guide vereinbart. Wenn Ihnen der Schutz der Plattform und der Kauf mit einem Tippen wichtiger sind, buchen Sie dort: Die Tour am Treffpunkt ist dieselbe. So oder so: Die Preise auf dieser Website sind veröffentlicht, bevor Sie sich festlegen, vergleichen Sie sie mit jedem Angebot und lassen Sie die Rechnung entscheiden.',
+          'Ein ehrlicher Hinweis vor dem Fazit: Die Bewertungen, die Sie diesem Guide vertrauen lassen, stehen auf genau diesen Plattformen, TripAdvisor 4,7/5 aus 58 Bewertungen, Airbnb 4,86 aus 36. Lesen Sie sie dort, dann entscheiden Sie, wo Sie buchen.',
+          'Wenn Sie den Guide schon gefunden, die Bewertungen gelesen und das Datum festgelegt haben, ist die Direktbuchung dieselbe Tour ohne die 25–30% des Vermittlers: zum Gruppenpreis, bestätigt mit 25% Anzahlung und direkt mit dem Guide vereinbart. Wenn Ihnen der Schutz der Plattform und der Kauf mit einem Tippen wichtiger sind, buchen Sie dort, die Tour am Treffpunkt ist dieselbe. So oder so: Die Preise auf dieser Website stehen offen da, bevor Sie sich festlegen. Vergleichen Sie sie mit jedem Angebot und lassen Sie die Rechnung entscheiden.',
         ],
       },
     ],
@@ -1114,23 +1114,23 @@ export const BOOK_DIRECT_PAGE: GuidePageDef = {
     de: [
       {
         q: 'Ist Direktbuchung günstiger als über Viator oder GetYourGuide?',
-        a: 'Strukturell ja. Die Preise hier sind pauschal pro Gruppe, ein ganzer Tag kostet €235 für bis zu 8 Gäste, €58,75 pro Person in einer Vierergruppe, ganz ohne Provisionsschicht. Plattformen rechnen pro Person und behalten typischerweise 25–30% Ihrer Zahlung; dieselbe Guide-Gebühr muss also aus einer höheren Gesamtsumme gedeckt werden.',
+        a: 'Von der Struktur her ja. Die Preise hier sind pauschal pro Gruppe: Ein ganzer Tag kostet €235 für bis zu 8 Gäste, €58,75 pro Person in einer Vierergruppe, ganz ohne Provisionsschicht. Plattformen rechnen pro Person und behalten typischerweise 25–30% Ihrer Zahlung. Dieselbe Guide-Gebühr muss also aus einer höheren Gesamtsumme gedeckt werden.',
       },
       {
         q: 'Ist Direktbuchung sicher?',
-        a: 'Veranstalter der Touren ist Oligarch Tour, TÜRSAB-Reisebüro-Lizenz der A-Gruppe Nr. 14998, und der Guide ist Ergin Karakoyun, lizenzierter professioneller Touristenguide, 32 Jahre in Sultanahmet. Eine Anzahlung von 25% bestätigt Ihren Termin, Ergin bestätigt persönlich per WhatsApp, und seine Bewertungen sind auf TripAdvisor (4,7/5, 58 Bewertungen) und Airbnb (4,86, 36 Bewertungen) für jeden einsehbar.',
+        a: 'Veranstalter der Touren ist Oligarch Tour, TÜRSAB-Reisebüro-Lizenz der A-Gruppe Nr. 14998. Der Guide ist Ergin Karakoyun, lizenzierter Guide, 32 Jahre in Sultanahmet. Eine Anzahlung von 25% bestätigt Ihren Termin, Ergin bestätigt persönlich per WhatsApp, und seine Bewertungen kann jeder auf TripAdvisor (4,7/5, 58 Bewertungen) und Airbnb (4,86, 36 Bewertungen) nachlesen.',
       },
       {
         q: 'Warum berechnen Plattformen pro Person?',
-        a: 'Pro-Person-Preise sind das Marktplatz-Modell: Sie skalieren mit der Gruppengröße und lassen im angezeigten Preis Raum für die Provision der Plattform, typischerweise 25–30% des Buchungswerts. Die Kosten eines privaten Guides ändern sich mit Ihrer Gruppengröße nicht; deshalb rechnet diese Website pro Gruppe ab.',
+        a: 'Preise pro Person sind das Marktplatz-Modell: Sie wachsen mit der Gruppengröße und lassen im angezeigten Preis Raum für die Provision der Plattform, typischerweise 25–30% des Buchungswerts. Die Kosten eines privaten Guides ändern sich mit Ihrer Gruppengröße nicht, deshalb rechnet diese Website pro Gruppe ab.',
       },
       {
         q: 'Was verliere ich bei der Direktbuchung?',
-        a: 'Die Dienste des Vermittlers: sein Käuferschutz-Verfahren, die sofortige automatische Bestätigung und das Bezahlen in seiner App. Wenn Ihnen das wichtiger ist als die Ersparnis und die direkte Leitung zum Guide, ist eine Plattformbuchung eine vernünftige Wahl, diese Seite existiert, damit Sie mit den Zahlen vor Augen entscheiden können.',
+        a: 'Die Dienste des Vermittlers: sein Verfahren für den Käuferschutz, die sofortige automatische Bestätigung und das Bezahlen in seiner App. Wenn Ihnen das wichtiger ist als die Ersparnis und der direkte Draht zum Guide, ist eine Plattformbuchung eine vernünftige Wahl. Diese Seite gibt es, damit Sie mit den Zahlen vor Augen entscheiden können.',
       },
       {
         q: 'Wie buche ich direkt?',
-        a: 'Wählen Sie eine Tour oder stellen Sie auf dieser Website Ihre eigene Route zusammen, bestätigen Sie mit einer Anzahlung von 25%, und Ergin bestätigt persönlich per WhatsApp. Die Altstadt-Touren treffen sich vor dem Four Seasons Hotel in Sultanahmet.',
+        a: 'Wählen Sie eine Tour oder stellen Sie hier Ihre eigene Route zusammen, bestätigen Sie mit einer Anzahlung von 25%, und Ergin bestätigt persönlich per WhatsApp. Die Altstadt-Touren starten vor dem Four Seasons Hotel in Sultanahmet.',
       },
     ],
     zh: [

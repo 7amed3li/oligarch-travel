@@ -22,12 +22,12 @@ const WBD_META: Record<
     ],
   },
   de: {
-    overline: 'Direktbuchungsvorteil',
+    overline: 'Ihr Vorteil bei Direktbuchung',
     badges: ['0 % Provision', 'Direkt per WhatsApp', 'TÜRSAB 14998'],
     directLabel: 'Direkt bei Oligarch',
     otaLabel: 'Buchungsplattformen',
     rows: [
-      ['Plattformprovision', '0 %: Direktpreis vom Guide', '20–30 % Plattform-Aufschlag'],
+      ['Plattformprovision', '0 %: Sie zahlen den Preis des Guides', '20–30 % Aufschlag der Plattform'],
       ['Wer führt Ihre Tour', 'Ergin bestätigt persönlich', 'Zufällige Zuteilung vor Ort'],
       ['Zahlung bei Buchung', '0 € online · WhatsApp-Zusage', '100 % Vorauszahlung online'],
     ],

@@ -62,7 +62,7 @@ export const PERSONAL_GREETINGS: Record<
     label: 'DE',
     native: 'Deutsch',
     quote:
-      'Willkommen in Sultanahmet. Zweiunddreißig Jahre auf diesen Steinen, und die Hagia Sophia belohnt noch immer jeden ruhigen Blick.',
+      'Willkommen in Sultanahmet. Zweiunddreißig Jahre gehe ich über diese Steine, und die Hagia Sophia belohnt noch immer jeden, der sich Zeit für sie nimmt.',
   },
   zh: {
     label: '中文',
@@ -124,11 +124,11 @@ export const GUIDE_COPY: Record<Locale, GuideCopy> = {
     },
   },
   de: {
-    overline: 'Lizenzierter Kulturerbe-Spezialist · Seit 1995',
+    overline: 'Lizenzierter Spezialist für das Kulturerbe · Seit 1995',
     video: {
       kicker: '',
-      title: 'TOPKAPI-PALAST BEI NACHT, das erste „Nachtmuseum“-Programm im Topkapı-Palast, am 29. Juni 2024',
-      caption: 'Gedreht, als Ergin die erste Nachtmuseum-Tour im Topkapi-Palast führte, entstanden in Zusammenarbeit mit dem Ministerium für Kultur und Tourismus und SICPA. Ergin ist ab 0:25 zu sehen, daher startet die Wiedergabe dort.',
+      title: 'TOPKAPI-PALAST BEI NACHT, das erste „Nachtmuseum“-Programm im Topkapı-Palast, 29. Juni 2024',
+      caption: 'Gedreht in der Nacht, in der Ergin die erste Nachtmuseum-Tour im Topkapi-Palast führte, entstanden mit dem Ministerium für Kultur und Tourismus und SICPA. Ergin ist ab 0:25 zu sehen, darum startet die Wiedergabe dort.',
       play: 'Video abspielen',
     },
     natgeo: {
@@ -144,9 +144,9 @@ export const GUIDE_COPY: Record<Locale, GuideCopy> = {
       legacyLabel: 'Familienerbe seit 1887',
     },
     cred: {
-      frontKicker: 'Lizenzierter Touristenguide',
+      frontKicker: 'Lizenzierter Guide',
       frontRole: 'Gründungsdelegierter · Kammer der türkischen Guides',
-      flipToBack: 'Ausweis drehen',
+      flipToBack: 'Ausweis umdrehen',
       flipToFront: 'Vorderseite',
       backTitle: 'Offizielle Zulassung',
       rows: [
@@ -161,7 +161,7 @@ export const GUIDE_COPY: Record<Locale, GuideCopy> = {
       teamBadge: '9 Sprachen mit lizenziertem Team',
     },
     stamps: {
-      caption: 'Verifizierte Qualifikationen',
+      caption: 'Geprüfte Qualifikationen',
       s1Top: 'ISTANBUL ALTSTADT',
       s1Main: '32 JAHRE',
       s1Bottom: 'SEIT 1995',
@@ -170,7 +170,7 @@ export const GUIDE_COPY: Record<Locale, GuideCopy> = {
       s2Bottom: 'DELEGIERTER · TR',
       s3Top: 'OLIGARCH TOUR',
       s3Main: '14998',
-      s3Bottom: 'TÜRSAB LIZENZ',
+      s3Bottom: 'TÜRSAB-LIZENZ',
     },
   },
   zh: {
@@ -367,16 +367,16 @@ export const GUIDE_BIO: Record<Locale, GuideBio> = {
   de: {
     kicker: 'Ihr Guide',
     name: 'Ergin Karakoyun',
-    role: 'Lizenzierter Fremdenführer | Istanbul-Kulturerbe-Spezialist',
+    role: 'Lizenzierter Guide | Spezialist für Istanbuls Kulturerbe',
     paras: [
-      'Mit über 30 Jahren Erfahrung, spezialisiert auf byzantinische und osmanische Geschichte, erwecke ich Istanbuls außergewöhnliches kulturelles Erbe zum Leben.',
-      'Als Absolvent der Marmara-Universität, mit einem in Deutschland geprägten internationalen Hintergrund, verbinde ich akademisches Wissen mit umfangreicher Praxiserfahrung.',
-      '2010 produzierte ich 9 Dokumentationen über das historische und kulturelle Erbe der Türkei, jede etwa 45 Minuten lang und in 16 Sprachen verfügbar, von Istanbul und Kappadokien bis zur Hagia Sophia, dem Topkapi-Palast und Ephesus.',
-      'Aus einer Familie stammend, deren Wurzeln in Istanbul bis 1887 zurückreichen, biete ich eine einzigartige Perspektive, geprägt von Generationen lokaler Tradition.',
+      'Seit über 30 Jahren zeige ich Gästen Istanbul, spezialisiert auf byzantinische und osmanische Geschichte. Ich erzähle die Stadt so, dass ihre Geschichte lebendig wird.',
+      'Ich habe an der Marmara-Universität studiert und lange mit Deutschland zu tun gehabt. So verbinde ich Fachwissen mit über 30 Jahren Praxis auf der Straße.',
+      '2010 habe ich 9 Dokumentarfilme über das historische und kulturelle Erbe der Türkei produziert, jeder etwa 45 Minuten lang und in 16 Sprachen verfügbar, von Istanbul und Kappadokien bis zur Hagia Sophia, zum Topkapi-Palast und nach Ephesus.',
+      'Meine Familie lebt seit 1887 in Istanbul. Ich zeige Ihnen die Stadt so, wie sie mir von Generation zu Generation weitergegeben wurde.',
     ],
-    langs: 'Professionelle Führungen & kulturelle Erlebnisse auf Englisch, Deutsch, Russisch und Chinesisch.',
-    tagline: 'Mehr als Führung. Erbe entdecken, Mehr als eine Tour. Eine Reise durch die Geschichte.',
-    pressNote: 'Ergin Karakoyun war beim ersten „Nachtmuseum“-Programm im Topkapı-Palast am 29. Juni 2024 als Guide für Journalisten und Besucher tätig.',
+    langs: 'Führungen und kulturelle Programme auf Englisch, Deutsch, Russisch und Chinesisch.',
+    tagline: 'Mehr als eine Führung: eine Reise durch die Geschichte dieser Stadt.',
+    pressNote: 'Beim ersten „Nachtmuseum“-Programm im Topkapı-Palast am 29. Juni 2024 führte Ergin Karakoyun Journalisten und Besucher.',
   },
   zh: {
     kicker: '您的导游',

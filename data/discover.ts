@@ -31,7 +31,7 @@ export const DISCOVER_UI: Record<
   },
   de: {
     title: 'Istanbul entdecken',
-    sub: 'Acht Ecken der Altstadt und des Goldenen Horns, lernen Sie sie kennen, bevor Sie Ihre Tour zusammenstellen.',
+    sub: 'Acht Orte in der Altstadt und am Goldenen Horn. Lernen Sie sie kennen, bevor Sie Ihre Tour zusammenstellen.',
     pageLink: 'Mehr über Istanbul',
     cardCta: 'Entdecken',
   },
@@ -108,11 +108,11 @@ export const DISCOVER_PAGE: Record<Locale, DiscoverPageCopy> = {
   de: {
     home: 'Startseite',
     intro:
-      'Lernen Sie die Stadt kennen, bevor Sie sie durchschreiten, ihre Meerenge und ihre großen Sehenswürdigkeiten, in wenigen ruhigen Minuten.',
+      'Lernen Sie die Stadt kennen, bevor Sie durch sie laufen: ihre Meerenge und ihre großen Sehenswürdigkeiten, in wenigen ruhigen Minuten.',
     factsTitle: 'Istanbul auf einen Blick',
     facts: [
       { value: '≈ 31 km', label: 'Der Bosporus, vom Schwarzen Meer bis zum Marmarameer' },
-      { value: '≈ 16 Mio.', label: 'Menschen nennen Istanbul ihr Zuhause, die größte Stadt der Türkei' },
+      { value: '≈ 16 Mio.', label: 'Menschen leben in Istanbul, der größten Stadt der Türkei' },
       { value: '2', label: 'Kontinente in einer Stadt: Europa und Asien' },
       { value: '3', label: 'Reiche machten sie zu ihrer Hauptstadt: Rom, Byzanz und die Osmanen' },
       { value: '1453', label: 'Die Eroberung von Istanbul' },
@@ -120,17 +120,17 @@ export const DISCOVER_PAGE: Record<Locale, DiscoverPageCopy> = {
     ],
     historyTitle: 'Von Byzanz nach Istanbul',
     history: [
-      'Die Stadt begann als Byzanz, eine griechische Siedlung des 7. Jahrhunderts v. Chr. Im Jahr 330 machte der römische Kaiser Konstantin sie zu seiner Hauptstadt, erst nannte er sie Neues Rom, dann, nach sich selbst, Konstantinopel. Fast 1.600 Jahre blieb sie Kaiserstadt: zunächst römisch und byzantinisch, nach der Eroberung von 1453 dann osmanisch.',
-      '1923 wurde Ankara Hauptstadt der neuen Republik Türkei, und 1930 erhielt die Stadt offiziell den Namen Istanbul. Zwei Zahlen zeigen ihre Größe: Sie erstreckt sich über rund 5.343 km² zwischen zwei Meeren, dem Schwarzen Meer im Norden und dem Marmarameer im Süden, und ist die größte Stadt Europas.',
+      'Die Stadt begann als Byzanz, eine griechische Siedlung aus dem 7. Jahrhundert v. Chr. Im Jahr 330 machte der römische Kaiser Konstantin sie zu seiner Hauptstadt, erst nannte er sie Neues Rom, dann, nach sich selbst, Konstantinopel. Fast 1.600 Jahre blieb sie Kaiserstadt: zuerst römisch und byzantinisch, nach der Eroberung von 1453 dann osmanisch.',
+      '1923 wurde Ankara Hauptstadt der neuen Republik Türkei, und 1930 bekam die Stadt offiziell den Namen Istanbul. Zwei Zahlen zeigen ihre Größe: Sie erstreckt sich über rund 5.343 km² zwischen zwei Meeren, dem Schwarzen Meer im Norden und dem Marmarameer im Süden, und ist die größte Stadt Europas.',
     ],
     placesTitle: 'Acht Orte für den Anfang',
     placesSub:
       'Von der Altstadt bis zum Goldenen Horn: acht Sehenswürdigkeiten, die zusammen die ganze Geschichte erzählen.',
     cultureTitle: 'Türkische Kultur in kleinen Häppchen',
     cultureSub:
-      'Kurze Texte über die Geschmäcker und Handwerke, die Ihnen in den Basaren begegnen, von Baklava bis Ayran.',
+      'Kurze Texte über die Aromen und Handwerke, die Ihnen in den Basaren begegnen, von Baklava bis Ayran.',
     backToIndex: 'Zurück zu Istanbul entdecken',
-    ctaLine: 'Genug gesehen, um zu träumen? Stellen Sie diese Orte zu Ihrem eigenen Tag zusammen.',
+    ctaLine: 'Genug gesehen? Stellen Sie sich aus diesen Orten Ihren eigenen Tag zusammen.',
     ctaLink: 'Ihren Tag planen',
   },
   zh: {
@@ -244,7 +244,7 @@ export const DISCOVER_PLACES: DiscoverPlace[] = [
     },
     text: {
       en: 'Home of the Ottoman sultans for nearly 400 years, shaded courtyards, a glittering treasury and the Harem, high above the Bosphorus.',
-      de: 'Fast 400 Jahre der Sitz der osmanischen Sultane, schattige Höfe, eine glitzernde Schatzkammer und der Harem, hoch über dem Bosporus.',
+      de: 'Fast 400 Jahre lang Sitz der osmanischen Sultane: schattige Höfe, eine Schatzkammer voller Juwelen und der Harem, hoch über dem Bosporus.',
       zh: '奥斯曼苏丹近 400 年的居所：林荫庭院、璀璨的珍宝馆与后宫，高踞博斯普鲁斯海峡之上。',
       tr: "Osmanlı sultanlarının yaklaşık 400 yıl evi, gölgeli avlular, göz kamaştıran hazine ve Harem, Boğaz'ın tam üzerinde.",
       ru: "Дом османских султанов почти 400 лет, тенистые дворы, сверкающая сокровищница и Гарем, высоко над Босфором.",
@@ -258,7 +258,7 @@ export const DISCOVER_PLACES: DiscoverPlace[] = [
     },
     seoDesc: {
       en: 'Home of the Ottoman sultans for nearly 400 years, shaded courtyards, a glittering treasury and the Harem, high above the Bosphorus.',
-      de: 'Fast 400 Jahre der Sitz der osmanischen Sultane, schattige Höfe, eine glitzernde Schatzkammer und der Harem, hoch über dem Bosporus.',
+      de: 'Fast 400 Jahre lang Sitz der osmanischen Sultane: schattige Höfe, eine Schatzkammer voller Juwelen und der Harem, hoch über dem Bosporus.',
       zh: '奥斯曼苏丹近 400 年的居所：林荫庭院、璀璨的珍宝馆与后宫，高踞博斯普鲁斯海峡之上。',
       tr: "Osmanlı sultanlarının yaklaşık 400 yıl evi, gölgeli avlular, göz kamaştıran hazine ve Harem, Boğaz'ın tam üzerinde.",
       ru: "Дом османских султанов почти 400 лет, тенистые дворы, сверкающая сокровищница и Гарем, высоко над Босфором.",
@@ -277,7 +277,7 @@ export const DISCOVER_PLACES: DiscoverPlace[] = [
     },
     text: {
       en: 'Raised in 537 and still standing beneath its immense dome, cathedral, mosque and marvel, fifteen centuries in the making.',
-      de: 'Erbaut 537 und noch immer unter ihrer gewaltigen Kuppel, Kathedrale, Moschee und Wunderwerk, fünfzehn Jahrhunderte alt.',
+      de: 'Erbaut 537, fünfzehn Jahrhunderte alt, und noch immer steht man staunend unter ihrer gewaltigen Kuppel: Kathedrale, Moschee, Wunderwerk.',
       zh: '建于 537 年，至今仍耸立于巨大的穹顶之下：大教堂、清真寺与奇迹，跨越十五个世纪。',
       tr: "537'de yükseldi ve dev kubbesinin altında hâlâ ayakta, katedral, cami ve mucize; on beş yüzyıllık bir hikâye.",
       ru: "Поднятая в 537 году и до сих пор стоящая под своим огромным куполом, собор, мечеть и чудо, создававшееся пятнадцать веков.",
@@ -291,7 +291,7 @@ export const DISCOVER_PLACES: DiscoverPlace[] = [
     },
     seoDesc: {
       en: 'Raised in 537 and still standing beneath its immense dome, cathedral, mosque and marvel, fifteen centuries in the making.',
-      de: 'Erbaut 537 und noch immer unter ihrer gewaltigen Kuppel, Kathedrale, Moschee und Wunderwerk, fünfzehn Jahrhunderte alt.',
+      de: 'Erbaut 537, fünfzehn Jahrhunderte alt, und noch immer steht man staunend unter ihrer gewaltigen Kuppel: Kathedrale, Moschee, Wunderwerk.',
       zh: '建于 537 年，至今仍耸立于巨大的穹顶之下：大教堂、清真寺与奇迹，跨越十五个世纪。',
       tr: "537'de yükseldi ve dev kubbesinin altında hâlâ ayakta, katedral, cami ve mucize; on beş yüzyıllık bir hikâye.",
       ru: "Поднятая в 537 году и до сих пор стоящая под своим огромным куполом, собор, мечеть и чудо, создававшееся пятнадцать веков.",
@@ -310,7 +310,7 @@ export const DISCOVER_PLACES: DiscoverPlace[] = [
     },
     text: {
       en: "Built for Sultan Ahmed I in 1609–1616, facing Hagia Sophia across the square, six minarets, and an interior lined with over 20,000 blue İznik tiles in more than 50 tulip designs. Its architect, Sedefkâr Mehmed Ağa, was a pupil of Sinan, and he combined Byzantine and Islamic forms in one cascading crown of five main domes and eight smaller ones. It rose on the site of the Byzantine emperors' Great Palace, beside the Hippodrome, as Ahmed reasserted Ottoman power after a hard war with Persia. Inside, look for the finely carved marble mihrab, the canopied minbar and light falling through stained glass once gifted by Venice. Ahmed's tomb, a madrasa and an infirmary complete its külliye; after dark, floodlights bathe the domes in blue, the colour that gave it its famous name.",
-      de: 'Erbaut für Sultan Ahmed I. 1609–1616, der Hagia Sophia über den Platz gegenüber, sechs Minarette und ein Inneres mit über 20.000 blauen İznik-Fliesen in mehr als 50 Tulpenmustern. Ihr Architekt Sedefkâr Mehmed Ağa, ein Schüler Sinans, verwob byzantinische und islamische Formen zu einer Kaskade aus fünf Hauptkuppeln und acht kleineren. Sie erhob sich auf dem Gelände des Großen Palasts der byzantinischen Kaiser, neben dem Hippodrom, als Ahmed nach einem harten Krieg mit Persien die osmanische Macht neu bekräftigen wollte. Im Inneren fallen der fein geschnitzte Marmor-Mihrab, die überdachte Minbar und das Licht durch Glasfenster auf, einst ein Geschenk Venedigs. Ahmeds Grab, eine Medrese und ein Spital vervollständigen ihre Külliye; nach Einbruch der Dunkelheit baden Flutlichter die Kuppeln in Blau, der Farbe, der sie ihren berühmten Namen verdankt.',
+      de: 'Erbaut 1609–1616 für Sultan Ahmed I., der Hagia Sophia über den Platz gegenüber: sechs Minarette und ein Inneres mit über 20.000 blauen İznik-Fliesen in mehr als 50 Tulpenmustern. Ihr Architekt Sedefkâr Mehmed Ağa, ein Schüler Sinans, verband byzantinische und islamische Formen zu einer Kaskade aus fünf Hauptkuppeln und acht kleineren. Sie steht auf dem Gelände des Großen Palasts der byzantinischen Kaiser, neben dem Hippodrom. Ahmed wollte mit ihr nach einem harten Krieg mit Persien die osmanische Macht neu bekräftigen. Im Inneren fallen der fein geschnitzte Marmor-Mihrab, die überdachte Minbar und das Licht durch die Glasfenster auf, einst ein Geschenk Venedigs. Ahmeds Grab, eine Medrese und ein Spital vervollständigen ihre Külliye. Nach Einbruch der Dunkelheit tauchen Flutlichter die Kuppeln in Blau, die Farbe, der sie ihren berühmten Namen verdankt.',
       zh: '1609–1616 年为苏丹艾哈迈德一世而建，与圣索菲亚隔广场相望，六座宣礼塔，内部饰有两万多块蓝色伊兹尼克瓷砖，郁金香纹样超过 50 种。其建筑师塞德夫卡尔·穆罕默德阿迦是锡南的弟子，他将拜占庭与伊斯兰形式编织成五座主穹顶与八座小穹顶的层叠冠冕。清真寺建在拜占庭皇帝大宫殿的旧址上，紧邻竞技场，在与波斯苦战之后，艾哈迈德以此重申奥斯曼的威权。内部请留意精雕的大理石米哈拉布、带华盖的宣礼台，以及透过威尼斯赠送的彩色玻璃落下的光线。艾哈迈德的陵墓、经学院与医院构成完整的库里耶建筑群；入夜后，泛光灯把穹顶浸成蓝色，这正是它那个著名名字的由来。',
       tr: "Sultan I. Ahmed için 1609–1616'da yapıldı; meydanın karşısında Ayasofya'ya bakar, altı minare ve 50'den fazla lale desenine sahip 20.000'den fazla mavi İznik çinisiyle kaplı bir iç mekân. Mimarı, Sinan'ın öğrencisi Sedefkâr Mehmed Ağa, Bizans ve İslam biçimlerini beş ana kubbe ve sekiz küçük kubbeden oluşan basamaklı bir taçta birleştirdi. Cami, Bizans imparatorlarının Büyük Saray'ının arazisinde, Hipodrom'un yanında yükseldi; Ahmed, Perslerle zorlu bir savaşın ardından Osmanlı gücünü yeniden ilan ediyordu. İçeride ince oymalı mermer mihrap, kubbeli minber ve bir zamanlar Venedik'in hediyesi olan vitraylardan düşen ışık dikkat çeker. Ahmed'in türbesi, medrese ve darüşşifa, külliyesini tamamlar; hava karardığında projektörler kubbeleri maviye boyar, caminin ünlü adını aldığı renk.",
       ru: "Построенная для султана Ахмеда I в 1609–1616 годах, лицом к Айя-Софии через площадь, шесть минаретов и интерьер, выложенный более чем 20 000 синих изникских плиток в более чем 50 узорах тюльпанов. Её архитектор, Седефкар Мехмед Ага, был учеником Синана и вплел византийские и исламские формы в единую каскадную корону из пяти главных куполов и восьми меньших. Она поднялась на месте Большого дворца византийских императоров, рядом с Ипподромом, когда Ахмед вновь утверждал османскую мощь после тяжёлой войны с Персией. Внутри найдите тонко вырезанный мраморный михраб, минбар с балдахином и свет, падающий сквозь витражи, когда-то подаренные Венецией. Гробница Ахмеда, медресе и больница завершают её кюллие; после наступления темноты прожекторы купают купола в синем, цвете, который дал ей её знаменитое имя.",
@@ -324,7 +324,7 @@ export const DISCOVER_PLACES: DiscoverPlace[] = [
     },
     seoDesc: {
       en: 'Built for Sultan Ahmed I in 1609–1616, facing Hagia Sophia across the square, six minarets and an interior lined with over 20,000 blue İznik tiles.',
-      de: 'Erbaut für Sultan Ahmed I. 1609–1616, der Hagia Sophia über den Platz gegenüber, sechs Minarette und über 20.000 blaue İznik-Fliesen im Inneren.',
+      de: 'Erbaut 1609–1616 für Sultan Ahmed I., der Hagia Sophia über den Platz gegenüber: sechs Minarette und über 20.000 blaue İznik-Fliesen im Inneren.',
       zh: '1609–1616 年为苏丹艾哈迈德一世而建，与圣索菲亚隔广场相望：六座宣礼塔，内部饰有两万多块蓝色伊兹尼克瓷砖。',
       tr: "Sultan I. Ahmed için 1609–1616'da yapıldı; meydanın karşısında Ayasofya'ya bakar, altı minare ve 20.000'den fazla mavi İznik çinisiyle kaplı bir iç mekân.",
       ru: "Построенная для султана Ахмеда I в 1609–1616 годах, лицом к Айя-Софии через площадь, шесть минаретов и интерьер, выложенный более чем 20 000 синих изникских плиток.",
@@ -343,7 +343,7 @@ export const DISCOVER_PLACES: DiscoverPlace[] = [
     },
     text: {
       en: 'An underground forest of 336 marble columns from the age of Justinian, standing in cool, still water beneath the Old City.',
-      de: 'Ein unterirdischer Wald aus 336 Marmorsäulen aus der Zeit Justinians, in kühlem, stillem Wasser unter der Altstadt.',
+      de: 'Ein Wald aus 336 Marmorsäulen aus der Zeit Justinians, unterirdisch, in kühlem, stillem Wasser unter der Altstadt.',
       zh: '查士丁尼时代的地下世界：336 根大理石柱静静立于老城之下的清凉水面之中。',
       tr: "Justinianus döneminden yeraltında bir dünya: Eski Şehir'in altında, serin ve durgun suda duran 336 mermer sütun.",
       ru: "Подземный лес из 336 мраморных колонн эпохи Юстиниана, стоящих в прохладной, тихой воде под Старым городом.",
@@ -357,7 +357,7 @@ export const DISCOVER_PLACES: DiscoverPlace[] = [
     },
     seoDesc: {
       en: 'An underground forest of 336 marble columns from the age of Justinian, standing in cool, still water beneath the Old City.',
-      de: 'Ein unterirdischer Wald aus 336 Marmorsäulen aus der Zeit Justinians, in kühlem, stillem Wasser unter der Altstadt.',
+      de: 'Ein Wald aus 336 Marmorsäulen aus der Zeit Justinians, unterirdisch, in kühlem, stillem Wasser unter der Altstadt.',
       zh: '查士丁尼时代的地下世界：336 根大理石柱静静立于老城之下的清凉水面之中。',
       tr: "Justinianus döneminden yeraltında bir dünya: Eski Şehir'in altında, serin ve durgun suda duran 336 mermer sütun.",
       ru: "Подземный лес из 336 мраморных колонн эпохи Юстиниана, стоящих в прохладной, тихой воде под Старым городом.",
@@ -376,7 +376,7 @@ export const DISCOVER_PLACES: DiscoverPlace[] = [
     },
     text: {
       en: "In the gardens below Topkapı: the empire's first museum, opened in 1891, a million artefacts, and Osman Hamdi Bey's Alexander Sarcophagus.",
-      de: 'In den Gärten unterhalb des Topkapi: das erste Museum des Reiches, eröffnet 1891, eine Million Artefakte und Osman Hamdi Beys Alexander-Sarkophag.',
+      de: 'In den Gärten unterhalb des Topkapi-Palastes: das erste Museum des Reiches, eröffnet 1891, mit einer Million Artefakten und Osman Hamdi Beys Alexander-Sarkophag.',
       zh: '位于托普卡珀宫下方的花园中：帝国第一座博物馆，1891 年开放：一百万件文物，以及奥斯曼·哈姆迪贝伊发掘的亚历山大石棺。',
       tr: "Topkapı'nın altındaki bahçelerde: imparatorluğun ilk müzesi, 1891'de açıldı, bir milyon eser ve Osman Hamdi Bey'in İskender Lahdi.",
       ru: "В садах под Топкапы: первый музей империи, открытый в 1891 году, миллион артефактов и саркофаг Александра работы Османа Хамди Бея.",
@@ -390,7 +390,7 @@ export const DISCOVER_PLACES: DiscoverPlace[] = [
     },
     seoDesc: {
       en: "In the gardens below Topkapı: the empire's first museum, opened in 1891, a million artefacts, and Osman Hamdi Bey's Alexander Sarcophagus.",
-      de: 'In den Gärten unterhalb des Topkapi: das erste Museum des Reiches, eröffnet 1891, eine Million Artefakte und Osman Hamdi Beys Alexander-Sarkophag.',
+      de: 'In den Gärten unterhalb des Topkapi-Palastes: das erste Museum des Reiches, eröffnet 1891, mit einer Million Artefakten und Osman Hamdi Beys Alexander-Sarkophag.',
       zh: '位于托普卡珀宫下方的花园中：帝国第一座博物馆，1891 年开放：一百万件文物，以及奥斯曼·哈姆迪贝伊发掘的亚历山大石棺。',
       tr: "Topkapı'nın altındaki bahçelerde: imparatorluğun ilk müzesi, 1891'de açıldı, bir milyon eser ve Osman Hamdi Bey'in İskender Lahdi.",
       ru: "В садах под Топкапы: первый музей империи, открытый в 1891 году, миллион артефактов и саркофаг Александра работы Османа Хамди Бея.",
@@ -409,7 +409,7 @@ export const DISCOVER_PLACES: DiscoverPlace[] = [
     },
     text: {
       en: "The Genoese raised this stone tower in 1348, then the city's tallest, at nearly 63 metres. Its observation deck still owns the view over the Golden Horn.",
-      de: 'Die Genuesen errichteten diesen Steinturm 1348, damals mit fast 63 Metern der höchste der Stadt. Seine Aussichtsplattform besitzt bis heute den Blick über das Goldene Horn.',
+      de: 'Die Genueser errichteten diesen Steinturm 1348, mit fast 63 Metern damals der höchste der Stadt. Von seiner Aussichtsplattform geht der Blick bis heute über das Goldene Horn.',
       zh: '热那亚人于 1348 年建起这座石塔：近 63 米高，是当时全城最高的建筑。它的观景台至今仍坐拥金角湾的景色。',
       tr: "Cenevizliler bu taş kuleyi 1348'de yükseltti, yaklaşık 63 metresiyle o zaman şehrin en yükseğiydi. Seyir terası, Haliç manzarasının hâlâ sahibidir.",
       ru: "Генуэзцы подняли эту каменную башню в 1348 году, тогда самую высокую в городе, почти 63 метра. Её смотровая площадка до сих пор владеет видом на Золотой Рог.",
@@ -423,7 +423,7 @@ export const DISCOVER_PLACES: DiscoverPlace[] = [
     },
     seoDesc: {
       en: "The Genoese raised this stone tower in 1348, then the city's tallest, at nearly 63 metres. Its observation deck still owns the view over the Golden Horn.",
-      de: 'Die Genuesen errichteten diesen Steinturm 1348, damals mit fast 63 Metern der höchste der Stadt. Seine Aussichtsplattform besitzt bis heute den Blick über das Goldene Horn.',
+      de: 'Die Genueser errichteten diesen Steinturm 1348, mit fast 63 Metern damals der höchste der Stadt. Von seiner Aussichtsplattform geht der Blick bis heute über das Goldene Horn.',
       zh: '热那亚人于 1348 年建起这座石塔：近 63 米高，是当时全城最高的建筑。它的观景台至今仍坐拥金角湾的景色。',
       tr: "Cenevizliler bu taş kuleyi 1348'de yükseltti, yaklaşık 63 metresiyle o zaman şehrin en yükseğiydi. Seyir terası, Haliç manzarasının hâlâ sahibidir.",
       ru: "Генуэзцы подняли эту каменную башню в 1348 году, тогда самую высокую в городе, почти 63 метра. Её смотровая площадка до сих пор владеет видом на Золотой Рог.",
@@ -442,7 +442,7 @@ export const DISCOVER_PLACES: DiscoverPlace[] = [
     },
     text: {
       en: "Sinan built the Süleymaniye in 1550–1557 for Süleyman the Magnificent, crowning the third hill above the Golden Horn. Its dome climbs 47 metres over the prayer hall, carried by two great semi-domes, while four minarets mark the corners of a courtyard columned in marble, granite and porphyry. Behind the qibla wall rest the domed mausoleums of Süleyman and his wife Hürrem, the patron and the most powerful woman of his age, buried within sight of the city they ruled. For 462 years this was Istanbul's largest mosque, until the Çamlıca Mosque surpassed it in 2019. Fire in 1660, an earthquake in 1766 and a wartime blaze all scarred it; the full restoration came only in 1956. Sinan counted it among his masterpieces, stand on its terrace at dusk, and the whole Golden Horn agrees.",
-      de: 'Sinan erbaute die Süleymaniye 1550–1557 für Süleyman den Prächtigen; sie krönt den dritten Hügel über dem Goldenen Horn. Ihre Kuppel steigt 47 Meter über die Gebetshalle, getragen von zwei großen Halbkuppeln, während vier Minarette die Ecken eines Hofes markieren, dessen Säulen aus Marmor, Granit und Porphyr bestehen. Hinter der Qibla-Wand ruhen die Mausoleen Süleymans und seiner Frau Hürrem, des Stifters und der mächtigsten Frau ihres Zeitalters, begraben mit Blick auf die Stadt, die sie regierten. 462 Jahre lang war sie Istanbuls größte Moschee, bis die Çamlıca-Moschee sie 2019 übertraf. Ein Brand 1660, ein Erdbeben 1766 und ein Feuer im Weltkrieg zeichneten sie; vollständig restauriert wurde sie erst 1956. Sinan zählte sie zu seinen Meisterwerken, stehen Sie in der Abenddämmerung auf ihrer Terrasse, und das ganze Goldene Horn stimmt zu.',
+      de: 'Sinan erbaute die Süleymaniye 1550–1557 für Süleyman den Prächtigen. Sie krönt den dritten Hügel über dem Goldenen Horn. Ihre Kuppel steigt 47 Meter über die Gebetshalle, getragen von zwei großen Halbkuppeln. Vier Minarette markieren die Ecken eines Hofes, dessen Säulen aus Marmor, Granit und Porphyr bestehen. Hinter der Qibla-Wand liegen die Grabmäler Süleymans und seiner Frau Hürrem, des Stifters und der mächtigsten Frau ihres Zeitalters, begraben mit Blick auf die Stadt, die sie regierten. 462 Jahre lang war sie Istanbuls größte Moschee, bis die Çamlıca-Moschee sie 2019 übertraf. Ein Brand 1660, ein Erdbeben 1766 und ein Feuer im Ersten Weltkrieg hinterließen ihre Spuren, vollständig restauriert wurde sie erst 1956. Sinan zählte sie zu seinen Meisterwerken. Stehen Sie in der Abenddämmerung auf ihrer Terrasse, und Sie verstehen, warum.',
       zh: '锡南于 1550–1557 年为苏莱曼大帝建造了苏莱曼尼耶清真寺，它雄踞金角湾上方的第三座山丘。穹顶在祈祷大厅上方升起 47 米，由两座大半穹顶承托；四座宣礼塔标示着庭院的四角，院中石柱由大理石、花岗岩与斑岩制成。朝向墙之后安息着苏莱曼与妻子许蕾姆的陵墓，捐建者与他那个时代最有权势的女人，葬在他们统治过的城市的视野之内。462 年里，它一直是伊斯坦布尔最大的清真寺，直到 2019 年被查姆利贾清真寺超越。1660 年的火灾、1766 年的地震与一战期间的大火都曾伤害它，直到 1956 年才全面修复。锡南把它列为自己的杰作，黄昏时站在它的平台上，整个金角湾都会同意。',
       tr: "Sinan, Süleymaniye'yi 1550–1557'de Kanuni Sultan Süleyman için yaptı; cami, Haliç'in üzerindeki üçüncü tepeyi taçlandırır. Kubbesi, iki büyük yarım kubbenin taşıdığı ibadet mekânının üzerinde 47 metre yükselir; dört minare, sütunları mermer, granit ve porfir olan avlunun köşelerini işaretler. Kıble duvarının ardında Süleyman ile eşi Hürrem'in kubbeli türbeleri yatar, bani ile çağının en güçlü kadını, yönettikleri şehrin görüş alanında gömülüdür. 462 yıl boyunca İstanbul'un en büyük camisiydi; 2019'da Çamlıca Camisi onu geçti. 1660 yangını, 1766 depremi ve Dünya Savaşı'ndaki bir yangın onu yaraladı; tam restorasyonu ancak 1956'da geldi. Sinan onu şaheserleri arasında sayardı, gün batımında terasında durun, bütün Haliç size hak verir.",
       ru: "Синан построил Сулеймание в 1550–1557 годах для Сулеймана Великолепного, увенчав третий холм над Золотым Рогом. Её купол поднимается на 47 метров над молитвенным залом, опираясь на два великих полукупола, а четыре минарета отмечают углы двора, вымощенного мрамором, гранитом и порфиром. За стеной киблы покоятся купольные мавзолеи Сулеймана и его жены Хюррем, покровителя и самой могущественной женщины его эпохи, похороненных в виду города, которым они правили. 462 года это была самая большая мечеть Стамбула, пока её не превзошла мечеть Чамлыджа в 2019 году. Пожар 1660 года, землетрясение 1766 года и военный пожар оставили на ней шрамы; полная реставрация пришла только в 1956 году. Синан считал её одним из своих шедевров, встаньте на её террасе в сумерках, и весь Золотой Рог согласится.",
@@ -456,7 +456,7 @@ export const DISCOVER_PLACES: DiscoverPlace[] = [
     },
     seoDesc: {
       en: "Sinan built the Süleymaniye in 1550–1557 for Süleyman the Magnificent, a dome climbing 47 metres above the Golden Horn, and for 462 years Istanbul's largest mosque.",
-      de: 'Sinan erbaute die Süleymaniye 1550–1557 für Süleyman den Prächtigen, eine Kuppel, die 47 Meter über dem Goldenen Horn steigt, und 462 Jahre lang Istanbuls größte Moschee.',
+      de: 'Sinan erbaute die Süleymaniye 1550–1557 für Süleyman den Prächtigen: eine Kuppel, die 47 Meter über dem Goldenen Horn aufsteigt, und 462 Jahre lang Istanbuls größte Moschee.',
       zh: '锡南于 1550–1557 年为苏莱曼大帝建造此寺：穹顶在金角湾上方升起 47 米，它曾是伊斯坦布尔最大的清真寺，长达 462 年。',
       tr: "Sinan, Süleymaniye'yi 1550–1557'de Kanuni Sultan Süleyman için yaptı, Haliç'in üzerinde 47 metre yükselen bir kubbe ve 462 yıl boyunca İstanbul'un en büyük camisi.",
       ru: "Синан построил Сулеймание в 1550–1557 годах для Сулеймана Великолепного, купол, поднимающийся на 47 метров над Золотым Рогом, и 462 года, самая большая мечеть Стамбула.",
@@ -582,7 +582,7 @@ export const CULTURE_TOPICS: CultureTopic[] = [
       de: [
         'Ein handgeknüpfter Teppich besteht aus Tausenden, manchmal Millionen, einzelner Knoten, die an einem Webstuhl aus Wolle oder Seide geknüpft werden. In einem einzigen Stück steckt die Arbeit von Monaten oder Jahren, und keine zwei sind je gleich.',
         'Anatolien webt seit Jahrhunderten Teppiche, von den flachen Kilims der Nomaden bis zu den Hofteppichen des osmanischen Palastes. Ihre Motive sind eine eigene Sprache, Zeichen für Schutz, Fülle und Heimat, von Weberin zu Weberin weitergegeben.',
-        'Die Tour umfasst eine Teppichpräsentation, bei der Gäste diese Sprache lesen lernen, Knoten, Naturfarben und Motive, mit echten Stücken in den Händen.',
+        'Zur Tour gehört eine Teppichpräsentation, bei der die Gäste diese Sprache lesen lernen: Knoten, Naturfarben und Motive, mit echten Stücken in den Händen.',
       ],
       zh: [
         '一张手工打结地毯由成千上万：有时是数百万：个绳结组成，在织机上以羊毛或丝线织就。一件作品凝聚着数月乃至数年的心血，而世上没有两张完全相同。',
@@ -639,7 +639,7 @@ export const CULTURE_TOPICS: CultureTopic[] = [
         'The Blue Mosque alone holds more than 20,000 handmade İznik tiles, in over fifty different tulip designs. Workshops in İznik and Kütahya still paint plates, bowls and tile panels by hand today, and in the Grand Bazaar, the ceramic shops are where the tour\u2019s guests meet the patterns up close.',
       ],
       de: [
-        'Im 16. Jahrhundert vollendeten die Töpfer von İznik, einer Seestadt südöstlich von Istanbul, eine quarzreiche Keramik, die unter der Glasur bemalt wird, zuerst in tiefem Kobaltblau, dann Türkis und Grün und schließlich in einem erhabenen Korallenrot, das keine andere Werkstatt brennen konnte. Der kaiserliche Hof bestellte ihre Arbeiten zu Tausenden, für Moscheen und Paläste im ganzen Reich.',
+        'Im 16. Jahrhundert brachten die Töpfer von İznik, einer Stadt am See südöstlich von Istanbul, eine quarzreiche Keramik zur Vollendung, die unter der Glasur bemalt wird: zuerst in tiefem Kobaltblau, dann in Türkis und Grün und schließlich in einem erhabenen Korallenrot, das keine andere Werkstatt brennen konnte. Der kaiserliche Hof bestellte ihre Arbeiten zu Tausenden, für Moscheen und Paläste im ganzen Reich.',
         'Allein die Blaue Moschee besitzt mehr als 20.000 handgemachte İznik-Fliesen in über fünfzig verschiedenen Tulpenmustern. Werkstätten in İznik und Kütahya bemalen Teller, Schalen und Fliesentafeln bis heute von Hand, und im Großen Basar sind die Keramikgeschäfte der Ort, an dem die Gäste der Tour die Muster aus der Nähe erleben.',
       ],
       zh: [
@@ -694,8 +694,8 @@ export const CULTURE_TOPICS: CultureTopic[] = [
         'A piece is priced by its weight in gold plus the craftsman\u2019s work, and the shopkeeper will weigh it in front of you on request. In the small ateliers in and around the bazaar, jewellers still make and repair by hand, on the tour, the gold streets are where guests see how Istanbul buys gold for weddings, gifts and savings.',
       ],
       de: [
-        'Gold wird im Großen Basar gehandelt, seit sein Kern, der steinerne Bedesten, 1455–1461 entstand, die gewölbte Halle, in der Händler ihre wertvollsten Waren einschlossen. Um ihn herum wuchsen ganze Gassen von Kuyumcu, Goldschmieden, und das Handwerk ging nie fort: Gold und Schmuck füllen bis heute Gasse um Gasse der einundsechzig des Basars.',
-        'Ein Stück wird nach seinem Goldgewicht plus der Arbeit des Handwerkers berechnet, und der Händler wiegt es auf Wunsch vor Ihren Augen. In den kleinen Ateliers im und um den Basar fertigen und reparieren Juweliere noch von Hand, auf der Tour sind die Goldgassen der Ort, an dem Gäste sehen, wie Istanbul Gold für Hochzeiten, Geschenke und Ersparnisse kauft.',
+        'Gold wird im Großen Basar gehandelt, seit sein Kern entstand, der steinerne Bedesten von 1455–1461, die gewölbte Halle, in der Händler ihre wertvollsten Waren einschlossen. Um ihn herum wuchsen ganze Gassen von Kuyumcu, den Goldschmieden, und das Handwerk ist nie weggegangen: Gold und Schmuck füllen bis heute Gasse um Gasse, alle einundsechzig des Basars.',
+        'Berechnet wird ein Stück nach seinem Goldgewicht plus der Arbeit des Handwerkers, und der Händler wiegt es auf Wunsch vor Ihren Augen. In den kleinen Ateliers im und um den Basar fertigen und reparieren Juweliere noch von Hand. Auf der Tour sind die Goldgassen der Ort, an dem die Gäste sehen, wie Istanbul Gold kauft: für Hochzeiten, Geschenke und als Ersparnis.',
       ],
       zh: [
         '自大巴扎的核心，石砌 bedesten 于 1455–1461 年建起以来，黄金就在这里交易：那是商人们锁存最贵重货物的拱顶大厅。在它周围，一整条街一整条街的 kuyumcu（金匠）成长起来，这门生意从未离开：黄金与珠宝至今仍填满巴扎六十一条街道中的许多条。',
@@ -809,8 +809,8 @@ export const CULTURE_TOPICS: CultureTopic[] = [
         'Spices here are sold by weight and tasted before buying, a pinch offered on the palm is the shopkeeper\u2019s invitation. The tour\u2019s Spice Bazaar stop is a tasting stop: guests try, compare, and only then decide what goes into the suitcase.',
       ],
       de: [
-        'Die Hügel sind der Reichtum eines Gewürzgeschäfts, zu Kegeln gehäuft: rote Pul-Biber-Flocken, dunkler Isot aus Urfa, violetter Sumach, getrocknete Minze und Thymian und Tees in einem Dutzend Sorten. Ihr Zuhause ist der Gewürzbasar, der Mısır Çarşısı, 1664 als Teil des Komplexes der Neuen Moschee eröffnet, dessen Ladenmieten einst den Unterhalt der Moschee bezahlten.',
-        'Gewürze werden hier nach Gewicht verkauft und vor dem Kauf probiert, eine Prise auf der Handfläche ist die Einladung des Händlers. Der Gewürzbasar-Stopp der Tour ist ein Probier-Stopp: Gäste kosten, vergleichen und entscheiden erst dann, was in den Koffer kommt.',
+        'Die Hügel sind der ganze Reichtum eines Gewürzgeschäfts, zu Kegeln aufgehäuft: rote Pul-Biber-Flocken, dunkler Isot aus Urfa, violetter Sumach, getrocknete Minze und Thymian und Tees in einem Dutzend Sorten. Ihr Zuhause ist der Gewürzbasar, der Mısır Çarşısı, 1664 als Teil des Komplexes der Neuen Moschee eröffnet. Seine Ladenmieten zahlten einst den Unterhalt der Moschee.',
+        'Gewürze werden hier nach Gewicht verkauft und vor dem Kauf probiert, eine Prise auf der Handfläche ist die Einladung des Händlers. Der Halt im Gewürzbasar ist auf der Tour ein Probier-Halt: Die Gäste kosten, vergleichen und entscheiden erst dann, was in den Koffer kommt.',
       ],
       zh: [
         '这些香料堆是香料店的财富，堆成圆锥：红色的辣椒片、乌尔法深色 isot、紫色漆树粉、干薄荷与百里香，还有十几种茶。它们之家是香料巴扎，Mısır Çarşısı，1664 年作为新清真寺建筑群的一部分开业，其店铺租金曾用于清真寺的维护。',
@@ -865,7 +865,7 @@ export const CULTURE_TOPICS: CultureTopic[] = [
       ],
       de: [
         'Hauchdünne Filoteigblätter werden mit Butter bestrichen, mit zerstoßener Pistazie oder Walnuss bestreut, knusprig gebacken und in leichtem Sirup getränkt. Oben zersplittert sie, unten bleibt sie zart, süß, aber nie schwer, wenn sie gut gemacht ist.',
-        'Vollendet wurde Baklava in den Palastküchen der osmanischen Sultane in Istanbul. Die begehrteste Version stammt aus Gaziantep im Südosten, berühmt für seine leuchtend grünen Pistazien, Kenner beurteilen ein Geschäft an der Farbe der Füllung.',
+        'Zur Vollendung gebracht wurde die Baklava in den Palastküchen der osmanischen Sultane in Istanbul. Die begehrteste Version stammt aus Gaziantep im Südosten, berühmt für seine leuchtend grünen Pistazien. Kenner beurteilen ein Geschäft an der Farbe der Füllung.',
       ],
       zh: [
         '薄如纸的酥皮层层刷上黄油，撒上碎开心果或核桃，烤至酥脆，再浸入清淡的糖浆。表面一咬即碎，内里却保持柔嫩：做得好时，甜而不腻。',
@@ -921,7 +921,7 @@ export const CULTURE_TOPICS: CultureTopic[] = [
       ],
       de: [
         'Der Kaffee wird zu Pulver gemahlen, mit Wasser in einem kleinen Kupfertopf, dem Cezve, langsam gekocht und ungefiltert in eine winzige Tasse gegossen, wo sich der Satz absetzt. Das Ergebnis ist dick und intensiv, und es gibt immer etwas Süßes dazu.',
-        'Kaffeehäuser verbreiteten sich ab dem 16. Jahrhundert in ganz Istanbul, und das Ritual um das Getränk sitzt tief, 2013 nahm die UNESCO die türkische Kaffeekultur in ihre Liste des immateriellen Kulturerbes auf.',
+        'Kaffeehäuser verbreiteten sich ab dem 16. Jahrhundert in ganz Istanbul, und das Ritual rund um das Getränk sitzt tief. 2013 nahm die UNESCO die türkische Kaffeekultur in ihre Liste des immateriellen Kulturerbes auf.',
         'Auf der Tour erleben Gäste an den Basar-Stationen das Original, Kaffee frisch aus dem Cezve, mit einem Stück Lokum daneben.',
       ],
       zh: [
@@ -980,7 +980,7 @@ export const CULTURE_TOPICS: CultureTopic[] = [
         "In the Spice Bazaar, the tour's tasting stop lets guests try lokum as it should be, fresh, soft, and cut to order.",
       ],
       de: [
-        'Lokum ist eine weiche, juwelenartige Süßigkeit: ein zart gesetztes Gelee, mit Puderzucker bestäubt, aromatisiert mit Rosenwasser, Mastix oder Granatapfel, oft mit Nüssen. Die Textur ist alles, zart, kaubar, langsam schmelzend.',
+        'Lokum ist eine weiche Süßigkeit, die aussieht wie kleine Juwelen: ein zart gesetztes Gelee, mit Puderzucker bestäubt, aromatisiert mit Rosenwasser, Mastix oder Granatapfel, oft mit Nüssen. Alles ist die Konsistenz: zart, kaubar, langsam schmelzend.',
         'Seine moderne Form erhielt Lokum im späten 18. Jahrhundert in Istanbul, im Geschäft von Hacı Bekir, dem Zuckerbäcker, dessen Name bis heute damit verbunden ist. Reisende trugen es in Schachteln nach Hause, und die Welt lernte es als Turkish Delight kennen.',
         'Im Gewürzbasar probieren Gäste auf der Tour Lokum so, wie es sein soll, frisch, weich und auf Wunsch geschnitten.',
       ],
@@ -1039,7 +1039,7 @@ export const CULTURE_TOPICS: CultureTopic[] = [
         'Most of the leaf grows around Rize, on the rainy Black Sea coast. Tea is the rhythm of the day in Türkiye, offered in shops, bazaars, offices and on ferries, and refusing a glass is harder than accepting one.',
       ],
       de: [
-        'Türkischer Tee wird in einem gestapelten Doppeltopf gebrüht, dem Çaydanlık, unten kocht Wasser, oben zieht starker Tee -, dann in ein kleines Tulpenglas gegossen und nach Geschmack mit heißem Wasser aufgefüllt. Keine Milch; höchstens Zuckerwürfel.',
+        'Türkischer Tee wird in einem gestapelten Doppeltopf gebrüht, dem Çaydanlık: Unten kocht Wasser, oben zieht starker Tee. Dann wird er in ein kleines Tulpenglas gegossen und nach Geschmack mit heißem Wasser aufgefüllt. Keine Milch, höchstens Zuckerwürfel.',
         'Der größte Teil des Tees wächst rund um Rize an der regnerischen Schwarzmeerküste. Tee ist der Rhythmus des Tages in der Türkei, angeboten in Geschäften, Basaren, Büros und auf Fähren, und ein Glas abzulehnen ist schwerer, als es anzunehmen.',
       ],
       zh: [
@@ -1095,7 +1095,7 @@ export const CULTURE_TOPICS: CultureTopic[] = [
       ],
       de: [
         'Döner ist gewürztes Fleisch, auf einem senkrechten Spieß geschichtet, das sich drehend röstet und in dünnen Scheiben abgeschnitten wird. İskender legt denselben Döner auf Stücke gebutterten Pide-Brots, unter einer Kelle Tomatensauce und brutzelnd gebräunter Butter, mit einem kühlen Löffel Joghurt daneben.',
-        'Geschaffen wurde das Gericht 1867 in Bursa von İskender Efendi, dessen Familie es bis heute in derselben Stadt serviert. Fragen Sie Türken, welchen Teller ein Besucher zuerst probieren muss, hören Sie am häufigsten: İskender.',
+        'Erfunden wurde das Gericht 1867 in Bursa von İskender Efendi, dessen Familie es bis heute in derselben Stadt serviert. Fragen Sie Türken, welchen Teller ein Besucher zuerst probieren muss, hören Sie am häufigsten: İskender.',
       ],
       zh: [
         'Döner 是把调味肉层层叠在竖直的烤叉上，边转边烤，再削成薄片。伊斯肯德尔则把同样的 döner 铺在抹了黄油的皮塔饼上，浇上番茄酱和滋滋作响的焦黄油，旁边配一勺清凉的酸奶。',
@@ -1149,7 +1149,7 @@ export const CULTURE_TOPICS: CultureTopic[] = [
         'It is the everyday drink of the Turkish table, at home and in the humblest lokanta alike, and it is often called the national drink. A copper cup of ayran, foaming at the rim, is a small ceremony in itself.',
       ],
       de: [
-        'Ayran besteht aus nur drei Dingen, Joghurt, Wasser und einer Prise Salz -, schaumig geschlagen und eiskalt serviert. Das ist alles, und neben einem heißen, kräftigen Kebab ist er nahezu perfekt: kühl, säuerlich und erfrischend.',
+        'Ayran besteht aus nur drei Dingen: Joghurt, Wasser und einer Prise Salz, schaumig geschlagen und eiskalt serviert. Das ist alles, und neben einem heißen, kräftigen Kebab ist er nahezu perfekt: kühl, säuerlich und erfrischend.',
         'Er ist das Alltagsgetränk des türkischen Tisches, zu Hause wie in der bescheidensten Lokanta, und wird oft das Nationalgetränk genannt. Ein Kupferbecher Ayran, am Rand schäumend, ist eine kleine Zeremonie für sich.',
       ],
       zh: [
@@ -1208,7 +1208,7 @@ export const CULTURE_TOPICS: CultureTopic[] = [
       de: [
         'Wo man auch am Goldenen Horn steht, die Skyline antwortet mit einem Namen: Mimar Sinan. Ein halbes Jahrhundert war er der oberste Baumeister des Reiches, im Dienst von Süleyman dem Prächtigen, Selim II. und Murad III.; die Nachwelt kennt ihn schlicht als den Großen Sinan. Unter seiner Leitung entstanden mehr als 300 Bauwerke: Moscheen, Paläste, Schulen, Bäder und Grabmäler.',
         'Sein berühmtestes Istanbuler Werk ist die Süleymaniye (1550–1557), der große Kuppelkomplex über dem Goldenen Horn. Sein Einfluss überlebte ihn in seinen Schülern: Er führte das kaiserliche Bauamt wie eine Schule, und sein Lehrling Sedefkâr Mehmed Agha errichtete später die Sultanahmet-Moschee, die Blaue Moschee gegenüber der Hagia Sophia.',
-        'Der Weg dorthin war unwahrscheinlich. Sinan wurde um 1488 in Ağırnas geboren, einem kleinen Ort nahe Kayseri, als Sohn christlicher Eltern, Griechen oder Armenier, die Überlieferung ist nicht sicher, und auf den Namen Joseph getauft. Er begann im Handwerk seines Vaters, als Steinmetz und Zimmermann, bevor er 1512 nach Konstantinopel geschickt wurde, um im Janitscharenkorps zum Offizier ausgebildet zu werden. Er trat zum Islam über, und das Soldatenleben wurde seine Ingenieurschule: Feldzüge lehrten ihn Festungen, Straßen, Brücken und Aquädukte, und er stieg zum Janitscharenkommandanten auf.',
+        'Der Weg dorthin war unwahrscheinlich. Sinan wurde um 1488 in Ağırnas geboren, einem kleinen Ort nahe Kayseri, als Sohn christlicher Eltern, Griechen oder Armenier, die Überlieferung ist da nicht sicher, und auf den Namen Joseph getauft. Er begann im Handwerk seines Vaters, als Steinmetz und Zimmermann, bevor er 1512 nach Konstantinopel geschickt wurde, um im Janitscharenkorps zum Offizier ausgebildet zu werden. Er trat zum Islam über, und das Soldatenleben wurde seine Ingenieurschule: Feldzüge lehrten ihn Festungen, Straßen, Brücken und Aquädukte, und er stieg zum Kommandanten der Janitscharen auf.',
         'Mit etwa fünfzig wurde er in das Amt berufen und behielt es fast fünfzig Jahre, bis zu seinem Tod 1588. Das krönende Werk kam spät: die Selimiye-Moschee in Edirne (1568–1575), die Sinan selbst als sein Meisterwerk ansah, und der die Jahrhunderte seither nicht widersprochen haben.',
       ],
       zh: [
@@ -1355,20 +1355,20 @@ export const CULTURE_TOPICS: CultureTopic[] = [
         'Visiting any of them asks a little care. Entry is free, and all are open to visitors outside the five daily prayers, Friday noon is the busiest hour to avoid. Dress modestly, cover shoulders and knees, and women are asked to cover their hair; scarves are often available at the door. Shoes come off at the entrance, voices stay low, and photographs should never capture people at prayer. A small donation at the door is gladly received.',
       ],
       de: [
-        'Istanbul zählt mehr als 3.000 Moscheen, und seine größten waren nie bloße Gebetshäuser. Die Moschee eines Sultans verankerte eine ganze Külliye, einen Komplex mit Schule, Spital, Armenküche und Markt, Wohltätigkeit in Stein gebaut. Zwei der größten, die Blaue Moschee und die Süleymaniye, haben oben bei den Orten ihre eigenen Einträge; dieser Artikel führt durch vier weitere, die das Bild vervollständigen.',
+        'Istanbul zählt mehr als 3.000 Moscheen, und seine größten waren nie nur Gebetshäuser. Die Moschee eines Sultans trug eine ganze Külliye, einen Komplex mit Schule, Spital, Armenküche und Markt, Wohltätigkeit in Stein gebaut. Zwei der größten, die Blaue Moschee und die Süleymaniye, haben oben bei den Orten ihre eigenen Einträge. Dieser Artikel führt durch vier weitere, die das Bild vervollständigen.',
         'Die Hagia Sophia, die älteste von allen, begann als Kirche. Kaiser Justinian I. gab sie 532 in Auftrag, und die griechischen Geometer Anthemios von Tralleis und Isidor von Milet errichteten sie in weniger als sechs Jahren und setzten erstmals in dieser Größe eine gewaltige Kuppel auf Pendentifs. Sie stand auf dem ersten der sieben Hügel der Stadt, an der Spitze der Halbinsel, auf drei Seiten von Wasser umgeben.',
         '1453 machte Mehmed der Eroberer sie zu seiner kaiserlichen Moschee, und die Jahrhunderte legten ihre Schichten darüber: vier Minarette, Mihrab und Minbar, Waschbrunnen, eine Bibliothek und eine Armenküche, während Sinan, unter Murad III. gerufen, Kuppeln und Mauern verstärkte, die Erdbeben immer wieder rissen. In ihrem Gelände ruhen die Gräber von fünf Sultanen.',
-        'Von 1935 bis 2020 diente sie als Museum, dann kehrte sie zum Gotteshaus zurück; heute sind beide Leben zugleich sichtbar, byzantinische Mosaiken in den Galerien, große Kalligrafie-Rundschilde im Hauptraum. Nehmen Sie sich Zeit: Kein Bauwerk Istanbuls trägt mehr Geschichte pro Quadratmeter.',
+        'Von 1935 bis 2020 diente sie als Museum, dann wurde sie wieder Gotteshaus. Heute sind beide Leben zugleich sichtbar: byzantinische Mosaiken in den Galerien, große Kalligrafie-Rundschilde im Hauptraum. Nehmen Sie sich Zeit, kein Bauwerk Istanbuls trägt mehr Geschichte pro Quadratmeter.',
         'Die Rüstem-Pascha-Moschee versteckt sich in Eminönü vor aller Augen, wenige Schritte vom Gewürzbasar, über einer Reihe von Läden erhöht. Ihr Stifter war Rüstem Pascha, Großwesir und Schwiegersohn Süleymans des Prächtigen, einer der reichsten und fähigsten Staatsmänner des Reiches.',
         'Sinan entwarf sie, und sie entstand 1561–1563, vollendet nach dem Tod des Paschas mit dem Segen des Sultans. Von außen ist sie kompakt und fast bescheiden, die Überraschung wartet im Inneren.',
-        'Innen bedecken İznik-Fliesen fast jede Fläche, eines der feinsten Ensembles dieser Kunst überhaupt: tiefe Blaus, Türkis und ein berühmtes erhabenes Rot, in floralen Mustern, die wie ein Garten die Wände hinaufwachsen. Lange für eine Restaurierung geschlossen, öffnete die Moschee 2021 wieder für Gläubige, ihre Farben frisch wie neu.',
+        'Innen bedecken İznik-Fliesen fast jede Fläche, eines der feinsten Ensembles dieser Kunst überhaupt: tiefes Blau, Türkis und ein berühmtes erhabenes Rot, in floralen Mustern, die wie ein Garten die Wände hinaufwachsen. Lange für eine Restaurierung geschlossen, öffnete die Moschee 2021 wieder für Gläubige, mit Farben frisch wie neu.',
         'Die Neue Moschee (Yeni Cami) schließt das Goldene Horn bei Eminönü ab, und ihre Geschichte beginnt mit einer Frau. Safiye Sultan, Gattin Murads III. und Mutter Mehmeds III., gab sie 1597 in Auftrag, die erste kaiserliche Moschee, die eine Valide Sultan stiftete, und Davut Ağa, ein Schüler Sinans, zeichnete die Pläne.',
-        'Die Politik stoppte die Arbeiten 1603; die Hülle verfiel und verbrannte im Großen Brand von 1660. Eine zweite Königinmutter, Turhan Hatice, griff das Projekt noch im selben Jahr auf, vollendete die Moschee bis 1663, und baute daneben den Gewürzbasar, dessen Einnahmen ihren Unterhalt zahlen sollten; so wurde der Basar Teil ihrer eigenen Külliye.',
+        'Die Politik stoppte die Arbeiten 1603, die Hülle verfiel und verbrannte im Großen Brand von 1660. Eine zweite Königinmutter, Turhan Hatice, griff das Projekt noch im selben Jahr auf, vollendete die Moschee bis 1663 und baute daneben den Gewürzbasar, dessen Einnahmen ihren Unterhalt zahlen sollten. So wurde der Basar Teil ihrer eigenen Külliye.',
         'Zählen Sie ihre Silhouette: 66 Kuppeln und Halbkuppeln, pyramidenförmig gestapelt, zwei Minarette und ein Innenraum auf vier großen Pfeilern, gefliest in blauem, grünem und weißem İznik um einen vergoldeten Mihrab. In den Königsgräbern dahinter ruhen Turhan, ihr Sohn Mehmed IV. und fünf spätere Sultane.',
         'Die Ortaköy-Moschee, offiziell Büyük Mecidiye, gehört ganz einer anderen Epoche an. Sie steht auf dem Uferplatz von Ortaköy, direkt am Bosporusufer, wo das Viertel Tee trinkt und aufs Wasser schaut.',
         'Sultan Abdülmecid I. gab sie in den 1850er Jahren in Auftrag, und die Familie Balyan, Garabet und sein Sohn Nikoğos, die armenischen Architekten des Dolmabahçe-Palasts, vollendete sie um 1854–1856. Wo Sinans Moscheen steinerne Logik sind, ist diese europäischer Geschmack in osmanischem Gewand: neobarocke Schwünge, geschnitzte Steinreliefs und hohe Fenster in zwei Reihen, die Licht ins Innere fluten.',
         'Eine einzige Kuppel und zwei schlanke Minarette, nicht größer als eine Viertelsmoschee, und doch werden wenige Anblicke Istanbuls öfter fotografiert: weißer Stein vor blauem Wasser, dahinter die erste Bosporusbrücke. Kommen Sie zum Sonnenuntergang, wenn die Fassade golden wird.',
-        'Wer sie besucht, braucht ein wenig Rücksicht. Der Eintritt ist frei, und alle sind außerhalb der fünf täglichen Gebete für Besucher geöffnet, der Freitagmittag ist die Stunde, die man meiden sollte. Kleiden Sie sich bescheiden, bedecken Sie Schultern und Knie; Frauen werden gebeten, ihr Haar zu bedecken, Tücher liegen oft am Eingang bereit. Schuhe bleiben draußen, Stimmen leise, und Fotos sollten niemals Betende abbilden. Eine kleine Spende am Eingang ist willkommen.',
+        'Wer sie besucht, braucht ein wenig Rücksicht. Der Eintritt ist frei, und alle sind außerhalb der fünf täglichen Gebetszeiten für Besucher geöffnet. Der Freitagmittag ist die Stunde, die man meiden sollte. Kleiden Sie sich bescheiden und bedecken Sie Schultern und Knie. Frauen werden gebeten, ihr Haar zu bedecken, Tücher liegen oft am Eingang bereit. Schuhe bleiben draußen, Stimmen leise, und Fotos sollten niemals Betende zeigen. Eine kleine Spende am Eingang ist willkommen.',
       ],
       zh: [
         '伊斯坦布尔有 3000 多座清真寺，而其中最宏伟的从来不只是礼拜场所。苏丹的清真寺是一座库里耶建筑群的核心，学校、医院、施粥所与市场环绕四周，是用石头建成的慈善。这其中最伟大的两座，蓝色清真寺与苏莱曼尼耶清真寺，在上方的景点栏目中有各自的条目；这篇文章带您走完另外四座，补全整幅图景。',

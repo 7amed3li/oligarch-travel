@@ -48,7 +48,7 @@ const PAGE_COPY: Record<
     home: 'Startseite',
     ctaKicker: 'Direkt beim Guide · TÜRSAB 14998',
     ctaHeadline: 'Bereit für Istanbul mit Ergin?',
-    ctaSub: 'Entdecken Sie private Touren durch Sultanahmet oder stimmen Sie Ihren Wunschtermin direkt per WhatsApp ab.',
+    ctaSub: 'Schauen Sie sich die privaten Touren durch Sultanahmet an, oder stimmen Sie Ihren Wunschtermin direkt per WhatsApp mit Ergin ab.',
     chanKicker: 'BESTER WHATSAPP-KANAL',
     chanSub: 'Aktuelle Informationen von der Historischen Halbinsel Istanbuls.',
     chanBtn: 'Kanal folgen',

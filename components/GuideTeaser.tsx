@@ -29,7 +29,7 @@ const TEASER: Record<
     kicker: 'Ihr lizenzierter Guide · Seit 1995',
     headline: 'Zweiunddreißig Jahre hinter den Toren Konstantinopels.',
     pitch:
-      'Ergin Karakoyun ist Gründungsdelegierter der Kammer der türkischen Guides und führt persönlich auf Deutsch, Englisch und Chinesisch, mit einem 9-sprachigen lizenzierten Team.',
+      'Ergin Karakoyun ist Gründungsdelegierter der Kammer der türkischen Guides. Er führt selbst auf Deutsch, Englisch und Chinesisch, sein lizenziertes Team deckt neun Sprachen ab.',
     caption: 'Ergin Karakoyun · Sultanahmet',
     stats: [
       ['32 Jahre', 'Sultanahmet'],

@@ -35,22 +35,22 @@ export const TOURS: Record<string, TourDef> = {
    },
    "de": {
     "name": "Hagia-Sophia-Tour",
-    "tagline": "Eine Stunde in der großen Kirchenmoschee, mit dem Guide, der sie am besten kennt.",
-    "intro": "537 als größte Kathedrale der Welt erbaut, war die Hagia Sophia fast tausend Jahre das geistige Herz von Byzanz, bevor sie zur osmanischen Kaisermoschee wurde. Ihre gewaltige Kuppel und die goldenen Mosaike lassen Besucher bis heute staunen.",
+    "tagline": "Eine Stunde in der großen Kirchenmoschee, mit dem Guide, der sie kennt wie kein zweiter.",
+    "intro": "Erbaut 537 als größte Kathedrale der Welt, war die Hagia Sophia fast tausend Jahre lang das geistige Zentrum von Byzanz, bevor sie osmanische Kaisermoschee wurde. Ihre gewaltige Kuppel und ihre goldenen Mosaiken beeindrucken bis heute jeden, der hineinkommt.",
     "duration": "1 Stunde",
-    "group": "Private Gruppe, bis zu 8 Gäste",
-    "desc": "Die Hagia Sophia mit einem privaten, lizenzierten Guide nur für Ihre Gruppe, die große Kuppel, die Mosaiken der Oberen Galerie und die Deësis, erklärt von einem Byzanz- und Osmanen-Spezialisten mit 32 Jahren Erfahrung in Sultanahmet. Fügen Sie unten mit einem Klick das Eintrittsticket ohne Anstehen hinzu oder bringen Sie Ihr eigenes mit. Nach der Tour können Sie bis zur Schließung im Inneren bleiben.",
+    "group": "Private Gruppe, bis 8 Gäste",
+    "desc": "Die Hagia Sophia nur für Ihre Gruppe, mit privatem, lizenziertem Guide: die große Kuppel, die Mosaiken der Oberen Galerie und die Deësis, erklärt von einem Spezialisten für Byzanz und die Osmanen mit 32 Jahren Erfahrung in Sultanahmet. Das Ticket ohne Anstehen fügen Sie unten mit einem Klick hinzu, oder Sie bringen Ihr eigenes mit. Nach der Tour bleiben Sie einfach drinnen, bis geschlossen wird.",
     "included": [
      "Privater lizenzierter Guide nur für Ihre Gruppe",
-     "Flexibler Beginn, mit Ihrem Guide abgestimmt",
-     "Nach der Tour bis zur Schließung bleiben"
+     "Startzeit nach Absprache mit Ihrem Guide",
+     "Danach bis zur Schließung drinnen bleiben"
     ],
     "not_included": [
-     "Eintrittsticket: unten hinzufügen oder selbst kaufen",
+     "Eintrittsticket: unten dazubuchen oder selbst kaufen",
      "Hotelabholung und Rücktransfer",
      "Trinkgelder"
     ],
-    "note": "Ein Preis pro Gruppe von bis zu 8 Gästen. Kinder von 0–6 Jahren haben freien Eintritt, bitte bringen Sie einen gültigen Reisepass für sie mit."
+    "note": "Preis pro Gruppe, bis 8 Gäste. Kinder von 0–6 Jahren kommen kostenlos hinein, bitte bringen Sie für sie einen gültigen Reisepass mit."
    },
    "zh": {
     "name": "圣索菲亚大教堂之旅",
@@ -134,21 +134,21 @@ export const TOURS: Record<string, TourDef> = {
    },
    "de": {
     "name": "Topkapi-Palast-Tour",
-    "tagline": "Der Palast und der Harem mit Ihrem eigenen privaten Guide.",
-    "intro": "Fast 400 Jahre war der Topkapi-Palast Wohnsitz der osmanischen Sultane und Sitz der Regierung. Hinter seinen Toren warten die Schatzkammer, die heiligen Reliquien und der Harem, eine kleine Stadt aus Höfen, Kiosken und Geheimnissen über dem Bosporus.",
+    "tagline": "Palast und Harem mit Ihrem privaten Guide.",
+    "intro": "Fast 400 Jahre lang lebten und regierten die osmanischen Sultane im Topkapi-Palast. Hinter seinen Toren liegen die Schatzkammer, die Heiligen Reliquien und der Harem, eine kleine Stadt aus Höfen und Kiosken hoch über dem Bosporus.",
     "duration": "2 Stunden",
-    "group": "Private Gruppe, bis zu 8 Gäste",
-    "desc": "Eine private Führung durch den Topkapi-Palast und seinen Harem mit einem lizenzierten Guide. Spazieren Sie durch die Höfe, die Schatzkammer und die Haremsgemächer, in denen die osmanischen Sultane fast 400 Jahre lebten und regierten. Fügen Sie unten mit einem Klick das Eintrittsticket ohne Anstehen hinzu oder bringen Sie Ihr eigenes mit.",
+    "group": "Private Gruppe, bis 8 Gäste",
+    "desc": "Private Führung durch den Palast und den Harem, mit lizenziertem Guide. Sie gehen durch die Höfe, die Schatzkammer und die Haremsgemächer, in denen die Sultane fast 400 Jahre lang lebten und regierten. Das Ticket ohne Anstehen fügen Sie unten mit einem Klick hinzu, oder Sie bringen Ihr eigenes mit.",
     "included": [
-     "Privater lizenzierter Live-Guide",
-     "Harem-Bereich ist Teil der Tourroute"
+     "Privater, lizenzierter Guide, der Sie persönlich führt",
+     "Der Harem gehört zur Route"
     ],
     "not_included": [
-     "Eintrittsticket: unten hinzufügen oder selbst kaufen",
+     "Eintrittsticket: unten dazubuchen oder selbst kaufen",
      "Hotelabholung und Rücktransfer",
      "Trinkgelder"
     ],
-    "note": "Ein Preis pro Gruppe von bis zu 8 Gästen."
+    "note": "Preis pro Gruppe, bis 8 Gäste."
    },
    "zh": {
     "name": "托普卡珀皇宫之旅",
@@ -230,19 +230,19 @@ export const TOURS: Record<string, TourDef> = {
    "de": {
     "name": "Basilika-Zisterne-Tour (Yerebatan)",
     "tagline": "Der unterirdische Palast aus Säulen, Medusenhäuptern und stillem Wasser.",
-    "intro": "Verborgen unter den Straßen von Sultanahmet liegt diese riesige unterirdische Wasserkathedrale, erbaut im 6. Jahrhundert von Kaiser Justinian. Gehen Sie zwischen 336 Marmorsäulen, die aus dem Wasser ragen, und finden Sie die zwei geheimnisvollen Medusenhäupter.",
+    "intro": "Unter den Straßen von Sultanahmet liegt diese riesige unterirdische Zisterne, im 6. Jahrhundert unter Kaiser Justinian erbaut. Sie gehen zwischen 336 Marmorsäulen hindurch, die aus dem Wasser ragen, bis zu den zwei Medusenhäuptern am hinteren Ende.",
     "duration": "45 Minuten",
-    "group": "Private Gruppe, bis zu 8 Gäste",
-    "desc": "Steigen Sie hinab in Justinians große unterirdische Zisterne, 336 Marmorsäulen, die aus dem Wasser ragen, die berühmten Medusenhäupter und einer der stimmungsvollsten Orte Istanbuls. Ihr privater Guide erweckt die byzantinische Ingenieurskunst und die Legenden in 45 Minuten zum Leben. Fügen Sie unten mit einem Klick das Eintrittsticket ohne Anstehen hinzu oder bringen Sie Ihr eigenes mit.",
+    "group": "Private Gruppe, bis 8 Gäste",
+    "desc": "Hinab in Justinians große Zisterne: 336 Marmorsäulen im Wasser, die berühmten Medusenhäupter, dazu einer der stimmungsvollsten Orte der Stadt. In 45 Minuten erklärt Ihr privater Guide, wie die Byzantiner das gebaut haben, und erzählt die Legenden dazu. Das Ticket ohne Anstehen fügen Sie unten mit einem Klick hinzu, oder Sie bringen Ihr eigenes mit.",
     "included": [
-     "Privater lizenzierter Live-Guide"
+     "Privater, lizenzierter Guide, der Sie persönlich führt"
     ],
     "not_included": [
-     "Eintrittsticket: unten hinzufügen oder selbst kaufen",
+     "Eintrittsticket: unten dazubuchen oder selbst kaufen",
      "Hotelabholung und Rücktransfer",
      "Trinkgelder"
     ],
-    "note": "Ein Preis pro Gruppe von bis zu 8 Gästen."
+    "note": "Preis pro Gruppe, bis 8 Gäste."
    },
    "zh": {
     "name": "地下水宫之旅",
@@ -326,20 +326,20 @@ export const TOURS: Record<string, TourDef> = {
    },
    "de": {
     "name": "Sultanahmet & Hippodrom-Tour",
-    "tagline": "Die Blaue Moschee und das antike Hippodrom: wo die Stadt begann.",
-    "intro": "Das Hippodrom war das schlagende Herz des byzantinischen Konstantinopel, wo Kaiser vor 100.000 Zuschauern Wagenrennen sahen. Heute stehen der Ägyptische Obelisk, die Schlangensäule und der Deutsche Brunnen noch immer auf dem Platz neben der Blauen Moschee.",
+    "tagline": "Blaue Moschee und antikes Hippodrom, dort, wo die Stadt begann.",
+    "intro": "Im Hippodrom schauten die Kaiser vor 100.000 Zuschauern den Wagenrennen zu, es war das Herz des byzantinischen Konstantinopel. Heute stehen der Ägyptische Obelisk, die Schlangensäule und der Deutsche Brunnen noch immer auf dem Platz, gleich neben der Blauen Moschee.",
     "duration": "Etwa 45 Minuten",
-    "group": "Private Gruppe, bis zu 8 Gäste",
-    "desc": "Ein kurzer, reicher Spaziergang durch das Herz des alten Konstantinopel: die Sultanahmet-Moschee (Blaue Moschee) mit ihren sechs Minaretten und İznik-Fliesen und das Hippodrom, der Ägyptische Obelisk, die Schlangensäule und der Deutsche Brunnen, mit den Geschichten des Reiches, das sie erbaute. Für diese Tour gibt es kein Eintrittsticket; der Moscheeeintritt ist frei. Treffpunkt ist vor dem Four Seasons Hotel in Sultanahmet.",
+    "group": "Private Gruppe, bis 8 Gäste",
+    "desc": "Ein kurzer Spaziergang, der es in sich hat, mitten durch das alte Konstantinopel: die Blaue Moschee mit ihren sechs Minaretten und İznik-Fliesen, dazu das Hippodrom mit Ägyptischem Obelisken, Schlangensäule und Deutschem Brunnen, samt den Geschichten des Reiches, das all das gebaut hat. Ein Eintrittsticket brauchen Sie hier nicht, der Eintritt in die Moschee ist frei. Treffpunkt: vor dem Four Seasons Hotel in Sultanahmet.",
     "included": [
-     "Privater lizenzierter Live-Guide",
+     "Privater, lizenzierter Guide, der Sie persönlich führt",
      "Eintritt in die Blaue Moschee: kostenlos"
     ],
     "not_included": [
      "Hotelabholung und Rücktransfer",
      "Trinkgelder"
     ],
-    "note": "Für die Moschee ist angemessene Kleidung erforderlich. Treffpunkt: vor dem Four Seasons Hotel, Sultanahmet."
+    "note": "Bitte kleiden Sie sich für die Moschee angemessen. Treffpunkt: vor dem Four Seasons Hotel, Sultanahmet."
    },
    "zh": {
     "name": "苏丹艾哈迈德与竞技场之旅",
@@ -426,14 +426,14 @@ export const TOURS: Record<string, TourDef> = {
    },
    "de": {
     "name": "Ganztägige Istanbul-Stadttour",
-    "tagline": "Ein ganzer Tag, gebaut um das, was Sie sehen möchten.",
-    "intro": "Ein Tag, die ganze Geschichte Istanbuls: von Byzanz zu den Osmanen, in Ihrem Tempo mit Ihrem privaten Guide. Hagia Sophia, Topkapi, die Zisterne und das Hippodrom, die größten Sehenswürdigkeiten der Stadt auf einer Route.",
+    "tagline": "Ein ganzer Tag, geplant um das, was Sie sehen möchten.",
+    "intro": "Ein Tag für die ganze Geschichte der Stadt, von Byzanz bis zu den Osmanen, in Ihrem Tempo und mit Ihrem privaten Guide. Hagia Sophia, Topkapi, Zisterne und Hippodrom: die großen Sehenswürdigkeiten der Altstadt auf einer Route.",
     "duration": "Bis zu 6 Stunden (ganzer Tag)",
-    "group": "Private Gruppe, bis zu 8 Gäste",
-    "desc": "Ein privater Guide für einen ganzen Tag und eine Route, die sich ganz nach Ihnen richtet. Die klassische Route verbindet Hagia Sophia, Blaue Moschee, Hippodrom, Topkapi-Palast und den Großen Basar, oder der Tag führt Sie, wohin Ihre Interessen Sie ziehen. Die Route entscheiden Sie gemeinsam mit Ihrem Guide beim Treffen und im Laufe des Tages.",
+    "group": "Private Gruppe, bis 8 Gäste",
+    "desc": "Ihr privater Guide gehört einen ganzen Tag Ihnen, und die Route richtet sich nach Ihnen. Klassisch geht es über Hagia Sophia, Blaue Moschee, Hippodrom, Topkapi-Palast und Großen Basar, oder der Tag führt Sie ganz woandershin. Was genau drankommt, besprechen Sie beim Treffen mit Ihrem Guide und unterwegs.",
     "included": [
      "Privater lizenzierter Guide für bis zu 6 Stunden",
-     "Vollständig flexible Route, am Tag selbst mit Ihrem Guide entschieden"
+     "Route ganz flexibel, am Tag selbst mit Ihrem Guide festgelegt"
     ],
     "not_included": [
      "Eintrittstickets",
@@ -441,7 +441,7 @@ export const TOURS: Record<string, TourDef> = {
      "Transport",
      "Persönliche Ausgaben"
     ],
-    "note": "Ein Preis pro Gruppe von bis zu 8 Gästen."
+    "note": "Preis pro Gruppe, bis 8 Gäste."
    },
    "zh": {
     "name": "伊斯坦布尔全日城市之旅",
@@ -535,13 +535,13 @@ export const TOURS: Record<string, TourDef> = {
    "de": {
     "name": "Halbtägige Istanbul-Stadttour",
     "tagline": "Die Höhepunkte der Altstadt in drei Stunden.",
-    "intro": "Drei Stunden im Herzen der Altstadt: Hagia Sophia, Blaue Moschee und Hippodrom mit Ihrem privaten Guide, Istanbuls wichtigste Route in entspanntem Tempo.",
+    "intro": "Drei Stunden mitten in der Altstadt: Hagia Sophia, Blaue Moschee und Hippodrom mit Ihrem privaten Guide, die wichtigste Route der Stadt, ganz ohne Hetze.",
     "duration": "3 Stunden (halber Tag)",
-    "group": "Private Gruppe, bis zu 8 Gäste",
-    "desc": "Ein privater Guide für drei Stunden im Sultanahmet-Viertel. Die klassische Route verbindet Hagia Sophia, Blaue Moschee und Hippodrom, und die Route richtet sich flexibel nach dem, was Sie am meisten sehen möchten. Die Details entscheiden Sie gemeinsam mit Ihrem Guide beim Treffen.",
+    "group": "Private Gruppe, bis 8 Gäste",
+    "desc": "Drei Stunden mit privatem Guide in Sultanahmet. Die klassische Route verbindet Hagia Sophia, Blaue Moschee und Hippodrom, lässt sich aber anpassen an das, was Sie am meisten interessiert. Die Details besprechen Sie beim Treffen mit Ihrem Guide.",
     "included": [
      "Privater lizenzierter Guide für 3 Stunden",
-     "Flexible Altstadt-Route, am Tag selbst mit Ihrem Guide entschieden"
+     "Altstadt-Route flexibel, am Tag selbst mit Ihrem Guide festgelegt"
     ],
     "not_included": [
      "Eintrittstickets",
@@ -549,7 +549,7 @@ export const TOURS: Record<string, TourDef> = {
      "Transport",
      "Persönliche Ausgaben"
     ],
-    "note": "Ein Preis pro Gruppe von bis zu 8 Gästen."
+    "note": "Preis pro Gruppe, bis 8 Gäste."
    },
    "zh": {
     "name": "伊斯坦布尔半日城市之旅",
@@ -632,20 +632,20 @@ export const TOURS: Record<string, TourDef> = {
    },
    "de": {
     "name": "Großer Basar & Gewürzbasar",
-    "tagline": "Zwei legendäre Märkte: mit einem Guide, der weiß, wie sie funktionieren.",
-    "intro": "Der Große Basar ist einer der ältesten überdachten Märkte der Welt, 61 Straßen und über 4.000 Geschäfte, Handel seit 1461. Wenige Minuten entfernt füllt der Gewürzbasar die Luft mit Safran, Lokum und frisch gemahlenem Kaffee.",
+    "tagline": "Zwei Märkte mit Geschichte, mit einem Guide, der sich dort auskennt.",
+    "intro": "Der Große Basar, einer der ältesten überdachten Märkte der Welt: 61 Gassen, über 4.000 Geschäfte, gehandelt wird hier seit 1461. Wenige Minuten weiter duftet der Gewürzbasar nach Safran, Lokum und frisch gemahlenem Kaffee.",
     "duration": "2,5–4 Stunden, je nach Ihrem Tempo",
-    "group": "Private Gruppe, bis zu 8 Gäste",
-    "desc": "Ein geführter Spaziergang durch den Großen Basar, einen der ältesten überdachten Märkte der Welt, und den Gewürzbasar. Ihr Guide erklärt Ihnen, wie man Qualität erkennt, wie das Handeln funktioniert und welche Werkstätten noch von Hand produzieren.",
+    "group": "Private Gruppe, bis 8 Gäste",
+    "desc": "Geführter Gang durch den Großen Basar und den Gewürzbasar. Ihr Guide zeigt Ihnen, woran Sie Qualität erkennen, wie das Handeln hier funktioniert und in welchen Werkstätten noch von Hand gearbeitet wird.",
     "included": [
-     "Privater lizenzierter Live-Guide"
+     "Privater, lizenzierter Guide, der Sie persönlich führt"
     ],
     "not_included": [
      "Persönliche Einkäufe",
      "Essen und Getränke",
      "Hotelabholung und Rücktransfer"
     ],
-    "note": "Ein Preis pro Gruppe von bis zu 8 Gästen. Die Dauer hängt von Ihrem Tempo und Ihren Einkäufen ab."
+    "note": "Preis pro Gruppe, bis 8 Gäste. Wie lange es dauert, hängt von Ihrem Tempo und Ihren Einkäufen ab."
    },
    "zh": {
     "name": "大巴扎与香料市场",
@@ -724,21 +724,21 @@ export const TOURS: Record<string, TourDef> = {
    },
    "de": {
     "name": "Private Bosporus-Yachttour",
-    "tagline": "Zwei Stunden auf dem Wasser zwischen zwei Kontinenten: nur für Ihre Gruppe.",
-    "intro": "Der Bosporus ist Istanbuls eigentliche Hauptstraße, Paläste, Festungen und Holzvillen säumen seine Ufer, wo zwei Kontinente sich treffen. Sehen Sie die Stadt wie die Sultane: Kuppeln und Minarette, die Brücke für Brücke vorüberziehen.",
+    "tagline": "Zwei Stunden auf dem Wasser, zwischen zwei Kontinenten, nur Ihre Gruppe an Bord.",
+    "intro": "Der Bosporus ist die eigentliche Hauptstraße Istanbuls: Paläste, Festungen und Holzvillen an beiden Ufern, dort, wo Europa und Asien aufeinandertreffen. Sie sehen die Stadt wie einst die Sultane, Kuppeln und Minarette ziehen Brücke für Brücke vorbei.",
     "duration": "2 Stunden",
-    "group": "Private Gruppe, bis zu 8 Gäste",
-    "desc": "Ihre eigene private Yacht auf dem Bosporus für zwei Stunden: Paläste, Ufervillen und die Brücken zwischen Europa und Asien, mit Ihrem lizenzierten Guide an Bord. Wählen Sie die Standard-Yacht oder die Luxus-Yacht mit inklusive Getränken.",
+    "group": "Private Gruppe, bis 8 Gäste",
+    "desc": "Ihre eigene Yacht auf dem Bosporus, zwei Stunden lang: Paläste, Ufervillen und die Brücken zwischen Europa und Asien, Ihr lizenzierter Guide ist mit an Bord. Sie wählen zwischen Standard-Yacht und Luxus-Yacht mit Getränken inklusive.",
     "included": [
      "Private Yacht für 2 Stunden",
      "Kapitän und Crew",
-     "Luxus-Klasse: Getränke inklusive"
+     "Bei der Luxus-Yacht: Getränke inklusive"
     ],
     "not_included": [
      "Transfer zum und vom Anleger",
      "Trinkgelder"
     ],
-    "note": "Wählen Sie Ihre Yacht-Klasse bei der Buchung: Standard oder Luxus (Getränke inklusive)."
+    "note": "Bei der Buchung wählen Sie Ihre Yacht: Standard oder Luxus (Getränke inklusive)."
    },
    "zh": {
     "name": "博斯普鲁斯海峡私人游艇之旅",
@@ -821,23 +821,23 @@ export const TOURS: Record<string, TourDef> = {
    },
    "de": {
     "name": "Topkapi-Palast Nachttour",
-    "tagline": "Der Palast bei Nacht: in der Stille der Geschichte",
-    "intro": "Wenn die Menschenmengen gehen und die Lichter angehen, verwandelt sich der Topkapi-Palast vollständig. Ergin Karakoyun führte das allererste Nachtmuseum-Programm des Palastes, und führt diese Nachttour, die erste ihrer Art, seit der ersten Saison 2024.",
+    "tagline": "Der Palast bei Nacht, wenn es still wird",
+    "intro": "Wenn die Tagesbesucher weg sind und die Lichter angehen, ist der Topkapi-Palast ein anderer Ort. Ergin Karakoyun führte die allererste Nachtmuseum-Tour des Palastes und leitet diese Nachttour seit der ersten Saison 2024.",
     "duration": "Abends",
     "group": "Geführte Gruppe",
-    "desc": "Nach dem Treffen unternehmen wir einen kurzen Spaziergang über die Historische Halbinsel, damit die Lage des Palastes verständlich wird: das Hippodrom, die Blaue Moschee und die Hagia Sophia von außen, der Deutsche Brunnen, das Hürrem-Sultan-Hamam und der Ahmed-III.-Brunnen, alles mit fachkundiger Erklärung. Danach betreten wir den Topkapi-Palast und besuchen seine wichtigsten Bereiche einschließlich des Harems im Nachtlicht, die Welt der osmanischen Dynastie, ihrer Staatsführung und Istanbuls einzigartige Geschichte, erzählt von einem Spezialisten.",
+    "desc": "Nach dem Treffen gehen wir kurz über die Historische Halbinsel, damit Sie die Lage des Palastes einordnen können: Hippodrom, Blaue Moschee und Hagia Sophia von außen, Deutscher Brunnen, Hürrem-Sultan-Hamam und Ahmed-III.-Brunnen, alles mit Erklärung. Dann geht es in den Topkapi-Palast, zu seinen wichtigsten Bereichen und in den Harem, im Nachtlicht. Erzählt wird die Welt der osmanischen Dynastie, ihrer Herrschaft und die Geschichte Istanbuls, von einem Spezialisten.",
     "included": [
-     "Führung durch Ergin Karakoyun, professioneller Reiseleiter und Experte für byzantinisch-osmanische Geschichte",
-     "Persönliches Audio-Guide-Hörsystem für die Tour",
+     "Führung durch Ergin Karakoyun, lizenzierter Guide und Spezialist für byzantinische und osmanische Geschichte",
+     "Persönliches Hörsystem für die ganze Tour",
      "Eintrittsticket Topkapi-Palast Nachtmuseum + Eintritt Harem",
-     "Reservierung und Einlass werden für Sie organisiert",
-     "Begrüßung und Bewirtung im Hürrem Sultan Hamamı Cafe im Rahmen des Begrüßungsprogramms"
+     "Reservierung und Einlass sind organisiert",
+     "Begrüßung mit Bewirtung im Hürrem Sultan Hamamı Cafe, Teil des Begrüßungsprogramms"
     ],
     "not_included": [
      "Anfahrt zum Treffpunkt",
      "Persönliche Ausgaben"
     ],
-    "note": "Saisonprogramm: Juni bis September. Eine Buchung ist noch nicht möglich, die Saison beginnt im Juni, der Preis wird dann bekannt gegeben."
+    "note": "Saisonprogramm von Juni bis September. Buchbar ist die Tour noch nicht, die Saison startet im Juni, der Preis wird dann bekannt gegeben."
    },
    "zh": {
     "name": "托普卡帕宫夜游",
@@ -924,19 +924,19 @@ export const TOURS: Record<string, TourDef> = {
    "de": {
     "name": "Traditionelles türkisches Kunsthandwerk",
     "tagline": "Teppiche und İznik-Fliesen von Familien, die ihr Leben diesem Handwerk gewidmet haben.",
-    "intro": "Istanbuls traditionelles Handwerk lebt in Familienwerkstätten weiter, die es seit Generationen ausüben, handgeknüpfte Teppiche, İznik-Fliesen und handbemalte Keramik. Sehen Sie den Meistern bei einem türkischen Kaffee oder Tee zu, ganz ohne Kaufverpflichtung.",
+    "intro": "Das traditionelle Handwerk Istanbuls lebt in Familienwerkstätten weiter: handgeknüpfte Teppiche, İznik-Fliesen, handbemalte Keramik, alles seit Generationen. Schauen Sie den Meistern bei einem türkischen Kaffee oder Tee über die Schulter, ganz ohne Kaufverpflichtung.",
     "duration": "Etwa 30 Minuten",
-    "group": "Private Gruppe, bis zu 8 Gäste",
-    "desc": "Wenn Sie einen Teppich oder İznik-Fliesen kaufen möchten, bringen wir Sie zu traditionellen Kunsthandwerkszentren von Familienbetrieben mit 50 Jahren Tradition und mehr, die ihr Leben diesem Handwerk gewidmet haben. Sehen Sie zu, wie gewebt und getöpfert wird, mit türkischem Kaffee oder Tee auf unsere Einladung. Etwa 30 Minuten, völlig kostenlos.",
+    "group": "Private Gruppe, bis 8 Gäste",
+    "desc": "Sie möchten einen Teppich oder İznik-Fliesen kaufen? Dann bringen wir Sie in ein traditionelles Handwerkszentrum eines Familienbetriebs mit über 50 Jahren Tradition. Sie sehen, wie gewebt und getöpfert wird, dazu gibt es türkischen Kaffee oder Tee aufs Haus. Etwa 30 Minuten, völlig kostenlos.",
     "included": [
-     "Besuch eines Kunsthandwerkszentrums mit Live-Vorführungen",
+     "Besuch im Handwerkszentrum, mit Vorführungen vor Ort",
      "Türkischer Kaffee oder Tee",
      "Völlig kostenlos: keine Kaufverpflichtung"
     ],
     "not_included": [
      "Alles, was Sie kaufen möchten"
     ],
-    "note": "Ein kostenloses Extra zu Ihrer Tour. Das Zentrum wird passend zu Ihrem Budget gewählt."
+    "note": "Kostenloses Extra zu Ihrer Tour. Das Zentrum wird nach Ihrem Budget ausgesucht."
    },
    "zh": {
     "name": "土耳其传统手工艺",
@@ -1162,11 +1162,11 @@ export const UI: Record<Locale, any> = {
   "hero_title": "Entdecken Sie Istanbul mit Ergin Karakoyun",
   "free": "Kostenlos",
   "add_ticket": "Eintrittstickets hinzufügen",
-  "skip_note": "Nur Skip-the-Line-Tickets: Normalpreis + €2,50 pro Ticket.",
+  "skip_note": "Nur Tickets ohne Anstehen: Normalpreis + €2,50 pro Ticket.",
   "tickets_word": "Ticket",
   "free_word": "Kostenlos",
   "details_link": "Details ansehen",
-  "tickets_available": "Skip-the-Line-Tickets verfügbar",
+  "tickets_available": "Tickets ohne Anstehen verfügbar",
   "add_other": "Eine weitere Tour hinzufügen",
   "tier_label": "Yacht-Option",
   "tier_standard": "Standard-Yacht: 500 € (2 Std.)",
@@ -1174,32 +1174,32 @@ export const UI: Record<Locale, any> = {
   "hero_sub": "32 Jahre Erfahrung. Eine Stadt. Ein Guide.",
   "tours_title": "Istanbul-Touren",
   "menu_word": "Menü",
-  "menu_hint": "Wählen Sie zuerst: Tourdatum, Gästezahl und Tour-Sprache, dann fügen Sie unten Ihre Touren hinzu. Ticketpreise werden automatisch berechnet.",
-  "select_details": "Bitte wählen Sie die Tourdetails",
+  "menu_hint": "Wählen Sie zuerst Datum, Gästezahl und Sprache Ihrer Tour, dann fügen Sie unten Ihre Touren hinzu. Die Ticketpreise rechnet das System automatisch aus.",
+  "select_details": "Bitte Tourdetails wählen",
   "grp_byzantine": "Byzantinisches Istanbul",
   "grp_ottoman": "Osmanisches Istanbul",
   "grp_shopping": "Shopping & Handwerk",
   "grp_bosphorus": "Bosporus",
   "grp_fullday": "Ganztägiges Istanbul",
   "discover_title": "Lernen Sie Ihren Guide kennen",
-  "discover_sub": "Ergin Karakoyun, lizenzierter Heritage-Spezialist · Seit 1995",
+  "discover_sub": "Ergin Karakoyun, lizenzierter Spezialist für das Kulturerbe · Seit 1995",
   "hero_topline": "Von Byzanz nach Istanbul: BYZIST",
   "footer_form": "Kontaktformular",
   "form_title": "Ergin kontaktieren",
-  "form_sub": "Senden Sie eine Nachricht, sie erreicht Ergin direkt, und seine E-Mail-Adresse wird nie gezeigt.",
+  "form_sub": "Schreiben Sie eine Nachricht, sie geht direkt an Ergin. Seine E-Mail-Adresse wird dabei nicht angezeigt.",
   "form_name": "Ihr Name",
   "form_reach": "Ihre Telefonnummer oder E-Mail",
   "form_msg": "Ihre Nachricht",
   "form_send": "Nachricht senden",
   "form_note": "Wird per E-Mail zugestellt: kein WhatsApp nötig.",
   "form_sending": "Wird gesendet…",
-  "form_sent": "Vielen Dank, Ihre Nachricht wurde gesendet. Ergin antwortet an den von Ihnen angegebenen Kontakt.",
-  "form_error": "Senden leider fehlgeschlagen. Bitte versuchen Sie es erneut.",
+  "form_sent": "Danke, Ihre Nachricht ist raus. Ergin antwortet über den Kontakt, den Sie angegeben haben.",
+  "form_error": "Das hat leider nicht geklappt. Bitte versuchen Sie es noch einmal.",
   "full_details": "Alle Details",
   "covered_full_day": "Bereits durch Ihre Ganztagestour abgedeckt",
-  "fullday_note": "Die Ganztagestour umfasst die einzelnen Sehenswürdigkeiten, beim Hinzufügen werden sie automatisch aus Ihrer Buchung entfernt.",
-  "skip_add": "Skip-the-Line-Ticket hinzufügen",
-  "tours_sub": "Jede Tour hat einen Festpreis für Ihre Gruppe (bis 8 Personen). Eintrittstickets gefällig? Fügen Sie sie bei der Buchung pro Person hinzu, immer Skip-the-Line zum Normalpreis + €2,50.",
+  "fullday_note": "Ihre Ganztagestour deckt die einzelnen Sehenswürdigkeiten schon ab. Fügen Sie eine hinzu, wird sie automatisch aus der Buchung genommen.",
+  "skip_add": "Ticket ohne Anstehen hinzufügen",
+  "tours_sub": "Jede Tour hat einen Festpreis für Ihre Gruppe (bis 8 Personen). Eintrittstickets gefällig? Buchen Sie sie pro Person dazu, immer ohne Anstehen, zum Normalpreis + €2,50.",
   "why_title": "Warum direkt buchen",
   "why": [
    [
@@ -1212,18 +1212,18 @@ export const UI: Record<Locale, any> = {
    ],
    [
     "Lizenziert & vor Ort",
-    "Ein lizenzierter professioneller Guide und Gründungsdelegierter der türkischen Guides-Kammer. Betrieben von Oligarch Tour, TÜRSAB-Reisebürolizenz Nr. 14998."
+    "Lizenzierter Guide und Gründungsdelegierter der türkischen Guide-Kammer. Veranstalter: Oligarch Tour, TÜRSAB-Reisebürolizenz Nr. 14998."
    ]
   ],
   "about_title": "Ihr Guide: Ergin Karakoyun",
   "about_paras": [
-   "Ergin Karakoyun ist ein lizenzierter professioneller Touristenguide, der seit 32 Jahren in Istanbuls Altstadt arbeitet. Er ist Gründungsdelegierter der Kammer der türkischen Touristenguides und auf byzantinisches und osmanisches Erbe spezialisiert, Hagia Sophia, Topkapi-Palast und das Sultanahmet-Viertel.",
-   "Ergin führt persönlich auf Englisch, Deutsch und Chinesisch. Seine freiberuflichen Guide-Kollegen decken insgesamt neun Sprachen ab, und jede Tour wird von einem lizenzierten Guide geleitet."
+   "Ergin Karakoyun ist lizenzierter Guide und arbeitet seit 32 Jahren in der Istanbuler Altstadt. Er ist Gründungsdelegierter der Kammer der türkischen Guides und spezialisiert auf das byzantinische und osmanische Erbe: Hagia Sophia, Topkapi-Palast und das Viertel Sultanahmet.",
+   "Ergin führt selbst auf Englisch, Deutsch und Chinesisch. Mit seinen freiberuflichen Kollegen kommt das Team auf neun Sprachen, und jede Tour führt ein lizenzierter Guide."
   ],
   "about_facts": [
    "Über 32 Jahre Erfahrung",
    "Lizenzierter professioneller Guide",
-   "Führungen auf English · Deutsch · 中文",
+   "Führungen auf Englisch · Deutsch · 中文",
    "Gründungsdelegierter der Guides-Kammer"
   ],
   "reviews_title": "Was Gäste sagen",
@@ -1246,13 +1246,13 @@ export const UI: Record<Locale, any> = {
    ]
   ],
   "contact_title": "Kontakt & Treffpunkt",
-  "meeting": "Sie finden uns täglich von 09:00 bis 17:00 Uhr vor dem Four Seasons Hotel Istanbul at Sultanahmet, Tevkifhane Sk. Nr. 1, im Herzen der Altstadt, wenige Minuten von Hagia Sophia und Blauer Moschee.",
+  "meeting": "Sie finden uns täglich von 09:00 bis 17:00 Uhr vor dem Four Seasons Hotel Istanbul in Sultanahmet, Tevkifhane Sk. Nr. 1, mitten in der Altstadt, wenige Minuten von Hagia Sophia und Blauer Moschee.",
   "meeting_label": "Treffpunkt",
   "discover_label": "Istanbul entdecken",
   "phone_label": "WhatsApp / Telefon",
   "email_label": "E-Mail",
   "instagram_label": "Instagram",
-  "footer_line": "BYZIST, Byzanz- und Osmanen-Touren in Istanbul. Betrieben von Oligarch Tour, TÜRSAB-Lizenz Nr. 14998.",
+  "footer_line": "BYZIST: Touren zu Byzanz und den Osmanen in Istanbul. Veranstalter ist Oligarch Tour, TÜRSAB-Lizenz Nr. 14998.",
     "legal_line": "Buchen Sie direkt hier und erhalten Sie Ihre Bestätigung persönlich per WhatsApp.",
   "per_person": "/ Person",
   "per_group": "/ Gruppe",
@@ -1268,22 +1268,22 @@ export const UI: Record<Locale, any> = {
   "night_badge": "Juni – September · Buchung noch nicht möglich: Start im Juni",
   "who_is": "Wer ist Ergin Karakoyun?",
   "tabii_title": "Bekannt aus TRT tabii",
-  "tabii_text": "Ergin ist in der tabii-Serie 'Like a Dream: Istanbul' von TRT zu sehen, Gäste fragen ihn ständig danach. Tippen Sie auf das Bild, um hier mehr zu sehen.",
+  "tabii_text": "Ergin ist in der TRT-tabii-Serie 'Like a Dream: Istanbul' zu sehen, Gäste sprechen ihn ständig darauf an. Tippen Sie auf das Bild, dann erfahren Sie hier mehr.",
   "tabii_bts": "Hinter den Kulissen: Ergin in Folge 7, Büyükada",
   "tabii_watch": "Auf tabii ansehen",
-  "tabii_modal_text": "Ergin ist in Folge 7 (Büyükada) der tabii-Serie 'Like a Dream: Istanbul' von TRT zu sehen. Das Ansehen läuft über tabii, der Button öffnet dort die Serienseite.",
+  "tabii_modal_text": "Ergin ist in Folge 7 (Büyükada) der TRT-tabii-Serie 'Like a Dream: Istanbul' zu sehen. Gespielt wird die Folge bei tabii, der Button öffnet dort die Serienseite.",
   "chan_kicker": "BESTER WHATSAPP-KANAL",
-  "chan_sub": "Aktuelle Informationen von der Historischen Halbinsel Istanbuls.",
+  "chan_sub": "Aktuelles von der Historischen Halbinsel in Istanbul.",
   "chan_btn": "Kanal folgen",
   "chan_headline": "FOLGEN SIE, BEVOR SIE ISTANBUL ENTDECKEN!",
-  "chan_intro": "Die aktuellen Informationen, die Sie zur Planung Ihrer Istanbul-Reise brauchen, finden Sie hier:",
-  "chan_items": ["Museen und Moscheen", "Öffnungszeiten und Eintrittsinformationen", "Vorübergehende Schließungen", "Offizielle Ankündigungen", "Aktuelle Nachrichten von der Historischen Halbinsel"],
+  "chan_intro": "Alles Aktuelle, das Sie für die Planung Ihrer Istanbul-Reise brauchen:",
+  "chan_items": ["Museen und Moscheen", "Öffnungszeiten und Infos zum Eintritt", "Vorübergehende Schließungen", "Offizielle Ankündigungen", "Aktuelle Nachrichten von der Historischen Halbinsel"],
   "chan_tag": "FOLGEN • AKTUELL BLEIBEN • TEILEN",
-  "tursab_text": "Alle Touren werden von Oligarch Tour durchgeführt, einem Mitglied von TÜRSAB, dem Verband türkischer Reisebüros. Lizenz Nr. 14998.",
+  "tursab_text": "Alle Touren führt Oligarch Tour durch, Mitglied bei TÜRSAB, dem Verband der türkischen Reisebüros. Lizenz Nr. 14998.",
   "add_to_booking": "Zur Buchung hinzufügen",
   "added": "Hinzugefügt ✓",
   "your_booking": "Ihre Buchung",
-  "empty_cart": "Ihre Buchung ist leer. Fügen Sie eine Tour hinzu, um zu beginnen.",
+  "empty_cart": "Noch ist Ihre Buchung leer. Fügen Sie eine Tour hinzu, dann kann es losgehen.",
   "add_another": "Weitere Tour hinzufügen",
   "choose_tour": "Tour wählen",
   "add": "Hinzufügen",
@@ -1296,13 +1296,13 @@ export const UI: Record<Locale, any> = {
   "cc_search": "Land oder Vorwahl suchen",
   "cc_nomatch": "Kein Treffer",
   "confirm": "Buchung per WhatsApp bestätigen",
-  "booking_note": "Keine Kartenzahlung online. Ihre Buchung öffnet sich in WhatsApp mit allen Angaben, Ergin bestätigt persönlich, und die Anzahlung wird dort mit ihm vereinbart.",
+  "booking_note": "Online zahlen Sie nichts per Karte. Ihre Buchung öffnet sich in WhatsApp, mit allen Angaben. Ergin bestätigt persönlich, die Anzahlung vereinbaren Sie dort mit ihm.",
   "items_in_booking": "in Ihrer Buchung",
   "view_booking": "Buchung ansehen",
   "price_from": "ab",
   "start_booking": "Suchen",
   "sec_popular": "Am beliebtesten",
-  "sec_more": "Topkapi-Palast & private Tage",
+  "sec_more": "Topkapi-Palast und private Tage",
   "reviews_word": "Bewertungen",
   "badge": "Badge of Excellence"
  },
@@ -1781,7 +1781,7 @@ export const UI: Record<Locale, any> = {
   "your_phone": "Ваш телефон / WhatsApp"
  }
 };
-export const TRUST: Record<Locale, [string, string, (string | null)?, [string, string[]][]?][]> = {"en":[["4.7 / 5","TripAdvisor · 58 reviews","/img/logo-tripadvisor.svg"],["Badge of Excellence","Viator","/img/logo-viator.png"],["4.86","Airbnb · 36 reviews","/img/logo-airbnb.svg"],["Licensed","Professional tourist guide","/img/logo-iro.png"],["Founding Delegate","Chamber of Turkey Guides","/img/logo-tureb.png"],["32 Years","of Experience","/img/icon-medal.svg"],["Official · 5 Languages","German · English · Chinese · Russian · Turkish",null,[["German",["de"]],["English",["us"]],["Chinese",["zh"]],["Russian",["ru"]],["Turkish",["tr"]]]]],"de":[["4,7 / 5","TripAdvisor · 58 Bewertungen","/img/logo-tripadvisor.svg"],["Badge of Excellence","Viator","/img/logo-viator.png"],["4,86","Airbnb · 36 Bewertungen","/img/logo-airbnb.svg"],["Lizenziert","Professioneller Touristenguide","/img/logo-iro.png"],["Gründungsdelegierter","Kammer der türkischen Guides","/img/logo-tureb.png"],["32 Jahre","Erfahrung","/img/icon-medal.svg"],["Offiziell · 5 Sprachen","Deutsch · Englisch · Chinesisch · Russisch · Türkisch",null,[["Deutsch",["de"]],["Englisch",["us"]],["Chinesisch",["zh"]],["Russisch",["ru"]],["Türkisch",["tr"]]]]],"zh":[["4.7 / 5","TripAdvisor · 58 条评价","/img/logo-tripadvisor.svg"],["卓越徽章","Viator","/img/logo-viator.png"],["4.86","Airbnb · 36 条评价","/img/logo-airbnb.svg"],["持证导游","专业旅游导游","/img/logo-iro.png"],["创始代表","土耳其导游协会","/img/logo-tureb.png"],["32 年","经验","/img/icon-medal.svg"],["官方 · 5 种语言","德语 · 英语 · 中文 · 俄语 · 土耳其语",null,[["德语",["de"]],["英语",["us"]],["中文",["zh"]],["俄语",["ru"]],["土耳其语",["tr"]]]]],"tr":[["4,7 / 5","TripAdvisor · 58 yorum","/img/logo-tripadvisor.svg"],["Mükemmellik Rozeti","Viator","/img/logo-viator.png"],["4,86","Airbnb · 36 yorum","/img/logo-airbnb.svg"],["Lisanslı","Profesyonel Turist Rehberi","/img/logo-iro.png"],["Kurucu Delege","Türkiye Rehberler Odası","/img/logo-tureb.png"],["32 Yıllık","Deneyim","/img/icon-medal.svg"],["Resmî · 5 Dil","Almanca · İngilizce · Çince · Rusça · Türkçe",null,[["Almanca",["de"]],["İngilizce",["us"]],["Çince",["zh"]],["Rusça",["ru"]],["Türkçe",["tr"]]]]],
+export const TRUST: Record<Locale, [string, string, (string | null)?, [string, string[]][]?][]> = {"en":[["4.7 / 5","TripAdvisor · 58 reviews","/img/logo-tripadvisor.svg"],["Badge of Excellence","Viator","/img/logo-viator.png"],["4.86","Airbnb · 36 reviews","/img/logo-airbnb.svg"],["Licensed","Professional tourist guide","/img/logo-iro.png"],["Founding Delegate","Chamber of Turkey Guides","/img/logo-tureb.png"],["32 Years","of Experience","/img/icon-medal.svg"],["Official · 5 Languages","German · English · Chinese · Russian · Turkish",null,[["German",["de"]],["English",["us"]],["Chinese",["zh"]],["Russian",["ru"]],["Turkish",["tr"]]]]],"de":[["4,7 / 5","TripAdvisor · 58 Bewertungen","/img/logo-tripadvisor.svg"],["Badge of Excellence","Viator","/img/logo-viator.png"],["4,86","Airbnb · 36 Bewertungen","/img/logo-airbnb.svg"],["Lizenziert","Lizenzierter Guide","/img/logo-iro.png"],["Gründungsdelegierter","Kammer der türkischen Guides","/img/logo-tureb.png"],["32 Jahre","Erfahrung","/img/icon-medal.svg"],["Offiziell · 5 Sprachen","Deutsch · Englisch · Chinesisch · Russisch · Türkisch",null,[["Deutsch",["de"]],["Englisch",["us"]],["Chinesisch",["zh"]],["Russisch",["ru"]],["Türkisch",["tr"]]]]],"zh":[["4.7 / 5","TripAdvisor · 58 条评价","/img/logo-tripadvisor.svg"],["卓越徽章","Viator","/img/logo-viator.png"],["4.86","Airbnb · 36 条评价","/img/logo-airbnb.svg"],["持证导游","专业旅游导游","/img/logo-iro.png"],["创始代表","土耳其导游协会","/img/logo-tureb.png"],["32 年","经验","/img/icon-medal.svg"],["官方 · 5 种语言","德语 · 英语 · 中文 · 俄语 · 土耳其语",null,[["德语",["de"]],["英语",["us"]],["中文",["zh"]],["俄语",["ru"]],["土耳其语",["tr"]]]]],"tr":[["4,7 / 5","TripAdvisor · 58 yorum","/img/logo-tripadvisor.svg"],["Mükemmellik Rozeti","Viator","/img/logo-viator.png"],["4,86","Airbnb · 36 yorum","/img/logo-airbnb.svg"],["Lisanslı","Profesyonel Turist Rehberi","/img/logo-iro.png"],["Kurucu Delege","Türkiye Rehberler Odası","/img/logo-tureb.png"],["32 Yıllık","Deneyim","/img/icon-medal.svg"],["Resmî · 5 Dil","Almanca · İngilizce · Çince · Rusça · Türkçe",null,[["Almanca",["de"]],["İngilizce",["us"]],["Çince",["zh"]],["Rusça",["ru"]],["Türkçe",["tr"]]]]],
 "ru": [
  [
   "4,7 / 5",
@@ -1956,7 +1956,7 @@ export const TOUR_IMAGE_ALT: Record<
     },
     'yacht-kucuksu.webp': {
       en: 'The yacht Boat Bosphorus passing Küçüksu Pavilion on the Asian shore of the Bosphorus',
-      de: 'Die Yacht Boat Bosphorus passiert den Küçüksu-Pavillon am asiatischen Ufer des Bosporus',
+      de: 'Die Yacht Boat Bosphorus fährt am Küçüksu-Pavillon am asiatischen Ufer des Bosporus vorbei',
       zh: '游艇 Boat Bosphorus 号驶过博斯普鲁斯海峡亚洲岸边的库曲克苏亭',
       tr: "Boat Bosphorus yatı, Boğaz'ın Anadolu yakasında Küçüksu Kasrı önünden geçerken",
       ru: 'Яхта Boat Bosphorus проходит мимо павильона Кючюксу на азиатском берегу Босфора',
@@ -1991,7 +1991,7 @@ export const TOUR_IMAGE_ALT: Record<
     },
     'yacht-night-dinner.webp': {
       en: 'Dinner table set on deck aboard the yacht Boat Bosphorus at night on the Bosphorus',
-      de: 'Gedeckter Abendessen-Tisch an Deck der Yacht Boat Bosphorus bei Nacht auf dem Bosporus',
+      de: 'Gedeckter Tisch fürs Abendessen an Deck der Yacht Boat Bosphorus, nachts auf dem Bosporus',
       zh: '夜晚博斯普鲁斯海峡上，Boat Bosphorus 号游艇甲板上布置好的餐桌',
       tr: "Gece Boğaz'da Boat Bosphorus yatının güvertesinde hazırlanmış akşam yemeği masası",
       ru: 'Накрытый к ужину стол на палубе яхты Boat Bosphorus ночью на Босфоре',
@@ -2198,26 +2198,26 @@ export const NIGHT_STORY: Record<Locale, NightStory> = {
     kicker: 'Eine Premiere seit einem Jahrhundert',
     title: 'Die erste Nacht: 29. Juni 2024',
     paras: [
-      'Der Topkapi-Palast wurde 1924 zum Museum, und hundert Jahre lang schlossen seine Tore vor Einbruch der Dunkelheit. Das änderte sich am Samstag, dem 29. Juni 2024, als die Verwaltung der Nationalpaläste (Milli Saraylar) den Palast erstmals bei Nacht öffnete: zwei Gruppen, Einlass um 21:00 und 22:00 Uhr, die Höfe und den Harem im Lichterschein bis 23:00 Uhr.',
-      'Ergin Karakoyun führte in dieser ersten Nacht, der Film des Ministeriums für Kultur und Tourismus über jenen Abend, entstanden mit SICPA, zeigt ihn, wie er seine Gruppe durch den Palast führt; sehen Sie ihn unten. Diese Nachttour führt er seitdem in jeder Saison: 2025 ab dem 21. Juni, und 2026 samstags vom 13. Juni bis 19. September, 20:30–22:30 Uhr, 31.870 Besucher an 15 Abenden.',
-      'Der Nachtbesuch hat ein eigenes Ticket, getrennt vom Tagesticket, und der Harem ist Teil der Nacht-Route, zusammen mit dem Divan, den Heiligen Reliquien, der Schatzkammer und den Terrassen des vierten Hofs. Jede Gruppe ist auf 300 Besucher begrenzt; deshalb fühlt sich der Palast fast leer an.',
+      'Der Topkapi-Palast wurde 1924 zum Museum, und hundert Jahre lang schlossen seine Tore vor Einbruch der Dunkelheit. Das änderte sich am Samstag, dem 29. Juni 2024, als die Verwaltung der Nationalpaläste (Milli Saraylar) den Palast zum ersten Mal nachts öffnete: zwei Gruppen, Einlass um 21:00 und 22:00 Uhr, Höfe und Harem blieben bis 23:00 Uhr beleuchtet geöffnet.',
+      'Ergin Karakoyun war in dieser ersten Nacht als Guide dabei. Der Film des Ministeriums für Kultur und Tourismus über jenen Abend, entstanden mit SICPA, zeigt ihn mit seiner Gruppe im Palast, Sie finden ihn unten. Die Nachttour leitet er seitdem in jeder Saison: 2025 ab dem 21. Juni, 2026 samstags vom 13. Juni bis 19. September, 20:30–22:30 Uhr, 31.870 Besucher an 15 Abenden.',
+      'Für die Nacht gibt es ein eigenes Ticket, getrennt vom Tagesticket. Der Harem gehört zur Nacht-Route, dazu Divan, Heilige Reliquien, Schatzkammer und die Terrassen des vierten Hofs. Jede Gruppe ist auf 300 Besucher begrenzt, darum wirkt der Palast fast leer.',
     ],
     facts: [
       { k: 'Erste Nacht', v: '29. Juni 2024' },
       { k: 'Saison', v: 'Samstags, Juni–September' },
       { k: 'Einlass', v: 'Zwei Gruppen pro Nacht' },
-      { k: 'Ticket', v: 'Separates Nachtticket, Harem inklusive' },
+      { k: 'Ticket', v: 'Eigenes Nachtticket, Harem inklusive' },
     ],
     filmTitle: 'TOPKAPI-PALAST BEI NACHT',
     filmPlay: 'Film der ersten Nacht abspielen',
     filmCaption:
       'Die erste Nachtmuseum-Tour im Topkapi-Palast, gefilmt für das Ministerium für Kultur und Tourismus mit SICPA. Ergin ist ab 0:25 zu sehen.',
-    pressNote: 'Ergin Karakoyun war beim ersten „Nachtmuseum“-Programm im Topkapı-Palast am 29. Juni 2024 als Guide für Journalisten und Besucher tätig.',
+    pressNote: 'Beim ersten „Nachtmuseum“-Programm im Topkapı-Palast am 29. Juni 2024 führte Ergin Karakoyun Journalisten und Besucher.',
     natgeoTitle: 'Ergin auf National Geographic, 1996',
     natgeoPlay: 'National-Geographic-Video abspielen',
     natgeoCaption: '1996 im National Geographic Channel ausgestrahlt, Ergin als Guide im Topkapi-Palast.',
     sources: 'Quellen: Mitteilungen der Verwaltung der Nationalpaläste (Milli Saraylar), millisaraylar.gov.tr, Angaben zuletzt geprüft am 24. November 2026.',
-    meta: 'Topkapi-Palast Nachttour mit dem Guide der allerersten Nacht, 29. Juni 2024, Harem und Schatzkammer nach Einbruch der Dunkelheit, samstags Juni–September. Die originale Nachttour, seit der ersten Nacht.',
+    meta: 'Topkapi-Palast bei Nacht, mit dem Guide der allerersten Nacht am 29. Juni 2024: Harem und Schatzkammer nach Einbruch der Dunkelheit, samstags von Juni bis September. Die Nachttour seit der ersten Nacht.',
   },
   zh: {
     kicker: '百年来的首次',

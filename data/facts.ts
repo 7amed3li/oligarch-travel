@@ -123,30 +123,30 @@ const COPY: Record<Locale, FactsCopy> = {
     meetingLabel: 'Treffpunkt',
     deposit: (pct) => `Die Buchung wird mit einer Anzahlung von ${pct}% bestätigt.`,
     credentials:
-      'Ihr Guide ist Ergin Karakoyun, lizenzierter professioneller Touristenguide, 32 Jahre in Sultanahmet, Gründungsdelegierter der türkischen Guide-Kammer und der Guide in Episode 7 der TRT-tabii-Serie “Like a Dream: Istanbul”.',
+      'Ihr Guide ist Ergin Karakoyun, lizenzierter Guide, 32 Jahre in Sultanahmet, Gründungsdelegierter der türkischen Guide-Kammer und der Guide aus Folge 7 der TRT-tabii-Serie “Like a Dream: Istanbul”.',
     closedTopkapi: 'Der Topkapi-Palast ist dienstags geschlossen.',
     closedBazaar: 'Der Große Basar ist sonntags geschlossen.',
     mathLine: (max, pp) =>
       `Bei voller Gruppe (${max} Gäste) sind das ${pp} pro Person für den Guide.`,
     worthPriced: (max, pp) =>
-      `Es lohnt sich, wenn Sie den Ort erklärt bekommen möchten, statt ihn nur zu sehen: Die Gebühr deckt Ihre ganze private Gruppe, bis zu ${max} Gäste mit einem lizenzierten Spezialisten, Ergin Karakoyun (32 Jahre in Sultanahmet, Gründungsdelegierter der türkischen Guide-Kammer). Auf ${max} Gäste verteilt sind das ${pp} pro Person.`,
+      `Es lohnt sich, wenn Sie den Ort erklärt bekommen möchten, statt ihn nur anzusehen: Die Gebühr gilt für Ihre ganze private Gruppe, bis zu ${max} Gäste, mit einem lizenzierten Spezialisten, Ergin Karakoyun (32 Jahre in Sultanahmet, Gründungsdelegierter der türkischen Guide-Kammer). Auf ${max} Gäste verteilt sind das ${pp} pro Person.`,
     worthYacht: (max, pp, duration) =>
-      `Es lohnt sich, wenn das Boot selbst das Erlebnis ist: Der Preis deckt die ganze private Yacht für ${duration}, bis zu ${max} Gäste, Kapitän und Crew inklusive, keine Fremden an Bord. Auf ${max} Gäste verteilt kostet die Standard-Yacht ${pp} pro Person.`,
+      `Es lohnt sich, wenn das Boot selbst das Erlebnis ist: Der Preis gilt für die ganze private Yacht für ${duration}, bis zu ${max} Gäste, Kapitän und Crew inklusive, keine Fremden an Bord. Auf ${max} Gäste verteilt kostet die Standard-Yacht ${pp} pro Person.`,
     worthFree: (duration) =>
-      `Es gibt keinen Preis abzuwägen: Die Präsentation ist kostenlos, dauert ${duration}, und türkischer Kaffee oder Tee geht aufs Haus, Familienbetriebe mit 50 Jahren Tradition und mehr zeigen Ihnen, wie die Teppiche gewebt und die İznik-Fliesen gefertigt werden.`,
+      `Hier gibt es keinen Preis abzuwägen: Die Präsentation ist kostenlos, dauert ${duration}, und türkischer Kaffee oder Tee geht aufs Haus. Familienbetriebe mit über 50 Jahren Tradition zeigen Ihnen, wie die Teppiche gewebt und die İznik-Fliesen gefertigt werden.`,
     qCost: () => 'Was kostet diese Tour?',
     aCostPlain: (price, max) =>
-      `Die Gebühr für den privaten Guide beträgt ${price}, ein Preis für Ihre ganze Gruppe von bis zu ${max} Gästen, nicht pro Person.`,
+      `Die Gebühr für den privaten Guide beträgt ${price}. Das ist ein Preis für Ihre ganze Gruppe von bis zu ${max} Gästen, nicht pro Person.`,
     aCostTicketEur: (normal, fast) =>
-      `Eintrittstickets kommen hinzu: ${normal} pro Person, oder ${fast} pro Person inklusive Ohne-Anstehen-Aufschlag.`,
+      `Dazu kommen die Eintrittstickets: ${normal} pro Person, oder ${fast} pro Person inklusive Aufschlag für den Einlass ohne Anstehen.`,
     aCostTicketTry: (normal, premium) =>
-      `Eintrittstickets kommen hinzu: ${normal} pro Person, plus ${premium} Ohne-Anstehen-Aufschlag pro Ticket, wenn Sie schnellen Einlass wünschen.`,
+      `Dazu kommen die Eintrittstickets: ${normal} pro Person, plus ${premium} Aufschlag pro Ticket, wenn Sie ohne Anstehen hineinkommen möchten.`,
     aCostFree: 'Sie ist kostenlos: keine Guide-Gebühr, kein Ticket, nichts zu zahlen.',
     qMeet: 'Wo treffen wir uns?',
     qIncl: 'Was ist enthalten?',
     qWhen: 'Wann findet die Nachttour statt?',
     aWhen: (season, first) =>
-      `Die Tour findet ${season} statt, in jeder Saison. Ergin Karakoyun führte in der allerersten Nacht, am ${first}, und leitet diese Tour seitdem in jeder Saison.`,
+      `Die Tour findet ${season} statt, in jeder Saison. Ergin Karakoyun war in der allerersten Nacht am ${first} als Guide dabei und leitet diese Tour seitdem in jeder Saison.`,
     qBook: 'Wie buche ich die Nachttour?',
   },
   zh: {

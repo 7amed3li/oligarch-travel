@@ -16,7 +16,7 @@ export function altFor(path: string, loc: Locale) {
 
 const PRIVATE_WORD: Record<Locale, string> = {
   en: 'Private',
-  de: 'Private',
+  de: 'Privat',
   zh: '私人',
   tr: 'Özel',
   ru: "Частная",
@@ -94,7 +94,7 @@ export function tourDescription(
   const f = facts.join(', ');
   switch (loc) {
     case 'de':
-      return `${content.name} mit lizenziertem Guide Ergin Karakoyun, ${f}. Treffpunkt: ${meeting}.`;
+      return `${content.name} mit dem lizenzierten Guide Ergin Karakoyun, ${f}. Treffpunkt: ${meeting}.`;
     case 'zh':
       return `${content.name}：持证导游 Ergin Karakoyun 带队:${f}。集合地点:${meeting}。`;
     case 'tr':
