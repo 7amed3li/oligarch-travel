@@ -1925,7 +1925,7 @@ export const TOUR_GALLERY: Record<string, string[]> = {
   'sultanahmet-hippodrome': ['tour-bluemosque.webp', 'gal-hippodrome-obelisk.webp'],
   'topkapi-palace': ['tour-topkapi-private.webp', 'gal-topkapi-gate.webp', 'tour-topkapi-night.webp'],
   'topkapi-night': ['night-gate-dusk.webp', 'night-tour-1.webp', 'night-tour-2.webp', 'night-tour-3.webp', 'night-tour-4.webp', 'night-tour-5.webp', 'night-tour-6.webp', 'night-harem-canopy.webp', 'night-kizlar-agasi.webp', 'night-kitchen.webp', 'night-model-gate.webp', 'night-treasury-pistols.webp', 'night-nadir-throne.webp', 'night-sacred-relics.webp', 'tour-topkapi-night.webp', 'tour-topkapi-private.webp'],
-  'bazaars-tour': ['tour-bazaars.webp', 'gal-bazaar-gold.webp', 'tour-carpet.webp'],
+  'bazaars-tour': ['bazaar-rooftop-ergin.webp', 'tour-bazaars.webp', 'bazaar-rooftops-view.webp', 'grand-bazaar-gate.webp', 'bazaar-gold-window.webp', 'bazaar-gold-bangles.webp', 'gal-bazaar-gold.webp', 'bazaar-lokum-shop.webp', 'spice-bazaar-arcade.webp', 'spice-bazaar-haremsaray.webp', 'tour-carpet.webp'],
   'bosphorus-yacht': ['tour-bosphorus-yacht-v2.webp', 'yacht-rumeli.webp', 'yacht-aerial.webp', 'yacht-kucuksu.webp', 'yacht-sunset.webp', 'yacht-upper-deck.webp', 'yacht-saloon.webp', 'yacht-dining.webp', 'yacht-night-dinner.webp', 'yacht-aft-deck.webp', 'yacht-flybridge.webp', 'gal-bosphorus-bridge.webp'],
   'traditional-handicrafts': ['tour-carpet.webp', 'gal-tiles.webp', 'gal-bazaar-gold.webp'],
   'full-day-istanbul': ['tour-istanbul-day.webp', 'tour-hs-private.webp', 'tour-topkapi-private.webp', 'tour-bluemosque.webp'],
@@ -2069,6 +2069,67 @@ export const TOUR_IMAGE_ALT: Record<
       zh: '夜游期间的托普卡帕宫圣物展区',
       tr: 'Gece turunda Topkapı Sarayı Kutsal Emanetler bölümünde',
       ru: 'В отделе Священных реликвий дворца Топкапы во время ночной экскурсии',
+    },
+  },
+  // Batch E follow-up (2026-12-02): real frames from the Grand Bazaar
+  // and the Spice Bazaar — the approved set (the lokum-shop frame is
+  // used with its left edge cropped, as cleared).
+  'bazaars-tour': {
+    'bazaar-rooftop-ergin.webp': {
+      en: 'Guide Ergin Karakoyun standing on the rooftops of the Grand Bazaar, Istanbul',
+      de: 'Guide Ergin Karakoyun auf den Dächern des Großen Basars, Istanbul',
+      zh: '导游 Ergin Karakoyun 站在大巴扎的屋顶上，伊斯坦布尔',
+      tr: "Rehber Ergin Karakoyun, İstanbul Kapalıçarşı'nın çatılarında",
+      ru: 'Гид Эргин Каракоюн на крышах Гранд-базара, Стамбул',
+    },
+    'bazaar-rooftops-view.webp': {
+      en: 'View across the tiled rooftops of the Grand Bazaar, Istanbul',
+      de: 'Blick über die Ziegeldächer des Großen Basars, Istanbul',
+      zh: '俯瞰大巴扎的瓦片屋顶，伊斯坦布尔',
+      tr: "İstanbul Kapalıçarşı'nın kiremit çatılarından görünüm",
+      ru: 'Вид на черепичные крыши Гранд-базара, Стамбул',
+    },
+    'grand-bazaar-gate.webp': {
+      en: 'One of the historic gates of the Grand Bazaar, Istanbul',
+      de: 'Eines der historischen Tore des Großen Basars, Istanbul',
+      zh: '大巴扎的历史大门之一，伊斯坦布尔',
+      tr: "İstanbul Kapalıçarşı'nın tarihi kapılarından biri",
+      ru: 'Одни из исторических ворот Гранд-базара, Стамбул',
+    },
+    'bazaar-gold-window.webp': {
+      en: 'Gold jewellery in a shop window at the Grand Bazaar, Istanbul',
+      de: 'Goldschmuck in einem Schaufenster im Großen Basar, Istanbul',
+      zh: '大巴扎一家店铺橱窗里的金饰，伊斯坦布尔',
+      tr: "İstanbul Kapalıçarşı'da bir dükkân vitrininde altın takılar",
+      ru: 'Золотые украшения в витрине магазина на Гранд-базаре, Стамбул',
+    },
+    'bazaar-gold-bangles.webp': {
+      en: "Gold bangles at a jeweller's in the Grand Bazaar, Istanbul",
+      de: 'Goldarmreifen bei einem Juwelier im Großen Basar, Istanbul',
+      zh: '大巴扎一家珠宝店里的金手镯，伊斯坦布尔',
+      tr: "İstanbul Kapalıçarşı'da bir kuyumcuda altın bilezikler",
+      ru: 'Золотые браслеты у ювелира на Гранд-базаре, Стамбул',
+    },
+    'bazaar-lokum-shop.webp': {
+      en: 'Turkish delight (lokum) on display at a bazaar shop in Istanbul',
+      de: 'Türkischer Honig (Lokum) in einem Basargeschäft in Istanbul',
+      zh: '伊斯坦布尔一家巴扎店铺里陈列的土耳其软糖（lokum）',
+      tr: "İstanbul'da bir çarşı dükkânında sergilenen lokumlar",
+      ru: 'Рахат-лукум на витрине базарного магазина в Стамбуле',
+    },
+    'spice-bazaar-arcade.webp': {
+      en: 'The vaulted arcade of the Spice Bazaar (Egyptian Bazaar), Istanbul',
+      de: 'Die gewölbte Arkade des Gewürzbasars (Ägyptischer Basar), Istanbul',
+      zh: '香料巴扎（埃及巴扎）的拱形长廊，伊斯坦布尔',
+      tr: "İstanbul Mısır Çarşısı'nın tonozlu galerisi",
+      ru: 'Сводчатая аркада Рынка специй (Египетского базара), Стамбул',
+    },
+    'spice-bazaar-haremsaray.webp': {
+      en: 'A shopfront inside the Spice Bazaar (Egyptian Bazaar), Istanbul',
+      de: 'Ein Geschäft im Gewürzbasar (Ägyptischer Basar), Istanbul',
+      zh: '香料巴扎（埃及巴扎）内的一家店铺，伊斯坦布尔',
+      tr: "İstanbul Mısır Çarşısı'nda bir dükkân",
+      ru: 'Магазин внутри Рынка специй (Египетского базара), Стамбул',
     },
   },
 };
