@@ -531,13 +531,13 @@ export const GUIDE_FIELD_PHOTOS: GuideFieldPhoto[] = [
     },
   },
   {
-    src: 'guide-chandelier-selfie.webp',
+    src: 'guide-guests-selfie.webp',
     caption: {
-      en: 'Ergin with a guest under the chandeliers of Hagia Sophia',
-      de: 'Ergin mit einem Gast unter den Leuchtern der Hagia Sophia',
-      zh: 'Ergin 与一位游客在圣索菲亚大教堂的吊灯下',
-      tr: "Ergin, Ayasofya'nın avizeleri altında bir misafiriyle",
-      ru: 'Эргин с гостем под люстрами собора Святой Софии',
+      en: 'Ergin with four guests inside Hagia Sophia',
+      de: 'Ergin mit vier Gästen in der Hagia Sophia',
+      zh: 'Ergin 与四位游客在圣索菲亚大教堂内',
+      tr: "Ergin, Ayasofya'da dört misafiriyle",
+      ru: 'Эргин с четырьмя гостями внутри собора Святой Софии',
     },
   },
 ];
