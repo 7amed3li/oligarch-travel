@@ -36,7 +36,7 @@ const INTRO: Record<Locale, { title: string; text: string }> = {
   },
   tr: {
     title: 'Ekranda Ergin Karakoyun',
-    text: 'İstanbul’un hikâyelerini rehberli turların ötesinde paylaşıyor. İstanbul’un tarihini ve kültürel mirasını keşfetmede 32 yılı aşkın deneyime sahip Ergin Karakoyun, TRT tabii’nin Like a Dream: Istanbul dizisinde de yer aldı. Büyükada’da çekilen 7. bölümdeki görünümünü izleyin ve İstanbul’un bir başka yüzünü onun gözlerinden keşfedin.',
+    text: 'Ergin Karakoyun 32 yıldır İstanbul’u anlatıyor; işi sadece turlar değil. TRT tabii’nin Like a Dream: Istanbul dizisinin Büyükada’da çekilen 7. bölümünde de yer aldı. Bölümdeki sahnelerini izleyin; İstanbul’a bir de onun gözünden bakın.',
   },
   ru: {
    "text": "Истории Стамбула, не только на экскурсиях. Обладая более чем 32-летним опытом изучения истории и культурного наследия Стамбула, Эргин Каракоюн также снялся в сериале TRT tabii «Like a Dream: Istanbul». Посмотрите его появление в 7-й серии, снятой на Бююкаде, и откройте для себя другую сторону Стамбула его глазами.",

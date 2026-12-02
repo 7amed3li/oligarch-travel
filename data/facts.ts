@@ -209,11 +209,11 @@ const COPY: Record<Locale, FactsCopy> = {
     closedBazaar: 'Kapalıçarşı pazar günleri kapalıdır.',
     mathLine: (max, pp) => `Grup ${max} kişi dolarsa rehber ücreti kişi başı ${pp} olur.`,
     worthPriced: (max, pp) =>
-      `Mekânı sadece görmek değil, anlatımıyla yaşamak istiyorsanız değer: ücret tüm özel grubunuzu kapsar, lisanslı uzman rehber Ergin Karakoyun (Sultanahmet’te 32 yıl, Türkiye Rehberler Odası kurucu delegesi) ile en fazla ${max} kişi. ${max} kişiye bölündüğünde rehber ücreti kişi başı ${pp} olur.`,
+      `Mekânı bir de anlatanından dinlemek istiyorsanız değer: ücret tüm özel grubunuzu kapsar, lisanslı uzman rehber Ergin Karakoyun (Sultanahmet’te 32 yıl, Türkiye Rehberler Odası kurucu delegesi) ile en fazla ${max} kişi. ${max} kişiye bölündüğünde rehber ücreti kişi başı ${pp} olur.`,
     worthYacht: (max, pp, duration) =>
-      `Teknenin kendisi deneyimse değer: fiyat, ${duration} boyunca tüm özel yatı kapsar, en fazla ${max} kişi, kaptan ve mürettebat dahil, teknede yabancı yok. ${max} kişiye bölündüğünde standart yat kişi başı ${pp} olur.`,
+      `Asıl mesele teknenin kendisiyse değer: fiyat, ${duration} boyunca tüm özel yatı kapsar, en fazla ${max} kişi, kaptan ve mürettebat dahil, teknede yabancı yok. ${max} kişiye bölündüğünde standart yat kişi başı ${pp} olur.`,
     worthFree: (duration) =>
-      `Tartışılacak bir fiyat yok: sunum ücretsiz, ${duration} sürer, Türk kahvesi veya çay ikramımızdır, 50 yıl ve üzeri mirasa sahip aile işletmeleri halıların nasıl dokunduğunu ve İznik çinilerinin nasıl yapıldığını gösterir.`,
+      `Fiyatı düşünecek bir şey yok: sunum ücretsiz, ${duration} sürer, Türk kahvesi veya çay ikramımızdır, 50 yıl ve üzeri mirasa sahip aile işletmeleri halıların nasıl dokunduğunu ve İznik çinilerinin nasıl yapıldığını gösterir.`,
     qCost: (name) => `${name} ne kadar?`,
     aCostPlain: (price, max) =>
       `Özel rehber ücreti ${price}, kişi başı değil, en fazla ${max} kişilik tüm grubunuz için tek fiyat.`,
@@ -226,7 +226,7 @@ const COPY: Record<Locale, FactsCopy> = {
     qIncl: 'Neler dahil?',
     qWhen: 'Gece turu ne zaman yapılır?',
     aWhen: (season, first) =>
-      `Her sezon ${season}. Ergin Karakoyun ilk gecede, ${first}, rehberlik yaptı ve o günden beri her sezon bu turu yönetiyor.`,
+      `Her sezon ${season}. İlk gece ${first} idi; Ergin Karakoyun o gece rehberlik yaptı, o günden beri de her sezon bu turu yapıyor.`,
     qBook: 'Gece turuna nasıl rezervasyon yapılır?',
   },
   ru: {

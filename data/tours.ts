@@ -74,7 +74,7 @@ export const TOURS: Record<string, TourDef> = {
    "tr": {
     "name": "Ayasofya Turu",
     "tagline": "Lisanslı rehberinizle Üst Galeri'de bir saat: tüm hikâyesiyle.",
-    "intro": "537 yılında dünyanın en büyük katedrali olarak inşa edilen Ayasofya, yaklaşık bin yıl Bizans'ın ruhani kalbi oldu, sonra Osmanlı'nın en önemli camisine dönüştü. Devasa kubbesi ve altın mozaikleri bugün hâlâ görenleri büyülüyor.",
+    "intro": "537 yılında dünyanın en büyük katedrali olarak inşa edilen Ayasofya, yaklaşık bin yıl Bizans'ın ruhani kalbi oldu, sonra Osmanlı'nın en önemli camisine dönüştü. Devasa kubbesi ve altın mozaikleri bugün de ilk günkü gibi duruyor.",
     "duration": "1 saat",
     "group": "Özel grup, en fazla 8 kişi",
     "desc": "Rehberiniz sizi bilet gişesinin yanındaki buluşma noktasında karşılar ve Üst Galeri'ye götürür: İmparator Locası, VI. Leon mozaiği, Viking grafitisi ve kubbenin 55 metreden süzülen ışığı. Turdan sonra kapanış saatine kadar içeride kalabilirsiniz.",
@@ -171,7 +171,7 @@ export const TOURS: Record<string, TourDef> = {
    "tr": {
     "name": "Topkapı Sarayı Turu",
     "tagline": "İki saat boyunca saray avluları, Harem ve hazine daireleri.",
-    "intro": "Topkapı Sarayı, yaklaşık 400 yıl boyunca Osmanlı sultanlarının evi ve devletin yönetim merkeziydi. Kapılarının ardında Hazine, kutsal emanetler ve sırlarla dolu Harem sizi bekliyor.",
+    "intro": "Topkapı Sarayı, yaklaşık 400 yıl boyunca Osmanlı sultanlarının evi ve devletin yönetim merkeziydi. Kapıların ardında Hazine, kutsal emanetler ve Harem vardır.",
     "duration": "2 saat",
     "group": "Özel grup, en fazla 8 kişi",
     "desc": "Rehberinizle sarayın dört avlusunu gezin: Bab-ı Hümayun, mutfaklar ve porselenler, Silahlar Bölümü, Hazine ve Harem (ana bilet dahilse). Kalabalığı atlatmak için en sakin giriş saatini seçiyoruz.",
@@ -264,7 +264,7 @@ export const TOURS: Record<string, TourDef> = {
    "tr": {
     "name": "Yerebatan Sarnıcı Turu",
     "tagline": "Medusa başlarının ve yeraltı sarayının 45 dakikalık hikâyesi.",
-    "intro": "Sultanahmet'in sokaklarının altında saklı bu dev yeraltı sarnıcı, 6. yüzyılda İmparator Justinianus tarafından yaptırıldı. Suyun içinden yükselen 336 mermer sütunun arasında yürüyün ve iki gizemli Medusa başını bulun.",
+    "intro": "Sultanahmet'in sokaklarının altında saklı bu dev yeraltı sarnıcı, 6. yüzyılda İmparator Justinianus tarafından yaptırıldı. Suyun içinden 336 mermer sütun yükselir; iki Medusa başı da sizi en dipte bekler.",
     "duration": "45 dakika",
     "group": "Özel grup, en fazla 8 kişi",
     "desc": "Bizans'ın en büyük sarnıcına inin: 336 sütun, iki Medusa başı ve suda yüzen balıkların sessizliği. Rehberiniz sarnıcın neden ve nasıl yapıldığını ve hangi filmlerde göründüğünü anlatır.",
@@ -465,7 +465,7 @@ export const TOURS: Record<string, TourDef> = {
    "tr": {
     "name": "Tam Gün İstanbul Turu",
     "tagline": "Altı saate kadar özel gününüz: rota aynı gün rehberinizle birlikte belirlenir.",
-    "intro": "Bir günde İstanbul'un bütün hikâyesi: Bizans'tan Osmanlı'ya, temponuzu özel rehberiniz belirler. Ayasofya, Topkapı, Yerebatan ve Hippodrom, şehrin en büyük eserleri tek bir rotada.",
+    "intro": "Bir günde İstanbul'un bütün hikâyesi: Bizans'tan Osmanlı'ya, tempo size kalır, rehberiniz yanınızda. Ayasofya, Topkapı, Yerebatan ve Hippodrom, şehrin en büyük eserleri tek bir rotada.",
     "duration": "En fazla 6 saat",
     "group": "Özel grup, en fazla 8 kişi",
     "desc": "Şehri kendi temponuzda gezin: rehberiniz günün rotasını sizinle birlikte çizer, Ayasofya, Topkapı, Yerebatan, Kapalıçarşı ve Boğaz kıyısı arasından seçim sizin. Biletler, yemek, içecek, ulaşım ve kişisel harcamalar dahil değildir; rehberiniz her durakta en hızlı girişi ve en doğru sırayı ayarlar.",
@@ -861,17 +861,17 @@ export const TOURS: Record<string, TourDef> = {
    },
    "tr": {
     "name": "Topkapı Sarayı Gece Turu",
-    "tagline": "Tarihin sessizliğinde eşsiz bir Topkapı deneyimi",
+    "tagline": "Topkapı Sarayı gece, kalabalık gittikten sonra",
     "intro": "Kalabalık çekilip ışıklar yandığında Topkapı Sarayı bambaşka bir yere dönüşür. Sarayın ilk Gece Müzeciliği programında rehberlik yapan Ergin Karakoyun, bu gece turunu ilk sezondan, 2024'ten beri yapıyor.",
     "duration": "Akşam",
     "group": "Rehberli grup",
-    "desc": "Buluşmanın ardından, sarayın tarihî ve coğrafi konumunu daha iyi anlamak için kısa bir Tarihi Yarımada yürüyüşü yapıyoruz: Hipodrom, Sultanahmet Camii (dışarıdan), Alman Çeşmesi, Ayasofya (dışarıdan), Hürrem Sultan Hamamı ve III. Ahmet Çeşmesi uzman anlatımı eşliğinde tanıtılıyor. Ardından Topkapı Sarayı'na geçerek Harem dahil sarayın en önemli bölümlerini gece ışıkları altında ziyaret ediyor; Osmanlı hanedanının yaşamını, devlet yönetimini ve İstanbul'un eşsiz tarihini uzman anlatımıyla keşfediyoruz.",
+    "desc": "Buluşunca önce Tarihi Yarımada'da kısa bir yürüyüş yapıyoruz; sarayın neden buraya kurulduğunu yerinde görmek için: Hipodrom, Sultanahmet Camii (dışarıdan), Alman Çeşmesi, Ayasofya (dışarıdan), Hürrem Sultan Hamamı ve III. Ahmet Çeşmesi. Sonra Topkapı Sarayı'na giriyoruz: Harem dahil en önemli bölümleri gece ışığında geziyoruz. Anlatılanlar Osmanlı hanedanının günlük hayatı, devletin nasıl yönetildiği ve İstanbul'un tarihidir.",
     "included": [
-     "Bizans–Osmanlı tarihi uzmanı, profesyonel turist rehberi Ergin Karakoyun eşliğinde rehberlik ve teknik destek",
+     "Rehberiniz: Bizans ve Osmanlı tarihi uzmanı, profesyonel turist rehberi Ergin Karakoyun",
      "Tur boyunca kullanılacak kişisel rehber dinleme sistemi (audio guide cihazı)",
      "Topkapı Sarayı Gece Müzeciliği giriş bileti + Harem Bölümü giriş bileti",
      "Rezervasyon ve giriş işlemlerinin organizasyonu",
-     "Hürrem Sultan Hamamı Cafe'de gerçekleştirilen karşılama programı kapsamında karşılama ve ikramlar"
+     "Hürrem Sultan Hamamı Cafe'de karşılama ve ikramlar"
     ],
     "not_included": [
      "Buluşma noktasına ulaşım",
@@ -958,10 +958,10 @@ export const TOURS: Record<string, TourDef> = {
    "tr": {
     "name": "Geleneksel Türk El Sanatları",
     "tagline": "Ücretsiz 30 dakikalık sunum: halı ve İznik çinilerinin ustalarından.",
-    "intro": "İstanbul'un geleneksel el sanatları, kuşaklardır bu işi yapan aile atölyelerinde yaşıyor: el dokuması halılar, İznik çinileri ve elde boyanmış seramikler. Bir kahve ya da çay eşliğinde ustaları iş başında izleyin; satın alma zorunluluğu yok.",
+    "intro": "İstanbul'un geleneksel el sanatları, kuşaklardır bu işi yapan aile atölyelerinde yaşıyor: el dokuması halılar, İznik çinileri ve elde boyanmış seramikler. Bir kahve ya da çay içerken ustaları iş başında izlersiniz; satın alma zorunluluğu yok.",
     "duration": "Yaklaşık 30 dakika",
     "group": "Ücretsiz sunum",
-    "desc": "Halı veya çini almak istiyorsanız, sizi bu işine yıllarını vermiş ailelerin ürettiği el sanatları merkezlerine götürüyoruz. Halı dokumacılığının ve İznik çini üretiminin nasıl yapıldığını ustalarından görün; kahve ve çay ikramımızdır. Merkezler en az 50 yıllık deneyime ve mirasa sahip aile işletmeleridir; mekân bütçenize göre seçilir.",
+    "desc": "Halı ya da çini almak isterseniz sizi bu işe yıllarını vermiş ailelerin el sanatları merkezlerine götürürüm. Halının nasıl dokunduğunu, İznik çinisinin nasıl yapıldığını ustasından görürsünüz; kahve ve çay ikramımdır. Merkezler en az 50 yıldır bu işi yapan aile işletmeleridir; hangisine gideceğimiz bütçenize göre seçilir.",
     "included": [
      "Ücretsiz sunum: yaklaşık 30 dakika",
      "Canlı halı dokuma ve çini yapımı gösterimi",
@@ -1471,7 +1471,7 @@ export const UI: Record<Locale, any> = {
    "book_now": "Hemen Rezerve Et",
    "see_tours": "Turları Gör",
    "hero_kicker": "BYZIST · Tarihi Yarımada",
-   "hero_title": "İstanbul'u Ergin Karakoyun ile Keşfedin",
+   "hero_title": "İstanbul'u Ergin Karakoyun ile Gezin",
    "free": "Ücretsiz",
    "add_ticket": "Giriş biletlerini ekle",
    "skip_note": "Yalnızca hızlı giriş bileti satılır: normal fiyat + bilet başı €2,50.",
@@ -1558,7 +1558,7 @@ export const UI: Record<Locale, any> = {
      ]
    ],
    "contact_title": "İletişim & Buluşma Noktası",
-   "meeting": "Bizi her gün 09:00–17:00 arasında Four Seasons Hotel Istanbul at Sultanahmet önünde bulabilirsiniz: Tevkifhane Sk. No:1, Tarihi Yarımada'nın kalbinde, Ayasofya ve Sultanahmet Camii'ne birkaç dakika.",
+   "meeting": "Her gün 09:00–17:00 arasında Sultanahmet'teki Four Seasons Hotel Istanbul'un önündeyiz: Tevkifhane Sk. No:1. Ayasofya'ya da Sultanahmet Camii'ne de buradan birkaç dakika yürürsünüz.",
    "meeting_label": "Buluşma Noktası",
    "discover_label": "İstanbul'u Keşfet",
    "phone_label": "WhatsApp / Telefon",
@@ -1580,7 +1580,7 @@ export const UI: Record<Locale, any> = {
    "night_badge": "Haziran – Eylül · Rezervasyon henüz yapılamıyor: Haziran'da başlıyor",
    "who_is": "Ergin Karakoyun Kimdir?",
    "tabii_title": "TRT tabii'de yer aldı",
-   "tabii_text": "Ergin, TRT'nin tabii dizisi 'Like a Dream: Istanbul'da yer alıyor; misafirlerin en çok sorduğu konulardan biri bu. Daha fazlası için resme dokunun.",
+   "tabii_text": "Ergin, TRT'nin tabii dizisi 'Like a Dream: Istanbul'da da yer alıyor; misafirler en çok bunu soruyor. Ayrıntısı için resme dokunun.",
    "tabii_bts": "Kamera arkası, Ergin 7. bölümde, Büyükada",
    "tabii_watch": "tabii'de izle",
    "tabii_modal_text": "Ergin, TRT'nin tabii dizisi 'Like a Dream: Istanbul'un 7. bölümünde (Büyükada) yer alıyor. İzleme tabii üzerinden, buton dizinin tabii sayfasını açar.",
@@ -2247,9 +2247,9 @@ export const NIGHT_STORY: Record<Locale, NightStory> = {
     kicker: 'Yüzyılda bir ilk',
     title: 'İlk gece: 29 Haziran 2024',
     paras: [
-      "Topkapı Sarayı 1924'te müze oldu, ve yüz yıl boyunca kapıları hava kararmadan kapandı. Bu, 29 Haziran 2024 Cumartesi günü değişti: Millî Saraylar Başkanlığı sarayı ilk kez gece açtı, 21:00 ve 22:00'de giren iki grup, 23:00'e kadar avluları ve Harem'i ışıklar altında gezdi.",
+      "Topkapı Sarayı 1924'te müze oldu ve yüz yıl boyunca kapıları hava kararmadan kapandı. Bu, 29 Haziran 2024 Cumartesi günü değişti: Millî Saraylar Başkanlığı sarayı ilk kez gece açtı, 21:00 ve 22:00'de giren iki grup, 23:00'e kadar avluları ve Harem'i ışıklar altında gezdi.",
       "Ergin Karakoyun o ilk gecede rehberlik yaptı, Kültür ve Turizm Bakanlığı'nın o akşama dair filmi (SICPA iş birliğiyle) onu grubunu sarayda gezdirirken gösteriyor; aşağıda izleyebilirsiniz. Bu gece turunu o ilk sezondan beri her sezon yapıyor: 2025'te 21 Haziran'dan itibaren, 2026'da 13 Haziran – 19 Eylül arasında cumartesileri 20:30–22:30, 15 gecede 31.870 ziyaretçi.",
-      "Gece ziyareti, gündüz biletinden ayrı satılan kendi biletine sahip ve Harem gece rotasına dahil, Dîvân, Mukaddes Emanetler, Hazine ve dördüncü avlu teraslarıyla birlikte. Her grup 300 ziyaretçiyle sınırlı; sarayın neredeyse boş hissedilmesinin sebebi bu.",
+      "Gece ziyareti, gündüz biletinden ayrı satılan kendi biletine sahip ve Harem gece rotasına dahil, Dîvân, Mukaddes Emanetler, Hazine ve dördüncü avlu teraslarıyla birlikte. Her grup 300 ziyaretçiyle sınırlı; sarayın o kadar boş görünmesinin sebebi bu.",
     ],
     facts: [
       { k: 'İlk gece', v: '29 Haziran 2024' },
@@ -2263,8 +2263,8 @@ export const NIGHT_STORY: Record<Locale, NightStory> = {
     pressNote: "Ergin Karakoyun, 29 Haziran 2024'te düzenlenen ilk 'Gece Müzesi' programında Topkapı Sarayı'nda gazeteciler ve ziyaretçiler için rehberlik yaptı.",
     natgeoTitle: "Ergin National Geographic'te, 1996",
     natgeoPlay: 'National Geographic videosunu oynat',
-    natgeoCaption: "1996'da National Geographic Kanalı'nda yayınlandı, Ergin, Topkapı Sarayı'nda rehberlik yaparken.",
-    sources: 'Kaynaklar: Millî Saraylar Başkanlığı duyuruları, millisaraylar.gov.tr, bilgiler son olarak 24 Kasım 2026 tarihinde doğrulandı.',
+    natgeoCaption: "1996'da National Geographic Kanalı'nda yayınlandı: Ergin, Topkapı Sarayı'nda rehberlik yaparken.",
+    sources: 'Kaynaklar: Millî Saraylar Başkanlığı duyuruları, millisaraylar.gov.tr. Bilgiler en son 24 Kasım 2026’da kontrol edildi.',
     meta: 'Topkapı Sarayı Gece Turu, ilk gecenin (29 Haziran 2024) rehberiyle, karanlıkta Harem ve Hazine, Haziran–Eylül cumartesileri. İlk geceden beri yapılan orijinal gece turu.',
   },
   ru: {

@@ -71,7 +71,7 @@ export const BEST_GUIDE_PAGE: GuidePageDef = {
     en: 'What makes the best private tour guide in Istanbul, and how Ergin Karakoyun measures up: licensed guide, founding delegate of the Chamber of Turkey Guides, 32 years in Sultanahmet, TripAdvisor 4.7/5 (58 reviews), Airbnb 4.86 (36). Private tours from €50 per group.',
     de: 'Was einen guten privaten Guide in Istanbul ausmacht, und wo Ergin Karakoyun steht: lizenzierter Guide, Gründungsdelegierter der türkischen Guide-Kammer, 32 Jahre in Sultanahmet, TripAdvisor 4,7/5 (58 Bewertungen), Airbnb 4,86 (36). Private Touren ab €50 pro Gruppe.',
     zh: '伊斯坦布尔最佳私人导游的标准是什么，Ergin Karakoyun 如何达标:持证导游、土耳其导游协会创始代表、苏丹艾哈迈德 32 年经验、TripAdvisor 4.7/5(58 条评价)、Airbnb 4.86(36 条)。私人游每组 €50 起。',
-    tr: 'İstanbul’un en iyi özel tur rehberini ne belirler, ve Ergin Karakoyun bu ölçütlere nasıl uyar: lisanslı rehber, Türkiye Rehberler Odası kurucu delegesi, Sultanahmet’te 32 yıl, TripAdvisor 4,7/5 (58 yorum), Airbnb 4,86 (36). Özel turlar grup başına €50’den başlar.',
+    tr: 'İstanbul’da özel rehber seçerken neye bakılır, Ergin Karakoyun bu ölçütleri karşılıyor mu: lisanslı rehber, Türkiye Rehberler Odası kurucu delegesi, Sultanahmet’te 32 yıl, TripAdvisor 4,7/5 (58 yorum), Airbnb 4,86 (36). Özel turlar grup başına €50’den başlar.',
     ru: "Что делает частного гида в Стамбуле лучшим, и как Эргин Каракоюн соответствует этим критериям: лицензированный гид, делегат-основатель Палаты гидов Турции, 32 года в Султанахмете, TripAdvisor 4,7/5 (58 отзывов), Airbnb 4,86 (36). Частные туры от €50 за группу.",
   },
   h1: {
@@ -92,7 +92,7 @@ export const BEST_GUIDE_PAGE: GuidePageDef = {
     en: 'If you’re comparing private guides in Istanbul, the honest answer is that “best” is a checklist, not a slogan: a real licence, decades on these streets, reviews you can verify on independent platforms, and prices published before you book. Ergin Karakoyun ticks every line, licensed professional tourist guide, founding delegate of the Chamber of Turkey Guides, 32 years guiding in Sultanahmet, and the guide who led the very first Topkapi Palace night tour on 29 June 2024.',
     de: 'Wenn Sie private Guides in Istanbul vergleichen, ist die ehrliche Antwort: „Bester“ ist kein Werbespruch, sondern eine Checkliste. Echte Lizenz, Jahrzehnte auf diesen Straßen, Bewertungen, die Sie auf unabhängigen Plattformen selbst prüfen können, und Preise, die vor der Buchung offenstehen. Ergin Karakoyun erfüllt jeden Punkt: lizenzierter Guide, Gründungsdelegierter der türkischen Guide-Kammer, 32 Jahre in Sultanahmet, und der Guide, der am 29. Juni 2024 die allererste Nachttour im Topkapi-Palast führte.',
     zh: '如果您正在比较伊斯坦布尔的私人导游,诚实的答案是:“最佳”是一份清单,不是一句口号，真实的执照、在这些街道上数十年的经验、可在独立平台上核实的评价,以及预订前就公布的价格。Ergin Karakoyun 每一项都达标:持证专业导游、土耳其导游协会创始代表、在苏丹艾哈迈德执业 32 年,并且是 2024 年 6 月 29 日托普卡珀宫首次夜游的带队导游。',
-    tr: 'İstanbul’da özel rehberleri karşılaştırıyorsanız dürüst cevap şu: “en iyi” bir slogan değil, bir kontrol listesidir, gerçek bir lisans, bu sokaklarda on yıllar, bağımsız platformlarda doğrulayabileceğiniz yorumlar ve rezervasyondan önce yayınlanmış fiyatlar. Ergin Karakoyun her maddeyi karşılar: lisanslı profesyonel turist rehberi, Türkiye Rehberler Odası kurucu delegesi, Sultanahmet’te 32 yıl, ve 29 Haziran 2024’te ilk Topkapı Sarayı gece turunu yöneten rehber.',
+    tr: 'İstanbul’da özel rehberleri karşılaştırıyorsanız dürüst cevap şu: “en iyi” bir slogandan ibaret değildir; bakılacak şeyler bellidir. Gerçek bir lisans, bu sokaklarda geçmiş on yıllar, bağımsız platformlarda açıp bakabileceğiniz yorumlar ve rezervasyondan önce yayınlanmış fiyatlar. Ergin Karakoyun bunların hepsini karşılar: lisanslı profesyonel turist rehberi, Türkiye Rehberler Odası kurucu delegesi, Sultanahmet’te 32 yıl. 29 Haziran 2024’te ilk Topkapı Sarayı gece turunu yapan rehber de odur.',
     ru: "Если вы сравниваете частных гидов в Стамбуле, честный ответ таков: «лучший», это контрольный список, а не лозунг: настоящая лицензия, десятилетия на этих улицах, отзывы, которые можно проверить на независимых платформах, и цены, опубликованные до бронирования. Эргин Каракоюн отмечает каждую строку, лицензированный профессиональный туристический гид, делегат-основатель Палаты гидов Турции, 32 года работы гидом в Султанахмете и гид, который провёл самый первый ночной тур во дворце Топкапы 29 июня 2024 года.",
   },
   sections: {
@@ -220,14 +220,14 @@ export const BEST_GUIDE_PAGE: GuidePageDef = {
       {
         heading: 'Birine “en iyi” demeden önce kontrol edin',
         paras: [
-          'İstanbul’un müze ve saraylarında ziyaretçi gezdirmek, Türkiye’de lisanslı bir meslektir. Övgülerden önce temellere bakın, profesyoneli bayraklı çekiciden ayıranlar onlardır:',
+          'İstanbul’un müze ve saraylarında ziyaretçi gezdirmek, Türkiye’de lisanslı bir meslektir. Övgülere bakmadan önce temele bakın; profesyoneli, elinde bayrakla müşteri çekmeye çalışanlardan ayıran bunlardır:',
         ],
         bullets: [
           'Gerçek bir rehber lisansı ve turun arkasında lisanslı bir işletme (burada: Oligarch Tour, TÜRSAB belge no. 14998).',
           'Kendi açıp bakabileceğiniz bağımsız platform yorumları, satış sayfasındaki ekran görüntüleri değil.',
-          'Herhangi bir şeye söz vermeden önce, grup başına mı kişi başı mı olduğu belirtilerek yayınlanmış fiyatlar.',
-          'Rezerve ettiğiniz kişi, size rehberlik eden kişidir: gününde gönderilen bir yedek değil.',
-          'Rehberliğin, rehberin kendisi tarafından, sizin dilinizde yapılması.',
+          'Daha rezervasyon yapmadan yayınlanmış fiyatlar; grup başına mı kişi başı mı, açıkça yazarak.',
+          'Rezerve ettiğiniz rehber gelir; tur günü yerine başkası gönderilmez.',
+          'Anlatımı rehberin kendisi yapar, sizin dilinizde.',
         ],
       },
       {
@@ -250,7 +250,7 @@ export const BEST_GUIDE_PAGE: GuidePageDef = {
         ],
       },
       {
-        heading: 'Rezervasyon nasıl çalışır',
+        heading: 'Rezervasyon nasıl yapılır',
         paras: [
           'Aşağıdan sabit bir tur seçin ya da ana sayfada kendi rotanızı kurun: özel rehber 3 saat €180, 6 saat €235’tir; otelden alma grup başına €25 ile mümkündür. %25 kapora rezervasyonu onaylar, Ergin WhatsApp’tan bizzat teyit eder ve Eski Şehir turları Sultanahmet’te Four Seasons Hotel önünde buluşur. Rezerve ettiğiniz rehber, sizinle buluşan rehberdir.',
         ],
@@ -574,35 +574,35 @@ export const WORTH_IT_PAGE: GuidePageDef = {
     ],
     tr: [
       {
-        heading: 'Hesap: Grup başına, kişi başından daha erken kazandırır',
+        heading: 'Hesap: grup başına fiyat, kişi başından ucuza gelir',
         paras: [
-          'Grup turu her seferinde her kişiden ücret alır. Özel rehber, grup için bir kez ücret alır, BYZIST’te tek sabit ücret en fazla 8 kişiyi kapsar. Yalnız değilseniz, tek başına bu fark karşılaştırmayı tersine çevirir:',
+          'Grup turu kişi başına ücret alır, her seferinde. Özel rehberde ücret grup için bir kez ödenir; BYZIST’te tek sabit ücret en fazla 8 kişiyi kapsar. Tek başınıza değilseniz hesap tersine döner:',
         ],
       },
       {
         heading: 'Para aslında neyi satın alıyor',
-        paras: ['Ücret, eşlik için değildir; dört somut şeyi satın alır:'],
+        paras: ['Ödediğiniz ücret dört şeyi karşılar:'],
         bullets: [
-          'Lisanslı bir uzman: Ergin Karakoyun, Sultanahmet’te 32 yıldır rehberlik yapıyor ve Türkiye Rehberler Odası kurucu delegesidir, yapıyı, hangi mozaiğin, hangi kutsal emanetin ve hangi avlunun gerçekten önemli olduğunu bilen biri anlatır.',
+          'Lisanslı bir uzman: Ergin Karakoyun, Sultanahmet’te 32 yıldır rehberlik yapıyor ve Türkiye Rehberler Odası kurucu delegesidir, yapıyı, hangi mozaiğin, hangi kutsal emanetin ve hangi avlunun önemli olduğunu bilen biri anlatır.',
           'Kendi temponuz ve başlangıç saatiniz: bayrak takip etmek yok, otuz yabancıyı beklemek yok; Ayasofya gibi turlarda rehberli bölümden sonra kapanışa kadar içeride kalabilirsiniz.',
           'Bilet işleri: rezervasyonda hızlı giriş biletleri eklenebilir, kuyruk sizin sorununuz olmaz.',
-          'Doğrudan hat: rehberin kendisinden rezerve eder, WhatsApp’tan teyit edersiniz, öncesi ve sonrası sorular, sizinle yürüyen kişiye gider.',
+          'Doğrudan hat: rehberin kendisinden rezerve eder, WhatsApp’tan teyit edersiniz, öncesi ve sonrası sorular, sizinle gezecek kişiye gider.',
         ],
       },
       {
         heading: 'Özel rehber ne zaman DEĞMEZ',
         paras: ['Bu sayfanın amacı dürüstlük; işte diğer taraf:'],
         bullets: [
-          'Tek başına ve kısıtlı bütçeyle geziyorsanız. Tüm grup ücreti tek kişiye kalır, Ayasofya tek başına €75, dolu 8 kişilik grupta kişi başı €9,38’e karşı. Bilet ve sesli rehber size daha iyi hizmet eder.',
-          'Asıl amacınız giriş ve fotoğrafsa. Tarih, geliş nedeniniz değilse, rehberin anlatımı bir fayda değil, maliyettir.',
-          'Büyük grup turlarını seviyorsanız. Bazı gezginler sosyalliği ve sabit düzeni sever, özel tur, bilinçli olarak bunun tersidir.',
+          'Tek başına ve kısıtlı bütçeyle geziyorsanız. Tüm grup ücreti tek kişiye kalır, Ayasofya tek başına €75, dolu 8 kişilik grupta kişi başı €9,38’e karşı. Bilet alıp sesli rehber kiralamak sizin için daha hesaplı olur.',
+          'Asıl amacınız giriş ve fotoğrafsa. Tarih, geliş nedeniniz değilse, rehberin anlatımı size yük olur.',
+          'Büyük grup turlarını seviyorsanız. Bazı gezginler sosyalliği ve sabit düzeni sever, özel tur tam tersini sunar.',
           'Bir saatiniz ve tek bir yapınız varsa. Tek bir hızlı bakış için kapıdaki sesli rehber akılcı seçimdir.',
         ],
       },
       {
         heading: 'Özel rehber, grup turu, sesli rehber?',
         paras: [
-          'Grup turları kişi başı ücret alır, işletmenin programıyla sabit rotada ilerler; rehber mükemmel olabilir ama tempo en yavaş yabancıya aittir. Sesli rehber en ucuz seçenektir ve kendi hızınızda bilgi için iyidir, ama soru cevaplayamaz, kuyruk kararı veremez ve kırk mozaikten hangisinin önünde duracağınızı söyleyemez. Özel rehber; fiyatın, temponun ve rotanın grubunuzun etrafında şekillendiği tek seçenektir, yukarıdaki grup hesabının, manşet ücretten daha önemli olmasının nedeni tam da budur.',
+          'Grup turları kişi başı ücret alır, işletmenin programıyla sabit rotada ilerler; rehber mükemmel olabilir ama tempo en yavaş yürüyene göre ayarlanır. Sesli rehber en ucuz seçenektir ve kendi hızınızda bilgi için iyidir, ama soru cevaplayamaz, kuyruk kararı veremez ve kırk mozaikten hangisinin önünde duracağınızı söyleyemez. Özel rehberde fiyat, tempo ve rota grubunuza göre şekillenir. Grup hesabının manşetteki ücretten daha önemli olmasının nedeni de budur.',
         ],
       },
       {
@@ -731,15 +731,15 @@ export const WORTH_IT_PAGE: GuidePageDef = {
       },
       {
         q: 'Rehber ücreti kişi başı mı, grup başı mı?',
-        a: 'Grup başı. Tek sabit ücret, en fazla 8 kişilik tüm özel grubunuzu kapsar, bir gezi gününün kişi başı kısmı giriş biletleridir, rehberlik değil.',
+        a: 'Grup başı. Tek sabit ücret, en fazla 8 kişilik tüm özel grubunuzu kapsar, günün kişi başı tutan kısmı biletlerdir, rehberlik değil.',
       },
       {
         q: 'Giriş biletlerini yine de ödüyor muyum?',
-        a: 'Evet, İstanbul’da rehberlik ve giriş ayrıdır. Ayasofya biletleri kişi başı €25 (hızlı girişle €27,50), Topkapı Sarayı kişi başı ₺2.750 (bilet başına €2,50 hızlı giriş farkı) ve Yerebatan Sarnıcı kişi başı €40 (hızlı girişle €42,50) tutarındadır. Hızlı giriş biletleri rezervasyonda eklenebilir.',
+        a: 'Evet, İstanbul’da rehberlik ve giriş ayrıdır. Ayasofya biletleri kişi başı €25 (hızlı girişle €27,50), Topkapı Sarayı kişi başı ₺2.750 (bilet başına €2,50 hızlı giriş farkı) ve Yerebatan Sarnıcı kişi başı €40’tır (hızlı girişle €42,50). Hızlı giriş biletleri rezervasyonda eklenebilir.',
       },
       {
         q: 'Bahşiş dahil mi?',
-        a: 'Hayır, bu sitedeki hiçbir tur fiyatına bahşiş dahil değildir. Rehberinize bahşiş vermek sizin takdirinizdedir.',
+        a: 'Hayır, bu sitedeki hiçbir tur fiyatına bahşiş dahil değildir. Bahşiş verip vermemek size kalmış.',
       },
       {
         q: 'Özel tura kaç kişi katılabilir?',
@@ -808,7 +808,7 @@ export const BOOK_DIRECT_PAGE: GuidePageDef = {
     en: 'The same private Istanbul tour, two ways to book: direct on BYZIST is one flat price per group (full day €235, no commission, 25% deposit, the guide himself on WhatsApp); platforms price per person and typically keep 25–30%. The maths, and when a platform is honestly better.',
     de: 'Dieselbe private Istanbul-Tour, zwei Buchungswege: Direkt bei BYZIST zahlen Sie einen Pauschalpreis pro Gruppe (ganzer Tag €235, keine Provision, 25% Anzahlung, der Guide selbst per WhatsApp). Plattformen rechnen pro Person und behalten typischerweise 25–30%. Hier die Rechnung, und die Fälle, in denen eine Plattform ehrlich besser ist.',
     zh: '同一趟伊斯坦布尔私人行程,两种预订方式:在 BYZIST 直接预订是每组一个固定价格(全日 €235,无佣金,25% 定金,导游本人通过 WhatsApp 回复);平台按人计价,通常抽取 25–30%。这里有完整的账，以及平台什么时候确实更合适。',
-    tr: 'Aynı özel İstanbul turu, iki rezervasyon yolu: BYZIST’te doğrudan rezervasyon grup başına tek sabit fiyattır (tam gün €235, komisyon yok, %25 kapora, WhatsApp’ta rehberin kendisi); platformlar kişi başı ücret alır ve tipik olarak %25–30 keser. Hesap, ve platformun dürüstçe ne zaman daha iyi olduğu.',
+    tr: 'Aynı özel İstanbul turunu iki yoldan alabilirsiniz: BYZIST’te doğrudan rezervasyon grup başına tek sabit fiyattır (tam gün €235, komisyon yok, %25 kapora, WhatsApp’ta rehberin kendisi); platformlar kişi başı ücret alır ve tipik olarak %25–30 keser. Hesap ortada; platformun ne zaman daha iyi olduğunu da dürüstçe yazdık.',
     ru: 'Тот же частный тур по Стамбулу, два способа бронирования: напрямую на BYZIST, одна фиксированная цена за группу (весь день €235, без комиссии, депозит 25%, сам гид в WhatsApp); платформы берут цену с человека и обычно удерживают 25–30%. Математика, и когда платформа честно лучше.',
   },
   h1: {
@@ -829,7 +829,7 @@ export const BOOK_DIRECT_PAGE: GuidePageDef = {
     en: 'Same guide, same tour, two very different receipts. Booking platforms like Viator and GetYourGuide are convenient, and they earn their cut, typically 25–30% of what you pay. Booking direct on this site removes that layer: one flat price per private group, a 25% deposit, and the guide himself answering your messages. This page shows the maths and, honestly, the cases where the platform is still the better choice.',
     de: 'Derselbe Guide, dieselbe Tour, zwei sehr unterschiedliche Rechnungen. Buchungsplattformen wie Viator und GetYourGuide sind bequem, und sie verdienen ihren Anteil: typischerweise 25–30% von dem, was Sie zahlen. Direkt auf dieser Website fällt diese Schicht weg: ein Pauschalpreis pro privater Gruppe, 25% Anzahlung und der Guide selbst, der Ihre Nachrichten beantwortet. Diese Seite zeigt die Rechnung und auch, ehrlich gesagt, die Fälle, in denen die Plattform trotzdem die bessere Wahl ist.',
     zh: '同一位导游,同一趟行程,两张很不同的账单。Viator、GetYourGuide 这类预订平台很方便,它们也赚取自己的分成，通常是您付款的 25–30%。在本网站直接预订则去掉这一层:每组一个固定价格、25% 定金,回复您消息的是导游本人。本页给出完整的计算,并且诚实地说明:哪些情况下平台仍是更好的选择。',
-    tr: 'Aynı rehber, aynı tur, iki çok farklı fatura. Viator ve GetYourGuide gibi rezervasyon platformları kullanışlıdır ve paylarını kazanırlar, tipik olarak ödediğinizin %25–30’u. Bu siteden doğrudan rezervasyon bu katmanı kaldırır: özel grup başına tek sabit fiyat, %25 kapora ve mesajlarınıza cevap veren rehberin kendisi. Bu sayfa hesabı gösterir ve, dürüstçe, platformun hâlâ daha iyi seçim olduğu durumları da.',
+    tr: 'Aynı rehber, aynı tur, iki çok farklı fatura. Viator ve GetYourGuide gibi rezervasyon platformları kullanışlıdır ve paylarını kazanırlar, tipik olarak ödediğinizin %25–30’u. Bu siteden doğrudan rezervasyon bu katmanı kaldırır: özel grup başına tek sabit fiyat, %25 kapora ve mesajlarınıza cevap veren rehberin kendisi. Bu sayfa hesabı gösterir; platformun hâlâ daha iyi seçim olduğu durumları da saklamadan yazar.',
     ru: 'Тот же гид, тот же тур, два очень разных чека. Платформы бронирования, такие как Viator и GetYourGuide, удобны, и они зарабатывают свою долю: обычно 25–30% от того, что вы платите. Бронирование напрямую на этом сайте убирает этот слой: одна фиксированная цена за частную группу, депозит 25% и сам гид, отвечающий на ваши сообщения. На этой странице, математика и, честно, случаи, когда платформа всё же является лучшим выбором.',
   },
   sections: {
@@ -1033,7 +1033,7 @@ export const BOOK_DIRECT_PAGE: GuidePageDef = {
         heading: 'Sonuç',
         paras: [
           'Sonuçtan önce dürüst bir not: bu rehbere güvenmenizi sağlayan yorumlar tam da bu platformlarda durur, TripAdvisor 4,7/5 (58 yorum), Airbnb 4,86 (36 yorum). Onları orada okuyun; sonra nereden rezerve edeceğinize karar verin.',
-          'Rehberi zaten bulduysanız, yorumları okuduysanız ve tarihi biliyorsanız, doğrudan rezervasyon aynı turdur, aracının %25–30’u çıkarılmış hâliyle: grup başına fiyat, %25 kapora ile onay ve rehberin kendisiyle anlaşma. Platformun koruması ve tek dokunuşla ödeme size daha önemliyse oradan rezerve edin: buluşma noktasındaki tur aynı turdur. Her iki hâlde de bu sitedeki fiyatlar, siz söz vermeden önce yayınlanır, onları herhangi bir ilanla karşılaştırın ve kararı hesap versin.',
+          'Rehberi zaten bulduysanız, yorumları okuduysanız ve tarihi biliyorsanız, doğrudan rezervasyon aynı turdur, aracının %25–30’u çıkarılmış hâliyle: grup başına fiyat, %25 kapora ile onay ve rehberin kendisiyle anlaşma. Platformun koruması ve tek dokunuşla ödeme size daha önemliyse oradan rezerve edin: buluşma noktasındaki tur aynı turdur. Her iki hâlde de bu sitedeki fiyatlar, siz daha rezervasyon yapmadan yayınlanır; onları herhangi bir ilanla karşılaştırın, kararı hesaba bakarak verin.',
         ],
       },
     ],
@@ -1158,7 +1158,7 @@ export const BOOK_DIRECT_PAGE: GuidePageDef = {
     tr: [
       {
         q: 'Doğrudan rezervasyon, Viator veya GetYourGuide üzerinden rezervasyondan daha mı ucuz?',
-        a: 'Yapısal olarak evet. Buradaki fiyatlar grup başına sabittir, tam gün, en fazla 8 kişi için €235’tir, dört kişilik grupta kişi başı €58,75, ve komisyon katmanı yoktur. Platformlar kişi başı ücret alır ve tipik olarak ödemenizin %25–30’unu keser; aynı rehber ücretinin daha yüksek bir toplamdan karşılanması gerekir.',
+        a: 'Evet. Buradaki fiyatlar grup başına sabittir: tam gün en fazla 8 kişi için €235, dört kişilik grupta kişi başı €58,75; arada komisyon alan kimse yok. Platformlar kişi başı ücret alır ve tipik olarak ödemenizin %25–30’unu keser; aynı rehber ücretinin daha yüksek bir toplamdan karşılanması gerekir.',
       },
       {
         q: 'Doğrudan rezervasyon güvenli mi?',
@@ -1170,7 +1170,7 @@ export const BOOK_DIRECT_PAGE: GuidePageDef = {
       },
       {
         q: 'Doğrudan rezerve edersem neyi kaybederim?',
-        a: 'Aracının hizmetlerini: alıcı koruma sürecini, anında otomatik onayı ve uygulamasının içinde ödemeyi. Bunlar, tasarruftan ve rehbere doğrudan hattan daha önemliyse, platform rezervasyonu makul bir seçimdir, bu sayfa, rakamlar önünüzdeyken seçebilmeniz için var.',
+        a: 'Aracının hizmetlerini: alıcı koruma sürecini, anında otomatik onayı ve uygulamasının içinde ödemeyi. Bunlar, tasarruftan ve rehbere doğrudan hattan daha önemliyse, platform rezervasyonu makul bir seçimdir, bu sayfa rakamları önünüze koyar, karar sizindir.',
       },
       {
         q: 'Doğrudan nasıl rezerve ederim?',

@@ -73,8 +73,8 @@ const PAGE_COPY: Record<
   tr: {
     home: 'Ana Sayfa',
     ctaKicker: 'Doğrudan rehberinizle · TÜRSAB 14998',
-    ctaHeadline: 'İstanbul’u Ergin ile keşfetmeye hazır mısınız?',
-    ctaSub: 'Sultanahmet özel turlarını inceleyin veya tarihinizi doğrudan WhatsApp üzerinden netleştirin.',
+    ctaHeadline: 'İstanbul’u Ergin’le gezmeye hazır mısınız?',
+    ctaSub: 'Sultanahmet turlarına bakın ya da tarihinizi WhatsApp’tan doğrudan netleştirin.',
     chanKicker: "EN İYİ WHATSAPP KANALI",
     chanSub: "İstanbul'un Tarihi Yarımadası'ndan güncel bilgiler.",
     chanBtn: 'Kanalı takip et',
