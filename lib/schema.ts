@@ -125,6 +125,29 @@ function offerFor(price: TourPrice, url: string) {
   };
 }
 
+export interface CrumbItem {
+  name: string;
+  url: string;
+}
+
+/** BreadcrumbList node (item 16) — names/URLs must mirror the visible trail. */
+export function breadcrumbNode(items: CrumbItem[]) {
+  return {
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((it, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: it.name,
+      item: it.url,
+    })),
+  };
+}
+
+/** Standalone BreadcrumbList document for pages without a @graph block. */
+export function breadcrumbJsonLd(items: CrumbItem[]) {
+  return { '@context': 'https://schema.org', ...breadcrumbNode(items) };
+}
+
 /**
  * Full JSON-LD @graph for a tour page (items 11–14):
  * [TravelAgency entity, Product + Offer (priced tours only), TouristTrip].
@@ -136,8 +159,9 @@ export function tourJsonLd(args: {
   content: TourContent;
   price: TourPrice;
   seasonal: boolean;
+  breadcrumb?: CrumbItem[];
 }) {
-  const { locale, slug, tour, content, price, seasonal } = args;
+  const { locale, slug, tour, content, price, seasonal, breadcrumb } = args;
   const url = `${SITE_URL}/${locale}/tours/${slug}`;
   const offer = seasonal ? null : offerFor(price, url);
 
@@ -174,6 +198,7 @@ export function tourJsonLd(args: {
     });
   }
   graph.push(trip);
+  if (breadcrumb && breadcrumb.length > 0) graph.push(breadcrumbNode(breadcrumb));
 
   return { '@context': 'https://schema.org', '@graph': graph };
 }

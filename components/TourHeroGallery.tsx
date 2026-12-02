@@ -9,6 +9,7 @@ interface TourHeroGalleryProps {
   backLabel: string;
   title: string;
   tagline: string;
+  factLine?: string;
   duration: string;
   group: string;
   rating?: string;
@@ -30,6 +31,7 @@ export default function TourHeroGallery({
   backLabel,
   title,
   tagline,
+  factLine,
   duration,
   group,
   rating,
@@ -129,6 +131,7 @@ export default function TourHeroGallery({
               </div>
               <h1 className="td-hero-title">{title}</h1>
               <p className="td-hero-tag">{tagline}</p>
+              {factLine ? <p className="td-hero-facts">{factLine}</p> : null}
             </div>
 
             <div className="td-hero-controls">

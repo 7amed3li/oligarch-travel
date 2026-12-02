@@ -1,8 +1,123 @@
-import { LOCALES, type Locale } from '@/data/tours';
+import { LOCALES, TOURS, type Locale, type TourContent } from '@/data/tours';
+import { fmtMoneyIn } from '@/lib/cart';
+import type { TourPrice } from '@/lib/prices';
 
 export function altFor(path: string, loc: Locale) {
   const languages: Record<string, string> = {};
   for (const l of LOCALES) languages[l] = `/${l}${path}`;
   languages['x-default'] = `/en${path}`;
   return { canonical: `/${loc}${path}`, languages };
+}
+
+// ---- Tour title / description / capsule generators (items 19, 20, 28) ----
+// Every fact in the output comes from the same objects the page renders:
+// TourContent (name/duration/group), TourPrice (data/prices.json) and the
+// meetingPoint() string. Only template phrasing is localised here.
+
+const PRIVATE_WORD: Record<Locale, string> = {
+  en: 'Private',
+  de: 'Private',
+  zh: '私人',
+  tr: 'Özel',
+};
+
+const PRICE_WORDS: Record<Locale, { perGroup: string; perPerson: string; free: string }> = {
+  en: { perGroup: 'per group', perPerson: 'per person', free: 'Free' },
+  de: { perGroup: 'pro Gruppe', perPerson: 'pro Person', free: 'Kostenlos' },
+  zh: { perGroup: '每组', perPerson: '每人', free: '免费' },
+  tr: { perGroup: 'grup başına', perPerson: 'kişi başı', free: 'Ücretsiz' },
+};
+
+/** Money in the price's own currency (metadata is currency-cookie-free). */
+function money(price: TourPrice, n: number): string {
+  return fmtMoneyIn(price.currency, n, 'EUR');
+}
+
+/** "€75 per group" / "€400–€600 per group" / "Free" — from the price object. */
+export function priceText(loc: Locale, price: TourPrice): string {
+  const w = PRICE_WORDS[loc];
+  if (price.perGroup === 0 && price.perPerson === 0) return w.free;
+  if (price.luxuryGroup) {
+    return `${money(price, price.perGroup)}–${money(price, price.luxuryGroup)} ${w.perGroup}`;
+  }
+  if (price.perGroup > 0) return `${money(price, price.perGroup)} ${w.perGroup}`;
+  return `${money(price, price.perPerson)} ${w.perPerson}`;
+}
+
+/** A tour is private when its own (EN) group copy says so — data-driven. */
+function isPrivateTour(slug: string): boolean {
+  return (TOURS[slug]?.content.en.group ?? '').startsWith('Private');
+}
+
+/**
+ * Item 20: commercial title — "Private" lead where the tour is private,
+ * the tour's own name, a tour word where the name lacks one, brand suffix.
+ * e.g. "Private Hagia Sophia Tour | BYZIST".
+ */
+export function tourTitle(loc: Locale, slug: string, content: TourContent): string {
+  let core = content.name;
+  if (isPrivateTour(slug)) {
+    const pw = PRIVATE_WORD[loc];
+    if (!core.includes(pw) && !core.includes('Privat')) {
+      core = loc === 'zh' ? `${pw}${core}` : `${pw} ${core}`;
+    }
+  }
+  if (loc === 'en' && !/tour/i.test(core)) core += ' Tour';
+  if (loc === 'de' && !/tour/i.test(core)) core += '-Tour';
+  if (loc === 'zh' && !core.includes('之旅') && !core.includes('游')) core += '之旅';
+  if (loc === 'tr' && !/tur/i.test(core)) core += ' Turu';
+  return `${core} | BYZIST`;
+}
+
+/**
+ * Item 19: factual meta description — guide, duration, group, price and
+ * meeting point, all from the page's own data. Seasonal tours (no
+ * published price) omit the price segment entirely.
+ */
+export function tourDescription(
+  loc: Locale,
+  slug: string,
+  content: TourContent,
+  price: TourPrice,
+  meeting: string,
+  seasonal: boolean,
+): string {
+  const facts = [content.duration, content.group];
+  if (!seasonal) facts.push(priceText(loc, price));
+  const f = facts.join(', ');
+  switch (loc) {
+    case 'de':
+      return `${content.name} mit lizenziertem Guide Ergin Karakoyun — ${f}. Treffpunkt: ${meeting}.`;
+    case 'zh':
+      return `${content.name}——持证导游 Ergin Karakoyun 带队:${f}。集合地点:${meeting}。`;
+    case 'tr':
+      return `${content.name} — lisanslı rehber Ergin Karakoyun ile: ${f}. Buluşma noktası: ${meeting}.`;
+    default:
+      return `${content.name} with licensed guide Ergin Karakoyun — ${f}. Meeting point: ${meeting}.`;
+  }
+}
+
+/**
+ * Item 28: the compact answer-capsule line rendered under the tour H1 —
+ * who (the licensed guide), price, duration and meeting point in one
+ * self-contained line, from the same data objects as the page body.
+ */
+export function tourFactLine(
+  loc: Locale,
+  slug: string,
+  content: TourContent,
+  price: TourPrice,
+  meeting: string,
+  seasonal: boolean,
+): string {
+  const who: Record<Locale, string> = {
+    en: 'Licensed guide Ergin Karakoyun',
+    de: 'Lizenzierter Guide Ergin Karakoyun',
+    zh: '持证导游 Ergin Karakoyun',
+    tr: 'Lisanslı rehber Ergin Karakoyun',
+  };
+  const parts = [who[loc]];
+  if (!seasonal) parts.push(priceText(loc, price));
+  parts.push(content.duration, meeting);
+  return parts.join(' · ');
 }

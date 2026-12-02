@@ -9,6 +9,7 @@ import {
 } from '@/data/discover';
 import { LOCALES, type Locale } from '@/data/tours';
 import { altFor } from '@/lib/seo';
+import { breadcrumbJsonLd, jsonLdString } from '@/lib/schema';
 
 export const dynamic = 'force-dynamic';
 
@@ -53,6 +54,18 @@ export default async function DiscoverIstanbulPage({
 
   return (
     <>
+      {/* Item 16: mirrors the visible breadcrumb in the hero below. */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: jsonLdString(
+            breadcrumbJsonLd([
+              { name: copy.home, url: `https://www.byzist.com/${loc}` },
+              { name: ui.title, url: `https://www.byzist.com/${loc}/discover-istanbul` },
+            ]),
+          ),
+        }}
+      />
       {/* Hero — Hagia Sophia under a navy scrim, title + intro. */}
       <section className="di-hero">
         <img

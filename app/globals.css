@@ -411,6 +411,8 @@ h2.sec{font-size:29px;margin-bottom:6px}
 .td-dot{width:4px;height:4px;border-radius:50%;background:#C6A15B}
 .td-hero-title{font-size:clamp(26px,4.4vw,44px);font-weight:900;line-height:1.1;color:#fff;margin:0;letter-spacing:-.02em;text-shadow:0 2px 14px rgba(0,0,0,.28)}
 .td-hero-tag{margin:10px 0 0;font-size:clamp(15px,1.9vw,18px);line-height:1.5;color:rgba(255,255,255,.92);max-width:600px}
+.td-hero-facts{margin:10px 0 0;font-size:13.5px;line-height:1.55;font-weight:600;color:rgba(255,255,255,.85);max-width:640px}
+.td-crumb{padding-top:18px;margin-bottom:2px}
 .td-hero-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .td-thumbs{display:flex;align-items:center;gap:7px}
 .td-thumb{width:56px;height:40px;padding:0;border-radius:8px;overflow:hidden;border:2px solid rgba(255,255,255,.35);background:#0F1B33;cursor:pointer;transition:border-color .18s ease,transform .18s ease}

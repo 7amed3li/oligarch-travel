@@ -22,7 +22,10 @@ export default function robots(): MetadataRoute.Robots {
       { userAgent: '*', allow: '/', disallow: DISALLOW },
       { userAgent: AI_AND_SEARCH_BOTS, allow: '/', disallow: DISALLOW },
     ],
-    sitemap: 'https://www.byzist.com/sitemap.xml',
+    sitemap: [
+      'https://www.byzist.com/sitemap.xml',
+      'https://www.byzist.com/image-sitemap.xml',
+    ],
     host: 'https://www.byzist.com',
   };
 }

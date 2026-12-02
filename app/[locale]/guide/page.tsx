@@ -8,6 +8,7 @@ import { PROFILE_LINKS } from '@/data/links';
 import { GUIDE_BIO } from '@/data/guide';
 import { LOCALES, UI, type Locale } from '@/data/tours';
 import { altFor } from '@/lib/seo';
+import { breadcrumbJsonLd, jsonLdString } from '@/lib/schema';
 
 export const dynamic = 'force-dynamic';
 
@@ -144,6 +145,18 @@ export default async function GuidePage({
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      {/* Item 16: mirrors the visible breadcrumb row below. */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: jsonLdString(
+            breadcrumbJsonLd([
+              { name: copy.home, url: `https://www.byzist.com/${loc}` },
+              { name: u.nav_about, url: `https://www.byzist.com/${loc}/guide` },
+            ]),
+          ),
+        }}
       />
 
       <div className="gp-head">

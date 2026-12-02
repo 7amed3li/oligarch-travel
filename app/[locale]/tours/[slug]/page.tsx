@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { altFor } from '@/lib/seo';
+import { altFor, tourDescription, tourFactLine, tourTitle } from '@/lib/seo';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { cookies } from 'next/headers';
@@ -48,6 +48,7 @@ const PAGE_COPY: Record<
     directLine: string;
     ticketAvailable: string;
     priceLabel: string;
+    home: string;
   }
 > = {
   en: {
@@ -62,6 +63,7 @@ const PAGE_COPY: Record<
     directLine: 'Private · Direct with Ergin',
     ticketAvailable: 'Skip-the-line tickets optional',
     priceLabel: 'Price',
+    home: 'Home',
   },
   de: {
     experienceKicker: 'Das Erlebnis',
@@ -75,6 +77,7 @@ const PAGE_COPY: Record<
     directLine: 'Privat · Direkt bei Ergin',
     ticketAvailable: 'Ohne-Anstehen-Tickets optional',
     priceLabel: 'Preis',
+    home: 'Startseite',
   },
   zh: {
     experienceKicker: '行程体验',
@@ -88,6 +91,7 @@ const PAGE_COPY: Record<
     directLine: '私人团 · Ergin 直订',
     ticketAvailable: '可选免排队门票',
     priceLabel: '价格',
+    home: '首页',
   },
   tr: {
     experienceKicker: 'Tur Deneyimi',
@@ -101,6 +105,7 @@ const PAGE_COPY: Record<
     directLine: 'Özel · Doğrudan Ergin ile',
     ticketAvailable: 'Hızlı giriş bileti opsiyonel',
     priceLabel: 'Fiyat',
+    home: 'Ana Sayfa',
   },
 };
 
@@ -111,14 +116,21 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale, slug } = await params;
   if (!LOCALES.includes(locale as Locale) || !TOURS[slug]) return {};
-  const c = TOURS[slug].content[locale as Locale];
-  const description =
-    slug === 'topkapi-night' ? NIGHT_STORY[locale as Locale].meta : c.tagline;
+  const loc = locale as Locale;
+  const c = TOURS[slug].content[loc];
+  // Items 19/20: title + description are generated from the same data
+  // objects the page renders (content, prices.json, meeting point) —
+  // never hand-typed, so they cannot drift from the visible facts.
+  const prices = getPrices();
+  const tp = priceOf(prices, slug);
+  const seasonal = SEASONAL_TOURS.includes(slug);
+  const title = tourTitle(loc, slug, c);
+  const description = tourDescription(loc, slug, c, tp, meetingPoint(loc, slug), seasonal);
   return {
-    title: `${c.name} — BYZIST`,
+    title,
     description,
-    alternates: altFor(`/tours/${slug}`, locale as Locale),
-    openGraph: { title: c.name, description, images: [`/img/${TOURS[slug].img}`] },
+    alternates: altFor(`/tours/${slug}`, loc),
+    openGraph: { title, description, images: [`/img/${TOURS[slug].img}`] },
   };
 }
 
@@ -166,9 +178,15 @@ export default async function TourPage({
   const mapsHref = "https://maps.app.goo.gl/vTuGMLWqoP2tgWH59";
   const gallery = TOUR_GALLERY[slug] ?? [t.img];
 
-  // Structured data (items 11–14): built from the same `tp` price object
-  // and `c` content this page renders — schema can never drift from the
-  // visible page.
+  // Structured data (items 11–14, 16): built from the same `tp` price
+  // object and `c` content this page renders — schema can never drift
+  // from the visible page. The BreadcrumbList mirrors the visible
+  // breadcrumb row rendered at the top of the body section below.
+  const breadcrumb = [
+    { name: copy.home, url: `https://www.byzist.com/${loc}` },
+    { name: u.nav_tours, url: `https://www.byzist.com/${loc}#builder` },
+    { name: c.name, url: `https://www.byzist.com/${loc}/tours/${slug}` },
+  ];
   const jsonLd = tourJsonLd({
     locale: loc,
     slug,
@@ -176,7 +194,10 @@ export default async function TourPage({
     content: c,
     price: tp,
     seasonal,
+    breadcrumb,
   });
+  // Item 28: answer capsule rendered under the H1 in the hero.
+  const factLine = tourFactLine(loc, slug, c, tp, meetAddr, seasonal);
 
   return (
     <>
@@ -189,6 +210,7 @@ export default async function TourPage({
         backLabel={u.nav_tours}
         title={c.name}
         tagline={c.tagline}
+        factLine={factLine}
         duration={c.duration}
         group={c.group}
         rating={ratingText}
@@ -197,6 +219,13 @@ export default async function TourPage({
 
       <section className="td-body-sec">
         <div className="wrap">
+          <nav className="crumb td-crumb" aria-label="Breadcrumb">
+            <Link href={`/${loc}`}>{copy.home}</Link>
+            <span className="crumb-sep" aria-hidden="true" />
+            <Link href={`/${loc}#builder`}>{u.nav_tours}</Link>
+            <span className="crumb-sep" aria-hidden="true" />
+            <span className="crumb-current">{c.name}</span>
+          </nav>
           <div className="td-ribbon">
             <div className="td-spec">
               <span className="td-spec-icon" aria-hidden="true">

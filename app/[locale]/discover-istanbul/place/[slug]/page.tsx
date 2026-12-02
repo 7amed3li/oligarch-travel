@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { DISCOVER_PAGE, DISCOVER_PLACES, DISCOVER_UI } from '@/data/discover';
 import { LOCALES, type Locale } from '@/data/tours';
 import { altFor } from '@/lib/seo';
+import { breadcrumbJsonLd, jsonLdString } from '@/lib/schema';
 
 export const dynamic = 'force-dynamic';
 
@@ -54,6 +55,22 @@ export default async function DiscoverPlacePage({
 
   return (
     <>
+      {/* Item 16: mirrors the visible breadcrumb row below. */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: jsonLdString(
+            breadcrumbJsonLd([
+              { name: copy.home, url: `https://www.byzist.com/${loc}` },
+              { name: ui.title, url: `https://www.byzist.com/${loc}/discover-istanbul` },
+              {
+                name: place.name[loc],
+                url: `https://www.byzist.com/${loc}/discover-istanbul/place/${slug}`,
+              },
+            ]),
+          ),
+        }}
+      />
       <div className="gp-head">
         <div className="wrap">
           <nav className="crumb" aria-label="Breadcrumb">
