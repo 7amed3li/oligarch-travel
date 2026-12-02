@@ -1305,7 +1305,12 @@ html.splash-done .ss-root{display:none!important}
 .disc-card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
 .disc-body{padding:16px 18px 18px}
 .disc-body h3{font-size:19px;margin:0}
-.disc-body p{color:var(--ink-soft);font-size:14.5px;line-height:1.55;margin:6px 0 0}
+.disc-body p{color:var(--ink-soft);font-size:14.5px;line-height:1.55;margin:6px 0 0;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+/* Card teaser clamp (2026-12-02): two places (Sultanahmet,
+   Süleymaniye) carry a full-length intro in the same `text` field
+   the cards use as a teaser — unclamped they towered over the row
+   and left the other cards mostly empty. The full text still runs
+   untouched on each place page; the card shows the first 5 lines. */
 @media(min-width:720px){.disc-grid{grid-template-columns:1fr 1fr}}
 @media(min-width:1100px){.disc-grid{grid-template-columns:repeat(4,1fr)}}
 .disc-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
@@ -2080,11 +2085,40 @@ footer.site a.gp-chan-btn{color:#fff}
   .tb-cartbar-btn{background:#C6A15B;color:#10283E;border:none;font-family:inherit;font-weight:800;font-size:13.5px;padding:10px 14px;border-radius:10px;cursor:pointer;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center}
 }
 @media (min-width:1024px){
+  /* Builder columns (2026-12-02, Ergin's instruction): the old grid
+     reserved a 400px second column that no section was ever placed
+     in, so the itinerary cards rendered squeezed into the left ~63%
+     of the wrap with a dead empty column beside them (his PC
+     screenshot). Now the column earns its place: the itinerary sits
+     left and MY TOUR BASKET sits right as a sticky panel, updating
+     live as attractions are added. The map and the booking form
+     take full-width rows below; the form panel is capped near its
+     previous rendered width. */
   .tb-cols{display:grid;grid-template-columns:minmax(0,1fr) 400px;column-gap:28px;align-items:start}
   .tb-cols>.tb-sec{min-width:0}
-  .tb-cols>.tb-sec:nth-child(1){grid-column:1;grid-row:1}
-  .tb-cols>.tb-sec:nth-child(2){grid-column:1 / -1;grid-row:2}
-  .tb-cols>.tb-sec:nth-child(3){grid-column:1;grid-row:3}
+  #itinerary{grid-column:1;grid-row:1}
+  #tb-basket{grid-column:2;grid-row:1;position:sticky;top:114px;max-height:calc(100vh - 130px);overflow-y:auto}
+  #tb-map{grid-column:1 / -1;grid-row:2}
+  #tb-booking{grid-column:1 / -1;grid-row:3}
+  #tb-booking .tb-form{max-width:820px}
+}
+/* The map is its own section since 2026-12-02; as a sub-block of
+   the basket section it needed no top padding of its own. */
+#tb-map{padding-top:4px}
+@media (max-width:1023px){
+  /* Mobile basket sheet (2026-12-02): opened from the sticky bottom
+     bar once at least one attraction is in the basket; renders the
+     same basket panel over a dim backdrop. */
+  .tb-cartbar-icon{color:#C6A15B;flex:none}
+  .tb-sheet-backdrop{position:fixed;inset:0;background:rgba(11,27,44,.55);z-index:1000}
+  .tb-sheet{position:fixed;left:0;right:0;bottom:0;z-index:1001;background:#FAF4E8;border-radius:20px 20px 0 0;padding:16px 14px calc(18px + env(safe-area-inset-bottom));max-height:84vh;overflow-y:auto;box-shadow:0 -14px 44px rgba(16,40,62,.4);animation:tbSheetUp .28s cubic-bezier(.22,.9,.3,1)}
+  @keyframes tbSheetUp{from{transform:translateY(48px);opacity:.4}to{transform:none;opacity:1}}
+  .tb-sheet-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 2px 12px}
+  .tb-sheet-title{font-family:var(--font-display),Georgia,serif;font-weight:600;font-size:19px;color:#10283E;text-transform:uppercase;letter-spacing:.02em}
+  .tb-sheet-x{flex:none;width:38px;height:38px;border-radius:50%;border:1.5px solid #10283E;background:#fff;color:#10283E;font-size:20px;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+}
+@media (min-width:1024px){
+  .tb-sheet,.tb-sheet-backdrop{display:none}
 }
 @media (max-width:760px){
   .tb-grid2{grid-template-columns:1fr}

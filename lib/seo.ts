@@ -39,7 +39,7 @@ function money(price: TourPrice, n: number): string {
   return fmtMoneyIn(price.currency, n, 'EUR');
 }
 
-/** "€75 per group" / "€400–€600 per group" / "Free" — from the price object. */
+/** "€75 per group" / "€500–€700 per group" / "Free" — from the price object. */
 export function priceText(loc: Locale, price: TourPrice): string {
   const w = PRICE_WORDS[loc];
   if (price.perGroup === 0 && price.perPerson === 0) return w.free;

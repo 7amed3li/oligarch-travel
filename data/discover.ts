@@ -541,7 +541,10 @@ export const CULTURE_TOPICS: CultureTopic[] = [
   {
     id: 'turkish-carpets',
     img: '/img/tour-carpet.webp',
-    img2: '/img/tour-handicrafts.webp',
+    // No img2: the only other carpet asset (tour-handicrafts.webp) is a
+    // byte-identical copy of the hero, which rendered the same photo
+    // twice on this page. Add a genuinely different carpet photo here
+    // when one exists.
     title: {
       en: 'What makes a Turkish carpet special?',
       de: 'Was macht einen türkischen Teppich besonders?',

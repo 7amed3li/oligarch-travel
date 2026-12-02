@@ -141,6 +141,7 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
   // wins over the geocoded address as the route's start point.
   const [hotelPin, setHotelPin] = useState<{ lat: number; lng: number } | null>(null);
   const [picking, setPicking] = useState(false);
+  const [basketOpen, setBasketOpen] = useState(false);
   const [suggestions, setSuggestions] = useState<HotelSuggestion[]>([]);
   const [sugOpen, setSugOpen] = useState(false);
   const sugTimer = useRef<number | null>(null);
@@ -645,6 +646,118 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
     }
   }
 
+  // Basket panel contents — one implementation, two homes: the
+  // section panel (desktop sidebar / mobile flow) and the mobile
+  // basket sheet that opens from the sticky bottom bar. Same state
+  // and handlers, so both always show the same basket.
+  const renderBasketInner = (inSheet: boolean) => (
+    <>
+            {sel.length === 0 && <p className="tb-basket-empty">{u.basket_empty}</p>}
+            {sel.length === 0 && (
+              <button
+                type="button"
+                className="tb-suggest6"
+                onClick={() => setDuration(6)}
+                aria-pressed={duration === 6}
+              >
+                {u.basket_suggest6}
+              </button>
+            )}
+            <div className="tb-line">
+              <span>{u.guide_line.replace('{h}', String(duration))}</span>
+              <span className="tb-line-amt">{fmtMoney('EUR', GUIDE_FEES[duration])}</span>
+            </div>
+            {lines.map((l) => (
+              <div className="tb-line tb-line-attraction" key={l.a.id}>
+                <span className="tb-line-name">
+                  {l.a.content[locale].name}
+                  {l.a.kind === 'ticket' && l.sel.ticket && (
+                    <span className="tb-line-detail">
+                      {' — '}
+                      {l.sel.ticket === 'fast' ? u.ticket_fast : u.ticket_normal} · {guests}{' '}
+                      {guests === 1 ? u.guest_one : u.guest_many}
+                      <select
+                        className="tb-line-select"
+                        value={l.sel.ticket}
+                        onChange={(e) => chooseTicket(l.a.id, e.target.value as TicketKind)}
+                        aria-label={l.a.content[locale].name}
+                      >
+                        <option value="normal">{u.ticket_normal}</option>
+                        <option value="fast">{u.ticket_fast}</option>
+                      </select>
+                    </span>
+                  )}
+                  {l.a.kind === 'group' && (
+                    <span className="tb-line-detail"> — {fmtMoney('EUR', l.a.groupPrice ?? 0)} {u.per_group}</span>
+                  )}
+                </span>
+                <span className="tb-line-right">
+                  <span className="tb-line-amt">
+                    {l.amount === null ? u.request_word : fmtMoney('EUR', l.amount)}
+                  </span>
+                  <button
+                    type="button"
+                    className="tb-line-x"
+                    onClick={() => remove(l.a.id)}
+                    aria-label={`${u.remove_btn} ${l.a.content[locale].name}`}
+                  >
+                    ×
+                  </button>
+                </span>
+              </div>
+            ))}
+            {meeting === 'hotel' && (
+              <div className="tb-line">
+                <span>{u.hotel_line}</span>
+                <span className="tb-line-amt">{fmtMoney('EUR', HOTEL_FEE)}</span>
+              </div>
+            )}
+            <div className="tb-total-row">
+              <span>{u.total_label}</span>
+              <span className="tb-total-amt tb-total-pop" key={total}>{fmtMoney('EUR', total)}</span>
+            </div>
+            <div className="tb-visit-row">
+              <span>{u.visit_label}</span>
+              <span className="tb-visit-amt">{fmtTime(visitMinutes)}</span>
+            </div>
+            {walkMinutes !== null && (
+              <>
+                <div className="tb-visit-row">
+                  <span>{u.walk_label}</span>
+                  <span className="tb-visit-amt">{fmtTime(walkMinutes)}</span>
+                </div>
+                <div className="tb-visit-row tb-visit-total">
+                  <span>{u.total_time_label}</span>
+                  <span className="tb-visit-amt">{fmtTime(totalMinutes)}</span>
+                </div>
+              </>
+            )}
+            <ul className="tb-basket-notes">
+              {u.visit_bullets.map((l: string, i: number) => (
+                <li key={i}>{l}</li>
+              ))}
+              <li>{u.fast_note}</li>
+            </ul>
+            {overTime && (
+              <p className="tb-warning" role="alert">
+                {u.warn_over
+                  .replace('{time}', fmtTime(totalMinutes))
+                  .replace('{h}', String(duration))}
+              </p>
+            )}
+            <button
+              type="button"
+              className="tb-review-btn"
+              onClick={() => {
+                if (inSheet) setBasketOpen(false);
+                document.getElementById('tb-booking')?.scrollIntoView({ behavior: 'smooth' });
+              }}
+            >
+              {u.review_btn}
+            </button>
+    </>
+  );
+
   return (
     <div className="tb" id="builder">
       {/* ---------- Builder header ---------- */}
@@ -1063,114 +1176,15 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
           <h3 className="tb-sec-title">
             <span className="tb-sec-num">04</span> {u.s5}
           </h3>
-          <div className="tb-basket">
-            {sel.length === 0 && <p className="tb-basket-empty">{u.basket_empty}</p>}
-            {sel.length === 0 && (
-              <button
-                type="button"
-                className="tb-suggest6"
-                onClick={() => setDuration(6)}
-                aria-pressed={duration === 6}
-              >
-                {u.basket_suggest6}
-              </button>
-            )}
-            <div className="tb-line">
-              <span>{u.guide_line.replace('{h}', String(duration))}</span>
-              <span className="tb-line-amt">{fmtMoney('EUR', GUIDE_FEES[duration])}</span>
-            </div>
-            {lines.map((l) => (
-              <div className="tb-line tb-line-attraction" key={l.a.id}>
-                <span className="tb-line-name">
-                  {l.a.content[locale].name}
-                  {l.a.kind === 'ticket' && l.sel.ticket && (
-                    <span className="tb-line-detail">
-                      {' — '}
-                      {l.sel.ticket === 'fast' ? u.ticket_fast : u.ticket_normal} · {guests}{' '}
-                      {guests === 1 ? u.guest_one : u.guest_many}
-                      <select
-                        className="tb-line-select"
-                        value={l.sel.ticket}
-                        onChange={(e) => chooseTicket(l.a.id, e.target.value as TicketKind)}
-                        aria-label={l.a.content[locale].name}
-                      >
-                        <option value="normal">{u.ticket_normal}</option>
-                        <option value="fast">{u.ticket_fast}</option>
-                      </select>
-                    </span>
-                  )}
-                  {l.a.kind === 'group' && (
-                    <span className="tb-line-detail"> — {fmtMoney('EUR', l.a.groupPrice ?? 0)} {u.per_group}</span>
-                  )}
-                </span>
-                <span className="tb-line-right">
-                  <span className="tb-line-amt">
-                    {l.amount === null ? u.request_word : fmtMoney('EUR', l.amount)}
-                  </span>
-                  <button
-                    type="button"
-                    className="tb-line-x"
-                    onClick={() => remove(l.a.id)}
-                    aria-label={`${u.remove_btn} ${l.a.content[locale].name}`}
-                  >
-                    ×
-                  </button>
-                </span>
-              </div>
-            ))}
-            {meeting === 'hotel' && (
-              <div className="tb-line">
-                <span>{u.hotel_line}</span>
-                <span className="tb-line-amt">{fmtMoney('EUR', HOTEL_FEE)}</span>
-              </div>
-            )}
-            <div className="tb-total-row">
-              <span>{u.total_label}</span>
-              <span className="tb-total-amt tb-total-pop" key={total}>{fmtMoney('EUR', total)}</span>
-            </div>
-            <div className="tb-visit-row">
-              <span>{u.visit_label}</span>
-              <span className="tb-visit-amt">{fmtTime(visitMinutes)}</span>
-            </div>
-            {walkMinutes !== null && (
-              <>
-                <div className="tb-visit-row">
-                  <span>{u.walk_label}</span>
-                  <span className="tb-visit-amt">{fmtTime(walkMinutes)}</span>
-                </div>
-                <div className="tb-visit-row tb-visit-total">
-                  <span>{u.total_time_label}</span>
-                  <span className="tb-visit-amt">{fmtTime(totalMinutes)}</span>
-                </div>
-              </>
-            )}
-            <ul className="tb-basket-notes">
-              {u.visit_bullets.map((l: string, i: number) => (
-                <li key={i}>{l}</li>
-              ))}
-              <li>{u.fast_note}</li>
-            </ul>
-            {overTime && (
-              <p className="tb-warning" role="alert">
-                {u.warn_over
-                  .replace('{time}', fmtTime(totalMinutes))
-                  .replace('{h}', String(duration))}
-              </p>
-            )}
-            <button
-              type="button"
-              className="tb-review-btn"
-              onClick={() =>
-                document.getElementById('tb-booking')?.scrollIntoView({ behavior: 'smooth' })
-              }
-            >
-              {u.review_btn}
-            </button>
-          </div>
+          <div className="tb-basket">{renderBasketInner(false)}</div>
 
-          {/* Map sub-block (Ergin, 2026-11-30): basket and map are ONE
-              section (04) — the map sits directly under the basket so
-              the guest sees everything together. */}
+        </section>
+
+        {/* Map — its own section since 2026-12-02 (was a sub-block of
+            the basket section): on desktop the basket now sits sticky
+            beside the itinerary, so the map needs its own full-width
+            row. DOM order and mobile stacking are unchanged. */}
+        <section className="tb-sec" id="tb-map" aria-label={u.s4}>
           <h4 className="tb-sub-title">{u.s4}</h4>
           <p className="tb-sec-sub">{u.s4_sub}</p>
           {meeting === 'hotel' && (
@@ -1293,9 +1307,34 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
         </section>
         </div>
       </div>
+      {basketOpen && (
+        <>
+          <div className="tb-sheet-backdrop" onClick={() => setBasketOpen(false)} />
+          <div className="tb-sheet" role="dialog" aria-modal="true" aria-label={u.s5} data-lenis-prevent>
+            <div className="tb-sheet-head">
+              <span className="tb-sheet-title">{u.s5}</span>
+              <button
+                type="button"
+                className="tb-sheet-x"
+                onClick={() => setBasketOpen(false)}
+                aria-label={u.close_btn}
+              >
+                ×
+              </button>
+            </div>
+            <div className="tb-basket">{renderBasketInner(true)}</div>
+          </div>
+        </>
+      )}
       <div
-        className={`tb-cartbar${pulse && scrolled ? ' pulse' : ''}${scrolled ? ' show' : ''}${endVisible ? ' hide-end' : ''}`}
+        className={`tb-cartbar${pulse && scrolled ? ' pulse' : ''}${scrolled && sel.length > 0 ? ' show' : ''}${endVisible ? ' hide-end' : ''}`}
       >
+        <svg className="tb-cartbar-icon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M6 7h15l-1.5 9h-12z" />
+          <path d="M6 7L5 3H2" />
+          <circle cx="9" cy="20" r="1.6" />
+          <circle cx="17" cy="20" r="1.6" />
+        </svg>
         <div className="tb-cartbar-info">
           <b key={total} className="tb-total-pop">{fmtMoney('EUR', total)}</b>
           <span>
@@ -1305,9 +1344,7 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
         <button
           type="button"
           className={`tb-cartbar-btn${sel.length > 0 ? ' glow' : ''}`}
-          onClick={() =>
-            document.getElementById('tb-basket')?.scrollIntoView({ behavior: 'smooth' })
-          }
+          onClick={() => setBasketOpen(true)}
         >
           {u.review_btn}
         </button>

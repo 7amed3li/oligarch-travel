@@ -483,11 +483,11 @@ export const GUIDE_FIELD_PHOTOS: GuideFieldPhoto[] = [
   {
     src: 'guide-explaining.webp',
     caption: {
-      en: 'Ergin explaining Hagia Sophia to a private group',
-      de: 'Ergin erklärt einer privaten Gruppe die Hagia Sophia',
-      zh: 'Ergin 向私人团讲解圣索菲亚大教堂',
-      tr: "Ergin, özel bir gruba Ayasofya'yı anlatırken",
-      ru: 'Эргин рассказывает частной группе о соборе Святой Софии',
+      en: 'Ergin with Nusret (Salt Bae) at his Istanbul restaurant',
+      de: 'Ergin mit Nusret (Salt Bae) in dessen Istanbuler Restaurant',
+      zh: 'Ergin 与 Nusret(Salt Bae)在他伊斯坦布尔的餐厅',
+      tr: "Ergin, Nusret (Salt Bae) ile İstanbul'daki restoranında",
+      ru: 'Эргин с Нусретом (Salt Bae) в его стамбульском ресторане',
     },
   },
   {

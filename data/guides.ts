@@ -301,7 +301,7 @@ export const BEST_GUIDE_PAGE: GuidePageDef = {
     en: [
       {
         q: 'How much does a private tour guide in Istanbul cost?',
-        a: 'With BYZIST, set private tours run from €50 to €235 per group of up to 8 guests: the Basilica Cistern and Sultanahmet & Hippodrome tours are €50, Hagia Sophia €75, the bazaars €80, Topkapi Palace €135, a half day €150 and a full day €235. Building your own itinerary costs €180 for 3 hours or €235 for 6 hours of guiding. The private Bosphorus yacht is €400 per group, or €600 for the luxury yacht with drinks included. Entrance tickets are per person and separate.',
+        a: 'With BYZIST, set private tours run from €50 to €235 per group of up to 8 guests: the Basilica Cistern and Sultanahmet & Hippodrome tours are €50, Hagia Sophia €75, the bazaars €80, Topkapi Palace €135, a half day €150 and a full day €235. Building your own itinerary costs €180 for 3 hours or €235 for 6 hours of guiding. The private Bosphorus yacht is €500 per group, or €700 for the luxury yacht with drinks included. Entrance tickets are per person and separate.',
       },
       {
         q: 'Is Ergin Karakoyun a licensed guide?',
@@ -323,7 +323,7 @@ export const BEST_GUIDE_PAGE: GuidePageDef = {
     de: [
       {
         q: 'Was kostet ein privater Tourguide in Istanbul?',
-        a: 'Bei BYZIST kosten die festen privaten Touren €50 bis €235 pro Gruppe von bis zu 8 Gästen: Basilika-Zisterne und Sultanahmet & Hippodrom €50, Hagia Sophia €75, die Basare €80, Topkapi-Palast €135, ein halber Tag €150 und ein ganzer Tag €235. Eine eigene Route kostet €180 für 3 Stunden oder €235 für 6 Stunden Führung. Die private Bosporus-Yacht kostet €400 pro Gruppe, die Luxus-Yacht mit Getränken €600. Eintrittstickets sind pro Person und kommen hinzu.',
+        a: 'Bei BYZIST kosten die festen privaten Touren €50 bis €235 pro Gruppe von bis zu 8 Gästen: Basilika-Zisterne und Sultanahmet & Hippodrom €50, Hagia Sophia €75, die Basare €80, Topkapi-Palast €135, ein halber Tag €150 und ein ganzer Tag €235. Eine eigene Route kostet €180 für 3 Stunden oder €235 für 6 Stunden Führung. Die private Bosporus-Yacht kostet €500 pro Gruppe, die Luxus-Yacht mit Getränken €700. Eintrittstickets sind pro Person und kommen hinzu.',
       },
       {
         q: 'Ist Ergin Karakoyun ein lizenzierter Guide?',
@@ -345,7 +345,7 @@ export const BEST_GUIDE_PAGE: GuidePageDef = {
     zh: [
       {
         q: '伊斯坦布尔私人导游多少钱?',
-        a: '在 BYZIST,固定私人行程每组(最多 8 人)€50 至 €235:地下水宫与苏丹艾哈迈德与竞技场 €50,圣索菲亚 €75,巴扎 €80,托普卡珀宫 €135,半日 €150,全日 €235。自订路线为 3 小时 €180 或 6 小时 €235。博斯普鲁斯私人游艇每组 €400,含饮品的豪华游艇 €600。门票按人另计。',
+        a: '在 BYZIST,固定私人行程每组(最多 8 人)€50 至 €235:地下水宫与苏丹艾哈迈德与竞技场 €50,圣索菲亚 €75,巴扎 €80,托普卡珀宫 €135,半日 €150,全日 €235。自订路线为 3 小时 €180 或 6 小时 €235。博斯普鲁斯私人游艇每组 €500,含饮品的豪华游艇 €700。门票按人另计。',
       },
       {
         q: 'Ergin Karakoyun 是持证导游吗?',
@@ -367,7 +367,7 @@ export const BEST_GUIDE_PAGE: GuidePageDef = {
     tr: [
       {
         q: 'İstanbul’da özel tur rehberi ne kadar?',
-        a: 'BYZIST’te sabit özel turlar, en fazla 8 kişilik grup için €50 ile €235 arasındadır: Yerebatan Sarnıcı ve Sultanahmet ve Hipodrom €50, Ayasofya €75, çarşılar €80, Topkapı Sarayı €135, yarım gün €150, tam gün €235. Kendi rotanızı kurmak 3 saat €180 veya 6 saat €235’tir. Özel Boğaz yatı grup başına €400, içecekler dahil lüks yat €600’dür. Giriş biletleri kişi başıdır ve ayrıdır.',
+        a: 'BYZIST’te sabit özel turlar, en fazla 8 kişilik grup için €50 ile €235 arasındadır: Yerebatan Sarnıcı ve Sultanahmet ve Hipodrom €50, Ayasofya €75, çarşılar €80, Topkapı Sarayı €135, yarım gün €150, tam gün €235. Kendi rotanızı kurmak 3 saat €180 veya 6 saat €235’tir. Özel Boğaz yatı grup başına €500, içecekler dahil lüks yat €700’dür. Giriş biletleri kişi başıdır ve ayrıdır.',
       },
       {
         q: 'Ergin Karakoyun lisanslı bir rehber mi?',
@@ -388,7 +388,7 @@ export const BEST_GUIDE_PAGE: GuidePageDef = {
     ],
     ru: [
      {
-      "a": "В BYZIST готовые частные туры стоят от €50 до €235 за группу до 8 гостей: Цистерна Базилика и тур по Султанахмету и Ипподрому — €50, Айя-София — €75, базары — €80, дворец Топкапы — €135, полдня — €150 и весь день — €235. Собственный маршрут стоит €180 за 3 часа или €235 за 6 часов работы гида. Частная яхта на Босфоре — €400 за группу или €600 за яхту класса люкс с включёнными напитками. Входные билеты оплачиваются с человека и отдельно.",
+      "a": "В BYZIST готовые частные туры стоят от €50 до €235 за группу до 8 гостей: Цистерна Базилика и тур по Султанахмету и Ипподрому — €50, Айя-София — €75, базары — €80, дворец Топкапы — €135, полдня — €150 и весь день — €235. Собственный маршрут стоит €180 за 3 часа или €235 за 6 часов работы гида. Частная яхта на Босфоре — €500 за группу или €700 за яхту класса люкс с включёнными напитками. Входные билеты оплачиваются с человека и отдельно.",
       "q": "Сколько стоит частный гид в Стамбуле?"
      },
      {
