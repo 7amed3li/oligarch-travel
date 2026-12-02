@@ -47,6 +47,7 @@ export const metadata = {
     yandex: '8fc684c2780ace29',
     other: {
       'naver-site-verification': '94a6f46d9460fe9f04fd405d141ddce854a3bf1f',
+      'shenma-site-verification': 'e133ea2b7f6171d6337b46ef0b55eed7_1796243537',
     },
   },
   title: 'Istanbul Tours — BYZIST',
