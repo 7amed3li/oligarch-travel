@@ -1924,11 +1924,153 @@ export const TOUR_GALLERY: Record<string, string[]> = {
   'basilica-cistern': ['tour-cistern.webp', 'gal-cistern-columns.webp', 'gal-cistern-medusa.webp'],
   'sultanahmet-hippodrome': ['tour-bluemosque.webp', 'gal-hippodrome-obelisk.webp'],
   'topkapi-palace': ['tour-topkapi-private.webp', 'gal-topkapi-gate.webp', 'tour-topkapi-night.webp'],
-  'topkapi-night': ['night-tour-1.webp', 'night-tour-2.webp', 'night-tour-3.webp', 'night-tour-4.webp', 'night-tour-5.webp', 'night-tour-6.webp', 'tour-topkapi-night.webp', 'tour-topkapi-private.webp'],
+  'topkapi-night': ['night-gate-dusk.webp', 'night-tour-1.webp', 'night-tour-2.webp', 'night-tour-3.webp', 'night-tour-4.webp', 'night-tour-5.webp', 'night-tour-6.webp', 'night-harem-canopy.webp', 'night-kizlar-agasi.webp', 'night-kitchen.webp', 'night-model-gate.webp', 'night-treasury-pistols.webp', 'night-nadir-throne.webp', 'night-sacred-relics.webp', 'tour-topkapi-night.webp', 'tour-topkapi-private.webp'],
   'bazaars-tour': ['tour-bazaars.webp', 'gal-bazaar-gold.webp', 'tour-carpet.webp'],
-  'bosphorus-yacht': ['tour-bosphorus-yacht-v2.webp', 'gal-bosphorus-bridge.webp'],
+  'bosphorus-yacht': ['tour-bosphorus-yacht-v2.webp', 'yacht-rumeli.webp', 'yacht-aerial.webp', 'yacht-kucuksu.webp', 'yacht-sunset.webp', 'yacht-upper-deck.webp', 'yacht-saloon.webp', 'yacht-dining.webp', 'yacht-night-dinner.webp', 'yacht-aft-deck.webp', 'yacht-flybridge.webp', 'gal-bosphorus-bridge.webp'],
   'traditional-handicrafts': ['tour-carpet.webp', 'gal-tiles.webp', 'gal-bazaar-gold.webp'],
   'full-day-istanbul': ['tour-istanbul-day.webp', 'tour-hs-private.webp', 'tour-topkapi-private.webp', 'tour-bluemosque.webp'],
+};
+// Batch E: factual per-image, per-locale alt text for the real photos of
+// the yacht Boat Bosphorus (Ergin's own photos, added 2026-12-02). Only
+// what each photo actually shows is named — the yacht, the Bosphorus and
+// the landmarks visible in frame. Consumed by TourHeroGallery (hero +
+// lightbox alt) and the image sitemap (image:title).
+export const TOUR_IMAGE_ALT: Record<
+  string,
+  Record<string, Record<Locale, string>>
+> = {
+  'bosphorus-yacht': {
+    'yacht-rumeli.webp': {
+      en: 'The private yacht Boat Bosphorus on the Bosphorus in front of Rumeli Fortress, Istanbul',
+      de: 'Die Privatyacht Boat Bosphorus auf dem Bosporus vor der Festung Rumeli Hisarı, Istanbul',
+      zh: '私人游艇 Boat Bosphorus 号在博斯普鲁斯海峡鲁梅利城堡前航行，伊斯坦布尔',
+      tr: "Özel yat Boat Bosphorus, İstanbul Boğazı'nda Rumeli Hisarı önünde",
+      ru: 'Частная яхта Boat Bosphorus на Босфоре перед крепостью Румели-Хисары, Стамбул',
+    },
+    'yacht-aerial.webp': {
+      en: 'Aerial view of the private yacht Boat Bosphorus cruising the Bosphorus, Istanbul',
+      de: 'Luftaufnahme der Privatyacht Boat Bosphorus auf dem Bosporus, Istanbul',
+      zh: '俯瞰私人游艇 Boat Bosphorus 号航行于博斯普鲁斯海峡，伊斯坦布尔',
+      tr: "Özel yat Boat Bosphorus'un İstanbul Boğazı'nda havadan görünümü",
+      ru: 'Вид сверху на частную яхту Boat Bosphorus, идущую по Босфору, Стамбул',
+    },
+    'yacht-kucuksu.webp': {
+      en: 'The yacht Boat Bosphorus passing Küçüksu Pavilion on the Asian shore of the Bosphorus',
+      de: 'Die Yacht Boat Bosphorus passiert den Küçüksu-Pavillon am asiatischen Ufer des Bosporus',
+      zh: '游艇 Boat Bosphorus 号驶过博斯普鲁斯海峡亚洲岸边的库曲克苏亭',
+      tr: "Boat Bosphorus yatı, Boğaz'ın Anadolu yakasında Küçüksu Kasrı önünden geçerken",
+      ru: 'Яхта Boat Bosphorus проходит мимо павильона Кючюксу на азиатском берегу Босфора',
+    },
+    'yacht-sunset.webp': {
+      en: 'Sunset over the Bosphorus from the bow of the yacht Boat Bosphorus',
+      de: 'Sonnenuntergang über dem Bosporus vom Bug der Yacht Boat Bosphorus',
+      zh: '从 Boat Bosphorus 号游艇船头看博斯普鲁斯海峡的日落',
+      tr: "Boat Bosphorus yatının pruvasından Boğaz'da gün batımı",
+      ru: 'Закат над Босфором с носа яхты Boat Bosphorus',
+    },
+    'yacht-upper-deck.webp': {
+      en: 'Upper deck lounge of the private yacht Boat Bosphorus, Bosphorus, Istanbul',
+      de: 'Lounge auf dem Oberdeck der Privatyacht Boat Bosphorus, Bosporus, Istanbul',
+      zh: '私人游艇 Boat Bosphorus 号的上层甲板休息区，博斯普鲁斯海峡',
+      tr: "Özel yat Boat Bosphorus'un üst güverte oturma alanı, İstanbul Boğazı",
+      ru: 'Зона отдыха на верхней палубе частной яхты Boat Bosphorus, Босфор, Стамбул',
+    },
+    'yacht-saloon.webp': {
+      en: 'Interior saloon of the private yacht Boat Bosphorus',
+      de: 'Innensalon der Privatyacht Boat Bosphorus',
+      zh: '私人游艇 Boat Bosphorus 号的室内沙龙',
+      tr: "Özel yat Boat Bosphorus'un iç salonu",
+      ru: 'Внутренний салон частной яхты Boat Bosphorus',
+    },
+    'yacht-dining.webp': {
+      en: 'Dining area inside the private yacht Boat Bosphorus',
+      de: 'Essbereich im Inneren der Privatyacht Boat Bosphorus',
+      zh: '私人游艇 Boat Bosphorus 号内的用餐区',
+      tr: "Özel yat Boat Bosphorus'un iç yemek alanı",
+      ru: 'Обеденная зона внутри частной яхты Boat Bosphorus',
+    },
+    'yacht-night-dinner.webp': {
+      en: 'Dinner table set on deck aboard the yacht Boat Bosphorus at night on the Bosphorus',
+      de: 'Gedeckter Abendessen-Tisch an Deck der Yacht Boat Bosphorus bei Nacht auf dem Bosporus',
+      zh: '夜晚博斯普鲁斯海峡上，Boat Bosphorus 号游艇甲板上布置好的餐桌',
+      tr: "Gece Boğaz'da Boat Bosphorus yatının güvertesinde hazırlanmış akşam yemeği masası",
+      ru: 'Накрытый к ужину стол на палубе яхты Boat Bosphorus ночью на Босфоре',
+    },
+    'yacht-aft-deck.webp': {
+      en: 'Aft deck seating of the yacht Boat Bosphorus at sunset on the Bosphorus',
+      de: 'Sitzbereich am Heck der Yacht Boat Bosphorus bei Sonnenuntergang auf dem Bosporus',
+      zh: '日落时分，Boat Bosphorus 号游艇后甲板的座位区，博斯普鲁斯海峡',
+      tr: "Gün batımında Boat Bosphorus yatının kıç güverte oturma alanı, Boğaz",
+      ru: 'Сидячие места на кормовой палубе яхты Boat Bosphorus на закате, Босфор',
+    },
+    'yacht-flybridge.webp': {
+      en: 'Flybridge helm of the private yacht Boat Bosphorus',
+      de: 'Steuerstand auf der Flybridge der Privatyacht Boat Bosphorus',
+      zh: '私人游艇 Boat Bosphorus 号的飞桥驾驶台',
+      tr: "Özel yat Boat Bosphorus'un flybridge dümen mahalli",
+      ru: 'Рулевая рубка на флайбридже частной яхты Boat Bosphorus',
+    },
+  },
+  // Batch E follow-up (2026-12-02): real frames from the Topkapi Palace
+  // night opening — architecture and artefacts only, the approved set.
+  'topkapi-night': {
+    'night-gate-dusk.webp': {
+      en: 'Bab-ı Selam, the Gate of Salutation at Topkapi Palace, at dusk during the night tour',
+      de: 'Bab-ı Selam, das Tor der Begrüßung im Topkapi-Palast, in der Abenddämmerung während der Nachttour',
+      zh: '夜游时分黄昏中的托普卡帕宫致敬之门（Bab-ı Selam）',
+      tr: "Gece turunda alacakaranlıkta Topkapı Sarayı'nın Bab-ı Selam kapısı",
+      ru: 'Врата Баб-ы Селам во дворце Топкапы в сумерках во время ночной экскурсии',
+    },
+    'night-harem-canopy.webp': {
+      en: 'Canopied bed in the Harem of Topkapi Palace, seen on the night tour',
+      de: 'Baldachinbett im Harem des Topkapi-Palastes, zu sehen auf der Nachttour',
+      zh: '夜游中所见的托普卡帕宫后宫带华盖的床',
+      tr: "Gece turunda görülen Topkapı Sarayı Harem'inde sayvanlı yatak",
+      ru: 'Кровать с балдахином в гареме дворца Топкапы во время ночной экскурсии',
+    },
+    'night-kizlar-agasi.webp': {
+      en: 'Figure of the Kızlar Ağası in the Harem of Topkapi Palace, night tour',
+      de: 'Figur des Kızlar Ağası im Harem des Topkapi-Palastes, Nachttour',
+      zh: '托普卡帕宫后宫中黑人太监总管（Kızlar Ağası）的人像，夜游',
+      tr: "Gece turunda Topkapı Sarayı Harem'inde Kızlar Ağası figürü",
+      ru: 'Фигура кызлар-аги в гареме дворца Топкапы, ночная экскурсия',
+    },
+    'night-kitchen.webp': {
+      en: 'Figure in the palace kitchens of Topkapi Palace, seen on the night tour',
+      de: 'Figur in den Palastküchen des Topkapi-Palastes, zu sehen auf der Nachttour',
+      zh: '夜游中所见的托普卡帕宫宫廷厨房中的人物模型',
+      tr: 'Gece turunda görülen Topkapı Sarayı mutfaklarında bir figür',
+      ru: 'Фигура в дворцовых кухнях Топкапы во время ночной экскурсии',
+    },
+    'night-model-gate.webp': {
+      en: 'Scale model of a Topkapi Palace gate, with guide Ergin Karakoyun behind it, on the night tour',
+      de: 'Modell eines Tores des Topkapi-Palastes, dahinter Guide Ergin Karakoyun, auf der Nachttour',
+      zh: '托普卡帕宫大门的比例模型，其后是导游 Ergin Karakoyun，夜游',
+      tr: 'Gece turunda bir Topkapı Sarayı kapısının maketi, arkasında rehber Ergin Karakoyun',
+      ru: 'Макет ворот дворца Топкапы, за ним гид Эргин Каракоюн, ночная экскурсия',
+    },
+    'night-treasury-pistols.webp': {
+      en: 'Ornate pistols in the Treasury of Topkapi Palace, seen on the night tour',
+      de: 'Verzierte Pistolen in der Schatzkammer des Topkapi-Palastes, zu sehen auf der Nachttour',
+      zh: '夜游中所见的托普卡帕宫珍宝馆内的华丽手枪',
+      tr: 'Gece turunda görülen Topkapı Sarayı Hazine bölümündeki süslü tabancalar',
+      ru: 'Украшенные пистолеты в Сокровищнице дворца Топкапы во время ночной экскурсии',
+    },
+    'night-nadir-throne.webp': {
+      en: 'The Nadir Shah throne in the Treasury of Topkapi Palace, seen on the night tour',
+      de: 'Der Nadir-Schah-Thron in der Schatzkammer des Topkapi-Palastes, zu sehen auf der Nachttour',
+      zh: '夜游中所见的托普卡帕宫珍宝馆内的纳迪尔沙王座',
+      tr: 'Gece turunda görülen Topkapı Sarayı Hazine bölümündeki Nadir Şah tahtı',
+      ru: 'Трон Надир-шаха в Сокровищнице дворца Топкапы во время ночной экскурсии',
+    },
+    'night-sacred-relics.webp': {
+      en: 'In the Sacred Relics section of Topkapi Palace during the night tour',
+      de: 'In der Abteilung der Heiligen Reliquien des Topkapi-Palastes während der Nachttour',
+      zh: '夜游期间的托普卡帕宫圣物展区',
+      tr: 'Gece turunda Topkapı Sarayı Kutsal Emanetler bölümünde',
+      ru: 'В отделе Священных реликвий дворца Топкапы во время ночной экскурсии',
+    },
+  },
 };
 export const TOUR_GROUPS: { key: string; ids: string[] }[] = [
   { key: 'grp_fullday', ids: ['full-day-istanbul', 'half-day-istanbul'] },

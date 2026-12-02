@@ -421,3 +421,123 @@ export const GUIDE_BIO: Record<Locale, GuideBio> = {
    "tagline": "Больше, чем экскурсия. Открытие наследия — не просто тур, а путешествие сквозь историю."
   },
 };
+
+// Batch E (2026-12-02): Ergin's own photos of real tours, shown as the
+// "in the field" strip on /guide. Captions are factual only — the place
+// and the guiding, in each locale; no guest names, no quotes. The photo
+// set is the approved set cleared for publication.
+export const GUIDE_FIELD_TITLE: Record<Locale, string> = {
+  en: 'Ergin in the field',
+  de: 'Ergin im Einsatz',
+  zh: 'Ergin 带团现场',
+  tr: 'Ergin sahada',
+  ru: 'Эргин на экскурсиях',
+};
+
+export interface GuideFieldPhoto {
+  src: string;
+  caption: Record<Locale, string>;
+}
+
+export const GUIDE_FIELD_PHOTOS: GuideFieldPhoto[] = [
+  {
+    src: 'guide-hagia-sophia.webp',
+    caption: {
+      en: 'Ergin guiding a private group inside Hagia Sophia',
+      de: 'Ergin führt eine private Gruppe durch die Hagia Sophia',
+      zh: 'Ergin 在圣索菲亚大教堂内为私人团讲解',
+      tr: "Ergin, Ayasofya'da özel bir gruba rehberlik ederken",
+      ru: 'Эргин ведёт частную экскурсию внутри собора Святой Софии',
+    },
+  },
+  {
+    src: 'guide-mosque-group.webp',
+    caption: {
+      en: 'Ergin with a private group inside an Istanbul mosque',
+      de: 'Ergin mit einer privaten Gruppe in einer Istanbuler Moschee',
+      zh: 'Ergin 与私人团在伊斯坦布尔一座清真寺内',
+      tr: "Ergin, İstanbul'da bir camide özel grubuyla",
+      ru: 'Эргин с частной группой внутри стамбульской мечети',
+    },
+  },
+  {
+    src: 'guide-bosphorus-ferry.webp',
+    caption: {
+      en: 'Ergin with a private group on the Bosphorus',
+      de: 'Ergin mit einer privaten Gruppe auf dem Bosporus',
+      zh: 'Ergin 与私人团在博斯普鲁斯海峡',
+      tr: "Ergin, Boğaz'da özel grubuyla",
+      ru: 'Эргин с частной группой на Босфоре',
+    },
+  },
+  {
+    src: 'guide-guests-germany.webp',
+    caption: {
+      en: 'Ergin guiding guests from Germany inside Hagia Sophia',
+      de: 'Ergin führt Gäste aus Deutschland durch die Hagia Sophia',
+      zh: 'Ergin 为来自德国的游客讲解圣索菲亚大教堂',
+      tr: "Ergin, Ayasofya'da Almanya'dan gelen misafirlerine rehberlik ederken",
+      ru: 'Эргин ведёт экскурсию для гостей из Германии внутри собора Святой Софии',
+    },
+  },
+  {
+    src: 'guide-explaining.webp',
+    caption: {
+      en: 'Ergin explaining Hagia Sophia to a private group',
+      de: 'Ergin erklärt einer privaten Gruppe die Hagia Sophia',
+      zh: 'Ergin 向私人团讲解圣索菲亚大教堂',
+      tr: "Ergin, özel bir gruba Ayasofya'yı anlatırken",
+      ru: 'Эргин рассказывает частной группе о соборе Святой Софии',
+    },
+  },
+  {
+    src: 'guide-topkapi-divan.webp',
+    caption: {
+      en: 'Ergin with a private group at Topkapi Palace',
+      de: 'Ergin mit einer privaten Gruppe im Topkapi-Palast',
+      zh: 'Ergin 与私人团在托普卡帕宫',
+      tr: "Ergin, Topkapı Sarayı'nda özel grubuyla",
+      ru: 'Эргин с частной группой во дворце Топкапы',
+    },
+  },
+  {
+    src: 'guide-group-men.webp',
+    caption: {
+      en: 'A private group with Ergin inside Hagia Sophia',
+      de: 'Eine private Gruppe mit Ergin in der Hagia Sophia',
+      zh: '私人团与 Ergin 在圣索菲亚大教堂内',
+      tr: "Ayasofya'da Ergin ile özel bir grup",
+      ru: 'Частная группа с Эргином внутри собора Святой Софии',
+    },
+  },
+  {
+    src: 'guide-chandelier-guests.webp',
+    caption: {
+      en: 'Ergin with guests under the chandeliers of Hagia Sophia',
+      de: 'Ergin mit Gästen unter den Leuchtern der Hagia Sophia',
+      zh: 'Ergin 与游客在圣索菲亚大教堂的吊灯下',
+      tr: "Ergin, Ayasofya'nın avizeleri altında misafirleriyle",
+      ru: 'Эргин с гостями под люстрами собора Святой Софии',
+    },
+  },
+  {
+    src: 'guide-two-guests.webp',
+    caption: {
+      en: 'Ergin with two guests inside Hagia Sophia',
+      de: 'Ergin mit zwei Gästen in der Hagia Sophia',
+      zh: 'Ergin 与两位游客在圣索菲亚大教堂内',
+      tr: "Ergin, Ayasofya'da iki misafiriyle",
+      ru: 'Эргин с двумя гостями внутри собора Святой Софии',
+    },
+  },
+  {
+    src: 'guide-chandelier-selfie.webp',
+    caption: {
+      en: 'Ergin with a guest under the chandeliers of Hagia Sophia',
+      de: 'Ergin mit einem Gast unter den Leuchtern der Hagia Sophia',
+      zh: 'Ergin 与一位游客在圣索菲亚大教堂的吊灯下',
+      tr: "Ergin, Ayasofya'nın avizeleri altında bir misafiriyle",
+      ru: 'Эргин с гостем под люстрами собора Святой Софии',
+    },
+  },
+];

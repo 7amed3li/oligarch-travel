@@ -238,6 +238,22 @@ export default function GuideArticle({
           <h1>{def.h1[loc]}</h1>
           <p className="ga-lead">{def.intro[loc]}</p>
 
+          {def.photos ? (
+            <div className="di-gallery">
+              {def.photos.map((p) => (
+                <figure key={p.src} className="ga-photo-fig">
+                  <img
+                    src={`/img/${p.src}`}
+                    alt={p.caption[loc]}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <figcaption>{p.caption[loc]}</figcaption>
+                </figure>
+              ))}
+            </div>
+          ) : null}
+
           {sections.map((s, i) => (
             <section key={s.heading}>
               <h2 className="ga-h2">{s.heading}</h2>

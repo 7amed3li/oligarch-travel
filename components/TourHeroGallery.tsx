@@ -14,6 +14,8 @@ interface TourHeroGalleryProps {
   group: string;
   rating?: string;
   images: string[];
+  /** Batch E: factual per-image alt text for the active locale. */
+  imageAlts?: Record<string, string>;
 }
 
 const LABELS: Record<
@@ -42,6 +44,7 @@ export default function TourHeroGallery({
   group,
   rating,
   images,
+  imageAlts,
 }: TourHeroGalleryProps) {
   const safeImages = images.length > 0 ? images : ['hero.webp'];
   const t = LABELS[locale] ?? LABELS.en;
@@ -85,7 +88,7 @@ export default function TourHeroGallery({
           <img
             key={currentImg}
             src={`/img/${currentImg}`}
-            alt={title}
+            alt={imageAlts?.[currentImg] ?? title}
             className="td-hero-bg"
             fetchPriority="high"
             decoding="async"
@@ -220,7 +223,7 @@ export default function TourHeroGallery({
 
             <img
               src={`/img/${currentImg}`}
-              alt={`${title} (${activeIdx + 1}/${count})`}
+              alt={imageAlts?.[currentImg] ?? `${title} (${activeIdx + 1}/${count})`}
               className="td-lb-img"
             />
 

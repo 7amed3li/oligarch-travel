@@ -20,6 +20,7 @@ import {
   meetingPoint,
   type Locale,
   TOUR_GALLERY,
+  TOUR_IMAGE_ALT,
 } from '@/data/tours';
 import { getPrices, priceOf, pricesById } from '@/lib/prices';
 import { priceDisplay, type DispCur } from '@/lib/cart';
@@ -193,6 +194,13 @@ export default async function TourPage({
   const meetAddr = meetingPoint(loc, slug);
   const mapsHref = "https://maps.app.goo.gl/vTuGMLWqoP2tgWH59";
   const gallery = TOUR_GALLERY[slug] ?? [t.img];
+  // Batch E: per-image factual alt text for this locale, where defined.
+  const altSrc = TOUR_IMAGE_ALT[slug];
+  const imageAlts = altSrc
+    ? Object.fromEntries(
+        Object.entries(altSrc).map(([img, per]) => [img, per[loc]]),
+      )
+    : undefined;
 
   // Structured data (items 11–14, 16): built from the same `tp` price
   // object and `c` content this page renders — schema can never drift
@@ -244,6 +252,7 @@ export default async function TourPage({
         group={c.group}
         rating={ratingText}
         images={gallery}
+        imageAlts={imageAlts}
       />
 
       <section className="td-body-sec">

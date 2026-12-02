@@ -31,11 +31,35 @@ export interface GuidePageDef {
   splitTableAfter?: number;
   reviewsAfter?: number;
   img: string;
+  /** Batch E: real guiding photos rendered under the lead, with captions. */
+  photos?: { src: string; caption: Record<Locale, string> }[];
 }
 
 export const BEST_GUIDE_PAGE: GuidePageDef = {
   slug: 'best-private-tour-guide-istanbul',
   img: '/img/portrait-v2.webp',
+  photos: [
+    {
+      src: 'guide-hagia-sophia.webp',
+      caption: {
+        en: 'Ergin guiding a private group inside Hagia Sophia',
+        de: 'Ergin führt eine private Gruppe durch die Hagia Sophia',
+        zh: 'Ergin 在圣索菲亚大教堂内为私人团讲解',
+        tr: "Ergin, Ayasofya'da özel bir gruba rehberlik ederken",
+        ru: 'Эргин ведёт частную экскурсию внутри собора Святой Софии',
+      },
+    },
+    {
+      src: 'guide-mosque-group.webp',
+      caption: {
+        en: 'Ergin with a private group inside an Istanbul mosque',
+        de: 'Ergin mit einer privaten Gruppe in einer Istanbuler Moschee',
+        zh: 'Ergin 与私人团在伊斯坦布尔一座清真寺内',
+        tr: "Ergin, İstanbul'da bir camide özel grubuyla",
+        ru: 'Эргин с частной группой внутри стамбульской мечети',
+      },
+    },
+  ],
   seoTitle: {
     en: 'Best Private Tour Guide in Istanbul — Licensed, 32 Years | BYZIST',
     de: 'Bester privater Tourguide in Istanbul — lizenziert, 32 Jahre | BYZIST',

@@ -12,6 +12,8 @@ interface GuideShowcaseProps {
   title: string;
   paras: string[];
   headingAs?: 'h1' | 'h2';
+  /** Batch E: primary portrait override (badge portrait on /guide). */
+  portraitSrc?: string;
 }
 
 const LANG_KEYS: PersonalLang[] = ['en', 'de', 'zh'];
@@ -54,6 +56,7 @@ export default function GuideShowcase({
   title,
   paras,
   headingAs = 'h2',
+  portraitSrc = '/img/portrait-v2.webp',
 }: GuideShowcaseProps) {
   const HeadingTag = headingAs;
   const copy = GUIDE_COPY[locale];
@@ -168,7 +171,7 @@ export default function GuideShowcase({
               <div className="gs-arch-window">
                 <img
                   className="gs-arch-img"
-                  src="/img/portrait-v2.webp"
+                  src={portraitSrc}
                   alt="Ergin Karakoyun, licensed tourist guide"
                   width={880}
                   height={1100}

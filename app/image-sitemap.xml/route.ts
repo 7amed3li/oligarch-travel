@@ -5,8 +5,9 @@
 // hand-typed. No geo metadata is emitted: the source data carries no
 // image geo information, and inventing it is against program rules.
 import { CULTURE_TOPICS, DISCOVER_PLACES, DISCOVER_UI } from '@/data/discover';
+import { GUIDE_FIELD_PHOTOS } from '@/data/guide';
 import { GUIDE_PAGES } from '@/data/guides';
-import { LOCALES, TOUR_GALLERY, TOURS, UI } from '@/data/tours';
+import { LOCALES, TOUR_GALLERY, TOUR_IMAGE_ALT, TOURS, UI } from '@/data/tours';
 
 export const dynamic = 'force-dynamic';
 
@@ -44,9 +45,17 @@ function entries(): ImgEntry[] {
     });
     out.push({
       page: `${BASE}/${loc}/guide`,
-      src: `${BASE}/img/portrait-v2.webp`,
+      src: `${BASE}/img/portrait-badge.webp`,
       title: u.about_title,
     });
+    // Batch E: the guide page's real-tour photo strip.
+    for (const p of GUIDE_FIELD_PHOTOS) {
+      out.push({
+        page: `${BASE}/${loc}/guide`,
+        src: `${BASE}/img/${p.src}`,
+        title: p.caption[loc],
+      });
+    }
     for (const g of GUIDE_PAGES) {
       out.push({
         page: `${BASE}/${loc}/${g.slug}`,
@@ -54,6 +63,14 @@ function entries(): ImgEntry[] {
         title: g.h1[loc],
         caption: g.seoDesc[loc],
       });
+      // Batch E: real guiding photos rendered on the article pages.
+      for (const p of g.photos ?? []) {
+        out.push({
+          page: `${BASE}/${loc}/${g.slug}`,
+          src: `${BASE}/img/${p.src}`,
+          title: p.caption[loc],
+        });
+      }
     }
 
     // Discover index: the place + topic card images it displays.
@@ -87,7 +104,8 @@ function entries(): ImgEntry[] {
         out.push({
           page,
           src: `${BASE}/img/${img}`,
-          title: tour.content[loc].name,
+          // Batch E: factual per-image alt text as the title where defined.
+          title: TOUR_IMAGE_ALT[slug]?.[img]?.[loc] ?? tour.content[loc].name,
           caption: tour.content[loc].tagline,
         });
       }

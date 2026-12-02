@@ -5,7 +5,7 @@ import GuideShowcase from '@/components/GuideShowcase';
 import TabiiFeature from '@/components/TabiiFeature';
 import ContactForm from '@/components/ContactForm';
 import { PROFILE_LINKS } from '@/data/links';
-import { GUIDE_BIO } from '@/data/guide';
+import { GUIDE_BIO, GUIDE_FIELD_PHOTOS, GUIDE_FIELD_TITLE } from '@/data/guide';
 import { LOCALES, UI, type Locale } from '@/data/tours';
 import { altFor } from '@/lib/seo';
 import { breadcrumbJsonLd, jsonLdString } from '@/lib/schema';
@@ -114,7 +114,7 @@ export async function generateMetadata({
     openGraph: {
       title: u.about_title,
       description: u.about_paras[0],
-      images: ['/img/portrait-v2.webp'],
+      images: ['/img/portrait-badge.webp'],
     },
   };
 }
@@ -137,7 +137,7 @@ export default async function GuidePage({
     name: 'Ergin Karakoyun',
     jobTitle:
       'Licensed Professional Tourist Guide & Founding Delegate, Chamber of Turkey Guides',
-    image: '/img/portrait-v2.webp',
+    image: '/img/portrait-badge.webp',
     knowsLanguage: ['en', 'de', 'zh', 'tr', 'ru'],
     telephone: '+90 555 325 55 65',
     worksFor: {
@@ -187,7 +187,28 @@ export default async function GuidePage({
         title={u.about_title}
         paras={bio.paras}
         headingAs="h1"
+        portraitSrc="/img/portrait-badge.webp"
       />
+
+      {/* Batch E: real photos from Ergin's own tours (approved set). */}
+      <section className="gp-field-sec">
+        <div className="wrap">
+          <h2 className="sec gp-field-title">{GUIDE_FIELD_TITLE[loc]}</h2>
+          <div className="gp-field-grid">
+            {GUIDE_FIELD_PHOTOS.map((p) => (
+              <figure key={p.src} className="gp-field-fig">
+                <img
+                  src={`/img/${p.src}`}
+                  alt={p.caption[loc]}
+                  loading="lazy"
+                  decoding="async"
+                />
+                <figcaption>{p.caption[loc]}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* TRT tabii feature — restored to the guide page at Ergin's
           request (2026-11-30); tapping the programme photo opens the
