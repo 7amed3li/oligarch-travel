@@ -25,6 +25,13 @@ export async function generateMetadata({
       url: `/${loc}`,
       siteName: 'BYZIST',
       type: 'website',
+      images: [{ url: '/img/hero.webp', width: 1280, height: 720, alt: 'Istanbul Tours — BYZIST' }],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${UI[loc].hero_title} — BYZIST`,
+      description: UI[loc].hero_sub,
+      images: ['/img/hero.webp'],
     },
   };
 }
