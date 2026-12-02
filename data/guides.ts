@@ -63,14 +63,14 @@ export const BEST_GUIDE_PAGE: GuidePageDef = {
   seoTitle: {
     en: 'Best Private Tour Guide in Istanbul: Licensed, 32 Years | BYZIST',
     de: 'Bester privater Tourguide in Istanbul: lizenziert, 32 Jahre | BYZIST',
-    zh: '伊斯坦布尔最佳私人导游：持证,32 年经验 | BYZIST',
+    zh: '伊斯坦布尔最佳私人导游：持证，32 年经验 | BYZIST',
     tr: 'İstanbul’un En İyi Özel Tur Rehberi: Lisanslı, 32 Yıl | BYZIST',
     ru: "Лучший частный гид в Стамбуле: лицензированный, 32 года опыта | BYZIST",
   },
   seoDesc: {
     en: 'What makes the best private tour guide in Istanbul, and how Ergin Karakoyun measures up: licensed guide, founding delegate of the Chamber of Turkey Guides, 32 years in Sultanahmet, TripAdvisor 4.7/5 (58 reviews), Airbnb 4.86 (36). Private tours from €50 per group.',
     de: 'Was einen guten privaten Guide in Istanbul ausmacht, und wo Ergin Karakoyun steht: lizenzierter Guide, Gründungsdelegierter der türkischen Guide-Kammer, 32 Jahre in Sultanahmet, TripAdvisor 4,7/5 (58 Bewertungen), Airbnb 4,86 (36). Private Touren ab €50 pro Gruppe.',
-    zh: '伊斯坦布尔最佳私人导游的标准是什么，Ergin Karakoyun 如何达标:持证导游、土耳其导游协会创始代表、苏丹艾哈迈德 32 年经验、TripAdvisor 4.7/5(58 条评价)、Airbnb 4.86(36 条)。私人游每组 €50 起。',
+    zh: '伊斯坦布尔最佳私人导游的标准是什么，Ergin Karakoyun 如何达标：持证导游、土耳其导游协会创始代表、苏丹艾哈迈德 32 年经验、TripAdvisor 4.7/5（58 条评价）、Airbnb 4.86（36 条）。私人游每组 €50 起。',
     tr: 'İstanbul’da özel rehber seçerken neye bakılır, Ergin Karakoyun bu ölçütleri karşılıyor mu: lisanslı rehber, Türkiye Rehberler Odası kurucu delegesi, Sultanahmet’te 32 yıl, TripAdvisor 4,7/5 (58 yorum), Airbnb 4,86 (36). Özel turlar grup başına €50’den başlar.',
     ru: "Что отличает хорошего частного гида в Стамбуле и как этим критериям соответствует Эргин Каракоюн: лицензированный гид, делегат-основатель Палаты гидов Турции, 32 года в Султанахмете, TripAdvisor 4,7/5 (58 отзывов), Airbnb 4,86 (36). Частные туры от €50 за группу.",
   },
@@ -91,7 +91,7 @@ export const BEST_GUIDE_PAGE: GuidePageDef = {
   intro: {
     en: 'If you’re comparing private guides in Istanbul, the honest answer is that “best” is a checklist, not a slogan: a real licence, decades on these streets, reviews you can verify on independent platforms, and prices published before you book. Ergin Karakoyun ticks every line, licensed professional tourist guide, founding delegate of the Chamber of Turkey Guides, 32 years guiding in Sultanahmet, and the guide who led the very first Topkapi Palace night tour on 29 June 2024.',
     de: 'Wenn Sie private Guides in Istanbul vergleichen, ist die ehrliche Antwort: „Bester“ ist kein Werbespruch, sondern eine Checkliste. Echte Lizenz, Jahrzehnte auf diesen Straßen, Bewertungen, die Sie auf unabhängigen Plattformen selbst prüfen können, und Preise, die vor der Buchung offenstehen. Ergin Karakoyun erfüllt jeden Punkt: lizenzierter Guide, Gründungsdelegierter der türkischen Guide-Kammer, 32 Jahre in Sultanahmet, und der Guide, der am 29. Juni 2024 die allererste Nachttour im Topkapi-Palast führte.',
-    zh: '如果您正在比较伊斯坦布尔的私人导游,诚实的答案是:“最佳”是一份清单,不是一句口号，真实的执照、在这些街道上数十年的经验、可在独立平台上核实的评价,以及预订前就公布的价格。Ergin Karakoyun 每一项都达标:持证专业导游、土耳其导游协会创始代表、在苏丹艾哈迈德执业 32 年,并且是 2024 年 6 月 29 日托普卡珀宫首次夜游的带队导游。',
+    zh: '如果您正在比较伊斯坦布尔的私人导游，先说实话：“最好”不是一句口号，要看一张清单：有没有真执照、在这些街上带了多少年团、评价能不能在独立平台上查到、价格是不是预订前就写清楚。Ergin Karakoyun 每项都符合：持证专业导游，土耳其导游协会创始代表，在苏丹艾哈迈德区带团 32 年，还是 2024 年 6 月 29 日托普卡帕宫首次夜游的带队导游。',
     tr: 'İstanbul’da özel rehberleri karşılaştırıyorsanız dürüst cevap şu: “en iyi” bir slogandan ibaret değildir; bakılacak şeyler bellidir. Gerçek bir lisans, bu sokaklarda geçmiş on yıllar, bağımsız platformlarda açıp bakabileceğiniz yorumlar ve rezervasyondan önce yayınlanmış fiyatlar. Ergin Karakoyun bunların hepsini karşılar: lisanslı profesyonel turist rehberi, Türkiye Rehberler Odası kurucu delegesi, Sultanahmet’te 32 yıl. 29 Haziran 2024’te ilk Topkapı Sarayı gece turunu yapan rehber de odur.',
     ru: "Если вы сравниваете частных гидов в Стамбуле, скажу честно: «лучший» здесь не лозунг, а список конкретных пунктов. Настоящая лицензия. Десятилетия работы на этих улицах. Отзывы, которые можно проверить на независимых платформах. Цены, опубликованные до бронирования. Эргин Каракоюн соответствует каждому пункту: он лицензированный профессиональный гид, делегат-основатель Палаты гидов Турции, 32 года работает гидом в Султанахмете и провёл самый первый ночной тур во дворце Топкапы 29 июня 2024 года.",
   },
@@ -178,14 +178,14 @@ export const BEST_GUIDE_PAGE: GuidePageDef = {
     ],
     zh: [
       {
-        heading: '在称任何人“最佳”之前,先核对这些',
+        heading: '说谁是“最佳”之前，先核对这几项',
         paras: [
-          '在土耳其,带游客参观伊斯坦布尔的博物馆与宫殿是持证职业。在看最高级形容词之前,先核对基本项：它们能区分专业导游和举小旗的拉客者:',
+          '在土耳其，带游客参观伊斯坦布尔的博物馆和宫殿是持证职业。先别看“最佳”这类词，先核对下面几项基本条件。这能帮您分清专业导游和举着小旗拉客的人：',
         ],
         bullets: [
-          '真实的导游执照,以及行程背后的持证运营商(此处为 Oligarch Tour,TÜRSAB 文件号 14998)。',
+          '真实的导游执照，以及行程背后的持证运营商（此处为 Oligarch Tour,TÜRSAB 文件号 14998）。',
           '可在独立平台上自行打开核实的评价：而非销售页面上的截图。',
-          '预订前公布的价格,并注明按组还是按人计价。',
+          '预订前公布的价格，并注明按组还是按人计价。',
           '您预订的人就是带队的人：不会当天换替补。',
           '由导游本人以您的语言讲解。',
         ],
@@ -193,26 +193,26 @@ export const BEST_GUIDE_PAGE: GuidePageDef = {
       {
         heading: 'Ergin Karakoyun 的资历',
         paras: [
-          'Ergin 在苏丹艾哈迈德执业 32 年,是土耳其导游协会的创始代表，他参与创建了这个代表本行业的机构。2024 年 6 月 29 日,托普卡珀宫有史以来首次夜间开放时,正是他带队参观,此后每季的夜游都由他带领。镜头关注他已久:1996 年国家地理频道拍摄他在托普卡珀宫带队,他也是 TRT tabii 剧集《Like a Dream: Istanbul》第 7 集中的导游。',
-          '行程提供英语、德语、中文和土耳其语讲解：正是本网站发布的四种语言：且每条行程都是私人团:只有您的团队,最多 8 人。',
+          'Ergin 在苏丹艾哈迈德区带团 32 年，是土耳其导游协会创始代表，这个协会就是他参与创建的。2024 年 6 月 29 日，托普卡帕宫第一次夜间开放，带队的是他，此后每季的夜游也都由他带。镜头早就拍过他：1996 年，国家地理频道拍他在托普卡帕宫带团；他还出演了 TRT tabii 剧集《Like a Dream: Istanbul》第 7 集。',
+          '行程有英语、德语、中文和土耳其语讲解，也就是本网站用的四种语言。每条行程都是私人团，只有您的团，最多 8 人。',
         ],
       },
       {
         heading: '您可以亲自核实的评价',
         paras: [
-          '不要因为本页这样写就相信这些分数：请打开主页核实。同样的评分在本网站各处展示,且来自 BYZIST 无法控制的平台:',
+          '分数不用听本页说，请您自己打开主页核对。这些评分在网站各处都能看到，来自 BYZIST 管不了的平台：',
         ],
       },
       {
-        heading: '行程与价格：已公布,按组计价',
+        heading: '行程与价格：已公布，按组计价',
         paras: [
-          '每条固定行程都是每组(最多 8 人)一个固定价格;门票按人计价,在各行程页面单独列明。没有询价表格,标准行程也没有“价格面议”:',
+          '每条固定行程都是一个价格，按组算，最多 8 人。门票按人算，在各行程页面单独写明。不用填询价表，标准行程也没有“价格面议”。',
         ],
       },
       {
         heading: '预订方式',
         paras: [
-          '在下方选择固定行程,或在首页自订路线:私人导游 3 小时 €180、6 小时 €235,可加选酒店接送,每组 €25。25% 定金确认预订,Ergin 会亲自通过 WhatsApp 确认,老城行程在苏丹艾哈迈德四季酒店门前集合。您预订的导游,就是与您见面的导游。',
+          '在下方选一条固定行程，也可以在首页自己拼路线：私人导游 3 小时 €180，6 小时 €235；酒店接送可加选，每组 €25。付 25% 定金确认预订，Ergin 会亲自在 WhatsApp 上确认。老城行程在苏丹艾哈迈德区四季酒店门前集合。您订的导游，就是到时和您见面的导游。',
         ],
       },
     ],
@@ -344,24 +344,24 @@ export const BEST_GUIDE_PAGE: GuidePageDef = {
     ],
     zh: [
       {
-        q: '伊斯坦布尔私人导游多少钱?',
-        a: '在 BYZIST,固定私人行程每组(最多 8 人)€50 至 €235:地下水宫与苏丹艾哈迈德与竞技场 €50,圣索菲亚 €75,巴扎 €80,托普卡珀宫 €135,半日 €150,全日 €235。自订路线为 3 小时 €180 或 6 小时 €235。博斯普鲁斯私人游艇每组 €500,含饮品的豪华游艇 €700。门票按人另计。',
+        q: '伊斯坦布尔私人导游多少钱？',
+        a: '在 BYZIST，固定私人行程按组收费，最多 8 人，价格从 €50 到 €235：地下水宫和苏丹艾哈迈德与竞技场 €50，圣索菲亚 €75，巴扎 €80，托普卡帕宫 €135，半日 €150，全日 €235。自己拼路线是 3 小时 €180 或 6 小时 €235。博斯普鲁斯私人游艇每组 €500，含饮品的豪华游艇 €700。门票按人另算。',
       },
       {
-        q: 'Ergin Karakoyun 是持证导游吗?',
-        a: '是的。Ergin Karakoyun 是持证专业导游,也是土耳其导游协会创始代表。行程由 Oligarch Tour 运营,TÜRSAB 文件号 14998。',
+        q: 'Ergin Karakoyun 是持证导游吗？',
+        a: '是的。Ergin Karakoyun 是持证专业导游，也是土耳其导游协会创始代表。行程由 Oligarch Tour 运营，TÜRSAB 文件号 14998。',
       },
       {
-        q: '他提供哪些语言的讲解?',
+        q: '他提供哪些语言的讲解？',
         a: '行程提供英语、德语、中文和土耳其语讲解：本网站以这四种语言发布。',
       },
       {
-        q: '行程从哪里开始?',
-        a: '老城行程在苏丹艾哈迈德四季酒店门前集合(Tevkifhane Sk. No:1)。自订路线可加选酒店接送,每组 €25。',
+        q: '行程从哪里开始？',
+        a: '老城行程在苏丹艾哈迈德四季酒店门前集合（Tevkifhane Sk. No:1）。自订路线可加选酒店接送，每组 €25。',
       },
       {
-        q: '如何预订?',
-        a: '在本网站选择行程或自订路线,并以 25% 定金确认。Ergin 会亲自通过 WhatsApp 确认：您预订的导游就是与您见面的导游。',
+        q: '如何预订？',
+        a: '在本网站选择行程或自订路线，并以 25% 定金确认。Ergin 会亲自通过 WhatsApp 确认：您预订的导游就是与您见面的导游。',
       },
     ],
     tr: [
@@ -419,21 +419,21 @@ export const WORTH_IT_PAGE: GuidePageDef = {
   seoTitle: {
     en: 'Is a Private Tour Guide in Istanbul Worth It? Honest Maths | BYZIST',
     de: 'Lohnt sich ein privater Tourguide in Istanbul? Ehrliche Rechnung | BYZIST',
-    zh: '伊斯坦布尔私人导游值得吗?诚实的账 | BYZIST',
+    zh: '伊斯坦布尔私人导游值得吗？诚实的账 | BYZIST',
     tr: 'İstanbul’da Özel Tur Rehberi Değer mi? Dürüst Hesap | BYZIST',
     ru: "Стоит ли брать частного гида в Стамбуле? Честная математика | BYZIST",
   },
   seoDesc: {
     en: 'An honest answer from a licensed Istanbul guide: when a private guide is worth it (per-group pricing from €50, €75 split 8 ways is €9.38 per person) and when it is not (solo budget trips, ticket-only visits), with real BYZIST prices.',
     de: 'Die ehrliche Antwort eines lizenzierten Istanbul-Guides: Wann sich ein privater Guide lohnt (Gruppenpreise ab €50, €75 durch 8 sind €9,38 pro Person) und wann nicht (allein unterwegs mit kleinem Budget, reine Ticket-Besuche), mit den echten BYZIST-Preisen.',
-    zh: '一位伊斯坦布尔持证导游的诚实回答:私人导游什么时候值得(每组 €50 起，€75 八人分摊每人 €9.38),什么时候不值得(独自穷游、只买票参观),附 BYZIST 真实价格。',
+    zh: '一位伊斯坦布尔持证导游的诚实回答：私人导游什么时候值得（每组 €50 起，€75 八人分摊每人 €9.38），什么时候不值得（独自穷游、只买票参观），附 BYZIST 真实价格。',
     tr: 'Lisanslı bir İstanbul rehberinden dürüst cevap: özel rehber ne zaman değer (grup fiyatı €50’den başlar, €75, 8’e bölününce kişi başı €9,38) ve ne zaman değmez (tek başına bütçe gezisi, sadece biletli ziyaret), gerçek BYZIST fiyatlarıyla.',
     ru: "Честный ответ лицензированного стамбульского гида: когда частный гид стоит своих денег (цены за группу от €50; €75, разделённые на 8 человек, дают €9,38 с человека), а когда нет (поездка в одиночку с ограниченным бюджетом, визит только ради билетов). С настоящими ценами BYZIST.",
   },
   h1: {
     en: 'Is a Private Tour Guide in Istanbul Worth It?',
     de: 'Lohnt sich ein privater Tourguide in Istanbul?',
-    zh: '伊斯坦布尔私人导游值得吗?',
+    zh: '伊斯坦布尔私人导游值得吗？',
     tr: 'İstanbul’da Özel Tur Rehberi Tutmak Değer mi?',
     ru: "Стоит ли брать частного гида в Стамбуле?",
   },
@@ -447,7 +447,7 @@ export const WORTH_IT_PAGE: GuidePageDef = {
   intro: {
     en: 'Short answer: for two or more people who want the Old City explained, yes, a private guide’s fee is flat per group, not per person, so it’s often cheaper per head than people expect. For a solo traveller on a tight budget who mainly wants to get inside and look around, honestly, no, buy the ticket, take the audio guide, and save the money. The long answer, with real numbers from a working guide’s own price list, is below.',
     de: 'Die kurze Antwort: Zu zweit oder in der Gruppe, wenn Sie sich die Altstadt erklären lassen möchten, ja. Die Gebühr eines privaten Guides gilt pauschal pro Gruppe, nicht pro Person, und ist pro Kopf oft günstiger als erwartet. Allein unterwegs mit kleinem Budget, wenn Sie vor allem hineinkommen und sich umsehen möchten? Ehrlich gesagt: nein. Kaufen Sie das Ticket, nehmen Sie den Audioguide und sparen Sie das Geld. Die lange Antwort mit echten Zahlen aus der Preisliste eines Guides, der damit arbeitet, steht unten.',
-    zh: '简短回答:如果是两位或以上想听讲解的游客,值得，私人导游按组收费而非按人收费,人均往往比想象中便宜。如果您是独自出行、预算紧张、主要只想进去看看,说实话,不值得，买张票,租个语音导览,把钱省下来。下面是带真实数字的完整回答,数字来自一位在职导游自己的价目表。',
+    zh: '简单说：两个人以上，又想听讲解，就值得。私人导游按组收费，不按人头算，平摊下来往往比想的便宜。如果您一个人出行，预算紧，主要就是进去看看，那就不值得。买张票，租个语音导览，钱省下来。下面把账算清楚，数字都来自一位在职导游自己的价目表。',
     tr: 'Kısa cevap: Eski Şehir’i anlatımla gezmek isteyen iki veya daha fazla kişi için evet, özel rehber ücreti kişi başı değil, grup başına sabittir; kişi başı maliyeti çoğu kişinin beklediğinden düşüktür. Bütçesi kısıtlı, tek başına gezen ve asıl amacı içeri girip bakmak olan biri içinse dürüstçe söyleyelim: hayır, bileti alın, sesli rehberi kiralayın, paranız cebinizde kalsın. Çalışan bir rehberin kendi fiyat listesinden gerçek rakamlarla uzun cevap aşağıda.',
     ru: "Короткий ответ такой. Если вас двое или больше и вы хотите, чтобы Старый город вам объяснили, то да: услуги гида стоят фиксированную сумму за группу, а не с человека, поэтому в пересчёте на человека выходит дешевле, чем многие ожидают. Если вы путешествуете один, бюджет ограничен, а вам в основном нужно попасть внутрь и осмотреться, то, честно говоря, нет: купите билет, возьмите аудиогид и сэкономьте. Длинный ответ с настоящими цифрами из прайса работающего гида: ниже.",
   },
@@ -534,41 +534,41 @@ export const WORTH_IT_PAGE: GuidePageDef = {
     ],
     zh: [
       {
-        heading: '算一笔账:按组计价比按人计价划算得更早',
+        heading: '算一笔账：按组收费，平摊下来更早划算',
         paras: [
-          '跟团游按人头收费,每次都收。私人导游按组收费一次：在 BYZIST,一个固定价格覆盖最多 8 位客人。只要您不是独自一人,这一个差别就足以扭转比较结果:',
+          '跟团游按人收费，有几个人收几份。私人导游按组收费，只收一次。在 BYZIST，一个价格最多覆盖 8 位客人。只要不是一个人，这个差别就足够改变结果：',
         ],
       },
       {
         heading: '这笔钱到底买到了什么',
-        paras: ['这笔费用买的不是陪伴,而是四样具体的东西:'],
+        paras: ['这笔钱具体买到四样东西：'],
         bullets: [
-          '一位持证专家:Ergin Karakoyun 在苏丹艾哈迈德执业 32 年,是土耳其导游协会创始代表：为您讲解建筑的,是真正知道哪幅镶嵌画、哪件圣物、哪座庭院最值得看的人。',
-          '您自己的节奏与出发时间:不用跟着小旗走,不用等三十个陌生人;像圣索菲亚这样的行程,讲解结束后您还可以留在馆内直至闭馆。',
-          '门票代办:预订时可加购免排队门票,排队不再是您的问题。',
-          '一条直达通道:您直接向导游本人预订并通过 WhatsApp 确认：行前行后的问题都问陪您走完全程的人。',
+          '一位持证专家。Ergin Karakoyun 在苏丹艾哈迈德区带团 32 年，是土耳其导游协会创始代表。给您讲解的，是真知道哪幅镶嵌画、哪件圣物、哪座庭院最值得看的人。',
+          '自己的节奏和出发时间。不用跟着小旗走，也不用等三十个陌生人。像圣索菲亚这样的行程，讲解结束后您还能留在馆内，直到闭馆。',
+          '门票代办。预订时可以加购免排队门票，排队的事不用您操心。',
+          '直接联系导游。您直接向导游本人预订，在 WhatsApp 上确认。行前行后有问题，都问带您走完全程的人。',
         ],
       },
       {
         heading: '私人导游什么时候不值得',
-        paras: ['诚实是本页的目的,所以也说另一面:'],
+        paras: ['这一页讲实话，所以另一面也得说：'],
         bullets: [
-          '您独自出行且预算紧张。全部组费由一个人承担：圣索菲亚独自一人是 €75,而 8 人满团每人只有 €9.38。门票加语音导览更适合您。',
-          '您主要想要门票和拍照。如果历史不是您此行的目的,导游的讲解就是成本而非收益。',
-          '您喜欢大团游。有些游客喜欢热闹和固定流程：私人游恰恰是刻意的反面。',
-          '您只有一个小时和一座建筑。只想快速看一眼时,门口的语音导览是理性的选择。',
+          '您一个人出行，预算又紧。组费全由一个人出：圣索菲亚一个人是 €75，8 人满团每人只要 €9.38。这种情况，门票加语音导览更合适。',
+          '您主要想买票和拍照。对历史没兴趣的话，导游讲解对您就是成本，不是收获。',
+          '您喜欢大团游。有人就喜欢热闹和固定流程，私人游正好相反。',
+          '您只有一个小时，只看一座建筑。只想快速看一眼，门口的语音导览更划算。',
         ],
       },
       {
-        heading: '私人导游、跟团游还是语音导览?',
+        heading: '私人导游、跟团游还是语音导览？',
         paras: [
-          '跟团游按人收费,按运营商的时间表走固定路线;导游可能很出色,但节奏属于最慢的那个陌生人。语音导览最便宜,按自己的节奏听事实也不错,但它不能回答问题、不能帮您决定排不排队、也不能告诉您四十幅镶嵌画中该站在哪一幅前面。只有私人导游能让价格、节奏和路线都围绕您的团队，这正是上面那笔按组计算的账比标价更重要的原因。',
+          '跟团游按人收费，按运营商的时间表走固定路线。导游可能很好，但节奏要迁就团里最慢的人。语音导览最便宜，能按自己的节奏听讲解，但它不能回答问题，不能帮您判断要不要排队，也不能告诉您四十幅镶嵌画前该站在哪一幅前面。只有私人导游能让价格、节奏和路线都围着您的团转。这就是为什么上面那笔按组算的账，比标价更重要。',
         ],
       },
       {
         heading: '结论',
         paras: [
-          '值得:2–8 人团队、第一次来访、天数有限又想真正看懂圣索菲亚、托普卡珀宫和老城的游客。不值得:独自穷游者、只冲着一个地点来的回头客,以及更喜欢无人带领自由闲逛的人。如果您属于前者:本网站每一页都公布了行程与价格，每组 €50 起，您预订的导游就是与您见面的导游。',
+          '值得的情况：2 到 8 人的团，第一次来，天数不多，又想真正看懂圣索菲亚、托普卡帕宫和老城。不值得的情况：一个人穷游，只冲着一个地点来的回头客，或者更喜欢没人带、自己闲逛。如果您属于前一种，本网站每一页都写明了行程和价格，每组 €50 起。您订的导游，就是到时和您见面的导游。',
         ],
       },
     ],
@@ -704,24 +704,24 @@ export const WORTH_IT_PAGE: GuidePageDef = {
     ],
     zh: [
       {
-        q: '伊斯坦布尔私人导游多少钱?',
-        a: '在 BYZIST,固定私人行程每组(最多 8 人)€50 至 €235：从地下水宫 €50 到全日 €235。自订路线 3 小时 €180、6 小时 €235。门票按人另计。',
+        q: '伊斯坦布尔私人导游多少钱？',
+        a: '在 BYZIST，固定私人行程每组（最多 8 人）€50 至 €235：从地下水宫 €50 到全日 €235。自订路线 3 小时 €180、6 小时 €235。门票按人另计。',
       },
       {
-        q: '导游费按人还是按组?',
-        a: '按组。一个固定价格覆盖您的整个私人团,最多 8 人：一天行程中按人计价的部分是门票,不是讲解。',
+        q: '导游费按人还是按组？',
+        a: '按组算。一个价格覆盖您的整个团，最多 8 人。一天里按人算的只有门票，不是导游费。',
       },
       {
-        q: '门票还要另付吗?',
-        a: '是的，在伊斯坦布尔,讲解与门票是分开的。圣索菲亚门票每人 €25(免排队 €27.50),托普卡珀宫每人 ₺2,750(免排队附加费每张票 €2.50),地下水宫每人 €40(免排队 €42.50)。预订时可加购免排队门票。',
+        q: '门票还要另付吗？',
+        a: '是的，在伊斯坦布尔，讲解与门票是分开的。圣索菲亚门票每人 €25（免排队 €27.50），托普卡帕宫每人 ₺2,750（免排队附加费每张票 €2.50），地下水宫每人 €40（免排队 €42.50）。预订时可加购免排队门票。',
       },
       {
-        q: '价格含小费吗?',
+        q: '价格含小费吗？',
         a: '不含：本网站所有行程价格均不含小费。是否给导游小费由您自行决定。',
       },
       {
-        q: '私人游可以有多少人参加?',
-        a: '私人行程按最多 8 人的团队以一个固定价格计价：团队越大,每人分摊越低。',
+        q: '私人游可以有多少人参加？',
+        a: '私人行程按最多 8 人算一个价格。人越多，每人平摊越少。',
       },
     ],
     tr: [
@@ -800,21 +800,21 @@ export const BOOK_DIRECT_PAGE: GuidePageDef = {
   seoTitle: {
     en: 'Book Direct vs Viator & GetYourGuide: Honest Comparison | BYZIST',
     de: 'Direkt buchen oder über Viator & GetYourGuide? Ehrlicher Vergleich | BYZIST',
-    zh: '直接预订还是通过 Viator 与 GetYourGuide?诚实对比 | BYZIST',
+    zh: '直接预订还是通过 Viator 与 GetYourGuide？诚实对比 | BYZIST',
     tr: 'Doğrudan mı, Viator ve GetYourGuide Üzerinden mi? Dürüst Karşılaştırma | BYZIST',
     ru: 'Бронировать напрямую или через Viator и GetYourGuide? Честное сравнение | BYZIST',
   },
   seoDesc: {
     en: 'The same private Istanbul tour, two ways to book: direct on BYZIST is one flat price per group (full day €235, no commission, 25% deposit, the guide himself on WhatsApp); platforms price per person and typically keep 25–30%. The maths, and when a platform is honestly better.',
     de: 'Dieselbe private Istanbul-Tour, zwei Buchungswege: Direkt bei BYZIST zahlen Sie einen Pauschalpreis pro Gruppe (ganzer Tag €235, keine Provision, 25% Anzahlung, der Guide selbst per WhatsApp). Plattformen rechnen pro Person und behalten typischerweise 25–30%. Hier die Rechnung, und die Fälle, in denen eine Plattform ehrlich besser ist.',
-    zh: '同一趟伊斯坦布尔私人行程,两种预订方式:在 BYZIST 直接预订是每组一个固定价格(全日 €235,无佣金,25% 定金,导游本人通过 WhatsApp 回复);平台按人计价,通常抽取 25–30%。这里有完整的账，以及平台什么时候确实更合适。',
+    zh: '同一趟伊斯坦布尔私人行程，两种预订方式：在 BYZIST 直接预订是每组一个固定价格（全日 €235，无佣金，25% 定金，导游本人通过 WhatsApp 回复）；平台按人计价，通常抽取 25–30%。这里有完整的账，以及平台什么时候确实更合适。',
     tr: 'Aynı özel İstanbul turunu iki yoldan alabilirsiniz: BYZIST’te doğrudan rezervasyon grup başına tek sabit fiyattır (tam gün €235, komisyon yok, %25 kapora, WhatsApp’ta rehberin kendisi); platformlar kişi başı ücret alır ve tipik olarak %25–30 keser. Hesap ortada; platformun ne zaman daha iyi olduğunu da dürüstçe yazdık.',
     ru: 'Один и тот же частный тур по Стамбулу, два способа бронирования. Напрямую на BYZIST: одна фиксированная цена за группу (весь день €235, без комиссии, депозит 25%, сам гид на связи в WhatsApp). Платформы берут цену с человека и обычно удерживают 25–30%. Покажем арифметику и честно скажем, когда платформа лучше.',
   },
   h1: {
     en: 'Book Direct or Through a Platform?',
     de: 'Direkt buchen oder über eine Plattform?',
-    zh: '直接预订,还是通过平台?',
+    zh: '直接预订，还是通过平台？',
     tr: 'Doğrudan mı, Platform Üzerinden mi Rezerve Etmeli?',
     ru: 'Бронировать напрямую или через платформу?',
   },
@@ -828,7 +828,7 @@ export const BOOK_DIRECT_PAGE: GuidePageDef = {
   intro: {
     en: 'Same guide, same tour, two very different receipts. Booking platforms like Viator and GetYourGuide are convenient, and they earn their cut, typically 25–30% of what you pay. Booking direct on this site removes that layer: one flat price per private group, a 25% deposit, and the guide himself answering your messages. This page shows the maths and, honestly, the cases where the platform is still the better choice.',
     de: 'Derselbe Guide, dieselbe Tour, zwei sehr unterschiedliche Rechnungen. Buchungsplattformen wie Viator und GetYourGuide sind bequem, und sie verdienen ihren Anteil: typischerweise 25–30% von dem, was Sie zahlen. Direkt auf dieser Website fällt diese Schicht weg: ein Pauschalpreis pro privater Gruppe, 25% Anzahlung und der Guide selbst, der Ihre Nachrichten beantwortet. Diese Seite zeigt die Rechnung und auch, ehrlich gesagt, die Fälle, in denen die Plattform trotzdem die bessere Wahl ist.',
-    zh: '同一位导游,同一趟行程,两张很不同的账单。Viator、GetYourGuide 这类预订平台很方便,它们也赚取自己的分成，通常是您付款的 25–30%。在本网站直接预订则去掉这一层:每组一个固定价格、25% 定金,回复您消息的是导游本人。本页给出完整的计算,并且诚实地说明:哪些情况下平台仍是更好的选择。',
+    zh: '同一位导游，同一趟行程，账单却差很多。Viator、GetYourGuide 这类平台很方便，但要抽成，一般是您付款的 25% 到 30%。在本网站直接预订就省掉这一层：每组一个固定价格，付 25% 定金，回消息的是导游本人。本页把账算清楚，也会实话实说：什么情况下，平台反而更合适。',
     tr: 'Aynı rehber, aynı tur, iki çok farklı fatura. Viator ve GetYourGuide gibi rezervasyon platformları kullanışlıdır ve paylarını kazanırlar, tipik olarak ödediğinizin %25–30’u. Bu siteden doğrudan rezervasyon bu katmanı kaldırır: özel grup başına tek sabit fiyat, %25 kapora ve mesajlarınıza cevap veren rehberin kendisi. Bu sayfa hesabı gösterir; platformun hâlâ daha iyi seçim olduğu durumları da saklamadan yazar.',
     ru: 'Тот же гид и тот же тур, а чеки получаются очень разные. Платформы вроде Viator и GetYourGuide удобны, и свою долю они зарабатывают: обычно это 25–30% от того, что вы платите. При бронировании напрямую на этом сайте этого слоя нет: одна фиксированная цена за частную группу, депозит 25% и сам гид, который отвечает на ваши сообщения. На этой странице: арифметика и, честно, случаи, когда платформа всё же лучше.',
   },
@@ -941,49 +941,49 @@ export const BOOK_DIRECT_PAGE: GuidePageDef = {
       {
         heading: '购买同一趟行程的两种方式',
         paras: [
-          '每条 BYZIST 行程都有两种到达方式。直接预订:您在这里向行程背后的持证运营商预订，Oligarch Tour,TÜRSAB A 组执照号 14998，价格就是公布的每组价格,没有附加。通过平台:您在平台应用里预订导游的 listing,按人计价,平台抽取佣金,并且在确认之前一直站在您和导游之间。',
+          '每条 BYZIST 行程都有两种订法。直接预订：您在这里向持证运营商 Oligarch Tour 预订，TÜRSAB A 组执照号 14998，价格就是公布的每组价，没有附加费。通过平台：您在平台应用里订导游的 listing，按人收费，平台抽佣金，确认之前，您和导游之间还隔着平台。',
         ],
         bullets: [
-          '计价方式:每组(最多 8 人)一个固定价格：对比按人计价,人数越多乘得越多。',
-          '佣金:直接预订 0%：对比平台通常从您的付款中抽取的 25–30%。',
-          '行前联系:通过 WhatsApp 直接联系 Ergin Karakoyun 本人：对比预订后才开启的平台站内消息。',
-          '付款:直接预订只需 25% 定金即可确认：平台通常要求提前全额付款。',
-          '出发与路线:与导游商定,当天可灵活调整：对比固定时段与固定的 listing 描述。',
+          '计价方式：每组（最多 8 人）一个固定价格：对比按人计价，人数越多乘得越多。',
+          '佣金：直接预订 0%：对比平台通常从您的付款中抽取的 25–30%。',
+          '行前联系：通过 WhatsApp 直接联系 Ergin Karakoyun 本人：对比预订后才开启的平台站内消息。',
+          '付款：直接预订只需 25% 定金即可确认：平台通常要求提前全额付款。',
+          '出发与路线：与导游商定，当天可灵活调整：对比固定时段与固定的 listing 描述。',
         ],
       },
       {
         heading: '为四人团算一笔账',
         paras: [
-          '平台不会向您展示它的佣金，佣金藏在价格里。所以这张表反着算:以直接预订的每组费用为起点,计算如果平台抽取 25–30%,平台预订需要向团队收取多少总价,导游才能收到同样的金额。按人计价的 listing 再把这个更高的总价除以您的团队人数:',
+          '平台不会告诉您它抽了多少，佣金藏在价格里。所以这张表反过来算：先按直接预订的每组价，再算平台抽 25% 到 30% 时，要向您的团收多少总价，导游才能拿到同样的钱。按人收费的 listing 再把这个更高的总价除以人数：',
         ],
       },
       {
         heading: '直接预订在价格之外改变了什么',
-        paras: ['省下的钱只是第一个差别:'],
+        paras: ['省下的钱只是第一个差别：'],
         bullets: [
-          '付款之前就能和导游本人沟通:集合地点、节奏、您在意的那座博物馆：都和陪您走完全程的人商定。',
-          '确认日期只需要 25% 定金;余额不会提前几个月锁在平台里。',
-          '改动是一次对话,不是一张客服工单:迟到了、换一个停靠点、加上巴扎：一条 WhatsApp 消息即可。',
-          '您的钱留在持证的本地运营商手中：Oligarch Tour,TÜRSAB 执照号 14998：而不是去养平台的分成。',
-          '您预订的导游就是与您见面的导游:Ergin 亲自确认每一笔直接预订。',
+          '付款前就能直接和导游本人沟通。集合地点、节奏、您最想看的那座博物馆，都和带您走完全程的人商量。',
+          '确认日期只需要 25% 定金；余额不会提前几个月锁在平台里。',
+          '改动就是一次对话，不用提交客服工单。迟到了、想换一个停靠点、想加上巴扎，一条 WhatsApp 消息就行。',
+          '您的钱直接付给持证的本地运营商 Oligarch Tour（TÜRSAB 执照号 14998），不经过平台抽成。',
+          '您预订的导游就是与您见面的导游：Ergin 亲自确认每一笔直接预订。',
         ],
       },
       {
         heading: '平台什么时候确实更好',
-        paras: ['平台的佣金有它真实的价值。出现以下情况时,放心在平台预订:'],
+        paras: ['平台抽成也有它的道理。遇到下面这些情况，放心在平台订：'],
         bullets: [
-          '您想要大公司的买家保障:退款与纠纷由平台按自己的流程处理,而不是由一家小运营商处理。',
-          '您需要在凌晨 3 点立即确认：平台从不睡觉;直接预订由真人确认。',
-          '您更愿意在自己已经信任的应用里付款,用本国货币,用已经保存的卡。',
-          '您在收集平台的积分,或账户里有余额可用。',
-          '您还没有核查运营商:平台 listing 把评价、条款和付款打包在一个熟悉的界面里。',
+          '您想要大公司的买家保障：退款与纠纷由平台按自己的流程处理，而不是由一家小运营商处理。',
+          '您需要在凌晨 3 点立即确认：平台从不睡觉；直接预订由真人确认。',
+          '您更愿意在自己已经信任的应用里付款，用本国货币，用已经保存的卡。',
+          '您在收集平台的积分，或账户里有余额可用。',
+          '您还没有核查运营商：平台 listing 把评价、条款和付款打包在一个熟悉的界面里。',
         ],
       },
       {
         heading: '结论',
         paras: [
-          '结论之前先诚实说明:让您信任这位导游的评价,正存在于这些平台上，TripAdvisor 4.7/5(58 条评价),Airbnb 4.86(36 条)。去那里读完,再决定在哪里预订。',
-          '如果您已经找到了导游、读过了评价、定好了日期,直接预订就是同一趟行程,只是拿掉了中间人 25–30% 的分成，按组计价,25% 定金确认,并与导游本人商定。如果平台的保障和一键下单对您更重要,就在平台预订:在集合点开始的行程是同一趟。无论哪种方式,本网站的价格都在您做决定之前公布，拿它和任何 listing 对比,让数字说话。',
+          '结论之前先说句实话：让您信任这位导游的评价，就在这些平台上。TripAdvisor 4.7/5（58 条评价），Airbnb 4.86（36 条）。去那里看完，再决定在哪里订。',
+          '如果您已经找到了导游，看过了评价，定好了日期，直接预订就是同一趟行程，只是省掉中间人 25% 到 30% 的抽成。按组收费，付 25% 定金确认，直接和导游本人商量。如果您更看重平台的保障和一键下单，就在平台订，到了集合点，行程是同一趟。不管选哪种，本网站的价格都在您做决定前写明了。拿它和任何 listing 比一比，让数字说话。',
         ],
       },
     ],
@@ -1135,24 +1135,24 @@ export const BOOK_DIRECT_PAGE: GuidePageDef = {
     ],
     zh: [
       {
-        q: '直接预订比通过 Viator 或 GetYourGuide 更便宜吗?',
-        a: '从结构上说,是的。这里的价格按组固定，全日 €235,最多 8 人,四人团每人 €58.75，没有任何佣金层。平台按人计价,通常抽取您付款的 25–30%,所以同样的导游费必须从更高的总价里回收。',
+        q: '直接预订比通过 Viator 或 GetYourGuide 更便宜吗？',
+        a: '从收费方式上看，是的。这里的价格按组固定：全日 €235，最多 8 人，四人团每人 €58.75，中间没有任何佣金。平台按人收费，一般抽您付款的 25% 到 30%，同样的导游费只能从更高的总价里出。',
       },
       {
-        q: '直接预订安全吗?',
-        a: '行程由 Oligarch Tour 运营,TÜRSAB A 组旅行社执照号 14998;导游是 Ergin Karakoyun，持证专业导游,在苏丹艾哈迈德执业 32 年。25% 定金确认您的日期,Ergin 通过 WhatsApp 亲自确认,他的评价在 TripAdvisor(4.7/5,58 条)与 Airbnb(4.86,36 条)上公开,任何人都可以核查。',
+        q: '直接预订安全吗？',
+        a: '行程由 Oligarch Tour 运营，TÜRSAB A 组旅行社执照号 14998；导游是 Ergin Karakoyun，持证专业导游，在苏丹艾哈迈德执业 32 年。25% 定金确认您的日期，Ergin 通过 WhatsApp 亲自确认，他的评价在 TripAdvisor（4.7/5，58 条）与 Airbnb（4.86，36 条）上公开，任何人都可以核查。',
       },
       {
-        q: '为什么平台按人收费?',
-        a: '按人计价是平台的市场模式:它随团队规模放大,并在您看到的价格里为平台佣金留出空间：通常是预订金额的 25–30%。私人导游的成本并不随您的团队人数变化,所以本网站按组计价。',
+        q: '为什么平台按人收费？',
+        a: '按人收费是平台的模式。人数越多，总价越高，价格里还要留出平台佣金，一般是预订金额的 25% 到 30%。私人导游的成本不随人数变，所以本网站按组收费。',
       },
       {
-        q: '直接预订会失去什么?',
-        a: '失去中间人的服务:平台的买家保障流程、即时自动确认、以及在其应用内付款。如果这些比省下的钱和与导游的直达通道更重要,平台预订是合理的选择：本页正是为了让您看着数字做决定。',
+        q: '直接预订会失去什么？',
+        a: '少的是中间人的服务：平台的买家保障流程、即时自动确认、在应用里付款。如果这些对您比省下的钱和直接联系导游更重要，在平台订也是合理的选择。本页就是让您看着数字做决定。',
       },
       {
-        q: '如何直接预订?',
-        a: '在本网站选择一条行程或自订路线,以 25% 定金确认,Ergin 会通过 WhatsApp 亲自确认。老城行程在苏丹艾哈迈德四季酒店门前集合。',
+        q: '如何直接预订？',
+        a: '在本网站选择一条行程或自订路线，以 25% 定金确认，Ergin 会通过 WhatsApp 亲自确认。老城行程在苏丹艾哈迈德四季酒店门前集合。',
       },
     ],
     tr: [

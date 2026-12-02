@@ -55,7 +55,7 @@ const TABLE_LABELS: Record<
     tour: '行程',
     duration: '时长',
     price: '每组价格',
-    fee: '导游费(每组)',
+    fee: '导游费（每组）',
     each8: '8 人团每人',
     each4: '4 人团每人',
     each2: '2 人团每人',
@@ -177,11 +177,11 @@ const COMPARE_LABELS: Record<
   },
   zh: {
     tour: '行程',
-    direct: '在 BYZIST 直接预订(每组)',
+    direct: '在 BYZIST 直接预订（每组）',
     each4: '直接预订：4 人团每人',
     platform: '在平台预订：4 人总价*',
     luxury: '豪华',
-    note: '*示意计算:若平台抽取付款的 25–30%,平台预订需要向您的团队收取的总价,才能让导游收到同样的费用。平台实际价格因 listing 与日期而异。',
+    note: '*这是示意计算：如果平台抽走付款的 25% 到 30%，平台要向您的团收多少总价，导游才能拿到同样的钱。平台实际价格要看 listing 和日期。',
   },
   tr: {
     tour: 'Tur',
@@ -281,9 +281,9 @@ const CROSS_LINK: Record<
       after: ': dieselbe Tour, zwei sehr unterschiedliche Rechnungen.',
     },
     zh: {
-      text: '准备预订这位导游?付款前先',
+      text: '准备预订这位导游？付款前先',
       link: '比较直接预订与通过平台预订',
-      after: '：同一趟行程,两张很不同的账单。',
+      after: '：同一趟行程，两张很不同的账单。',
     },
     tr: {
       text: 'Bu rehberle tur yapacak mısınız? Ödemeden önce ',
@@ -308,9 +308,9 @@ const CROSS_LINK: Record<
       after: ': was die Gebühr kauft, und wann Sie sie sich sparen können.',
     },
     zh: {
-      text: '还不确定私人导游到底值不值得?',
+      text: '还不确定私人导游到底值不值得？',
       link: '这里有一笔诚实的账',
-      after: ':这笔费用买到了什么：以及什么时候可以省下它。',
+      after: '：这笔费用买到了什么：以及什么时候可以省下它。',
     },
     tr: {
       text: 'Özel rehber tutmaya değer mi, hâlâ kararsız mısınız? ',
@@ -346,7 +346,7 @@ export function GuideCrossLink({
 const BOOKING_LINK_LABELS: Record<Locale, { lead: string; book: string; tours: string }> = {
   en: { lead: 'Ready when you are:', book: 'Book direct on the booking page', tours: 'or go straight to a tour' },
   de: { lead: 'Bereit, wenn Sie es sind:', book: 'Direkt auf der Buchungsseite buchen', tours: 'oder direkt zu einer Tour' },
-  zh: { lead: '随时可以开始:', book: '在预订页直接预订', tours: '或直接前往某条行程' },
+  zh: { lead: '随时可以开始：', book: '在预订页直接预订', tours: '或直接前往某条行程' },
   tr: { lead: 'Hazır olduğunuzda:', book: 'Rezervasyon sayfasından doğrudan rezerve edin', tours: 'veya doğrudan bir tura gidin' },
   ru: { lead: 'Когда будете готовы:', book: 'Бронируйте напрямую на странице бронирования', tours: 'или перейдите сразу к туру' },
 };

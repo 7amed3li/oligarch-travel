@@ -39,10 +39,10 @@ const TEASER: Record<
     cta: 'Ergin kennenlernen & Lizenz ansehen',
   },
   zh: {
-    kicker: '您的持证导游 · 自1995年以来',
-    headline: '三十二年，走进君士坦丁堡的宫门深处。',
+    kicker: '您的持证导游 · 从 1995 年至今',
+    headline: '三十二年，走过君士坦丁堡的一道道宫门。',
     pitch:
-      'Ergin Karakoyun 是土耳其导游协会创始代表，亲自以中文、英语和德语带队私人导览，并拥有涵盖 9 种语言的持证团队。',
+      'Ergin Karakoyun 是土耳其导游协会创始代表。他亲自用中文、英语和德语带私人团，团队里还有持证导游，一共覆盖 9 种语言。',
     caption: 'Ergin Karakoyun · 苏丹艾哈迈德',
     stats: [
       ['32 年', '深耕老城区'],

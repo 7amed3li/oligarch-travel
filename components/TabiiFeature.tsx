@@ -32,7 +32,7 @@ const INTRO: Record<Locale, { title: string; text: string }> = {
   },
   zh: {
     title: '荧屏上的 Ergin Karakoyun',
-    text: '分享导览之外的伊斯坦布尔故事。Ergin Karakoyun 拥有 32 多年探索伊斯坦布尔历史与文化遗产的经验，他还出演了 TRT tabii 的剧集《Like a Dream: Istanbul》。观看他在第 7 集中的亮相，该集拍摄于 Büyükada，通过他的眼睛发现伊斯坦布尔的另一面。',
+    text: 'Ergin Karakoyun 在伊斯坦布尔带团 32 多年，讲这座城市的历史和文化遗产。他还出演了 TRT tabii 的剧集《Like a Dream: Istanbul》。第 7 集拍于 Büyükada，看他在剧中的出场，换个角度看伊斯坦布尔。',
   },
   tr: {
     title: 'Ekranda Ergin Karakoyun',

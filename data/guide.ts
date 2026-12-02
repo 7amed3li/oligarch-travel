@@ -68,7 +68,7 @@ export const PERSONAL_GREETINGS: Record<
     label: '中文',
     native: '中文',
     quote:
-      '欢迎来到苏丹艾哈迈德。三十二年行走于古城石阶之间，圣索菲亚的每一道光影依然值得细细驻足。',
+      '欢迎来到苏丹艾哈迈德。我在老城带了三十二年团，圣索菲亚的光影，我到现在还是看不够。',
   },
 };
 
@@ -174,11 +174,11 @@ export const GUIDE_COPY: Record<Locale, GuideCopy> = {
     },
   },
   zh: {
-    overline: '持证历史遗产专家 · 自1995年以来',
+    overline: '持证历史遗产专家 · 从 1995 年至今',
     video: {
       kicker: '',
-      title: '夜访托普卡珀宫：托普卡珀宫首个“夜博物馆”项目,2024年6月29日',
-      caption: '本片拍摄于 Ergin 带领托普卡帕宫首个夜间博物馆之旅之时，由土耳其文化和旅游部与 SICPA 合作制作。Ergin 从 0:25 开始出现，因此将从那里开始播放。',
+      title: '夜访托普卡帕宫：托普卡帕宫首个“夜博物馆”项目，2024年6月29日',
+      caption: '这段影片拍于 Ergin 带托普卡帕宫首个夜间博物馆之旅时，由土耳其文化和旅游部与 SICPA 合作制作。Ergin 从 0:25 开始出现，所以视频会从那里开始播放。',
       play: '播放视频',
     },
     natgeo: {
@@ -214,7 +214,7 @@ export const GUIDE_COPY: Record<Locale, GuideCopy> = {
       caption: '官方认证与实地履历',
       s1Top: '伊斯坦布尔老城',
       s1Main: '32 年',
-      s1Bottom: '自1995年以来',
+      s1Bottom: '从 1995 年至今',
       s2Top: '土耳其导游协会',
       s2Main: '创始代表',
       s2Bottom: 'CHAMBER DELEGATE',
@@ -383,14 +383,14 @@ export const GUIDE_BIO: Record<Locale, GuideBio> = {
     name: 'Ergin Karakoyun',
     role: '持证导游 | 伊斯坦布尔文化遗产专家',
     paras: [
-      '拥有 30 多年经验，专攻拜占庭与奥斯曼历史，致力于让伊斯坦布尔非凡的文化遗产鲜活呈现。',
-      '毕业于马尔马拉大学，拥有在德国塑造的国际背景，我将学术知识与丰富的实地经验相结合。',
-      '2010 年，我制作了 9 部关于土耳其历史文化遗产的纪录片，每部约 45 分钟，译有 16 种语言，涵盖伊斯坦布尔、卡帕多奇亚、圣索菲亚大教堂、托普卡帕宫和以弗所等地。',
-      '我的家族自 1887 年起便扎根于伊斯坦布尔，这赋予我由几代本地传承塑造的独特视角。',
+      '30 多年带团经验，专长是拜占庭和奥斯曼历史，擅长把伊斯坦布尔的文化遗产讲清楚。',
+      '我毕业于马尔马拉大学，也在德国生活过。我把书本知识和多年实地带团的经验结合在一起。',
+      '2010 年，我做了 9 部土耳其历史文化遗产纪录片，每部约 45 分钟，译成 16 种语言，内容包括伊斯坦布尔、卡帕多奇亚、圣索菲亚大教堂、托普卡帕宫和以弗所等地。',
+      '我的家族从 1887 年起就住在伊斯坦布尔。几代人在这里生活，我看这座城市的角度也因此不同。',
     ],
     langs: '提供英语、德语、俄语和中文的专业导览与文化体验。',
-    tagline: '超越导览，探索遗产：不止是一次旅行，更是一段穿越历史的旅程。',
-    pressNote: '2024年6月29日,在托普卡珀宫首个“夜博物馆”项目中,Ergin Karakoyun 担任记者与游客的导游。',
+    tagline: '带您参观，也带您读懂伊斯坦布尔的历史。',
+    pressNote: '2024年6月29日，在托普卡帕宫首个“夜博物馆”项目中，Ergin Karakoyun 为记者和游客带队参观。',
   },
   tr: {
     kicker: 'Rehberiniz',
@@ -485,7 +485,7 @@ export const GUIDE_FIELD_PHOTOS: GuideFieldPhoto[] = [
     caption: {
       en: 'Ergin with Nusret (Salt Bae) at his Istanbul restaurant',
       de: 'Ergin mit Nusret (Salt Bae) in dessen Istanbuler Restaurant',
-      zh: 'Ergin 与 Nusret(Salt Bae)在他伊斯坦布尔的餐厅',
+      zh: 'Ergin 与 Nusret（Salt Bae）在他伊斯坦布尔的餐厅',
       tr: "Ergin, Nusret (Salt Bae) ile İstanbul'daki restoranında",
       ru: 'Эргин с Нусретом (Salt Bae) в его стамбульском ресторане',
     },

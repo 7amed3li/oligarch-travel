@@ -85,11 +85,11 @@ const PAGE_COPY: Record<
   zh: {
     experienceKicker: '行程体验',
     guideKicker: '您的持证导游',
-    guideMeta: '苏丹艾哈迈德 32 年深耕 · 协会创始代表 · TÜRSAB 14998',
+    guideMeta: '在苏丹艾哈迈德带团 32 年 · 协会创始代表 · TÜRSAB 14998',
     guideLink: '认识 Ergin',
     openMaps: '在地图中查看',
     moreKicker: '探索更多私人行程',
-    moreTitle: '搭配更多伊斯坦布尔私人行程',
+    moreTitle: '再看看其他伊斯坦布尔私人行程',
     allTours: '查看全部',
     directLine: '私人团 · Ergin 直订',
     ticketAvailable: '可选免排队门票',
