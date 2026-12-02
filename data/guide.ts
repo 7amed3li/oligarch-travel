@@ -62,7 +62,7 @@ export const PERSONAL_GREETINGS: Record<
     label: 'DE',
     native: 'Deutsch',
     quote:
-      'Willkommen in Sultanahmet. Zweiunddreißig Jahre auf diesen Steinen — und die Hagia Sophia belohnt noch immer jeden ruhigen Blick.',
+      'Willkommen in Sultanahmet. Zweiunddreißig Jahre auf diesen Steinen, und die Hagia Sophia belohnt noch immer jeden ruhigen Blick.',
   },
   zh: {
     label: '中文',
@@ -77,14 +77,14 @@ export const GUIDE_COPY: Record<Locale, GuideCopy> = {
     overline: 'Licensed Heritage Specialist · Since 1995',
     video: {
       kicker: '',
-      title: "TOPKAPI PALACE AT NIGHT — first 'Night Museum' program at Topkapı Palace, held on June 29, 2024",
-      caption: 'Filmed as Ergin led the first night museum tour at Topkapi Palace — produced in cooperation with the Ministry of Culture and Tourism and SICPA. Ergin appears from 0:25, so playback starts there.',
+      title: "TOPKAPI PALACE AT NIGHT, first 'Night Museum' program at Topkapı Palace, held on June 29, 2024",
+      caption: 'Filmed as Ergin led the first night museum tour at Topkapi Palace, produced in cooperation with the Ministry of Culture and Tourism and SICPA. Ergin appears from 0:25, so playback starts there.',
       play: 'Play the video',
     },
     natgeo: {
       kicker: 'National Geographic · 1996',
       title: 'A young Ergin on National Geographic',
-      caption: 'Broadcast on the National Geographic Channel in 1996 — Ergin guiding at Topkapi Palace.',
+      caption: 'Broadcast on the National Geographic Channel in 1996, Ergin guiding at Topkapi Palace.',
       play: 'Play the video',
     },
     coordPlace: 'Sultanahmet, Old City',
@@ -127,14 +127,14 @@ export const GUIDE_COPY: Record<Locale, GuideCopy> = {
     overline: 'Lizenzierter Kulturerbe-Spezialist · Seit 1995',
     video: {
       kicker: '',
-      title: 'TOPKAPI-PALAST BEI NACHT — das erste „Nachtmuseum“-Programm im Topkapı-Palast, am 29. Juni 2024',
-      caption: 'Gedreht, als Ergin die erste Nachtmuseum-Tour im Topkapi-Palast führte — entstanden in Zusammenarbeit mit dem Ministerium für Kultur und Tourismus und SICPA. Ergin ist ab 0:25 zu sehen, daher startet die Wiedergabe dort.',
+      title: 'TOPKAPI-PALAST BEI NACHT, das erste „Nachtmuseum“-Programm im Topkapı-Palast, am 29. Juni 2024',
+      caption: 'Gedreht, als Ergin die erste Nachtmuseum-Tour im Topkapi-Palast führte, entstanden in Zusammenarbeit mit dem Ministerium für Kultur und Tourismus und SICPA. Ergin ist ab 0:25 zu sehen, daher startet die Wiedergabe dort.',
       play: 'Video abspielen',
     },
     natgeo: {
       kicker: 'National Geographic · 1996',
       title: 'Der junge Ergin auf National Geographic',
-      caption: '1996 im National Geographic Channel ausgestrahlt — Ergin als Guide im Topkapi-Palast.',
+      caption: '1996 im National Geographic Channel ausgestrahlt, Ergin als Guide im Topkapi-Palast.',
       play: 'Video abspielen',
     },
     coordPlace: 'Sultanahmet, Altstadt',
@@ -177,14 +177,14 @@ export const GUIDE_COPY: Record<Locale, GuideCopy> = {
     overline: '持证历史遗产专家 · 自1995年以来',
     video: {
       kicker: '',
-      title: '夜访托普卡珀宫——托普卡珀宫首个“夜博物馆”项目,2024年6月29日',
+      title: '夜访托普卡珀宫：托普卡珀宫首个“夜博物馆”项目,2024年6月29日',
       caption: '本片拍摄于 Ergin 带领托普卡帕宫首个夜间博物馆之旅之时，由土耳其文化和旅游部与 SICPA 合作制作。Ergin 从 0:25 开始出现，因此将从那里开始播放。',
       play: '播放视频',
     },
     natgeo: {
       kicker: '国家地理 · 1996',
       title: '年轻的 Ergin 登上国家地理频道',
-      caption: '1996 年在国家地理频道播出——Ergin 在托普卡帕宫担任导游。',
+      caption: '1996 年在国家地理频道播出：Ergin 在托普卡帕宫担任导游。',
       play: '播放视频',
     },
     coordPlace: '苏丹艾哈迈德 · 老城区',
@@ -227,14 +227,14 @@ export const GUIDE_COPY: Record<Locale, GuideCopy> = {
     overline: 'Lisanslı Kültürel Miras Uzmanı · 1995’ten Beri',
     video: {
       kicker: '',
-      title: "GECE TOPKAPI SARAYI — Topkapı Sarayı'nda düzenlenen ilk 'Gece Müzesi' programı, 29 Haziran 2024",
+      title: "GECE TOPKAPI SARAYI, Topkapı Sarayı'nda düzenlenen ilk 'Gece Müzesi' programı, 29 Haziran 2024",
       caption: "Ergin'in Topkapı Sarayı'ndaki ilk gece müze turunu yaparken çekildi; Kültür ve Turizm Bakanlığı ile SICPA iş birliğiyle hazırlandı. Ergin 0:25'ten itibaren görünüyor, oynatma oradan başlıyor.",
       play: 'Videoyu oynat',
     },
     natgeo: {
       kicker: 'National Geographic · 1996',
       title: "Genç Ergin National Geographic'te",
-      caption: "1996'da National Geographic Kanalı'nda yayınlandı — Ergin, Topkapı Sarayı'nda rehberlik yaparken.",
+      caption: "1996'da National Geographic Kanalı'nda yayınlandı, Ergin, Topkapı Sarayı'nda rehberlik yaparken.",
       play: 'Videoyu oynat',
     },
     coordPlace: 'Sultanahmet, Tarihi Yarımada',
@@ -310,7 +310,7 @@ export const GUIDE_COPY: Record<Locale, GuideCopy> = {
     "yearsLabel": "Лет в Старом городе Стамбула"
    },
    "natgeo": {
-    "caption": "Трансляция на канале National Geographic в 1996 году — Эргин проводит экскурсию во дворце Топкапы.",
+    "caption": "Трансляция на канале National Geographic в 1996 году, Эргин проводит экскурсию во дворце Топкапы.",
     "kicker": "National Geographic · 1996",
     "play": "Смотреть видео",
     "title": "Молодой Эргин на National Geographic"
@@ -329,10 +329,10 @@ export const GUIDE_COPY: Record<Locale, GuideCopy> = {
     "s3Top": "OLIGARCH TOUR"
    },
    "video": {
-    "caption": "Съёмка первой ночной музейной экскурсии во дворце Топкапы, которую вёл Эргин, — подготовлено в сотрудничестве с Министерством культуры и туризма и SICPA. Эргин появляется с 0:25, поэтому воспроизведение начинается с этого момента.",
+    "caption": "Съёмка первой ночной музейной экскурсии во дворце Топкапы, которую вёл Эргин, подготовлено в сотрудничестве с Министерством культуры и туризма и SICPA. Эргин появляется с 0:25, поэтому воспроизведение начинается с этого момента.",
     "kicker": "",
     "play": "Смотреть видео",
-    "title": "ДВОРЕЦ ТОПКАПЫ НОЧЬЮ — первая программа «Ночной музей» во дворце Топкапы, состоявшаяся 29 июня 2024 года"
+    "title": "ДВОРЕЦ ТОПКАПЫ НОЧЬЮ, первая программа «Ночной музей» во дворце Топкапы, состоявшаяся 29 июня 2024 года"
    }
   },
 };
@@ -355,13 +355,13 @@ export const GUIDE_BIO: Record<Locale, GuideBio> = {
     name: 'Ergin Karakoyun',
     role: 'Licensed Tourist Guide | Istanbul Heritage Specialist',
     paras: [
-      "With over 30 years of experience, specialized in Byzantine and Ottoman history, bringing Istanbul's extraordinary cultural heritage to life.",
+      "With over 30 years of experience, I specialise in Byzantine and Ottoman history.",
       'A graduate of Marmara University, with an international background shaped in Germany, I combine academic knowledge with extensive field experience.',
       "In 2010, I produced 9 documentaries on Türkiye's historical and cultural heritage, each approximately 45 minutes long and available in 16 languages, covering destinations from Istanbul and Cappadocia to Hagia Sophia, Topkapı Palace and Ephesus.",
       'Coming from a family with roots in Istanbul dating back to 1887, I offer a unique perspective shaped by generations of local heritage.',
     ],
     langs: 'Professional Guiding & Cultural Experiences in English, German, Russian and Chinese.',
-    tagline: 'Beyond guiding. Discovering heritage — More than a tour. A journey through history.',
+    tagline: 'Licensed Istanbul guide since 1995.',
     pressNote: "Ergin Karakoyun served as a guide for journalists and visitors during the first 'Night Museum' program at Topkapı Palace, held on June 29, 2024.",
   },
   de: {
@@ -371,11 +371,11 @@ export const GUIDE_BIO: Record<Locale, GuideBio> = {
     paras: [
       'Mit über 30 Jahren Erfahrung, spezialisiert auf byzantinische und osmanische Geschichte, erwecke ich Istanbuls außergewöhnliches kulturelles Erbe zum Leben.',
       'Als Absolvent der Marmara-Universität, mit einem in Deutschland geprägten internationalen Hintergrund, verbinde ich akademisches Wissen mit umfangreicher Praxiserfahrung.',
-      '2010 produzierte ich 9 Dokumentationen über das historische und kulturelle Erbe der Türkei, jede etwa 45 Minuten lang und in 16 Sprachen verfügbar — von Istanbul und Kappadokien bis zur Hagia Sophia, dem Topkapi-Palast und Ephesus.',
+      '2010 produzierte ich 9 Dokumentationen über das historische und kulturelle Erbe der Türkei, jede etwa 45 Minuten lang und in 16 Sprachen verfügbar, von Istanbul und Kappadokien bis zur Hagia Sophia, dem Topkapi-Palast und Ephesus.',
       'Aus einer Familie stammend, deren Wurzeln in Istanbul bis 1887 zurückreichen, biete ich eine einzigartige Perspektive, geprägt von Generationen lokaler Tradition.',
     ],
     langs: 'Professionelle Führungen & kulturelle Erlebnisse auf Englisch, Deutsch, Russisch und Chinesisch.',
-    tagline: 'Mehr als Führung. Erbe entdecken — Mehr als eine Tour. Eine Reise durch die Geschichte.',
+    tagline: 'Mehr als Führung. Erbe entdecken, Mehr als eine Tour. Eine Reise durch die Geschichte.',
     pressNote: 'Ergin Karakoyun war beim ersten „Nachtmuseum“-Programm im Topkapı-Palast am 29. Juni 2024 als Guide für Journalisten und Besucher tätig.',
   },
   zh: {
@@ -389,7 +389,7 @@ export const GUIDE_BIO: Record<Locale, GuideBio> = {
       '我的家族自 1887 年起便扎根于伊斯坦布尔，这赋予我由几代本地传承塑造的独特视角。',
     ],
     langs: '提供英语、德语、俄语和中文的专业导览与文化体验。',
-    tagline: '超越导览，探索遗产——不止是一次旅行，更是一段穿越历史的旅程。',
+    tagline: '超越导览，探索遗产：不止是一次旅行，更是一段穿越历史的旅程。',
     pressNote: '2024年6月29日,在托普卡珀宫首个“夜博物馆”项目中,Ergin Karakoyun 担任记者与游客的导游。',
   },
   tr: {
@@ -403,7 +403,7 @@ export const GUIDE_BIO: Record<Locale, GuideBio> = {
       "Kökleri İstanbul'da 1887'ye uzanan bir aileden geldiğim için, nesillerin yerel mirasıyla şekillenmiş benzersiz bir bakış açısı sunuyorum.",
     ],
     langs: 'İngilizce, Almanca, Rusça ve Çince profesyonel rehberlik ve kültürel deneyimler.',
-    tagline: 'Rehberliğin ötesinde. Mirası keşfetmek — Bir turdan fazlası. Tarih içinde bir yolculuk.',
+    tagline: 'Rehberliğin ötesinde. Mirası keşfetmek, Bir turdan fazlası. Tarih içinde bir yolculuk.',
     pressNote: "Ergin Karakoyun, 29 Haziran 2024'te düzenlenen ilk 'Gece Müzesi' programında Topkapı Sarayı'nda gazeteciler ve ziyaretçiler için rehberlik yaptı.",
   },
   ru: {
@@ -411,14 +411,14 @@ export const GUIDE_BIO: Record<Locale, GuideBio> = {
    "langs": "Профессиональные экскурсии и культурные программы на английском, немецком, русском и китайском языках.",
    "name": "Ergin Karakoyun",
    "paras": [
-    "Более 30 лет опыта, специализация — история Византии и Османской империи; я оживляю для гостей необыкновенное культурное наследие Стамбула.",
+    "Более 30 лет опыта, специализация, история Византии и Османской империи; я оживляю для гостей необыкновенное культурное наследие Стамбула.",
     "Выпускник Университета Мармара, с международным опытом, сформированным в Германии, я соединяю академические знания с обширной практической работой в поле.",
-    "В 2010 году я снял 9 документальных фильмов об историческом и культурном наследии Турции — каждый около 45 минут, на 16 языках: от Стамбула и Каппадокии до Айя-Софии, дворца Топкапы и Эфеса.",
+    "В 2010 году я снял 9 документальных фильмов об историческом и культурном наследии Турции, каждый около 45 минут, на 16 языках: от Стамбула и Каппадокии до Айя-Софии, дворца Топкапы и Эфеса.",
     "Я родом из семьи, чьи стамбульские корни уходят в 1887 год, и предлагаю гостям особый взгляд, сформированный поколениями местного наследия."
    ],
    "pressNote": "Эргин Каракоюн был гидом для журналистов и гостей первой программы «Ночной музей» во дворце Топкапы, состоявшейся 29 июня 2024 года.",
    "role": "Лицензированный туристический гид | Специалист по наследию Стамбула",
-   "tagline": "Больше, чем экскурсия. Открытие наследия — не просто тур, а путешествие сквозь историю."
+   "tagline": "Больше, чем экскурсия. Открытие наследия, не просто тур, а путешествие сквозь историю."
   },
 };
 
