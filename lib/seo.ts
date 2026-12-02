@@ -100,7 +100,7 @@ export function tourDescription(
     case 'tr':
       return `${content.name}, lisanslı rehber Ergin Karakoyun ile: ${f}. Buluşma noktası: ${meeting}.`;
     case 'ru':
-      return `${content.name}, лицензированный гид Эргин Каракоюн: ${f}. Место встречи: ${meeting}.`;
+      return `${content.name} с лицензированным гидом Эргином Каракоюном: ${f}. Место встречи: ${meeting}.`;
     default:
       return `${content.name} with licensed guide Ergin Karakoyun, ${f}. Meeting point: ${meeting}.`;
   }
