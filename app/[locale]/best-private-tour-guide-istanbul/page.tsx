@@ -1,0 +1,54 @@
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import GuideArticle, { ReviewsBlock, TourPriceTable } from '@/components/GuideArticle';
+import { BEST_GUIDE_PAGE } from '@/data/guides';
+import { LOCALES, type Locale } from '@/data/tours';
+import { altFor } from '@/lib/seo';
+
+export const dynamic = 'force-dynamic';
+
+// "Best private tour guide in Istanbul" (batch C): the organic answer
+// to the query the local pack owns — grounded only in verifiable
+// BYZIST facts (licence, 32 years, TÜRSAB 14988, published review
+// scores with source links, published per-group prices).
+const def = BEST_GUIDE_PAGE;
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  if (!LOCALES.includes(locale as Locale)) return {};
+  const loc = locale as Locale;
+  return {
+    title: def.seoTitle[loc],
+    description: def.seoDesc[loc],
+    alternates: altFor(`/${def.slug}`, loc),
+    openGraph: {
+      title: def.seoTitle[loc],
+      description: def.seoDesc[loc],
+      images: [def.img],
+    },
+  };
+}
+
+export default async function BestGuidePage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  if (!LOCALES.includes(locale as Locale)) notFound();
+  const loc = locale as Locale;
+  return (
+    <GuideArticle
+      locale={loc}
+      def={def}
+      slots={{
+        [def.reviewsAfter ?? 2]: <ReviewsBlock locale={loc} />,
+        [def.priceTableAfter ?? 3]: <TourPriceTable locale={loc} />,
+      }}
+    />
+  );
+}

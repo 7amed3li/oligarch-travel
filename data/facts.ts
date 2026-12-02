@@ -1,0 +1,325 @@
+// Tour-page fact blocks (checklist items 41–44, batch C): the price
+// table, worth-it capsule, "good to know" list and FAQ rendered on every
+// tour page — and mirrored verbatim into FAQPage schema (item 16).
+//
+// HARD RULE: every number and fact below is interpolated from the same
+// objects the page already renders — TourContent, TourPrice
+// (data/prices.json), meetingPoint(), NIGHT_STORY and the builder's
+// closed-day facts (Topkapi closed Tuesdays, Grand Bazaar closed
+// Sundays, both rendered by components/TourBuilder.tsx). The only
+// hand-written text is template phrasing and the credentials one-liner,
+// whose facts all appear on the /guide page and the tour host card.
+import { fmtMoney } from '@/lib/cart';
+import { priceText } from '@/lib/seo';
+import { NIGHT_STORY, type Locale, type TourContent } from '@/data/tours';
+import type { TourPrice } from '@/lib/prices';
+
+export interface FactRow {
+  label: string;
+  value: string;
+}
+export interface FaqItem {
+  q: string;
+  a: string;
+}
+export interface TourFacts {
+  priceTitle: string;
+  rows: FactRow[];
+  mathLine?: string;
+  worthTitle?: string;
+  worthText?: string;
+  knowTitle: string;
+  knowItems: string[];
+  faqTitle: string;
+  faq: FaqItem[];
+}
+
+interface FactsCopy {
+  priceTitle: string;
+  nightTitle: string;
+  worthTitle: string;
+  knowTitle: string;
+  faqTitle: string;
+  guideFee: string;
+  yachtStd: string;
+  yachtLux: string;
+  ticketNormal: string;
+  ticketPremium: string;
+  ticketFast: string;
+  meetingLabel: string;
+  deposit: (pct: number) => string;
+  credentials: string;
+  closedTopkapi: string;
+  closedBazaar: string;
+  mathLine: (max: number, pp: string) => string;
+  worthPriced: (max: number, pp: string) => string;
+  worthYacht: (max: number, pp: string, duration: string) => string;
+  worthFree: (duration: string) => string;
+  qCost: (name: string) => string;
+  aCostPlain: (price: string, max: number) => string;
+  aCostTicketEur: (normal: string, fast: string) => string;
+  aCostTicketTry: (normal: string, premium: string) => string;
+  aCostFree: string;
+  qMeet: string;
+  qIncl: string;
+  qWhen: string;
+  aWhen: (season: string, first: string) => string;
+  qBook: string;
+}
+
+const COPY: Record<Locale, FactsCopy> = {
+  en: {
+    priceTitle: 'How much does this tour cost?',
+    nightTitle: 'The night tour at a glance',
+    worthTitle: 'Is it worth it?',
+    knowTitle: 'Good to know',
+    faqTitle: 'Frequently asked questions',
+    guideFee: 'Private guide (per group)',
+    yachtStd: 'Standard yacht (per group)',
+    yachtLux: 'Luxury yacht, drinks included (per group)',
+    ticketNormal: 'Entrance ticket (per person)',
+    ticketPremium: 'Skip-the-line premium (per ticket)',
+    ticketFast: 'Skip-the-line ticket, total (per person)',
+    meetingLabel: 'Meeting point',
+    deposit: (pct) => `Booking is confirmed with a ${pct}% deposit.`,
+    credentials:
+      'Your guide is Ergin Karakoyun — licensed professional tourist guide, 32 years in Sultanahmet, founding delegate of the Chamber of Turkey Guides, and the guide in episode 7 of TRT tabii’s “Like a Dream: Istanbul”.',
+    closedTopkapi: 'Topkapi Palace is closed on Tuesdays.',
+    closedBazaar: 'The Grand Bazaar is closed on Sundays.',
+    mathLine: (max, pp) => `For a full group of ${max}, that is ${pp} per person for the guide.`,
+    worthPriced: (max, pp) =>
+      `Worth it when you want the place explained, not just seen: the fee covers your whole private group — up to ${max} guests with one licensed specialist guide, Ergin Karakoyun (32 years in Sultanahmet, founding delegate of the Chamber of Turkey Guides). Split ${max} ways, the guide fee is ${pp} per person.`,
+    worthYacht: (max, pp, duration) =>
+      `Worth it when the boat itself is the experience: the price covers the whole private yacht for ${duration} — up to ${max} guests, captain and crew included, and no strangers on board. Split ${max} ways, the standard yacht is ${pp} per person.`,
+    worthFree: (duration) =>
+      `There is no price to weigh up: the presentation is free, takes ${duration}, and the Turkish coffee or tea is on the house — family businesses with 50 years of heritage and more show you how the carpets are woven and the İznik tiles are made.`,
+    qCost: (name) => `How much does the ${name} cost?`,
+    aCostPlain: (price, max) =>
+      `The private guide fee is ${price} — one price for your whole group of up to ${max} guests, not per person.`,
+    aCostTicketEur: (normal, fast) =>
+      `Entrance tickets are separate: ${normal} per person, or ${fast} per person with the skip-the-line premium included.`,
+    aCostTicketTry: (normal, premium) =>
+      `Entrance tickets are separate: ${normal} per person, plus a ${premium} skip-the-line premium per ticket if you want fast entry.`,
+    aCostFree: 'It is free — no guide fee, no ticket, nothing to pay.',
+    qMeet: 'Where do we meet?',
+    qIncl: 'What is included?',
+    qWhen: 'When does the night tour run?',
+    aWhen: (season, first) =>
+      `On ${season} each season. Ergin Karakoyun guided on the very first night — ${first} — and has run this tour every season since.`,
+    qBook: 'How do I book the night tour?',
+  },
+  de: {
+    priceTitle: 'Was kostet diese Tour?',
+    nightTitle: 'Die Nachttour auf einen Blick',
+    worthTitle: 'Lohnt es sich?',
+    knowTitle: 'Gut zu wissen',
+    faqTitle: 'Häufige Fragen',
+    guideFee: 'Privater Guide (pro Gruppe)',
+    yachtStd: 'Standard-Yacht (pro Gruppe)',
+    yachtLux: 'Luxus-Yacht, Getränke inklusive (pro Gruppe)',
+    ticketNormal: 'Eintrittsticket (pro Person)',
+    ticketPremium: 'Ohne-Anstehen-Aufschlag (pro Ticket)',
+    ticketFast: 'Ticket ohne Anstehen, gesamt (pro Person)',
+    meetingLabel: 'Treffpunkt',
+    deposit: (pct) => `Die Buchung wird mit einer Anzahlung von ${pct}% bestätigt.`,
+    credentials:
+      'Ihr Guide ist Ergin Karakoyun — lizenzierter professioneller Touristenguide, 32 Jahre in Sultanahmet, Gründungsdelegierter der türkischen Guide-Kammer und der Guide in Episode 7 der TRT-tabii-Serie “Like a Dream: Istanbul”.',
+    closedTopkapi: 'Der Topkapi-Palast ist dienstags geschlossen.',
+    closedBazaar: 'Der Große Basar ist sonntags geschlossen.',
+    mathLine: (max, pp) =>
+      `Bei voller Gruppe (${max} Gäste) sind das ${pp} pro Person für den Guide.`,
+    worthPriced: (max, pp) =>
+      `Es lohnt sich, wenn Sie den Ort erklärt bekommen möchten, statt ihn nur zu sehen: Die Gebühr deckt Ihre ganze private Gruppe — bis zu ${max} Gäste mit einem lizenzierten Spezialisten, Ergin Karakoyun (32 Jahre in Sultanahmet, Gründungsdelegierter der türkischen Guide-Kammer). Auf ${max} Gäste verteilt sind das ${pp} pro Person.`,
+    worthYacht: (max, pp, duration) =>
+      `Es lohnt sich, wenn das Boot selbst das Erlebnis ist: Der Preis deckt die ganze private Yacht für ${duration} — bis zu ${max} Gäste, Kapitän und Crew inklusive, keine Fremden an Bord. Auf ${max} Gäste verteilt kostet die Standard-Yacht ${pp} pro Person.`,
+    worthFree: (duration) =>
+      `Es gibt keinen Preis abzuwägen: Die Präsentation ist kostenlos, dauert ${duration}, und türkischer Kaffee oder Tee geht aufs Haus — Familienbetriebe mit 50 Jahren Tradition und mehr zeigen Ihnen, wie die Teppiche gewebt und die İznik-Fliesen gefertigt werden.`,
+    qCost: () => 'Was kostet diese Tour?',
+    aCostPlain: (price, max) =>
+      `Die Gebühr für den privaten Guide beträgt ${price} — ein Preis für Ihre ganze Gruppe von bis zu ${max} Gästen, nicht pro Person.`,
+    aCostTicketEur: (normal, fast) =>
+      `Eintrittstickets kommen hinzu: ${normal} pro Person, oder ${fast} pro Person inklusive Ohne-Anstehen-Aufschlag.`,
+    aCostTicketTry: (normal, premium) =>
+      `Eintrittstickets kommen hinzu: ${normal} pro Person, plus ${premium} Ohne-Anstehen-Aufschlag pro Ticket, wenn Sie schnellen Einlass wünschen.`,
+    aCostFree: 'Sie ist kostenlos — keine Guide-Gebühr, kein Ticket, nichts zu zahlen.',
+    qMeet: 'Wo treffen wir uns?',
+    qIncl: 'Was ist enthalten?',
+    qWhen: 'Wann findet die Nachttour statt?',
+    aWhen: (season, first) =>
+      `Die Tour findet ${season} statt — in jeder Saison. Ergin Karakoyun führte in der allerersten Nacht — am ${first} — und leitet diese Tour seitdem in jeder Saison.`,
+    qBook: 'Wie buche ich die Nachttour?',
+  },
+  zh: {
+    priceTitle: '这趟行程多少钱?',
+    nightTitle: '夜游一览',
+    worthTitle: '值得吗?',
+    knowTitle: '实用信息',
+    faqTitle: '常见问题',
+    guideFee: '私人导游(每组)',
+    yachtStd: '标准游艇(每组)',
+    yachtLux: '豪华游艇,含饮品(每组)',
+    ticketNormal: '门票(每人)',
+    ticketPremium: '免排队附加费(每张票)',
+    ticketFast: '免排队门票,总价(每人)',
+    meetingLabel: '集合地点',
+    deposit: (pct) => `预订以 ${pct}% 定金确认。`,
+    credentials:
+      '您的导游是 Ergin Karakoyun——持证专业导游,在苏丹艾哈迈德执业 32 年,土耳其导游协会创始代表,也是 TRT tabii 剧集《Like a Dream: Istanbul》第 7 集中的导游。',
+    closedTopkapi: '托普卡珀宫每周二闭馆。',
+    closedBazaar: '大巴扎每周日关闭。',
+    mathLine: (max, pp) => `满团 ${max} 人时,导游费每人 ${pp}。`,
+    worthPriced: (max, pp) =>
+      `如果您想听讲解、而不只是看一看,那就值得:费用覆盖您的整个私人团——最多 ${max} 人,由一位持证专家导游 Ergin Karakoyun 带队(苏丹艾哈迈德 32 年,土耳其导游协会创始代表)。${max} 人分摊,导游费每人 ${pp}。`,
+    worthYacht: (max, pp, duration) =>
+      `如果船本身就是体验,那就值得:价格覆盖整艘私人游艇 ${duration}——最多 ${max} 人,含船长与船员,船上没有陌生人。${max} 人分摊,标准游艇每人 ${pp}。`,
+    worthFree: (duration) =>
+      `没有什么价格需要权衡:展示免费,时长 ${duration},土耳其咖啡或茶由我们请客——拥有 50 年以上传承的家族企业为您展示地毯如何编织、伊兹尼克瓷砖如何制作。`,
+    qCost: () => '这趟行程多少钱?',
+    aCostPlain: (price, max) =>
+      `私人导游费为 ${price}——整个团(最多 ${max} 人)一个价格,而非按人收费。`,
+    aCostTicketEur: (normal, fast) =>
+      `门票另计:每人 ${normal},或每人 ${fast}(含免排队附加费)。`,
+    aCostTicketTry: (normal, premium) =>
+      `门票另计:每人 ${normal};如需快速入场,每张票另加 ${premium} 免排队附加费。`,
+    aCostFree: '完全免费——没有导游费,没有门票,无需支付任何费用。',
+    qMeet: '在哪里集合?',
+    qIncl: '包含什么?',
+    qWhen: '夜游什么时候举行?',
+    aWhen: (season, first) =>
+      `每季的${season}举行。Ergin Karakoyun 正是首夜——${first}——的导游,自那以后每季都带领这条夜游路线。`,
+    qBook: '夜游如何预订?',
+  },
+  tr: {
+    priceTitle: 'Bu tur ne kadar?',
+    nightTitle: 'Gece turu özeti',
+    worthTitle: 'Değer mi?',
+    knowTitle: 'Bilmekte fayda var',
+    faqTitle: 'Sık sorulan sorular',
+    guideFee: 'Özel rehber (grup başına)',
+    yachtStd: 'Standart yat (grup başına)',
+    yachtLux: 'Lüks yat, içecekler dahil (grup başına)',
+    ticketNormal: 'Giriş bileti (kişi başı)',
+    ticketPremium: 'Hızlı giriş farkı (bilet başı)',
+    ticketFast: 'Hızlı giriş bileti, toplam (kişi başı)',
+    meetingLabel: 'Buluşma noktası',
+    deposit: (pct) => `Rezervasyon %${pct} kapora ile onaylanır.`,
+    credentials:
+      'Rehberiniz Ergin Karakoyun — lisanslı profesyonel turist rehberi, Sultanahmet’te 32 yıl, Türkiye Rehberler Odası kurucu delegesi ve TRT tabii’nin “Like a Dream: Istanbul” dizisinin 7. bölümündeki rehber.',
+    closedTopkapi: 'Topkapı Sarayı salı günleri kapalıdır.',
+    closedBazaar: 'Kapalıçarşı pazar günleri kapalıdır.',
+    mathLine: (max, pp) => `Grup ${max} kişi dolarsa rehber ücreti kişi başı ${pp} olur.`,
+    worthPriced: (max, pp) =>
+      `Mekânı sadece görmek değil, anlatımıyla yaşamak istiyorsanız değer: ücret tüm özel grubunuzu kapsar — lisanslı uzman rehber Ergin Karakoyun (Sultanahmet’te 32 yıl, Türkiye Rehberler Odası kurucu delegesi) ile en fazla ${max} kişi. ${max} kişiye bölündüğünde rehber ücreti kişi başı ${pp} olur.`,
+    worthYacht: (max, pp, duration) =>
+      `Teknenin kendisi deneyimse değer: fiyat, ${duration} boyunca tüm özel yatı kapsar — en fazla ${max} kişi, kaptan ve mürettebat dahil, teknede yabancı yok. ${max} kişiye bölündüğünde standart yat kişi başı ${pp} olur.`,
+    worthFree: (duration) =>
+      `Tartışılacak bir fiyat yok: sunum ücretsiz, ${duration} sürer, Türk kahvesi veya çay ikramımızdır — 50 yıl ve üzeri mirasa sahip aile işletmeleri halıların nasıl dokunduğunu ve İznik çinilerinin nasıl yapıldığını gösterir.`,
+    qCost: (name) => `${name} ne kadar?`,
+    aCostPlain: (price, max) =>
+      `Özel rehber ücreti ${price} — kişi başı değil, en fazla ${max} kişilik tüm grubunuz için tek fiyat.`,
+    aCostTicketEur: (normal, fast) =>
+      `Giriş biletleri ayrıdır: kişi başı ${normal}, veya hızlı giriş farkı dahil kişi başı ${fast}.`,
+    aCostTicketTry: (normal, premium) =>
+      `Giriş biletleri ayrıdır: kişi başı ${normal}; hızlı giriş isterseniz bilet başına ${premium} fark eklenir.`,
+    aCostFree: 'Ücretsizdir — rehber ücreti yok, bilet yok, ödenecek bir şey yok.',
+    qMeet: 'Nerede buluşuyoruz?',
+    qIncl: 'Neler dahil?',
+    qWhen: 'Gece turu ne zaman yapılır?',
+    aWhen: (season, first) =>
+      `Her sezon ${season}. Ergin Karakoyun ilk gecede — ${first} — rehberlik yaptı ve o günden beri her sezon bu turu yönetiyor.`,
+    qBook: 'Gece turuna nasıl rezervasyon yapılır?',
+  },
+};
+
+// Which tour pages carry which closed-day fact (builder-sourced):
+// Topkapi Palace itself + the full-day tour whose route includes it;
+// the combined bazaars tour (the Grand Bazaar closes on Sundays).
+const CLOSED_DAY: Record<string, 'topkapi' | 'bazaar'> = {
+  'topkapi-palace': 'topkapi',
+  'full-day-istanbul': 'topkapi',
+  'bazaars-tour': 'bazaar',
+};
+
+export function tourFacts(args: {
+  locale: Locale;
+  slug: string;
+  content: TourContent;
+  price: TourPrice;
+  meeting: string;
+  seasonal: boolean;
+  depositPercent: number;
+}): TourFacts {
+  const { locale: loc, slug, content: c, price: tp, meeting, seasonal, depositPercent } = args;
+  const copy = COPY[loc];
+  const max = tp.maxGuests;
+  const isFree = tp.perGroup === 0 && tp.perPerson === 0 && !seasonal;
+  const perPersonShare = tp.perGroup > 0 ? fmtMoney(tp.currency, tp.perGroup / max) : '';
+
+  // ---- price table rows ----
+  const rows: FactRow[] = [];
+  if (seasonal) {
+    for (const f of NIGHT_STORY[loc].facts) rows.push({ label: f.k, value: f.v });
+  } else if (slug === 'bosphorus-yacht' && tp.luxuryGroup) {
+    rows.push({ label: copy.yachtStd, value: `${fmtMoney(tp.currency, tp.perGroup)}` });
+    rows.push({ label: copy.yachtLux, value: `${fmtMoney(tp.currency, tp.luxuryGroup)}` });
+  } else {
+    rows.push({ label: copy.guideFee, value: priceText(loc, tp) });
+  }
+  if (!seasonal && tp.ticket) {
+    const t = tp.ticket;
+    rows.push({ label: copy.ticketNormal, value: fmtMoney(t.currency, t.amount) });
+    rows.push({ label: copy.ticketPremium, value: fmtMoney('EUR', t.premium) });
+    if (t.currency === 'EUR') {
+      rows.push({ label: copy.ticketFast, value: fmtMoney('EUR', t.amount + t.premium) });
+    }
+  }
+
+  // ---- good to know ----
+  const knowItems: string[] = [`${copy.meetingLabel}: ${meeting}`];
+  if (!seasonal && !isFree) knowItems.push(copy.deposit(depositPercent));
+  const closed = CLOSED_DAY[slug];
+  if (closed === 'topkapi') knowItems.push(copy.closedTopkapi);
+  if (closed === 'bazaar') knowItems.push(copy.closedBazaar);
+  knowItems.push(copy.credentials);
+
+  // ---- FAQ (visible; mirrored verbatim into FAQPage schema) ----
+  const faq: FaqItem[] = [];
+  if (seasonal) {
+    const facts = NIGHT_STORY[loc].facts;
+    const season = facts.find((f) => ['Season', 'Saison', '季节', 'Sezon'].includes(f.k))?.v ?? '';
+    const first = facts[0]?.v ?? '';
+    faq.push({ q: copy.qWhen, a: copy.aWhen(season, first) });
+    faq.push({ q: copy.qBook, a: c.note });
+  } else {
+    let a = isFree ? copy.aCostFree : copy.aCostPlain(priceText(loc, tp), max);
+    if (tp.ticket) {
+      const t = tp.ticket;
+      a +=
+        ' ' +
+        (t.currency === 'EUR'
+          ? copy.aCostTicketEur(fmtMoney(t.currency, t.amount), fmtMoney('EUR', t.amount + t.premium))
+          : copy.aCostTicketTry(fmtMoney(t.currency, t.amount), fmtMoney('EUR', t.premium)));
+    }
+    faq.push({ q: copy.qCost(c.name), a });
+  }
+  faq.push({ q: copy.qMeet, a: meeting });
+  faq.push({ q: copy.qIncl, a: c.included.join(' · ') });
+
+  return {
+    priceTitle: seasonal ? copy.nightTitle : copy.priceTitle,
+    rows,
+    mathLine: !seasonal && tp.perGroup > 0 ? copy.mathLine(max, perPersonShare) : undefined,
+    worthTitle: seasonal ? undefined : copy.worthTitle,
+    worthText: seasonal
+      ? undefined
+      : isFree
+        ? copy.worthFree(c.duration)
+        : slug === 'bosphorus-yacht'
+          ? copy.worthYacht(max, perPersonShare, c.duration)
+          : copy.worthPriced(max, perPersonShare),
+    knowTitle: copy.knowTitle,
+    knowItems,
+    faqTitle: copy.faqTitle,
+    faq,
+  };
+}

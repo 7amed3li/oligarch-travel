@@ -5,6 +5,7 @@
 // hand-typed. No geo metadata is emitted: the source data carries no
 // image geo information, and inventing it is against program rules.
 import { CULTURE_TOPICS, DISCOVER_PLACES, DISCOVER_UI } from '@/data/discover';
+import { GUIDE_PAGES } from '@/data/guides';
 import { LOCALES, TOUR_GALLERY, TOURS, UI } from '@/data/tours';
 
 export const dynamic = 'force-dynamic';
@@ -46,6 +47,14 @@ function entries(): ImgEntry[] {
       src: `${BASE}/img/portrait-v2.webp`,
       title: u.about_title,
     });
+    for (const g of GUIDE_PAGES) {
+      out.push({
+        page: `${BASE}/${loc}/${g.slug}`,
+        src: absImg(g.img),
+        title: g.h1[loc],
+        caption: g.seoDesc[loc],
+      });
+    }
 
     // Discover index: the place + topic card images it displays.
     const diTitle = DISCOVER_UI[loc].title;

@@ -4,6 +4,8 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { cookies } from 'next/headers';
 import AddToBooking from '@/components/AddToBooking';
+import TourFacts from '@/components/TourFacts';
+import { tourFacts } from '@/data/facts';
 import NatGeoFilm from '@/components/NatGeoFilm';
 import NightFilm from '@/components/NightFilm';
 import TourHeroGallery from '@/components/TourHeroGallery';
@@ -187,6 +189,18 @@ export default async function TourPage({
     { name: u.nav_tours, url: `https://www.byzist.com/${loc}#builder` },
     { name: c.name, url: `https://www.byzist.com/${loc}/tours/${slug}` },
   ];
+  // Items 41–44 (batch C): price table, worth-it capsule, good-to-know
+  // and FAQ — built from the same data objects; the FAQ strings are
+  // mirrored verbatim into the FAQPage schema node (item 16).
+  const facts = tourFacts({
+    locale: loc,
+    slug,
+    content: c,
+    price: tp,
+    meeting: meetAddr,
+    seasonal,
+    depositPercent: prices.depositPercent,
+  });
   const jsonLd = tourJsonLd({
     locale: loc,
     slug,
@@ -195,6 +209,7 @@ export default async function TourPage({
     price: tp,
     seasonal,
     breadcrumb,
+    faq: facts.faq,
   });
   // Item 28: answer capsule rendered under the H1 in the hero.
   const factLine = tourFactLine(loc, slug, c, tp, meetAddr, seasonal);
@@ -392,6 +407,8 @@ export default async function TourPage({
                   </div>
                 </div>
               ) : null}
+
+              <TourFacts facts={facts} />
 
               <div className="td-host-card">
                 <div className="td-host-portrait">

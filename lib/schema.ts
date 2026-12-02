@@ -148,6 +148,32 @@ export function breadcrumbJsonLd(items: CrumbItem[]) {
   return { '@context': 'https://schema.org', ...breadcrumbNode(items) };
 }
 
+export interface FaqEntry {
+  q: string;
+  a: string;
+}
+
+/**
+ * FAQPage node (item 16 hygiene): ONLY ever fed with the exact Q&A
+ * strings the page renders visibly (data/facts.ts builds both from the
+ * same object), full untruncated answers, no promotional copy.
+ */
+export function faqNode(faq: FaqEntry[]) {
+  return {
+    '@type': 'FAQPage',
+    mainEntity: faq.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  };
+}
+
+/** Standalone FAQPage document for pages without a @graph block. */
+export function faqJsonLd(faq: FaqEntry[]) {
+  return { '@context': 'https://schema.org', ...faqNode(faq) };
+}
+
 /**
  * Full JSON-LD @graph for a tour page (items 11–14):
  * [TravelAgency entity, Product + Offer (priced tours only), TouristTrip].
@@ -160,8 +186,9 @@ export function tourJsonLd(args: {
   price: TourPrice;
   seasonal: boolean;
   breadcrumb?: CrumbItem[];
+  faq?: FaqEntry[];
 }) {
-  const { locale, slug, tour, content, price, seasonal, breadcrumb } = args;
+  const { locale, slug, tour, content, price, seasonal, breadcrumb, faq } = args;
   const url = `${SITE_URL}/${locale}/tours/${slug}`;
   const offer = seasonal ? null : offerFor(price, url);
 
@@ -199,6 +226,7 @@ export function tourJsonLd(args: {
   }
   graph.push(trip);
   if (breadcrumb && breadcrumb.length > 0) graph.push(breadcrumbNode(breadcrumb));
+  if (faq && faq.length > 0) graph.push(faqNode(faq));
 
   return { '@context': 'https://schema.org', '@graph': graph };
 }
