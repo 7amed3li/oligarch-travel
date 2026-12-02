@@ -53,6 +53,12 @@ const COPY: Record<
     decGuests: 'Kişi sayısını azalt',
     incGuests: 'Kişi sayısını artır',
   },
+  ru: {
+   "decGuests": "Уменьшить число гостей",
+   "estimatedTotal": "Предварительный итог",
+   "incGuests": "Увеличить число гостей",
+   "trustNote": "Онлайн-карта не требуется · Подтверждение лично в WhatsApp"
+  },
 };
 
 export default function AddToBooking({

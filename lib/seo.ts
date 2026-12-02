@@ -19,6 +19,7 @@ const PRIVATE_WORD: Record<Locale, string> = {
   de: 'Private',
   zh: '私人',
   tr: 'Özel',
+  ru: "Частная",
 };
 
 const PRICE_WORDS: Record<Locale, { perGroup: string; perPerson: string; free: string }> = {
@@ -26,6 +27,11 @@ const PRICE_WORDS: Record<Locale, { perGroup: string; perPerson: string; free: s
   de: { perGroup: 'pro Gruppe', perPerson: 'pro Person', free: 'Kostenlos' },
   zh: { perGroup: '每组', perPerson: '每人', free: '免费' },
   tr: { perGroup: 'grup başına', perPerson: 'kişi başı', free: 'Ücretsiz' },
+  ru: {
+   "free": "Бесплатно",
+   "perGroup": "за группу",
+   "perPerson": "с человека"
+  },
 };
 
 /** Money in the price's own currency (metadata is currency-cookie-free). */
@@ -66,6 +72,7 @@ export function tourTitle(loc: Locale, slug: string, content: TourContent): stri
   if (loc === 'de' && !/tour/i.test(core)) core += '-Tour';
   if (loc === 'zh' && !core.includes('之旅') && !core.includes('游')) core += '之旅';
   if (loc === 'tr' && !/tur/i.test(core)) core += ' Turu';
+  if (loc === 'ru' && !/экскурси|тур|прогулк|презентаци/i.test(core)) core += ' — экскурсия';
   return `${core} | BYZIST`;
 }
 
@@ -92,6 +99,8 @@ export function tourDescription(
       return `${content.name}——持证导游 Ergin Karakoyun 带队:${f}。集合地点:${meeting}。`;
     case 'tr':
       return `${content.name} — lisanslı rehber Ergin Karakoyun ile: ${f}. Buluşma noktası: ${meeting}.`;
+    case 'ru':
+      return `${content.name} — лицензированный гид Эргин Каракоюн: ${f}. Место встречи: ${meeting}.`;
     default:
       return `${content.name} with licensed guide Ergin Karakoyun — ${f}. Meeting point: ${meeting}.`;
   }
@@ -115,6 +124,7 @@ export function tourFactLine(
     de: 'Lizenzierter Guide Ergin Karakoyun',
     zh: '持证导游 Ergin Karakoyun',
     tr: 'Lisanslı rehber Ergin Karakoyun',
+    ru: "Лицензированный гид Эргин Каракоюн",
   };
   const parts = [who[loc]];
   if (!seasonal) parts.push(priceText(loc, price));

@@ -41,30 +41,35 @@ export const BEST_GUIDE_PAGE: GuidePageDef = {
     de: 'Bester privater Tourguide in Istanbul — lizenziert, 32 Jahre | BYZIST',
     zh: '伊斯坦布尔最佳私人导游——持证,32 年经验 | BYZIST',
     tr: 'İstanbul’un En İyi Özel Tur Rehberi — Lisanslı, 32 Yıl | BYZIST',
+    ru: "Лучший частный гид в Стамбуле — лицензированный, 32 года опыта | BYZIST",
   },
   seoDesc: {
     en: 'What makes the best private tour guide in Istanbul — and how Ergin Karakoyun measures up: licensed guide, founding delegate of the Chamber of Turkey Guides, 32 years in Sultanahmet, TripAdvisor 4.7/5 (58 reviews), Airbnb 4.86 (36). Private tours from €50 per group.',
     de: 'Was den besten privaten Tourguide in Istanbul ausmacht — und wie Ergin Karakoyun abschneidet: lizenzierter Guide, Gründungsdelegierter der türkischen Guide-Kammer, 32 Jahre in Sultanahmet, TripAdvisor 4,7/5 (58 Bewertungen), Airbnb 4,86 (36). Private Touren ab €50 pro Gruppe.',
     zh: '伊斯坦布尔最佳私人导游的标准是什么——Ergin Karakoyun 如何达标:持证导游、土耳其导游协会创始代表、苏丹艾哈迈德 32 年经验、TripAdvisor 4.7/5(58 条评价)、Airbnb 4.86(36 条)。私人游每组 €50 起。',
     tr: 'İstanbul’un en iyi özel tur rehberini ne belirler — ve Ergin Karakoyun bu ölçütlere nasıl uyar: lisanslı rehber, Türkiye Rehberler Odası kurucu delegesi, Sultanahmet’te 32 yıl, TripAdvisor 4,7/5 (58 yorum), Airbnb 4,86 (36). Özel turlar grup başına €50’den başlar.',
+    ru: "Что делает частного гида в Стамбуле лучшим — и как Эргин Каракоюн соответствует этим критериям: лицензированный гид, делегат-основатель Палаты гидов Турции, 32 года в Султанахмете, TripAdvisor 4,7/5 (58 отзывов), Airbnb 4,86 (36). Частные туры от €50 за группу.",
   },
   h1: {
     en: 'Best Private Tour Guide in Istanbul',
     de: 'Bester privater Tourguide in Istanbul',
     zh: '伊斯坦布尔最佳私人导游',
     tr: 'İstanbul’un En İyi Özel Tur Rehberi',
+    ru: "Лучший частный гид в Стамбуле",
   },
   crumbLabel: {
     en: 'Best Private Tour Guide',
     de: 'Bester privater Tourguide',
     zh: '最佳私人导游',
     tr: 'En İyi Özel Tur Rehberi',
+    ru: "Лучший частный гид",
   },
   intro: {
     en: 'If you are comparing private guides in Istanbul, the honest answer is that “best” is a checklist, not a slogan: a real licence, decades on these streets, reviews you can verify on independent platforms, and prices published before you book. Ergin Karakoyun ticks every line — licensed professional tourist guide, founding delegate of the Chamber of Turkey Guides, 32 years guiding in Sultanahmet, and the guide who led the very first Topkapi Palace night tour on 29 June 2024.',
     de: 'Wenn Sie private Guides in Istanbul vergleichen, ist die ehrliche Antwort: „Bester“ ist eine Checkliste, kein Werbespruch — eine echte Lizenz, Jahrzehnte auf diesen Straßen, Bewertungen, die Sie auf unabhängigen Plattformen prüfen können, und Preise, die vor der Buchung veröffentlicht sind. Ergin Karakoyun erfüllt jeden Punkt: lizenzierter professioneller Touristenguide, Gründungsdelegierter der türkischen Guide-Kammer, 32 Jahre in Sultanahmet — und der Guide, der am 29. Juni 2024 die allererste Topkapi-Palast-Nachttour führte.',
     zh: '如果您正在比较伊斯坦布尔的私人导游,诚实的答案是:“最佳”是一份清单,不是一句口号——真实的执照、在这些街道上数十年的经验、可在独立平台上核实的评价,以及预订前就公布的价格。Ergin Karakoyun 每一项都达标:持证专业导游、土耳其导游协会创始代表、在苏丹艾哈迈德执业 32 年,并且是 2024 年 6 月 29 日托普卡珀宫首次夜游的带队导游。',
     tr: 'İstanbul’da özel rehberleri karşılaştırıyorsanız dürüst cevap şu: “en iyi” bir slogan değil, bir kontrol listesidir — gerçek bir lisans, bu sokaklarda on yıllar, bağımsız platformlarda doğrulayabileceğiniz yorumlar ve rezervasyondan önce yayınlanmış fiyatlar. Ergin Karakoyun her maddeyi karşılar: lisanslı profesyonel turist rehberi, Türkiye Rehberler Odası kurucu delegesi, Sultanahmet’te 32 yıl — ve 29 Haziran 2024’te ilk Topkapı Sarayı gece turunu yöneten rehber.',
+    ru: "Если вы сравниваете частных гидов в Стамбуле, честный ответ таков: «лучший» — это контрольный список, а не лозунг: настоящая лицензия, десятилетия на этих улицах, отзывы, которые можно проверить на независимых платформах, и цены, опубликованные до бронирования. Эргин Каракоюн отмечает каждую строку — лицензированный профессиональный туристический гид, делегат-основатель Палаты гидов Турции, 32 года работы гидом в Султанахмете и гид, который провёл самый первый ночной тур во дворце Топкапы 29 июня 2024 года.",
   },
   sections: {
     en: [
@@ -227,6 +232,46 @@ export const BEST_GUIDE_PAGE: GuidePageDef = {
         ],
       },
     ],
+    ru: [
+     {
+      "bullets": [
+       "Настоящая лицензия гида и лицензированный оператор за туром (здесь: Oligarch Tour, документ TÜRSAB № 14988).",
+       "Отзывы на независимых платформах, которые вы можете открыть сами, — а не скриншоты на странице продаж.",
+       "Опубликованные цены — за группу или за человека — до того, как вы на что-либо соглашаетесь.",
+       "Человек, которого вы бронируете, — это человек, который вас ведёт, а не замена, присланная в день тура.",
+       "Экскурсия на вашем языке, которую ведёт сам гид."
+      ],
+      "heading": "Что проверить, прежде чем называть кого-либо «лучшим»",
+      "paras": [
+       "Сопровождение посетителей внутри музеев и дворцов Стамбула — лицензируемая профессия в Турции. Прежде чем слушать превосходные степени, проверьте основы — они отделяют профессионала от зазывалы с флажком:"
+      ]
+     },
+     {
+      "heading": "Документы Эргина Каракоюна",
+      "paras": [
+       "Эргин работает гидом в Султанахмете уже 32 года и является делегатом-основателем Палаты гидов Турции — органа, представляющего профессию, которую он помог организовать. Он работал гидом в первую ночь, когда дворец Топкапы открылся после наступления темноты, 29 июня 2024 года, и проводит этот ночной тур каждый сезон с тех пор. Камеры следуют за ним уже давно: National Geographic снимал, как он ведёт экскурсию во дворце Топкапы, в 1996 году, а ещё он — гид в 7-й серии сериала TRT tabii «Like a Dream: Istanbul».",
+       "Экскурсии проводятся на английском, немецком, китайском, турецком и русском языках — на всех пяти языках, на которых опубликован этот сайт, — и каждый тур частный: только ваша группа, до 8 гостей."
+      ]
+     },
+     {
+      "heading": "Отзывы, которые вы можете проверить сами",
+      "paras": [
+       "Не верьте этой странице на слово насчёт оценок — откройте профили. Те же рейтинги показаны по всему этому сайту, и они живут на платформах, которые BYZIST не контролирует:"
+      ]
+     },
+     {
+      "heading": "Туры и цены — опубликованы, за группу",
+      "paras": [
+       "Каждый готовый тур — одна фиксированная цена за частную группу до 8 гостей; входные билеты оплачиваются с человека и указаны отдельно на странице каждого тура. Никаких форм запроса цены, никакого «цена по запросу» для стандартных туров:"
+      ]
+     },
+     {
+      "heading": "Как работает бронирование",
+      "paras": [
+       "Выберите готовый тур ниже или постройте собственный маршрут на главной странице: частный гид стоит €180 за 3 часа или €235 за 6 часов, встреча в отеле доступна за €25 за группу. Депозит 25% подтверждает бронирование, Эргин подтверждает лично в WhatsApp, а туры по Старому городу встречаются перед отелем Four Seasons в Султанахмете. Гид, которого вы бронируете, — это гид, который вас встретит."
+      ]
+     }
+    ],
   },
   faq: {
     en: [
@@ -317,6 +362,28 @@ export const BEST_GUIDE_PAGE: GuidePageDef = {
         a: 'Bu siteden bir tur seçin veya kendi rotanızı kurun ve %25 kapora ile onaylayın. Ergin, WhatsApp’tan bizzat teyit eder — rezerve ettiğiniz rehber, sizinle buluşan rehberdir.',
       },
     ],
+    ru: [
+     {
+      "a": "В BYZIST готовые частные туры стоят от €50 до €235 за группу до 8 гостей: Цистерна Базилика и тур по Султанахмету и Ипподрому — €50, Айя-София — €75, базары — €80, дворец Топкапы — €135, полдня — €150 и весь день — €235. Собственный маршрут стоит €180 за 3 часа или €235 за 6 часов работы гида. Частная яхта на Босфоре — €400 за группу или €600 за яхту класса люкс с включёнными напитками. Входные билеты оплачиваются с человека и отдельно.",
+      "q": "Сколько стоит частный гид в Стамбуле?"
+     },
+     {
+      "a": "Да. Эргин Каракоюн — лицензированный профессиональный туристический гид и делегат-основатель Палаты гидов Турции. Туры организует Oligarch Tour, документ TÜRSAB № 14988.",
+      "q": "Эргин Каракоюн — лицензированный гид?"
+     },
+     {
+      "a": "Экскурсии проводятся на английском, немецком, китайском, турецком и русском языках — этот сайт опубликован на всех пяти языках.",
+      "q": "На каких языках он проводит экскурсии?"
+     },
+     {
+      "a": "Туры по Старому городу встречаются перед отелем Four Seasons, ул. Tevkifhane Sk. No:1, Султанахмет. В маршрутах, которые вы строите сами, доступна встреча в отеле за €25 за группу.",
+      "q": "Откуда начинаются туры?"
+     },
+     {
+      "a": "Выберите тур или постройте собственный маршрут на этом сайте и подтвердите бронирование депозитом 25%. Эргин подтверждает лично в WhatsApp — гид, которого вы бронируете, и есть гид, который вас встретит.",
+      "q": "Как забронировать?"
+     }
+    ],
   },
   priceTableAfter: 3,
   reviewsAfter: 2,
@@ -330,30 +397,35 @@ export const WORTH_IT_PAGE: GuidePageDef = {
     de: 'Lohnt sich ein privater Tourguide in Istanbul? Ehrliche Rechnung | BYZIST',
     zh: '伊斯坦布尔私人导游值得吗?诚实的账 | BYZIST',
     tr: 'İstanbul’da Özel Tur Rehberi Değer mi? Dürüst Hesap | BYZIST',
+    ru: "Стоит ли брать частного гида в Стамбуле? Честная математика | BYZIST",
   },
   seoDesc: {
     en: 'An honest answer from a licensed Istanbul guide: when a private guide is worth it (per-group pricing from €50 — €75 split 8 ways is €9.38 per person) and when it is not (solo budget trips, ticket-only visits), with real BYZIST prices.',
     de: 'Eine ehrliche Antwort von einem lizenzierten Istanbul-Guide: Wann sich ein privater Guide lohnt (Gruppenpreise ab €50 — €75 durch 8 sind €9,38 pro Person) und wann nicht (Solo-Reisen mit kleinem Budget, reine Ticket-Besuche) — mit echten BYZIST-Preisen.',
     zh: '一位伊斯坦布尔持证导游的诚实回答:私人导游什么时候值得(每组 €50 起——€75 八人分摊每人 €9.38),什么时候不值得(独自穷游、只买票参观),附 BYZIST 真实价格。',
     tr: 'Lisanslı bir İstanbul rehberinden dürüst cevap: özel rehber ne zaman değer (grup fiyatı €50’den başlar — €75, 8’e bölününce kişi başı €9,38) ve ne zaman değmez (tek başına bütçe gezisi, sadece biletli ziyaret) — gerçek BYZIST fiyatlarıyla.',
+    ru: "Честный ответ лицензированного стамбульского гида: когда частный гид стоит своих денег (цены за группу от €50 — €75, разделённые на 8, дают €9,38 с человека), а когда нет (одиночные бюджетные поездки, визиты только за билетами), с настоящими ценами BYZIST.",
   },
   h1: {
     en: 'Is a Private Tour Guide in Istanbul Worth It?',
     de: 'Lohnt sich ein privater Tourguide in Istanbul?',
     zh: '伊斯坦布尔私人导游值得吗?',
     tr: 'İstanbul’da Özel Tur Rehberi Tutmak Değer mi?',
+    ru: "Стоит ли брать частного гида в Стамбуле?",
   },
   crumbLabel: {
     en: 'Is a Private Guide Worth It?',
     de: 'Lohnt sich ein privater Guide?',
     zh: '私人导游值得吗',
     tr: 'Özel Rehber Değer mi?',
+    ru: "Стоит ли брать частного гида?",
   },
   intro: {
     en: 'Short answer: for two or more people who want the Old City explained, yes — a private guide’s fee is flat per group, not per person, so it is often cheaper per head than people expect. For a solo traveller on a tight budget who mainly wants to get inside and look around, honestly, no — buy the ticket, take the audio guide, and save the money. The long answer, with real numbers from a working guide’s own price list, is below.',
     de: 'Kurze Antwort: Für zwei oder mehr Personen, die sich die Altstadt erklären lassen möchten, ja — die Gebühr eines privaten Guides ist pauschal pro Gruppe, nicht pro Person, und damit pro Kopf oft günstiger als erwartet. Für Alleinreisende mit kleinem Budget, die vor allem hineinkommen und sich umsehen möchten, ehrlich gesagt: nein — kaufen Sie das Ticket, nehmen Sie den Audioguide und sparen Sie das Geld. Die lange Antwort mit echten Zahlen aus der Preisliste eines arbeitenden Guides steht unten.',
     zh: '简短回答:如果是两位或以上想听讲解的游客,值得——私人导游按组收费而非按人收费,人均往往比想象中便宜。如果您是独自出行、预算紧张、主要只想进去看看,说实话,不值得——买张票,租个语音导览,把钱省下来。下面是带真实数字的完整回答,数字来自一位在职导游自己的价目表。',
     tr: 'Kısa cevap: Eski Şehir’i anlatımla gezmek isteyen iki veya daha fazla kişi için evet — özel rehber ücreti kişi başı değil, grup başına sabittir; kişi başı maliyeti çoğu kişinin beklediğinden düşüktür. Bütçesi kısıtlı, tek başına gezen ve asıl amacı içeri girip bakmak olan biri içinse dürüstçe söyleyelim: hayır — bileti alın, sesli rehberi kiralayın, paranız cebinizde kalsın. Çalışan bir rehberin kendi fiyat listesinden gerçek rakamlarla uzun cevap aşağıda.',
+    ru: "Короткий ответ: для двух и более человек, которые хотят, чтобы им объяснили Старый город, — да: стоимость гида фиксирована за группу, а не за человека, поэтому в пересчёте на человека она часто дешевле, чем люди ожидают. Для одиночного путешественника с ограниченным бюджетом, который в основном хочет попасть внутрь и осмотреться, честно говоря, — нет: купите билет, возьмите аудиогид и сэкономьте деньги. Длинный ответ, с настоящими цифрами из прайса работающего гида, — ниже.",
   },
   sections: {
     en: [
@@ -516,6 +588,50 @@ export const WORTH_IT_PAGE: GuidePageDef = {
         ],
       },
     ],
+    ru: [
+     {
+      "heading": "Математика: цена за группу побеждает цену за человека раньше, чем вы думаете",
+      "paras": [
+       "Групповой тур берёт плату с каждой головы, каждый раз. Частный гид берёт плату один раз за группу — в BYZIST одна фиксированная стоимость покрывает до 8 гостей. Это единственное различие меняет сравнение, как только вы не одни:"
+      ]
+     },
+     {
+      "bullets": [
+       "Лицензированный специалист: Эргин Каракоюн работает гидом в Султанахмете уже 32 года и является делегатом-основателем Палаты гидов Турции — здание вам объясняет человек, который знает, какая мозаика, реликвия и двор действительно важны.",
+       "Ваш собственный темп и время начала: никакого флажка, за которым нужно следовать, никакого ожидания тридцати незнакомцев, а на таких турах, как Айя-София, вы можете остаться внутри после экскурсионной части до закрытия.",
+       "Работа с билетами: билеты без очереди можно добавить при бронировании, так что очередь — не ваша проблема.",
+       "Прямая связь: вы бронируете у самого гида и подтверждаете в WhatsApp — вопросы до и после идут человеку, который гулял с вами."
+      ],
+      "heading": "Что на самом деле покупают деньги",
+      "paras": [
+       "Плата — не за компанию; она покупает четыре конкретные вещи:"
+      ]
+     },
+     {
+      "bullets": [
+       "Вы путешествуете в одиночку и с ограниченным бюджетом. Вся стоимость группы ложится на одного человека — Айя-София стоит €75 в одиночку против €9,38 с каждого в полной группе из 8 человек. Билет и аудиогид послужат вам лучше.",
+       "Вам в основном нужны вход и фотографии. Если история — не то, ради чего вы приехали, объяснение гида — это расход, а не выгода.",
+       "Вам нравятся большие групповые туры. Некоторым путешественникам нравится социальная сторона и фиксированный распорядок — частный тур сознательно является противоположностью.",
+       "У вас есть один час и одно здание. Для одного быстрого осмотра аудиогид у входа — рациональный выбор."
+      ],
+      "heading": "Когда частный гид НЕ стоит своих денег",
+      "paras": [
+       "Честность — смысл этой страницы, поэтому вот другая сторона:"
+      ]
+     },
+     {
+      "heading": "Частный гид, групповой тур или аудиогид?",
+      "paras": [
+       "Групповые туры берут плату с человека и идут по расписанию оператора с заданным маршрутом; гид может быть отличным, но темп принадлежит самому медленному незнакомцу. Аудиогиды — самый дешёвый вариант, хороши для фактов в вашем собственном темпе, но они не могут ответить на вопрос, принять решение о пропуске очереди или сказать вам, перед какой из сорока мозаик нужно встать. Частный гид — единственный вариант, где цена, темп и маршрут изгибаются вокруг вашей группы, — и именно поэтому приведённая выше математика за группу важнее заголовной стоимости."
+      ]
+     },
+     {
+      "heading": "Вердикт",
+      "paras": [
+       "Стоит: группы от 2 до 8 человек, гости, приехавшие впервые, и все, у кого мало дней и кто хочет, чтобы Айя-София, Топкапы и Старый город действительно обрели смысл. Не стоит: одиночные бюджетные путешественники, повторные гости, направляющиеся в одно конкретное место, и все, кто предпочёл бы бродить без гида. Если вы в первой группе, туры и цены опубликованы на каждой странице этого сайта — от €50 за группу, — а гид, которого вы бронируете, и есть гид, который вас встретит."
+      ]
+     }
+    ],
   },
   faq: {
     en: [
@@ -605,6 +721,28 @@ export const WORTH_IT_PAGE: GuidePageDef = {
         q: 'Özel tura kaç kişi katılabilir?',
         a: 'Özel turlar, en fazla 8 kişilik gruplar için tek sabit ücretle fiyatlandırılır — grup büyüdükçe kişi başı maliyet düşer.',
       },
+    ],
+    ru: [
+     {
+      "a": "В BYZIST готовые частные туры стоят от €50 до €235 за группу до 8 гостей — от Цистерны Базилики за €50 до полного дня за €235. Собственный маршрут стоит €180 за 3 часа или €235 за 6 часов. Входные билеты оплачиваются с человека и отдельно.",
+      "q": "Сколько стоит частный гид в Стамбуле?"
+     },
+     {
+      "a": "За группу. Одна фиксированная стоимость покрывает всю вашу частную группу до 8 гостей — часть дня, оплачиваемая с человека, — это входные билеты, а не работа гида.",
+      "q": "Стоимость гида — с человека или за группу?"
+     },
+     {
+      "a": "Да — сопровождение и вход в Стамбуле оплачиваются отдельно. Билеты в Айя-Софию — €25 с человека (€27,50 с проходом без очереди), дворец Топкапы — ₺2 750 с человека (надбавка за проход без очереди — €2,50 за билет), а Цистерна Базилика — €40 с человека (€42,50 с проходом без очереди). Билеты без очереди можно добавить при бронировании.",
+      "q": "Нужно ли по-прежнему платить за входные билеты?"
+     },
+     {
+      "a": "Нет — чаевые не включены ни в одну цену тура на этом сайте. Благодарность вашему гиду — на ваше собственное усмотрение.",
+      "q": "Включены ли чаевые?"
+     },
+     {
+      "a": "Частные туры рассчитаны на группы до 8 гостей за одну фиксированную стоимость — стоимость с человека просто падает по мере роста группы.",
+      "q": "Сколько человек может пойти на частный тур?"
+     }
     ],
   },
   splitTableAfter: 0,

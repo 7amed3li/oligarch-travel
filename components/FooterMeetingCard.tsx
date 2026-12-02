@@ -55,6 +55,15 @@ const COPY: Record<
     copied: 'Kopyalandı',
     copyAria: 'Buluşma noktası adresini kopyala',
   },
+  ru: {
+   "copied": "Скопировано",
+   "copy": "Скопировать адрес",
+   "copyAria": "Скопировать адрес места встречи",
+   "directions": "Маршрут",
+   "directionsAria": "Открыть место встречи в Google Картах",
+   "hours": "Ежедневно · 09:00–17:00",
+   "landmark": "Сердце Султанахмета"
+  },
 };
 
 export default function FooterMeetingCard({

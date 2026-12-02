@@ -139,6 +139,7 @@ export default function MenuBoard({
             <option value="en">English</option>
             <option value="de">Deutsch</option>
             <option value="zh">中文</option>
+            <option value="ru">Русский</option>
           </select>
         </div>
         <p className="mb-hint">{u.menu_hint}</p>

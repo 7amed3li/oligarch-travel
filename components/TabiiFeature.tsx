@@ -38,6 +38,10 @@ const INTRO: Record<Locale, { title: string; text: string }> = {
     title: 'Ekranda Ergin Karakoyun',
     text: 'İstanbul’un hikâyelerini rehberli turların ötesinde paylaşıyor. İstanbul’un tarihini ve kültürel mirasını keşfetmede 32 yılı aşkın deneyime sahip Ergin Karakoyun, TRT tabii’nin Like a Dream: Istanbul dizisinde de yer aldı. Büyükada’da çekilen 7. bölümdeki görünümünü izleyin ve İstanbul’un bir başka yüzünü onun gözlerinden keşfedin.',
   },
+  ru: {
+   "text": "Истории Стамбула — не только на экскурсиях. Обладая более чем 32-летним опытом изучения истории и культурного наследия Стамбула, Эргин Каракоюн также снялся в сериале TRT tabii «Like a Dream: Istanbul». Посмотрите его появление в 7-й серии, снятой на Бююкаде, и откройте для себя другую сторону Стамбула его глазами.",
+   "title": "Эргин Каракоюн на экране"
+  },
 };
 
 /* The internal "Tabii page": tapping the programme photo opens this
@@ -49,6 +53,7 @@ const MODAL_TEXT: Record<Locale, string> = {
   de: "Ergin ist in Folge 7 (Büyükada) der tabii-Serie 'Like a Dream: Istanbul' von TRT zu sehen.",
   zh: "Ergin 出演了 TRT 旗下 tabii 剧集《Like a Dream: Istanbul》第 7 集（大岛）。",
   tr: "Ergin, TRT'nin tabii dizisi 'Like a Dream: Istanbul'un 7. bölümünde (Büyükada) yer alıyor.",
+  ru: "Эргин появляется в 7-й серии (Бююкада) сериала TRT tabii «Like a Dream: Istanbul».",
 };
 
 export default function TabiiFeature({ locale }: { locale: Locale }) {

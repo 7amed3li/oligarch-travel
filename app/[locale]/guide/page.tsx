@@ -83,6 +83,19 @@ const PAGE_COPY: Record<
     chanItems: ['Müzeler ve camiler', 'Ziyaret saatleri ve giriş bilgileri', 'Geçici kapanışlar', 'Resmî duyurular', "Tarihi Yarımada'dan güncel haberler"],
     chanTag: 'TAKİP EDİN • GÜNCEL KALIN • PAYLAŞIN',
   },
+  ru: {
+    home: 'Главная',
+    ctaKicker: 'Напрямую с вашим гидом · TÜRSAB 14988',
+    ctaHeadline: 'Готовы прогуляться по Стамбулу с Эргином?',
+    ctaSub: 'Посмотрите частные туры по Султанахмету или подтвердите даты лично в WhatsApp.',
+    chanKicker: "ЛУЧШИЙ WHATSAPP-КАНАЛ",
+    chanSub: "Актуальная информация с Исторического полуострова Стамбула.",
+    chanBtn: 'Подписаться на канал',
+    chanHeadline: 'ПОДПИШИТЕСЬ, ПРЕЖДЕ ЧЕМ ИССЛЕДОВАТЬ СТАМБУЛ!',
+    chanIntro: 'Актуальная информация, которая понадобится вам при планировании поездки в Стамбул, — здесь:',
+    chanItems: ['Музеи и мечети', 'Часы посещения и информация о входе', 'Временные закрытия', 'Официальные объявления', 'Последние новости Исторического полуострова'],
+    chanTag: 'ПОДПИСЫВАЙТЕСЬ • БУДЬТЕ В КУРСЕ • ДЕЛИТЕСЬ',
+  },
 };
 
 export async function generateMetadata({
@@ -125,7 +138,7 @@ export default async function GuidePage({
     jobTitle:
       'Licensed Professional Tourist Guide & Founding Delegate, Chamber of Turkey Guides',
     image: '/img/portrait-v2.webp',
-    knowsLanguage: ['en', 'de', 'zh', 'tr'],
+    knowsLanguage: ['en', 'de', 'zh', 'tr', 'ru'],
     telephone: '+90 555 325 55 65',
     worksFor: {
       '@type': 'TravelAgency',

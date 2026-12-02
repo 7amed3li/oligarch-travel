@@ -59,6 +59,7 @@ export default function SearchBar({
             <option value="en">English</option>
             <option value="de">Deutsch</option>
             <option value="zh">中文</option>
+            <option value="ru">Русский</option>
           </select>
         </div>
         <div className="bb-field small">

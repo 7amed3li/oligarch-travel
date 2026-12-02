@@ -1,7 +1,7 @@
 // Tour content + UI strings (EN/DE/ZH) — extracted from the verified dossier data.
 // Prices do NOT live here: they live in data/prices.json and are editable in /admin.
-export type Locale = 'en' | 'de' | 'zh' | 'tr';
-export const LOCALES: Locale[] = ['en', 'de', 'zh', 'tr'];
+export type Locale = 'en' | 'de' | 'zh' | 'tr' | 'ru';
+export const LOCALES: Locale[] = ['en', 'de', 'zh', 'tr', 'ru'];
 export const VIDEO_URL = '/img/hero-video.webm';
 export interface TourContent { name: string; tagline: string; intro: string; duration: string; group: string; desc: string; included: string[]; not_included: string[]; note: string; }
 export interface TourDef { img: string; meeting?: Record<Locale, string>; content: Record<Locale, TourContent>; }
@@ -89,6 +89,25 @@ export const TOURS: Record<string, TourDef> = {
      "Bahşişler"
     ],
     "note": "Turu rezerve edin; biletlerinizi de isterseniz ekleyin — hızlı giriş bileti kişi başı normal fiyat + €2,50'dir."
+   },
+   "ru": {
+    "desc": "Айя-София с частным лицензированным гидом только для вашей компании — великий купол, мозаики Верхней галереи и «Деисус» в рассказе специалиста по Византии и Османской империи с 32-летним опытом работы в Султанахмете. Добавьте входной билет без очереди ниже в один клик или приходите со своим. После экскурсии вы можете оставаться внутри до закрытия.",
+    "duration": "1 час",
+    "group": "Частная группа, до 8 гостей",
+    "included": [
+     "Частный лицензированный гид только для вашей группы",
+     "Гибкое время начала, по согласованию с гидом",
+     "После экскурсии можно остаться внутри до закрытия"
+    ],
+    "intro": "Построенная в 537 году как величайший собор мира, Айя-София почти тысячу лет была духовным сердцем Византии, а затем стала султанской мечетью Османской империи. Её огромный купол и золотые мозаики до сих пор оставляют посетителей без слов.",
+    "name": "Экскурсия по Айя-Софии",
+    "not_included": [
+     "Входной билет — добавьте ниже или купите свой",
+     "Трансфер из отеля и обратно",
+     "Чаевые"
+    ],
+    "note": "Одна цена за группу до 8 гостей. Дети от 0 до 6 лет проходят бесплатно — пожалуйста, возьмите для них действующий паспорт.",
+    "tagline": "Один час внутри великой церкви-мечети — с гидом, который знает её лучше всех."
    }
   }
  },
@@ -167,6 +186,24 @@ export const TOURS: Record<string, TourDef> = {
      "Bahşişler"
     ],
     "note": "Turu rezerve edin; biletlerinizi de isterseniz ekleyin — hızlı giriş bileti kişi başı normal fiyat + €2,50'dir."
+   },
+   "ru": {
+    "desc": "Частная экскурсия по дворцу Топкапы и его Гарему с лицензированным гидом. Пройдите по дворам, сокровищнице и покоям Гарема, где османские султаны жили и правили почти 400 лет. Добавьте входной билет без очереди ниже в один клик или приходите со своим.",
+    "duration": "2 часа",
+    "group": "Частная группа, до 8 гостей",
+    "included": [
+     "Частный лицензированный гид",
+     "Раздел Гарема включён в маршрут экскурсии"
+    ],
+    "intro": "Почти 400 лет дворец Топкапы был домом османских султанов и резиденцией их правительства. За его воротами — Императорская сокровищница, священные реликвии и Гарем: маленький город дворов, павильонов и тайн над Босфором.",
+    "name": "Экскурсия по дворцу Топкапы",
+    "not_included": [
+     "Входной билет — добавьте ниже или купите свой",
+     "Трансфер из отеля и обратно",
+     "Чаевые"
+    ],
+    "note": "Одна цена за группу до 8 гостей.",
+    "tagline": "Дворец и Гарем — с вашим собственным частным гидом."
    }
   }
  },
@@ -240,6 +277,23 @@ export const TOURS: Record<string, TourDef> = {
      "Otelden alma ve bırakma"
     ],
     "note": "Turu rezerve edin; biletlerinizi de isterseniz ekleyin — hızlı giriş bileti kişi başı normal fiyat + €2,50'dir."
+   },
+   "ru": {
+    "desc": "Спуститесь в огромное подземное водохранилище Юстиниана — 336 мраморных колонн, поднимающихся из воды, знаменитые головы Медузы и одно из самых атмосферных мест Стамбула. Ваш частный гид за 45 минут оживит византийскую инженерию и легенды. Добавьте входной билет без очереди ниже в один клик или приходите со своим.",
+    "duration": "45 минут",
+    "group": "Частная группа, до 8 гостей",
+    "included": [
+     "Частный лицензированный гид"
+    ],
+    "intro": "Под улицами Султанахмета скрыт огромный подземный водный дворец, построенный императором Юстинианом в VI веке. Пройдите между 336 мраморными колоннами, поднимающимися из воды, — и найдите две загадочные головы Медузы.",
+    "name": "Экскурсия в Цистерну Базилику",
+    "not_included": [
+     "Входной билет — добавьте ниже или купите свой",
+     "Трансфер из отеля и обратно",
+     "Чаевые"
+    ],
+    "note": "Одна цена за группу до 8 гостей.",
+    "tagline": "Подземный дворец колонн, голов Медузы и тихой воды."
    }
   }
  },
@@ -249,7 +303,8 @@ export const TOURS: Record<string, TourDef> = {
    "en": "In front of the Four Seasons Hotel, Sultanahmet",
    "de": "Vor dem Four Seasons Hotel, Sultanahmet",
    "zh": "苏丹艾哈迈德区四季酒店门前",
-   "tr": "Sultanahmet'teki Four Seasons Oteli önü"
+   "tr": "Sultanahmet'teki Four Seasons Oteli önü",
+   "ru": "Перед отелем Four Seasons, Султанахмет"
   },
   "content": {
    "en": {
@@ -320,6 +375,23 @@ export const TOURS: Record<string, TourDef> = {
      "Bahşişler"
     ],
     "note": "Buluşma noktası: Sultanahmet Four Seasons Oteli önü."
+   },
+   "ru": {
+    "desc": "Короткая, насыщенная прогулка по сердцу старого Константинополя: мечеть Султанахмет (Голубая мечеть) с шестью минаретами и изникской плиткой и Ипподром — Египетский обелиск, Змеиная колонна и Немецкий фонтан — с историями империи, которая их построила. Для этого тура входной билет не нужен; вход в мечеть бесплатный. Мы встречаемся перед отелем Four Seasons в Султанахмете.",
+    "duration": "Около 45 минут",
+    "group": "Частная группа, до 8 гостей",
+    "included": [
+     "Частный лицензированный гид",
+     "Вход в Голубую мечеть — бесплатно"
+    ],
+    "intro": "Ипподром был бьющимся сердцем византийского Константинополя, где императоры смотрели гонки колесниц вместе со 100 000 зрителей. Сегодня Египетский обелиск, Змеиная колонна и Немецкий фонтан по-прежнему стоят на площади рядом с Голубой мечетью.",
+    "name": "Экскурсия по Султанахмету и Ипподрому",
+    "not_included": [
+     "Трансфер из отеля и обратно",
+     "Чаевые"
+    ],
+    "note": "Для мечети требуется скромная одежда. Место встречи: перед отелем Four Seasons, Султанахмет.",
+    "tagline": "Голубая мечеть и древний Ипподром, где начался город."
    }
   }
  },
@@ -329,7 +401,8 @@ export const TOURS: Record<string, TourDef> = {
    "en": "Arranged with your guide when you book",
    "de": "Wird bei der Buchung mit Ihrem Guide vereinbart",
    "zh": "预订时与导游商定",
-   "tr": "Rezervasyonda rehberinizle kararlaştırılır"
+   "tr": "Rezervasyonda rehberinizle kararlaştırılır",
+   "ru": "Согласовывается с вашим гидом при бронировании"
   },
   "content": {
    "en": {
@@ -408,6 +481,25 @@ export const TOURS: Record<string, TourDef> = {
      "Kişisel harcamalar"
     ],
     "note": "Biletler dahil değildir — hangi duraklarda bilet gerektiğini rehberiniz gün içinde söyler; isterseniz biletleri diğer turlarımızdan da ekleyebilirsiniz."
+   },
+   "ru": {
+    "desc": "Один частный гид на весь день и маршрут, построенный вокруг вас. Классический маршрут связывает Айя-Софию, Голубую мечеть, Ипподром, дворец Топкапы и Гранд-базар — или день пойдёт туда, куда ведут ваши интересы. Маршрут вы решаете вместе с гидом при встрече и в течение дня.",
+    "duration": "До 6 часов (весь день)",
+    "group": "Частная группа, до 8 гостей",
+    "included": [
+     "Частный лицензированный гид до 6 часов",
+     "Полностью гибкий маршрут, который вы определяете с гидом в день тура"
+    ],
+    "intro": "Один день — вся история Стамбула: от Византии до Османской империи, в вашем темпе и с вашим частным гидом. Айя-София, Топкапы, Цистерна и Ипподром — величайшие достопримечательности города, сплетённые в единый маршрут.",
+    "name": "Обзорная экскурсия по Стамбулу на весь день",
+    "not_included": [
+     "Входные билеты",
+     "Еда и напитки",
+     "Транспорт",
+     "Личные расходы"
+    ],
+    "note": "Одна цена за группу до 8 гостей.",
+    "tagline": "Целый день, построенный вокруг того, что вы хотите увидеть."
    }
   }
  },
@@ -417,7 +509,8 @@ export const TOURS: Record<string, TourDef> = {
    "en": "Arranged with your guide when you book",
    "de": "Wird bei der Buchung mit Ihrem Guide vereinbart",
    "zh": "预订时与导游商定",
-   "tr": "Rezervasyonda rehberinizle kararlaştırılır"
+   "tr": "Rezervasyonda rehberinizle kararlaştırılır",
+   "ru": "Согласовывается с вашим гидом при бронировании"
   },
   "content": {
    "en": {
@@ -495,6 +588,25 @@ export const TOURS: Record<string, TourDef> = {
      "Kişisel harcamalar"
     ],
     "note": "En fazla 8 kişilik grup için tek fiyat."
+   },
+   "ru": {
+    "desc": "Частный гид на три часа в районе Султанахмет. Классический маршрут связывает Айя-Софию, Голубую мечеть и Ипподром, и маршрут может подстраиваться под то, что вы хотите увидеть больше всего. Детали вы решаете вместе с гидом при встрече.",
+    "duration": "3 часа (полдня)",
+    "group": "Частная группа, до 8 гостей",
+    "included": [
+     "Частный лицензированный гид на 3 часа",
+     "Гибкий маршрут по Старому городу, который вы определяете с гидом в день тура"
+    ],
+    "intro": "Три часа в сердце Старого города: Айя-София, Голубая мечеть и Ипподром с вашим частным гидом — главный маршрут Стамбула в лёгком темпе.",
+    "name": "Обзорная экскурсия по Стамбулу на полдня",
+    "not_included": [
+     "Входные билеты",
+     "Еда и напитки",
+     "Транспорт",
+     "Личные расходы"
+    ],
+    "note": "Одна цена за группу до 8 гостей.",
+    "tagline": "Главное в Старом городе — за три часа."
    }
   }
  },
@@ -569,6 +681,23 @@ export const TOURS: Record<string, TourDef> = {
      "Otelden alma ve bırakma"
     ],
     "note": "Süre, grubun temposuna göre 2,5–4 saat arasında değişir."
+   },
+   "ru": {
+    "desc": "Прогулка с гидом по Гранд-базару — одному из старейших крытых рынков мира — и Египетскому базару: ваш гид объяснит, как оценивать качество, как устроен торг и какие мастерские до сих пор работают вручную.",
+    "duration": "2,5–4 часа, в зависимости от вашего темпа",
+    "group": "Частная группа, до 8 гостей",
+    "included": [
+     "Частный лицензированный гид"
+    ],
+    "intro": "Гранд-базар — один из старейших крытых рынков на земле: 61 улица и более 4 000 магазинов, торговля ведётся с 1461 года. В нескольких минутах ходьбы Египетский базар наполняет воздух ароматами шафрана, лукума и свежемолотого кофе.",
+    "name": "Экскурсия по Гранд-базару и Египетскому базару",
+    "not_included": [
+     "Личные покупки",
+     "Еда и напитки",
+     "Трансфер из отеля и обратно"
+    ],
+    "note": "Одна цена за группу до 8 гостей. Продолжительность зависит от вашего темпа и покупок.",
+    "tagline": "Два легендарных рынка — с гидом, который знает, как они устроены."
    }
   }
  },
@@ -646,6 +775,24 @@ export const TOURS: Record<string, TourDef> = {
      "Otele transfer"
     ],
     "note": "Fiyat yatın tamamı içindir (en fazla 7–8 kişi). Kalkış noktası rezervasyonda teyit edilir."
+   },
+   "ru": {
+    "desc": "Ваша собственная частная яхта на Босфоре на два часа: дворцы, прибрежные особняки и мосты между Европой и Азией, с лицензированным гидом на борту. Выберите стандартную яхту или яхту класса люкс с включёнными напитками.",
+    "duration": "2 часа",
+    "group": "Частная группа, до 8 гостей",
+    "included": [
+     "Частная яхта на 2 часа",
+     "Капитан и экипаж",
+     "Класс люкс: напитки включены"
+    ],
+    "intro": "Босфор — настоящая главная улица Стамбула: вдоль его берегов, где встречаются два континента, стоят дворцы, крепости и деревянные особняки. С воды вы видите город так, как его видели султаны: купола и минареты проплывают мимо, от моста к мосту.",
+    "name": "Прогулка на яхте по Босфору",
+    "not_included": [
+     "Транспорт до пирса и обратно",
+     "Чаевые"
+    ],
+    "note": "Выберите класс яхты при бронировании: стандарт или люкс (напитки включены).",
+    "tagline": "Два часа на воде между двумя континентами — только для вашей группы."
    }
   }
  },
@@ -731,6 +878,26 @@ export const TOURS: Record<string, TourDef> = {
      "Kişisel harcamalar"
     ],
     "note": "Sezonluk program: Haziran–Eylül. Şimdilik rezervasyon yapılamıyor — sezon Haziran'da başlayacak, fiyat o zaman duyurulacak."
+   },
+   "ru": {
+    "desc": "После встречи мы совершим короткую прогулку по Историческому полуострову, чтобы окружение дворца стало понятным: Ипподром, Голубая мечеть и Айя-София снаружи, Немецкий фонтан, хамам Хюррем Султан и фонтан Ахмеда III — всё с экспертным рассказом. Затем мы входим во дворец Топкапы и посещаем его важнейшие разделы, включая Гарем, при ночном освещении — мир османской династии, её правления и уникальной истории Стамбула в рассказе специалиста.",
+    "duration": "Вечер",
+    "group": "Группа с гидом",
+    "included": [
+     "Экскурсию ведёт Эргин Каракоюн, профессиональный туристический гид и эксперт по истории Византии и Османской империи",
+     "Персональная аудиосистема для прослушивания экскурсии",
+     "Входной билет «Ночной музей» дворца Топкапы + входной билет в Гарем",
+     "Бронирование и организация входа берём на себя",
+     "Приветствие и угощение в кафе хамама Хюррем Султан в рамках приветственной программы"
+    ],
+    "intro": "Когда толпы уходят и зажигаются огни, дворец Топкапы полностью меняется. Эргин Каракоюн вёл самую первую программу «Ночной музей» во дворце — и проводит этот ночной тур, первый в своём роде, с первого сезона в 2024 году.",
+    "name": "Ночная экскурсия во дворец Топкапы",
+    "not_included": [
+     "Транспорт до места встречи",
+     "Личные расходы"
+    ],
+    "note": "Сезонная программа: с июня по сентябрь. Бронирование пока недоступно — сезон начинается в июне, и цена будет объявлена тогда.",
+    "tagline": "Дворец после наступления темноты, в тишине истории"
    }
   }
  },
@@ -805,6 +972,23 @@ export const TOURS: Record<string, TourDef> = {
      "Satın alma zorunluluğu yoktur"
     ],
     "note": "Bu sunum ücretsizdir — alışveriş tamamen sizin isteğinize bağlıdır."
+   },
+   "ru": {
+    "desc": "Если вы хотели бы купить ковёр или изникскую плитку, мы отведём вас в центры традиционных ремёсел, которыми управляют семейные предприятия с наследием в 50 лет и более, посвятившие свою жизнь этому ремеслу. Посмотрите, как ткут и изготавливают керамику, за чашкой турецкого кофе или чая за наш счёт. Около 30 минут — совершенно бесплатно.",
+    "duration": "Около 30 минут",
+    "group": "Частная группа, до 8 гостей",
+    "included": [
+     "Посещение центра ремёсел с живыми демонстрациями",
+     "Турецкий кофе или чай",
+     "Совершенно бесплатно — без обязательства покупать"
+    ],
+    "intro": "Традиционные ремёсла Стамбула живут в семейных мастерских, которые практикуют их поколениями, — ковры ручной работы, изникская плитка и керамика, расписанная вручную. Сядьте с чашкой турецкого кофе или чая и посмотрите, как работают мастера, без всякого обязательства покупать.",
+    "name": "Презентация традиционных турецких ремёсел",
+    "not_included": [
+     "Всё, что вы решите купить"
+    ],
+    "note": "Бесплатное дополнение к вашему туру. Центр подбирается под ваш бюджет.",
+    "tagline": "Ковры и изникская плитка, созданные семьями, отдавшими ремеслу свою жизнь."
    }
   }
  }
@@ -1433,66 +1617,307 @@ export const UI: Record<Locale, any> = {
    "sec_more": "Topkapı Sarayı & Özel Günlük Turlar",
    "reviews_word": "Yorum",
    "badge": "Mükemmellik Rozeti"
+ },
+ "ru": {
+  "about_facts": [
+   "32 года работы гидом",
+   "Лицензированный профессиональный гид",
+   "Экскурсии на английском · Deutsch · 中文",
+   "Делегат-основатель Палаты гидов Турции"
+  ],
+  "about_paras": [
+   "Эргин Каракоюн — лицензированный профессиональный туристический гид, который работает в Старом городе Стамбула уже 32 года. Он является делегатом-основателем Палаты гидов Турции и специализируется на наследии Византии и Османской империи — Айя-София, дворец Топкапы и район Султанахмет.",
+   "Эргин лично проводит экскурсии на английском, немецком и китайском языках. Его коллеги — внештатные гиды — охватывают в общей сложности девять языков, и каждый тур ведёт лицензированный гид."
+  ],
+  "about_title": "Ваш гид: Эргин Каракоюн",
+  "add": "Добавить",
+  "add_another": "Добавить ещё один тур",
+  "add_other": "Добавить ещё один тур",
+  "add_ticket": "Добавить входные билеты",
+  "add_to_booking": "Добавить в бронирование",
+  "added": "Добавлено ✓",
+  "badge": "Знак отличия",
+  "book_now": "Забронировать",
+  "booking": "Бронирование",
+  "booking_note": "Онлайн-оплата картой не требуется. Ваше бронирование откроется в WhatsApp со всеми заполненными данными — Эргин подтвердит лично, и депозит вы согласуете с ним там.",
+  "cc_nomatch": "Нет совпадений",
+  "cc_search": "Поиск страны или кода",
+  "chan_btn": "Подписаться на канал",
+  "chan_headline": "ПОДПИШИТЕСЬ, ПРЕЖДЕ ЧЕМ ИССЛЕДОВАТЬ СТАМБУЛ!",
+  "chan_intro": "Актуальная информация, которая нужна при планировании поездки в Стамбул, — здесь:",
+  "chan_items": [
+   "Музеи и мечети",
+   "Часы посещения и информация о входе",
+   "Временные закрытия",
+   "Официальные объявления",
+   "Последние новости Исторического полуострова"
+  ],
+  "chan_kicker": "ЛУЧШИЙ КАНАЛ В WHATSAPP",
+  "chan_sub": "Актуальная информация с Исторического полуострова Стамбула.",
+  "chan_tag": "ПОДПИСКА • БУДЬТЕ В КУРСЕ • ДЕЛИТЕСЬ",
+  "choose_tour": "Выберите тур",
+  "confirm": "Подтвердить бронирование через WhatsApp",
+  "contact_title": "Контакты и место встречи",
+  "covered_full_day": "Уже охвачено вашим туром на весь день",
+  "date": "Дата",
+  "deposit": "Депозит для подтверждения (25%)",
+  "details_link": "Подробнее",
+  "discover_label": "Открыть Стамбул",
+  "discover_sub": "Эргин Каракоюн, лицензированный специалист по наследию · С 1995 года",
+  "discover_title": "Познакомьтесь с вашим гидом",
+  "duration": "Продолжительность",
+  "email_label": "Email",
+  "empty_cart": "Ваше бронирование пусто. Добавьте тур, чтобы начать.",
+  "facts": "Полезно знать",
+  "footer_form": "Форма связи",
+  "footer_line": "BYZIST — туры по Византии и Османской империи в Стамбуле. Организатор: Oligarch Tour, лицензия TÜRSAB № 14988.",
+  "form_error": "К сожалению, отправка не удалась. Пожалуйста, попробуйте ещё раз.",
+  "form_msg": "Ваше сообщение",
+  "form_name": "Ваше имя",
+  "form_note": "Доставляется по email — WhatsApp не нужен.",
+  "form_reach": "Ваш телефон или email",
+  "form_send": "Отправить сообщение",
+  "form_sending": "Отправка…",
+  "form_sent": "Спасибо — ваше сообщение отправлено. Эргин ответит по указанным вами контактам.",
+  "form_sub": "Отправьте сообщение — оно приходит напрямую Эргину, а его email нигде не показывается.",
+  "form_title": "Написать Эргину",
+  "free": "Бесплатно",
+  "free_word": "Бесплатно",
+  "full_details": "Все детали",
+  "fullday_note": "Тур на весь день охватывает туры по отдельным объектам — его добавление автоматически убирает их из вашего бронирования.",
+  "group_size": "Группа",
+  "grp_bosphorus": "Босфор",
+  "grp_byzantine": "Византийский Стамбул",
+  "grp_fullday": "Стамбул на весь день",
+  "grp_ottoman": "Османский Стамбул",
+  "grp_shopping": "Покупки и ремёсла",
+  "guests": "Гости",
+  "guide_short": "Ваш гид",
+  "hero_kicker": "BYZIST · Старый город Стамбула",
+  "hero_sub": "32 года опыта. Один город. Один гид.",
+  "hero_title": "Откройте Стамбул с Эргином Каракоюном",
+  "hero_topline": "От Византии до Стамбула — BYZIST",
+  "included": "Включено",
+  "instagram_label": "Instagram",
+  "items_in_booking": "в вашем бронировании",
+  "legal_line": "Бронируйте напрямую здесь и получайте подтверждение лично в WhatsApp.",
+  "meeting": "Вы найдёте нас каждый день с 09:00 до 17:00 перед отелем Four Seasons Istanbul в Султанахмете, ул. Tevkifhane Sk. No:1, — в сердце Старого города, в нескольких минутах от Айя-Софии и Голубой мечети.",
+  "meeting_label": "Место встречи",
+  "menu_hint": "Сначала выберите: дату тура, количество гостей и язык тура — затем добавьте туры ниже. Цены билетов рассчитываются автоматически.",
+  "menu_word": "Меню",
+  "nav_about": "Ваш гид",
+  "nav_contact": "Контакты",
+  "nav_reviews": "Отзывы",
+  "nav_tours": "Туры",
+  "night_badge": "Июнь – сентябрь · Бронирование пока закрыто — начало в июне",
+  "not_included": "Не включено",
+  "per_group": "/ группа",
+  "per_person": "/ человек",
+  "phone_label": "WhatsApp / Телефон",
+  "plus_per_person": "+ {p} / человек",
+  "price_from": "от",
+  "quotes": [
+   [
+    "Эргин был замечательным, знающим гидом. Он был очень занимательным и внимательным.",
+    "Отзыв гостя, TripAdvisor"
+   ],
+   [
+    "Впечатляет невероятными историческими знаниями и остроумием.",
+    "Отзыв гостя, TripAdvisor"
+   ]
+  ],
+  "remainder": "Оплата в день тура",
+  "remove": "Убрать",
+  "reviews_title": "Что говорят гости",
+  "reviews_word": "отзывов",
+  "sec_more": "Дворец Топкапы и частные дни",
+  "sec_popular": "Самые популярные",
+  "see_tours": "Смотреть туры",
+  "select_details": "Пожалуйста, выберите детали тура",
+  "skip_add": "Добавить билет без очереди",
+  "skip_note": "Только билеты без очереди: обычная цена + €2,50 за билет.",
+  "start_booking": "Поиск",
+  "stats": [
+   "4,7 / 5 · 58 отзывов на TripAdvisor",
+   "5,0 · Частный тур по Айя-Софии — 25 отзывов на Viator",
+   "Знак отличия Viator",
+   "4,86 · Тур по Топкапы — 36 отзывов на Airbnb"
+  ],
+  "tabii_bts": "За кулисами — Эргин в 7-й серии, Бююкада",
+  "tabii_modal_text": "Эргин появляется в 7-й серии (Бююкада) сериала TRT tabii «Like a Dream: Istanbul». Просмотр идёт на tabii — кнопка открывает страницу сериала там.",
+  "tabii_text": "Эргин появляется в сериале TRT tabii «Like a Dream: Istanbul» — гости спрашивают его об этом постоянно. Нажмите на картинку, чтобы увидеть больше, прямо здесь.",
+  "tabii_title": "Как видели на TRT tabii",
+  "tabii_watch": "Смотреть на tabii",
+  "tickets_available": "Доступны билеты без очереди",
+  "tickets_word": "билет",
+  "tier_label": "Класс яхты",
+  "tier_luxury": "Яхта класса люкс — €700 (2 часа, напитки включены)",
+  "tier_standard": "Стандартная яхта — €500 (2 часа)",
+  "total": "Итого",
+  "tour_lang": "Язык тура",
+  "tours_sub": "Каждый тур — одна фиксированная цена за вашу группу (до 8 человек). Нужны входные билеты? Добавьте их при бронировании из расчёта на человека — всегда билет без очереди по обычной цене + €2,50.",
+  "tours_title": "Туры по Стамбулу",
+  "tursab_text": "Все туры организует Oligarch Tour, член TÜRSAB — Ассоциации турецких туристических агентств. Лицензия № 14988.",
+  "view_booking": "Смотреть бронирование",
+  "view_on": "Смотреть на {platform}",
+  "who_is": "Кто такой Эргин Каракоюн?",
+  "why": [
+   [
+    "Бронируйте напрямую — без комиссии платформ",
+    "Вы бронируете у самого гида, а не на торговой площадке. Цена, которую вы видите, — это цена, которую вы платите."
+   ],
+   [
+    "Личное подтверждение в WhatsApp",
+    "Каждое бронирование приходит в WhatsApp Эргину. Он подтверждает его сам и встречает вас в месте встречи."
+   ],
+   [
+    "Лицензированный и местный",
+    "Лицензированный профессиональный гид и делегат-основатель Палаты гидов Турции. Организатор: Oligarch Tour, лицензия туристического агентства TÜRSAB № 14988."
+   ]
+  ],
+  "why_title": "Почему бронировать напрямую",
+  "your_booking": "Ваше бронирование",
+  "your_name": "Ваше имя",
+  "your_phone": "Ваш телефон / WhatsApp"
  }
 };
-export const TRUST: Record<Locale, [string, string, (string | null)?, [string, string[]][]?][]> = {"en":[["4.7 / 5","TripAdvisor · 58 reviews","/img/logo-tripadvisor.svg"],["Badge of Excellence","Viator","/img/logo-viator.png"],["4.86","Airbnb · 36 reviews","/img/logo-airbnb.svg"],["Licensed","Professional tourist guide","/img/logo-iro.png"],["Founding Delegate","Chamber of Turkey Guides","/img/logo-tureb.png"],["32 Years","of Experience","/img/icon-medal.svg"],["Official · 5 Languages","German · English · Chinese · Russian · Turkish",null,[["German",["de"]],["English",["us"]],["Chinese",["zh"]],["Russian",["ru"]],["Turkish",["tr"]]]]],"de":[["4,7 / 5","TripAdvisor · 58 Bewertungen","/img/logo-tripadvisor.svg"],["Badge of Excellence","Viator","/img/logo-viator.png"],["4,86","Airbnb · 36 Bewertungen","/img/logo-airbnb.svg"],["Lizenziert","Professioneller Touristenguide","/img/logo-iro.png"],["Gründungsdelegierter","Kammer der türkischen Guides","/img/logo-tureb.png"],["32 Jahre","Erfahrung","/img/icon-medal.svg"],["Offiziell · 5 Sprachen","Deutsch · Englisch · Chinesisch · Russisch · Türkisch",null,[["Deutsch",["de"]],["Englisch",["us"]],["Chinesisch",["zh"]],["Russisch",["ru"]],["Türkisch",["tr"]]]]],"zh":[["4.7 / 5","TripAdvisor · 58 条评价","/img/logo-tripadvisor.svg"],["卓越徽章","Viator","/img/logo-viator.png"],["4.86","Airbnb · 36 条评价","/img/logo-airbnb.svg"],["持证导游","专业旅游导游","/img/logo-iro.png"],["创始代表","土耳其导游协会","/img/logo-tureb.png"],["32 年","经验","/img/icon-medal.svg"],["官方 · 5 种语言","德语 · 英语 · 中文 · 俄语 · 土耳其语",null,[["德语",["de"]],["英语",["us"]],["中文",["zh"]],["俄语",["ru"]],["土耳其语",["tr"]]]]],"tr":[["4,7 / 5","TripAdvisor · 58 yorum","/img/logo-tripadvisor.svg"],["Mükemmellik Rozeti","Viator","/img/logo-viator.png"],["4,86","Airbnb · 36 yorum","/img/logo-airbnb.svg"],["Lisanslı","Profesyonel Turist Rehberi","/img/logo-iro.png"],["Kurucu Delege","Türkiye Rehberler Odası","/img/logo-tureb.png"],["32 Yıllık","Deneyim","/img/icon-medal.svg"],["Resmî · 5 Dil","Almanca · İngilizce · Çince · Rusça · Türkçe",null,[["Almanca",["de"]],["İngilizce",["us"]],["Çince",["zh"]],["Rusça",["ru"]],["Türkçe",["tr"]]]]]};
+export const TRUST: Record<Locale, [string, string, (string | null)?, [string, string[]][]?][]> = {"en":[["4.7 / 5","TripAdvisor · 58 reviews","/img/logo-tripadvisor.svg"],["Badge of Excellence","Viator","/img/logo-viator.png"],["4.86","Airbnb · 36 reviews","/img/logo-airbnb.svg"],["Licensed","Professional tourist guide","/img/logo-iro.png"],["Founding Delegate","Chamber of Turkey Guides","/img/logo-tureb.png"],["32 Years","of Experience","/img/icon-medal.svg"],["Official · 5 Languages","German · English · Chinese · Russian · Turkish",null,[["German",["de"]],["English",["us"]],["Chinese",["zh"]],["Russian",["ru"]],["Turkish",["tr"]]]]],"de":[["4,7 / 5","TripAdvisor · 58 Bewertungen","/img/logo-tripadvisor.svg"],["Badge of Excellence","Viator","/img/logo-viator.png"],["4,86","Airbnb · 36 Bewertungen","/img/logo-airbnb.svg"],["Lizenziert","Professioneller Touristenguide","/img/logo-iro.png"],["Gründungsdelegierter","Kammer der türkischen Guides","/img/logo-tureb.png"],["32 Jahre","Erfahrung","/img/icon-medal.svg"],["Offiziell · 5 Sprachen","Deutsch · Englisch · Chinesisch · Russisch · Türkisch",null,[["Deutsch",["de"]],["Englisch",["us"]],["Chinesisch",["zh"]],["Russisch",["ru"]],["Türkisch",["tr"]]]]],"zh":[["4.7 / 5","TripAdvisor · 58 条评价","/img/logo-tripadvisor.svg"],["卓越徽章","Viator","/img/logo-viator.png"],["4.86","Airbnb · 36 条评价","/img/logo-airbnb.svg"],["持证导游","专业旅游导游","/img/logo-iro.png"],["创始代表","土耳其导游协会","/img/logo-tureb.png"],["32 年","经验","/img/icon-medal.svg"],["官方 · 5 种语言","德语 · 英语 · 中文 · 俄语 · 土耳其语",null,[["德语",["de"]],["英语",["us"]],["中文",["zh"]],["俄语",["ru"]],["土耳其语",["tr"]]]]],"tr":[["4,7 / 5","TripAdvisor · 58 yorum","/img/logo-tripadvisor.svg"],["Mükemmellik Rozeti","Viator","/img/logo-viator.png"],["4,86","Airbnb · 36 yorum","/img/logo-airbnb.svg"],["Lisanslı","Profesyonel Turist Rehberi","/img/logo-iro.png"],["Kurucu Delege","Türkiye Rehberler Odası","/img/logo-tureb.png"],["32 Yıllık","Deneyim","/img/icon-medal.svg"],["Resmî · 5 Dil","Almanca · İngilizce · Çince · Rusça · Türkçe",null,[["Almanca",["de"]],["İngilizce",["us"]],["Çince",["zh"]],["Rusça",["ru"]],["Türkçe",["tr"]]]]],
+"ru": [
+ [
+  "4,7 / 5",
+  "TripAdvisor · 58 отзывов",
+  "/img/logo-tripadvisor.svg"
+ ],
+ [
+  "Знак отличия",
+  "Viator",
+  "/img/logo-viator.png"
+ ],
+ [
+  "4,86",
+  "Airbnb · 36 отзывов",
+  "/img/logo-airbnb.svg"
+ ],
+ [
+  "Лицензированный",
+  "Профессиональный туристический гид",
+  "/img/logo-iro.png"
+ ],
+ [
+  "Делегат-основатель",
+  "Палата гидов Турции",
+  "/img/logo-tureb.png"
+ ],
+ [
+  "32 года",
+  "опыта",
+  "/img/icon-medal.svg"
+ ],
+ [
+  "Официально · 5 языков",
+  "Немецкий · Английский · Китайский · Русский · Турецкий",
+  null,
+  [
+   [
+    "Немецкий",
+    [
+     "de"
+    ]
+   ],
+   [
+    "Английский",
+    [
+     "us"
+    ]
+   ],
+   [
+    "Китайский",
+    [
+     "zh"
+    ]
+   ],
+   [
+    "Русский",
+    [
+     "ru"
+    ]
+   ],
+   [
+    "Турецкий",
+    [
+     "tr"
+    ]
+   ]
+  ]
+ ]
+]};
 export const RATINGS: Record<string, any> = {
  "hagia-sophia": {
   "en": "5.0 (25 reviews) · Viator",
   "de": "5,0 (25 Bewertungen) · Viator",
   "zh": "5.0（25 条评价）· Viator",
-  "tr": "5,0 (25 yorum) · Viator"
+  "tr": "5,0 (25 yorum) · Viator",
+  "ru": "5,0 (25 отзывов) · Viator"
  },
  "topkapi-palace": {
   "en": "4.86 (36 reviews) · Airbnb",
   "de": "4,86 (36 Bewertungen) · Airbnb",
   "zh": "4.86（36 条评价）· Airbnb",
-  "tr": "4,86 (36 yorum) · Airbnb"
+  "tr": "4,86 (36 yorum) · Airbnb",
+  "ru": "4,86 (36 отзывов) · Airbnb"
  },
  "basilica-cistern": {
   "en": "4.7 (58 reviews) · TripAdvisor",
   "de": "4,7 (58 Bewertungen) · TripAdvisor",
   "zh": "4.7（58 条评价）· TripAdvisor",
-  "tr": "4,7 (58 yorum) · TripAdvisor"
+  "tr": "4,7 (58 yorum) · TripAdvisor",
+  "ru": "4,7 (58 отзывов) · TripAdvisor"
  },
  "sultanahmet-hippodrome": {
   "en": "4.7 (58 reviews) · TripAdvisor",
   "de": "4,7 (58 Bewertungen) · TripAdvisor",
   "zh": "4.7（58 条评价）· TripAdvisor",
-  "tr": "4,7 (58 yorum) · TripAdvisor"
+  "tr": "4,7 (58 yorum) · TripAdvisor",
+  "ru": "4,7 (58 отзывов) · TripAdvisor"
  },
  "full-day-istanbul": {
   "en": "4.7 (58 reviews) · TripAdvisor",
   "de": "4,7 (58 Bewertungen) · TripAdvisor",
   "zh": "4.7（58 条评价）· TripAdvisor",
-  "tr": "4,7 (58 yorum) · TripAdvisor"
+  "tr": "4,7 (58 yorum) · TripAdvisor",
+  "ru": "4,7 (58 отзывов) · TripAdvisor"
  },
  "half-day-istanbul": {
   "en": "4.7 (58 reviews) · TripAdvisor",
   "de": "4,7 (58 Bewertungen) · TripAdvisor",
   "zh": "4.7（58 条评价）· TripAdvisor",
-  "tr": "4,7 (58 yorum) · TripAdvisor"
+  "tr": "4,7 (58 yorum) · TripAdvisor",
+  "ru": "4,7 (58 отзывов) · TripAdvisor"
  },
  "bazaars-tour": {
   "en": "4.7 (58 reviews) · TripAdvisor",
   "de": "4,7 (58 Bewertungen) · TripAdvisor",
   "zh": "4.7（58 条评价）· TripAdvisor",
-  "tr": "4,7 (58 yorum) · TripAdvisor"
+  "tr": "4,7 (58 yorum) · TripAdvisor",
+  "ru": "4,7 (58 отзывов) · TripAdvisor"
  },
  "bosphorus-yacht": {
   "en": "4.7 (58 reviews) · TripAdvisor",
   "de": "4,7 (58 Bewertungen) · TripAdvisor",
   "zh": "4.7（58 条评价）· TripAdvisor",
-  "tr": "4,7 (58 yorum) · TripAdvisor"
+  "tr": "4,7 (58 yorum) · TripAdvisor",
+  "ru": "4,7 (58 отзывов) · TripAdvisor"
  },
  "traditional-handicrafts": {
   "en": "4.7 (58 reviews) · TripAdvisor",
   "de": "4,7 (58 Bewertungen) · TripAdvisor",
   "zh": "4.7（58 条评价）· TripAdvisor",
-  "tr": "4,7 (58 yorum) · TripAdvisor"
+  "tr": "4,7 (58 yorum) · TripAdvisor",
+  "ru": "4,7 (58 отзывов) · TripAdvisor"
  }
 };
-export const MEETING_DEFAULT: Record<Locale, string> = {"en": "In front of the Four Seasons Hotel, Tevkifhane Sk. No:1, Sultanahmet", "de": "Vor dem Four Seasons Hotel, Tevkifhane Sk. Nr. 1, Sultanahmet", "zh": "四季酒店门前，Tevkifhane Sk. No:1, Sultanahmet", "tr": "Four Seasons Hotel önü, Tevkifhane Sk. No:1, Sultanahmet"};
+export const MEETING_DEFAULT: Record<Locale, string> = {"en": "In front of the Four Seasons Hotel, Tevkifhane Sk. No:1, Sultanahmet", "de": "Vor dem Four Seasons Hotel, Tevkifhane Sk. Nr. 1, Sultanahmet", "zh": "四季酒店门前，Tevkifhane Sk. No:1, Sultanahmet", "tr": "Four Seasons Hotel önü, Tevkifhane Sk. No:1, Sultanahmet",
+"ru": "Перед отелем Four Seasons, ул. Tevkifhane Sk. No:1, Султанахмет"};
 export const MEETING_OVERRIDE: Record<string, Record<Locale, string>> = {};
 export const TOUR_GALLERY: Record<string, string[]> = {
   'hagia-sophia': ['tour-hs-guided.webp', 'gal-hs-mosaic1.webp', 'gal-hs-mosaic2.webp', 'tour-hs-private.webp'],
@@ -1638,5 +2063,41 @@ export const NIGHT_STORY: Record<Locale, NightStory> = {
     natgeoCaption: "1996'da National Geographic Kanalı'nda yayınlandı — Ergin, Topkapı Sarayı'nda rehberlik yaparken.",
     sources: 'Kaynaklar: Millî Saraylar Başkanlığı duyuruları, millisaraylar.gov.tr — bilgiler son olarak 24 Kasım 2026 tarihinde doğrulandı.',
     meta: 'Topkapı Sarayı Gece Turu, ilk gecenin (29 Haziran 2024) rehberiyle — karanlıkta Harem ve Hazine, Haziran–Eylül cumartesileri. İlk geceden beri yapılan orijinal gece turu.',
+  },
+  ru: {
+   "facts": [
+    {
+     "k": "Первая ночь",
+     "v": "29 июня 2024 года"
+    },
+    {
+     "k": "Сезон",
+     "v": "По субботам, июнь–сентябрь"
+    },
+    {
+     "k": "Вход",
+     "v": "Две группы за ночь"
+    },
+    {
+     "k": "Билет",
+     "v": "Отдельный ночной билет, Гарем включён"
+    }
+   ],
+   "filmCaption": "Первый ночной музейный тур во дворце Топкапы, снятый для Министерства культуры и туризма совместно с SICPA. Эргин появляется с 0:25.",
+   "filmPlay": "Смотреть фильм о первой ночи",
+   "filmTitle": "ПОСЕЩЕНИЕ ДВОРЦА ТОПКАПЫ НОЧЬЮ",
+   "kicker": "Впервые за столетие",
+   "meta": "Ночная экскурсия во дворец Топкапы с гидом самой первой ночи, 29 июня 2024 года, — Гарем и Сокровищница после наступления темноты, по субботам с июня по сентябрь. Оригинальный ночной тур — с самой первой ночи.",
+   "natgeoCaption": "Трансляция на канале National Geographic в 1996 году — Эргин проводит экскурсию во дворце Топкапы.",
+   "natgeoPlay": "Смотреть видео National Geographic",
+   "natgeoTitle": "Эргин на National Geographic, 1996",
+   "paras": [
+    "Дворец Топкапы стал музеем в 1924 году — и сто лет его ворота закрывались до наступления темноты. Всё изменилось в субботу, 29 июня 2024 года, когда Управление национальных дворцов впервые открыло дворец ночью: две группы, входящие в 21:00 и 22:00, гуляли по дворам и Гарему при свете огней до 23:00.",
+    "Эргин Каракоюн работал гидом в ту первую ночь — фильм Министерства культуры и туризма о том вечере, снятый совместно с SICPA, показывает, как он ведёт свою группу по дворцу; посмотрите его ниже. С тех пор он проводит этот ночной тур каждый сезон: в 2025 году — с 21 июня, а в 2026 году — по субботам с 13 июня по 19 сентября, с 20:30 до 22:30; 31 870 посетителей за 15 ночей.",
+    "Для ночного посещения действует собственный билет, продающийся отдельно от дневного, а Гарем входит в ночной маршрут — вместе с Диваном, Священными реликвиями, Сокровищницей и террасами четвёртого двора. Каждая группа ограничена 300 посетителями, поэтому дворец кажется почти пустым."
+   ],
+   "pressNote": "Эргин Каракоюн был гидом для журналистов и гостей первой программы «Ночной музей» во дворце Топкапы, состоявшейся 29 июня 2024 года.",
+   "sources": "Источники: объявления Управления национальных дворцов (Milli Saraylar), millisaraylar.gov.tr — информация последний раз проверена 24 ноября 2026 года.",
+   "title": "Первая ночь: 29 июня 2024 года"
   },
 };

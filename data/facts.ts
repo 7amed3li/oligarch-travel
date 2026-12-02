@@ -229,6 +229,46 @@ const COPY: Record<Locale, FactsCopy> = {
       `Her sezon ${season}. Ergin Karakoyun ilk gecede — ${first} — rehberlik yaptı ve o günden beri her sezon bu turu yönetiyor.`,
     qBook: 'Gece turuna nasıl rezervasyon yapılır?',
   },
+  ru: {
+    priceTitle: 'Сколько стоит этот тур?',
+    nightTitle: 'Ночной тур вкратце',
+    worthTitle: 'Стоит ли оно того?',
+    knowTitle: 'Полезно знать',
+    faqTitle: 'Часто задаваемые вопросы',
+    guideFee: 'Частный гид (за группу)',
+    yachtStd: 'Стандартная яхта (за группу)',
+    yachtLux: 'Яхта класса люкс, напитки включены (за группу)',
+    ticketNormal: 'Входной билет (с человека)',
+    ticketPremium: 'Надбавка за проход без очереди (за билет)',
+    ticketFast: 'Билет без очереди, итого (с человека)',
+    meetingLabel: 'Место встречи',
+    deposit: (pct) => `Бронирование подтверждается депозитом в размере ${pct}%.`,
+    credentials:
+      'Ваш гид — Эргин Каракоюн, лицензированный профессиональный туристический гид, 32 года в Султанахмете, делегат-основатель Палаты гидов Турции и гид в 7-й серии сериала TRT tabii «Like a Dream: Istanbul».',
+    closedTopkapi: 'Дворец Топкапы закрыт по вторникам.',
+    closedBazaar: 'Гранд-базар закрыт по воскресеньям.',
+    mathLine: (max, pp) => `При полной группе из ${max} человек это ${pp} с человека за гида.`,
+    worthPriced: (max, pp) =>
+      `Стоит, когда вы хотите, чтобы место объяснили, а не просто показали: стоимость покрывает всю вашу частную группу — до ${max} гостей с одним лицензированным гидом-специалистом, Эргином Каракоюном (32 года в Султанахмете, делегат-основатель Палаты гидов Турции). При делении на ${max} человек стоимость гида составляет ${pp} с человека.`,
+    worthYacht: (max, pp, duration) =>
+      `Стоит, когда сама лодка и есть впечатление: цена покрывает всю частную яхту на ${duration} — до ${max} гостей, капитан и экипаж включены, и никаких посторонних на борту. При делении на ${max} человек стандартная яхта стоит ${pp} с человека.`,
+    worthFree: (duration) =>
+      `Цены, которую нужно было бы взвешивать, нет: презентация бесплатна, занимает ${duration}, а турецкий кофе или чай — за счёт заведения; семейные предприятия с наследием в 50 лет и более покажут вам, как ткут ковры и изготавливают изникскую плитку.`,
+    qCost: (name) => `Сколько стоит ${name.charAt(0).toLowerCase() + name.slice(1)}?`,
+    aCostPlain: (price, max) =>
+      `Стоимость частного гида — ${price}: одна цена за всю вашу группу до ${max} гостей, а не с человека.`,
+    aCostTicketEur: (normal, fast) =>
+      `Входные билеты оплачиваются отдельно: ${normal} с человека или ${fast} с человека с включённой надбавкой за проход без очереди.`,
+    aCostTicketTry: (normal, premium) =>
+      `Входные билеты оплачиваются отдельно: ${normal} с человека плюс надбавка за проход без очереди ${premium} за билет, если вы хотите быстрый вход.`,
+    aCostFree: 'Это бесплатно — нет платы за гида, нет билета, не нужно ничего платить.',
+    qMeet: 'Где мы встречаемся?',
+    qIncl: 'Что включено?',
+    qWhen: 'Когда проходит ночной тур?',
+    aWhen: (season, first) =>
+      `${season} — каждый сезон. Эргин Каракоюн работал гидом в самую первую ночь — ${first} — и проводит этот тур каждый сезон с тех пор.`,
+    qBook: 'Как забронировать ночной тур?',
+  },
 };
 
 // Which tour pages carry which closed-day fact (builder-sourced):
@@ -286,7 +326,7 @@ export function tourFacts(args: {
   const faq: FaqItem[] = [];
   if (seasonal) {
     const facts = NIGHT_STORY[loc].facts;
-    const season = facts.find((f) => ['Season', 'Saison', '季节', 'Sezon'].includes(f.k))?.v ?? '';
+    const season = facts.find((f) => ['Season', 'Saison', '季节', 'Sezon', 'Сезон'].includes(f.k))?.v ?? '';
     const first = facts[0]?.v ?? '';
     faq.push({ q: copy.qWhen, a: copy.aWhen(season, first) });
     faq.push({ q: copy.qBook, a: c.note });

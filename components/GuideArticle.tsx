@@ -18,6 +18,7 @@ const HOME_LABEL: Record<Locale, string> = {
   de: 'Startseite',
   zh: '首页',
   tr: 'Ana Sayfa',
+  ru: "Главная",
 };
 
 const FAQ_TITLE: Record<Locale, string> = {
@@ -25,6 +26,7 @@ const FAQ_TITLE: Record<Locale, string> = {
   de: 'Häufige Fragen',
   zh: '常见问题',
   tr: 'Sık sorulan sorular',
+  ru: "Часто задаваемые вопросы",
 };
 
 const TABLE_LABELS: Record<
@@ -66,6 +68,15 @@ const TABLE_LABELS: Record<
     each8: '8 kişilik grupta kişi başı',
     each4: '4 kişilik grupta kişi başı',
     each2: '2 kişilik grupta kişi başı',
+  },
+  ru: {
+   "duration": "Продолжительность",
+   "each2": "С человека в группе из 2",
+   "each4": "С человека в группе из 4",
+   "each8": "С человека в группе из 8",
+   "fee": "Услуги гида (за группу)",
+   "price": "Цена за группу",
+   "tour": "Тур"
   },
 };
 

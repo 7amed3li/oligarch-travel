@@ -64,6 +64,7 @@ const LANGS: { code: Locale; label: string; en: string }[] = [
   { code: 'de', label: 'DEUTSCH', en: 'German' },
   { code: 'zh', label: '中文', en: 'Chinese' },
   { code: 'tr', label: 'TÜRKÇE', en: 'Turkish' },
+  { code: 'ru', label: 'РУССКИЙ', en: 'Russian' },
 ];
 
 interface Sel {

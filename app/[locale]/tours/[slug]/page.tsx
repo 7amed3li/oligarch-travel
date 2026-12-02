@@ -109,6 +109,20 @@ const PAGE_COPY: Record<
     priceLabel: 'Fiyat',
     home: 'Ana Sayfa',
   },
+  ru: {
+   "allTours": "Все туры",
+   "directLine": "Частный тур · Напрямую с Эргином",
+   "experienceKicker": "Впечатления",
+   "guideKicker": "Ваш лицензированный гид",
+   "guideLink": "Познакомиться с Эргином",
+   "guideMeta": "32 года в Султанахмете · Делегат-основатель · TÜRSAB 14988",
+   "home": "Главная",
+   "moreKicker": "Продолжить знакомство",
+   "moreTitle": "Дополните другой стамбульской экскурсией",
+   "openMaps": "Открыть в Google Картах",
+   "priceLabel": "Цена",
+   "ticketAvailable": "Билеты без очереди — по желанию"
+  },
 };
 
 export async function generateMetadata({

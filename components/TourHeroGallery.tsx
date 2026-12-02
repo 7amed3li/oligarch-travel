@@ -24,6 +24,12 @@ const LABELS: Record<
   de: { viewPhotos: 'Fotos ansehen', close: 'Galerie schließen', prev: 'Vorheriges Foto', next: 'Nächstes Foto' },
   zh: { viewPhotos: '查看大图', close: '关闭相册', prev: '上一张', next: '下一张' },
   tr: { viewPhotos: 'Fotoğrafları gör', close: 'Galeriyi kapat', prev: 'Önceki fotoğraf', next: 'Sonraki fotoğraf' },
+  ru: {
+   "close": "Закрыть галерею",
+   "next": "Следующее фото",
+   "prev": "Предыдущее фото",
+   "viewPhotos": "Смотреть фотографии"
+  },
 };
 
 export default function TourHeroGallery({

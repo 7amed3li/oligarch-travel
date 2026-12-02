@@ -54,6 +54,33 @@ const WBD_META: Record<
       ['Rezervasyonda ödeme', 'Online kart yok · WhatsApp teyit', '%100 peşin online tahsilat'],
     ],
   },
+  ru: {
+   "badges": [
+    "0% комиссии",
+    "WhatsApp напрямую",
+    "TÜRSAB 14988"
+   ],
+   "directLabel": "Oligarch Direct",
+   "otaLabel": "Платформы бронирования",
+   "overline": "Преимущество прямого бронирования",
+   "rows": [
+    [
+     "Комиссия платформы",
+     "0% — прямая цена гида",
+     "Наценка платформы 20–30%"
+    ],
+    [
+     "Кто ведёт ваш тур",
+     "Эргин подтверждает лично",
+     "Назначается случайно в день тура"
+    ],
+    [
+     "Оплата при бронировании",
+     "€0 картой онлайн · подтверждение в WhatsApp",
+     "100% списывается онлайн заранее"
+    ]
+   ]
+  },
 };
 
 export default function WhyBookDirect({
