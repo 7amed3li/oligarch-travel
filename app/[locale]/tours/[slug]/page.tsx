@@ -21,6 +21,7 @@ import {
 } from '@/data/tours';
 import { getPrices, priceOf, pricesById } from '@/lib/prices';
 import { priceDisplay, type DispCur } from '@/lib/cart';
+import { jsonLdString, tourJsonLd } from '@/lib/schema';
 
 export const dynamic = 'force-dynamic';
 
@@ -165,8 +166,24 @@ export default async function TourPage({
   const mapsHref = "https://maps.app.goo.gl/vTuGMLWqoP2tgWH59";
   const gallery = TOUR_GALLERY[slug] ?? [t.img];
 
+  // Structured data (items 11–14): built from the same `tp` price object
+  // and `c` content this page renders — schema can never drift from the
+  // visible page.
+  const jsonLd = tourJsonLd({
+    locale: loc,
+    slug,
+    tour: t,
+    content: c,
+    price: tp,
+    seasonal,
+  });
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLdString(jsonLd) }}
+      />
       <TourHeroGallery
         locale={loc}
         backLabel={u.nav_tours}

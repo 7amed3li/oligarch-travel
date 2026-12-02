@@ -1,0 +1,179 @@
+// Structured data (JSON-LD) builders — checklist items 11–14, 17, 18.
+//
+// Rules baked in here:
+// - ONE sitewide TravelAgency entity with a stable @id; every tour schema
+//   references it as `provider` (never TouristInformationCenter — there is
+//   no walk-in tourist information office).
+// - Prices come from the SAME object the pages render from
+//   (lib/prices.ts → data/prices.json, via priceOf). Nothing is re-typed
+//   here, so schema prices can never drift from visible prices.
+// - Only facts visible on the site are marked up: no email (none is
+//   published), no address/geo/openingHours for the agency (none is
+//   published as such), and NO aggregateRating (item 56 is locked).
+// - Seasonal tours (no published price, bookings not open) get a
+//   TouristTrip with NO offers — an Offer would misrepresent them.
+// - Everything is rendered server-side into the initial HTML, and `<` is
+//   escaped as \u003c so copy can never break the script block.
+
+import { PROFILE_LINKS } from '@/data/links';
+import { meetingPoint, type Locale, type TourDef, type TourContent } from '@/data/tours';
+import type { TourPrice } from '@/lib/prices';
+
+export const SITE_URL = 'https://www.byzist.com';
+export const AGENCY_ID = `${SITE_URL}/#travelagency`;
+
+/** Serialize a JSON-LD graph for a <script type="application/ld+json"> tag. */
+export function jsonLdString(data: unknown): string {
+  return JSON.stringify(data).replace(/</g, '\\u003c');
+}
+
+/** The one sitewide TravelAgency entity node (item 11). */
+export function travelAgencyNode() {
+  return {
+    '@type': 'TravelAgency',
+    '@id': AGENCY_ID,
+    name: 'BYZIST',
+    legalName: 'Oligarch Tour',
+    url: `${SITE_URL}/`,
+    telephone: '+90 555 325 55 65',
+    identifier: {
+      '@type': 'PropertyValue',
+      propertyID: 'TÜRSAB',
+      name: 'TÜRSAB licence',
+      value: '14988',
+    },
+    // Real profile URLs only — the same links the site itself publishes
+    // on its review cards (data/links.ts).
+    sameAs: [PROFILE_LINKS.tripadvisor, PROFILE_LINKS.viator, PROFILE_LINKS.airbnb].filter(
+      Boolean,
+    ),
+  };
+}
+
+// Itinerary stops per tour, in order — every stop is named in the tour's
+// own visible page copy (intro/desc in data/tours.ts). Proper nouns are
+// kept in their canonical English form for all locales.
+const STOPS: Record<string, { name: string; type: 'TouristAttraction' | 'Place' }[]> = {
+  'full-day-istanbul': [
+    { name: 'Hagia Sophia', type: 'TouristAttraction' },
+    { name: 'Sultan Ahmed Mosque (Blue Mosque)', type: 'TouristAttraction' },
+    { name: 'Hippodrome of Constantinople', type: 'TouristAttraction' },
+    { name: 'Topkapi Palace', type: 'TouristAttraction' },
+    { name: 'Grand Bazaar', type: 'TouristAttraction' },
+  ],
+  'half-day-istanbul': [
+    { name: 'Hagia Sophia', type: 'TouristAttraction' },
+    { name: 'Sultan Ahmed Mosque (Blue Mosque)', type: 'TouristAttraction' },
+    { name: 'Hippodrome of Constantinople', type: 'TouristAttraction' },
+  ],
+  'hagia-sophia': [{ name: 'Hagia Sophia', type: 'TouristAttraction' }],
+  'topkapi-palace': [
+    { name: 'Topkapi Palace', type: 'TouristAttraction' },
+    { name: 'Imperial Treasury', type: 'TouristAttraction' },
+    { name: 'Harem of Topkapi Palace', type: 'TouristAttraction' },
+  ],
+  'basilica-cistern': [{ name: 'Basilica Cistern', type: 'TouristAttraction' }],
+  'sultanahmet-hippodrome': [
+    { name: 'Sultan Ahmed Mosque (Blue Mosque)', type: 'TouristAttraction' },
+    { name: 'Hippodrome of Constantinople', type: 'TouristAttraction' },
+  ],
+  'bazaars-tour': [
+    { name: 'Grand Bazaar', type: 'TouristAttraction' },
+    { name: 'Spice Bazaar (Egyptian Bazaar)', type: 'TouristAttraction' },
+  ],
+  'bosphorus-yacht': [{ name: 'Bosphorus', type: 'Place' }],
+  'topkapi-night': [
+    { name: 'Hippodrome of Constantinople', type: 'TouristAttraction' },
+    { name: 'Sultan Ahmed Mosque (Blue Mosque)', type: 'TouristAttraction' },
+    { name: 'Hagia Sophia', type: 'TouristAttraction' },
+    { name: 'German Fountain', type: 'TouristAttraction' },
+    { name: 'Hürrem Sultan Hamam', type: 'TouristAttraction' },
+    { name: 'Fountain of Sultan Ahmed III', type: 'TouristAttraction' },
+    { name: 'Topkapi Palace', type: 'TouristAttraction' },
+  ],
+  'traditional-handicrafts': [
+    { name: 'Traditional Turkish handicraft centres', type: 'Place' },
+  ],
+};
+
+/**
+ * The offer for a tour, built from the same TourPrice the page renders.
+ * Returns null for seasonal tours whose price is 0 AND which are flagged
+ * seasonal by the caller — those publish no price and take no bookings.
+ * Tiered pricing (yacht standard/luxury) becomes an AggregateOffer with
+ * the exact endpoints the page displays (item 14).
+ */
+function offerFor(price: TourPrice, url: string) {
+  if (price.luxuryGroup) {
+    return {
+      '@type': 'AggregateOffer',
+      lowPrice: price.perGroup,
+      highPrice: price.luxuryGroup,
+      priceCurrency: price.currency,
+      offerCount: 2,
+      availability: 'https://schema.org/InStock',
+      url,
+    };
+  }
+  const amount = price.perGroup > 0 ? price.perGroup : price.perPerson;
+  return {
+    '@type': 'Offer',
+    price: amount,
+    priceCurrency: price.currency,
+    availability: 'https://schema.org/InStock',
+    url,
+  };
+}
+
+/**
+ * Full JSON-LD @graph for a tour page (items 11–14):
+ * [TravelAgency entity, Product + Offer (priced tours only), TouristTrip].
+ */
+export function tourJsonLd(args: {
+  locale: Locale;
+  slug: string;
+  tour: TourDef;
+  content: TourContent;
+  price: TourPrice;
+  seasonal: boolean;
+}) {
+  const { locale, slug, tour, content, price, seasonal } = args;
+  const url = `${SITE_URL}/${locale}/tours/${slug}`;
+  const offer = seasonal ? null : offerFor(price, url);
+
+  const trip: Record<string, unknown> = {
+    '@type': 'TouristTrip',
+    '@id': `${url}#trip`,
+    name: content.name,
+    description: content.intro,
+    touristType: content.group,
+    provider: { '@id': AGENCY_ID },
+    // Same source the page renders its meeting point from.
+    tripOrigin: { '@type': 'Place', name: meetingPoint(locale, slug) },
+    itinerary: {
+      '@type': 'ItemList',
+      itemListElement: (STOPS[slug] ?? []).map((s, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        item: { '@type': s.type, name: s.name },
+      })),
+    },
+  };
+  if (offer) trip.offers = offer;
+
+  const graph: unknown[] = [travelAgencyNode()];
+  if (offer) {
+    graph.push({
+      '@type': 'Product',
+      '@id': `${url}#product`,
+      name: content.name,
+      description: content.intro,
+      image: `${SITE_URL}/img/${tour.img}`,
+      provider: { '@id': AGENCY_ID },
+      offers: offer,
+    });
+  }
+  graph.push(trip);
+
+  return { '@context': 'https://schema.org', '@graph': graph };
+}

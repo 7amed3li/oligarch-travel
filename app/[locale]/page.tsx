@@ -4,6 +4,7 @@ import HomePage from '@/components/HomePage';
 import { LOCALES, UI, type Locale } from '@/data/tours';
 import { altFor } from '@/lib/seo';
 import { getPrices } from '@/lib/prices';
+import { jsonLdString, travelAgencyNode } from '@/lib/schema';
 
 export const dynamic = 'force-dynamic';
 
@@ -39,5 +40,16 @@ export async function generateMetadata({
 export default async function LocaleHome({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   if (!LOCALES.includes(locale as Locale)) notFound();
-  return <HomePage locale={locale as Locale} prices={getPrices()} />;
+  // Sitewide TravelAgency entity (item 11) — same stable @id the tour
+  // pages reference as provider.
+  const jsonLd = { '@context': 'https://schema.org', ...travelAgencyNode() };
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLdString(jsonLd) }}
+      />
+      <HomePage locale={locale as Locale} prices={getPrices()} />
+    </>
+  );
 }
