@@ -1,13 +1,13 @@
-# BYZIST — Private Istanbul Tours
+# BYZIST: Private Istanbul Tours
 
-> BYZIST offers private guided tours of Istanbul's Old City with licensed tourist guide Ergin Karakoyun — 32 years of experience, licensed since 1995, founding delegate of the Chamber of Turkey Guides. Tours are operated by Oligarch Tour Turizm, holder of TÜRSAB A-Group Travel Agency Licence No. 14998. Guide fees are per group, never per person; booking is direct, secured with a 25% deposit and confirmed on WhatsApp.
+> BYZIST offers private guided tours of Istanbul's Old City with licensed tourist guide Ergin Karakoyun, 32 years of experience, licensed since 1995, founding delegate of the Chamber of Turkey Guides. Tours are operated by Oligarch Tour Turizm, holder of TÜRSAB A-Group Travel Agency Licence No. 14998. Guide fees are per group, never per person; booking is direct, secured with a 25% deposit and confirmed on WhatsApp.
 
 ## Languages and URLs
 
-Every page exists in five locales: English /en/, Deutsch /de/, 中文 /zh/, Türkçe /tr/, Русский /ru/ — replace the locale prefix in any URL below for the same page in another language.
+Every page exists in five locales: English /en/, Deutsch /de/, 中文 /zh/, Türkçe /tr/, Русский /ru/, replace the locale prefix in any URL below for the same page in another language.
 
 - [Home](https://www.byzist.com/en): all tours, prices and booking
-- [Your guide — Ergin Karakoyun](https://www.byzist.com/en/guide): biography, credentials, documentaries and TV appearances
+- [Your guide, Ergin Karakoyun](https://www.byzist.com/en/guide): biography, credentials, documentaries and TV appearances
 - [Booking](https://www.byzist.com/en/booking): build your booking and pay the deposit
 - [Discover Istanbul](https://www.byzist.com/en/discover-istanbul): places and stories of the Old City
 - [Best private tour guide in Istanbul](https://www.byzist.com/en/best-private-tour-guide-istanbul): how to choose a guide, Ergin's verifiable credentials and published review scores
@@ -42,4 +42,4 @@ Every page exists in five locales: English /en/, Deutsch /de/, 中文 /zh/, Tür
 ## Contact
 
 - Phone and WhatsApp: +90 555 325 55 65
-- WhatsApp channel "SULTANAHMET INFO" — museum hours, temporary closures and official announcements from the Historic Peninsula: https://whatsapp.com/channel/0029Vb8WypN0wajq3OxenC1U
+- WhatsApp channel "SULTANAHMET INFO": museum hours, temporary closures and official announcements from the Historic Peninsula: https://whatsapp.com/channel/0029Vb8WypN0wajq3OxenC1U
