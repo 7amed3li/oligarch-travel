@@ -92,7 +92,7 @@ const PAGE_COPY: Record<
     chanSub: "Актуальная информация с Исторического полуострова Стамбула.",
     chanBtn: 'Подписаться на канал',
     chanHeadline: 'ПОДПИШИТЕСЬ, ПРЕЖДЕ ЧЕМ ИССЛЕДОВАТЬ СТАМБУЛ!',
-    chanIntro: 'Актуальная информация, которая понадобится вам при планировании поездки в Стамбул, — здесь:',
+    chanIntro: 'Актуальная информация, которая понадобится вам при планировании поездки в Стамбул, здесь:',
     chanItems: ['Музеи и мечети', 'Часы посещения и информация о входе', 'Временные закрытия', 'Официальные объявления', 'Последние новости Исторического полуострова'],
     chanTag: 'ПОДПИСЫВАЙТЕСЬ • БУДЬТЕ В КУРСЕ • ДЕЛИТЕСЬ',
   },
@@ -108,7 +108,7 @@ export async function generateMetadata({
   const loc = locale as Locale;
   const u = UI[loc];
   return {
-    title: `Ergin Karakoyun — ${u.nav_about} | BYZIST`,
+    title: `Ergin Karakoyun: ${u.nav_about} | BYZIST`,
     description: u.about_paras[0],
     alternates: altFor('/guide', loc),
     openGraph: {
@@ -210,7 +210,7 @@ export default async function GuidePage({
         </div>
       </section>
 
-      {/* TRT tabii feature — restored to the guide page at Ergin's
+      {/* TRT tabii feature: restored to the guide page at Ergin's
           request (2026-11-30); tapping the programme photo opens the
           internal episode window, no external link. */}
       <section className="gp-tabii-sec">

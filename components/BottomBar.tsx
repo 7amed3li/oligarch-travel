@@ -138,7 +138,7 @@ export default function BottomBar({ locale, u }: { locale: Locale; u: any }) {
         <span>WhatsApp</span>
       </a>
       {/* Discover Istanbul tab (Ergin, 2026-11-30): replaces the
-          Meeting Point tab — links to the Discover Istanbul page
+          Meeting Point tab: links to the Discover Istanbul page
           (city facts, the four places, Turkish-culture articles).
           Landmark icon, distinct from the guide tab's compass. */}
       <Link className={`otq-item${activeDiscover ? ' is-active' : ''}`} href={`/${locale}/discover-istanbul`}>

@@ -122,7 +122,7 @@ const PAGE_COPY: Record<
    "moreTitle": "Дополните другой стамбульской экскурсией",
    "openMaps": "Открыть в Google Картах",
    "priceLabel": "Цена",
-   "ticketAvailable": "Билеты без очереди — по желанию"
+   "ticketAvailable": "Билеты без очереди: по желанию"
   },
 };
 

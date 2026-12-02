@@ -40,7 +40,7 @@ export default function HomePage({ locale, prices }: { locale: Locale; prices: P
             poster="/img/hero.webp"
             webmSrc={VIDEO_URL}
             mp4Src="/img/hero-video.mp4"
-            alt="Hagia Sophia and the Bosphorus at dusk — aerial view"
+            alt="Hagia Sophia and the Bosphorus at dusk: aerial view"
           />
           <div className="hero-shade"></div>
         </div>
@@ -71,14 +71,14 @@ export default function HomePage({ locale, prices }: { locale: Locale; prices: P
       <TrustTicker items={TRUST[locale]} />
 
       {/* TÜRSAB band (owner, 2026-11-24): the association logo is a site
-          requirement — it sits after the moving trust strip and before
+          requirement: it sits after the moving trust strip and before
           the Istanbul Tours heading, with the membership line under it. */}
       <section className="tursab-band" aria-label="TÜRSAB">
         <div className="wrap">
           <img
             className="tursab-logo"
             src="/img/tursab-logo.png"
-            alt="TÜRSAB — Association of Turkish Travel Agencies"
+            alt="TÜRSAB: Association of Turkish Travel Agencies"
             loading="lazy"
           />
           <p className="tursab-text">{u.tursab_text}</p>
@@ -92,7 +92,7 @@ export default function HomePage({ locale, prices }: { locale: Locale; prices: P
       <TourBuilder locale={locale} />
 
       {/* Discover Istanbul (Ergin, 2026-11-30): browsing section in
-          place of the retired meeting-point block — four Old City
+          place of the retired meeting-point block: four Old City
           places to read about, no booking buttons. */}
       <DiscoverIstanbul locale={locale} />
 
@@ -100,7 +100,7 @@ export default function HomePage({ locale, prices }: { locale: Locale; prices: P
 
       <GuideTeaser locale={locale} />
 
-      {/* ONE TRT tabii block only (owner rule: no repetition) — the
+      {/* ONE TRT tabii block only (owner rule: no repetition): the
           feature section carries the logo, intro, behind-the-scenes
           strip and the gold watch button. */}
       <section id="tabii">
@@ -172,7 +172,7 @@ export default function HomePage({ locale, prices }: { locale: Locale; prices: P
                   href={meta.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={`${s} — ${ctaText}`}
+                  aria-label={`${s}: ${ctaText}`}
                 >
                   {inner}
                 </a>

@@ -32,7 +32,7 @@ export default function Footer({ locale, u }: { locale: Locale; u: any }) {
     <footer id="contact" className="site">
       <div className="wrap">
         {/* Ergin (2026-11-24): the WhatsApp channel promotion must be on
-            EVERY page — it lives in the footer so tours and booking
+            EVERY page: it lives in the footer so tours and booking
             pages carry it too, not just home and guide. */}
         <div className="gp-chan-band ft-chan-band">
           <div className="gp-chan-copy">

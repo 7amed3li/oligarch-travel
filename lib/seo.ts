@@ -72,7 +72,7 @@ export function tourTitle(loc: Locale, slug: string, content: TourContent): stri
   if (loc === 'de' && !/tour/i.test(core)) core += '-Tour';
   if (loc === 'zh' && !core.includes('之旅') && !core.includes('游')) core += '之旅';
   if (loc === 'tr' && !/tur/i.test(core)) core += ' Turu';
-  if (loc === 'ru' && !/экскурси|тур|прогулк|презентаци/i.test(core)) core += ' — экскурсия';
+  if (loc === 'ru' && !/экскурси|тур|прогулк|презентаци/i.test(core)) core += ': экскурсия';
   return `${core} | BYZIST`;
 }
 
@@ -94,15 +94,15 @@ export function tourDescription(
   const f = facts.join(', ');
   switch (loc) {
     case 'de':
-      return `${content.name} mit lizenziertem Guide Ergin Karakoyun — ${f}. Treffpunkt: ${meeting}.`;
+      return `${content.name} mit lizenziertem Guide Ergin Karakoyun, ${f}. Treffpunkt: ${meeting}.`;
     case 'zh':
-      return `${content.name}——持证导游 Ergin Karakoyun 带队:${f}。集合地点:${meeting}。`;
+      return `${content.name}：持证导游 Ergin Karakoyun 带队:${f}。集合地点:${meeting}。`;
     case 'tr':
-      return `${content.name} — lisanslı rehber Ergin Karakoyun ile: ${f}. Buluşma noktası: ${meeting}.`;
+      return `${content.name}, lisanslı rehber Ergin Karakoyun ile: ${f}. Buluşma noktası: ${meeting}.`;
     case 'ru':
-      return `${content.name} — лицензированный гид Эргин Каракоюн: ${f}. Место встречи: ${meeting}.`;
+      return `${content.name}, лицензированный гид Эргин Каракоюн: ${f}. Место встречи: ${meeting}.`;
     default:
-      return `${content.name} with licensed guide Ergin Karakoyun — ${f}. Meeting point: ${meeting}.`;
+      return `${content.name} with licensed guide Ergin Karakoyun, ${f}. Meeting point: ${meeting}.`;
   }
 }
 

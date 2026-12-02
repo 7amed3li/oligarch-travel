@@ -37,18 +37,18 @@ export async function POST(req: Request) {
   }
 
   const looksLikeEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(reach);
-  const subject = `Website contact — ${name || 'Visitor'} (BYZIST)`;
+  const subject = `Website contact: ${name || 'Visitor'} (BYZIST)`;
   const text = [
     `New message from the BYZIST website contact form.`,
     ``,
-    `Name: ${name || '—'}`,
-    `Reach them at: ${reach || '—'}`,
+    `Name: ${name || '-'}`,
+    `Reach them at: ${reach || '-'}`,
     ``,
     `Message:`,
     message,
   ].join('\n');
   const html = `<p>New message from the <strong>BYZIST</strong> website contact form.</p>
-<p><strong>Name:</strong> ${esc(name || '—')}<br/><strong>Reach them at:</strong> ${esc(reach || '—')}</p>
+<p><strong>Name:</strong> ${esc(name || '-')}<br/><strong>Reach them at:</strong> ${esc(reach || '-')}</p>
 <p><strong>Message:</strong></p><p>${esc(message).replace(/\n/g, '<br/>')}</p>`;
 
   const payload: Record<string, unknown> = {

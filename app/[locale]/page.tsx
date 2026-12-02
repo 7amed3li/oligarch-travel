@@ -14,15 +14,15 @@ export const dynamic = 'force-dynamic';
 function homeDescription(loc: Locale, fromPrice: string): string {
   switch (loc) {
     case 'de':
-      return `Private Istanbul-Touren mit lizenziertem Guide Ergin Karakoyun — 32 Jahre in Sultanahmet, TÜRSAB 14998. Hagia Sophia, Topkapi-Palast, die Basare und eine private Bosporus-Yacht: ab ${fromPrice} pro Gruppe, Treffpunkt vor dem Four Seasons Hotel, Sultanahmet.`;
+      return `Private Istanbul-Touren mit lizenziertem Guide Ergin Karakoyun, 32 Jahre in Sultanahmet, TÜRSAB 14998. Hagia Sophia, Topkapi-Palast, die Basare und eine private Bosporus-Yacht: ab ${fromPrice} pro Gruppe, Treffpunkt vor dem Four Seasons Hotel, Sultanahmet.`;
     case 'zh':
-      return `持证导游 Ergin Karakoyun 的伊斯坦布尔私人游——苏丹艾哈迈德 32 年经验,TÜRSAB 14998。圣索菲亚、托普卡珀宫、巴扎与博斯普鲁斯私人游艇:每组 ${fromPrice} 起,集合于苏丹艾哈迈德四季酒店门前。`;
+      return `持证导游 Ergin Karakoyun 的伊斯坦布尔私人游，苏丹艾哈迈德 32 年经验,TÜRSAB 14998。圣索菲亚、托普卡珀宫、巴扎与博斯普鲁斯私人游艇:每组 ${fromPrice} 起,集合于苏丹艾哈迈德四季酒店门前。`;
     case 'tr':
-      return `Lisanslı rehber Ergin Karakoyun ile özel İstanbul turları — Sultanahmet'te 32 yıl, TÜRSAB 14998. Ayasofya, Topkapı Sarayı, çarşılar ve özel Boğaz yatı: grup başına ${fromPrice} fiyatından başlayan turlar, buluşma Four Seasons Hotel önü, Sultanahmet.`;
+      return `Lisanslı rehber Ergin Karakoyun ile özel İstanbul turları, Sultanahmet'te 32 yıl, TÜRSAB 14998. Ayasofya, Topkapı Sarayı, çarşılar ve özel Boğaz yatı: grup başına ${fromPrice} fiyatından başlayan turlar, buluşma Four Seasons Hotel önü, Sultanahmet.`;
     case 'ru':
-      return `Частные туры по Стамбулу с лицензированным гидом Эргином Каракоюном — 32 года в Султанахмете, TÜRSAB 14998. Айя-София, дворец Топкапы, базары и частная яхта на Босфоре: от ${fromPrice} за группу, встреча перед отелем Four Seasons, Султанахмет.`;
+      return `Частные туры по Стамбулу с лицензированным гидом Эргином Каракоюном, 32 года в Султанахмете, TÜRSAB 14998. Айя-София, дворец Топкапы, базары и частная яхта на Босфоре: от ${fromPrice} за группу, встреча перед отелем Four Seasons, Султанахмет.`;
     default:
-      return `Private Istanbul tours with licensed guide Ergin Karakoyun — 32 years in Sultanahmet, TÜRSAB 14998. Hagia Sophia, Topkapi Palace, the bazaars and a private Bosphorus yacht: from ${fromPrice} per group, meeting in front of the Four Seasons Hotel, Sultanahmet.`;
+      return `Private Istanbul tours with licensed guide Ergin Karakoyun, 32 years in Sultanahmet, TÜRSAB 14998. Hagia Sophia, Topkapi Palace, the bazaars and a private Bosphorus yacht: from ${fromPrice} per group, meeting in front of the Four Seasons Hotel, Sultanahmet.`;
   }
 }
 
@@ -38,20 +38,20 @@ export async function generateMetadata({
   const minGroup = Math.min(...priced.map((t) => t.perGroup));
   const description = homeDescription(loc, `€${minGroup}`);
   return {
-    title: `${UI[loc].hero_title} — BYZIST`,
+    title: `${UI[loc].hero_title}: BYZIST`,
     description,
     alternates: altFor('', loc),
     openGraph: {
-      title: `${UI[loc].hero_title} — BYZIST`,
+      title: `${UI[loc].hero_title}: BYZIST`,
       description,
       url: `/${loc}`,
       siteName: 'BYZIST',
       type: 'website',
-      images: [{ url: '/img/hero.webp', width: 1280, height: 720, alt: 'Istanbul Tours — BYZIST' }],
+      images: [{ url: '/img/hero.webp', width: 1280, height: 720, alt: 'Istanbul Tours: BYZIST' }],
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${UI[loc].hero_title} — BYZIST`,
+      title: `${UI[loc].hero_title}: BYZIST`,
       description,
       images: ['/img/hero.webp'],
     },

@@ -32,14 +32,14 @@ const INTRO: Record<Locale, { title: string; text: string }> = {
   },
   zh: {
     title: '荧屏上的 Ergin Karakoyun',
-    text: '分享导览之外的伊斯坦布尔故事。Ergin Karakoyun 拥有 32 多年探索伊斯坦布尔历史与文化遗产的经验，他还出演了 TRT tabii 的剧集《Like a Dream: Istanbul》。观看他在第 7 集中的亮相——该集拍摄于 Büyükada——通过他的眼睛发现伊斯坦布尔的另一面。',
+    text: '分享导览之外的伊斯坦布尔故事。Ergin Karakoyun 拥有 32 多年探索伊斯坦布尔历史与文化遗产的经验，他还出演了 TRT tabii 的剧集《Like a Dream: Istanbul》。观看他在第 7 集中的亮相，该集拍摄于 Büyükada，通过他的眼睛发现伊斯坦布尔的另一面。',
   },
   tr: {
     title: 'Ekranda Ergin Karakoyun',
     text: 'İstanbul’un hikâyelerini rehberli turların ötesinde paylaşıyor. İstanbul’un tarihini ve kültürel mirasını keşfetmede 32 yılı aşkın deneyime sahip Ergin Karakoyun, TRT tabii’nin Like a Dream: Istanbul dizisinde de yer aldı. Büyükada’da çekilen 7. bölümdeki görünümünü izleyin ve İstanbul’un bir başka yüzünü onun gözlerinden keşfedin.',
   },
   ru: {
-   "text": "Истории Стамбула — не только на экскурсиях. Обладая более чем 32-летним опытом изучения истории и культурного наследия Стамбула, Эргин Каракоюн также снялся в сериале TRT tabii «Like a Dream: Istanbul». Посмотрите его появление в 7-й серии, снятой на Бююкаде, и откройте для себя другую сторону Стамбула его глазами.",
+   "text": "Истории Стамбула, не только на экскурсиях. Обладая более чем 32-летним опытом изучения истории и культурного наследия Стамбула, Эргин Каракоюн также снялся в сериале TRT tabii «Like a Dream: Istanbul». Посмотрите его появление в 7-й серии, снятой на Бююкаде, и откройте для себя другую сторону Стамбула его глазами.",
    "title": "Эргин Каракоюн на экране"
   },
 };
@@ -92,12 +92,12 @@ export default function TabiiFeature({ locale }: { locale: Locale }) {
           className="tf-photo-btn"
           onClick={() => setOpen(true)}
           aria-haspopup="dialog"
-          aria-label="Like a Dream: Istanbul — TRT tabii"
+          aria-label="Like a Dream: Istanbul: TRT tabii"
         >
           <img
             className="tf-photo"
             src={TABII_PROGRAM_PHOTO}
-            alt="Ergin Karakoyun in Like a Dream: Istanbul — TRT tabii, Episode 7, Büyükada"
+            alt="Ergin Karakoyun in Like a Dream: Istanbul: TRT tabii, Episode 7, Büyükada"
             loading="lazy"
             width={880}
             height={620}
@@ -118,7 +118,7 @@ export default function TabiiFeature({ locale }: { locale: Locale }) {
             className="tabii-modal"
             role="dialog"
             aria-modal="true"
-            aria-label="Like a Dream: Istanbul — TRT tabii"
+            aria-label="Like a Dream: Istanbul: TRT tabii"
             onClick={(e) => e.stopPropagation()}
           >
             <button

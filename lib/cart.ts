@@ -10,7 +10,7 @@ export interface CartItem {
   date: string; // yyyy-mm-dd or ''
   people: number;
   ticket?: boolean; // entrance tickets added for everyone in the group
-  skip?: boolean; // skip-the-line upgrade on the tickets (+€2.50 pp) — separate checkbox (Ergin, 2026-11-20)
+  skip?: boolean; // skip-the-line upgrade on the tickets (+€2.50 pp), separate checkbox (Ergin, 2026-11-20)
   tier?: 'standard' | 'luxury'; // yacht only
 }
 

@@ -86,17 +86,17 @@ export default function BookingClient({
   }
 
   function confirm() {
-    const L: string[] = ['New booking — BYZIST website', ''];
+    const L: string[] = ['New booking: BYZIST website', ''];
     items.forEach((it, i) => {
       const tp = byId[it.tourId];
       const en = TOURS[it.tourId]?.content.en;
       if (!tp || !en) return;
       L.push(`${i + 1}. ${en.name}`);
       if (it.tier) L.push(`   Yacht: ${it.tier === 'luxury' ? 'Luxury (drinks included)' : 'Standard'}`);
-      L.push(`   Date: ${it.date || '—'} · Guests: ${it.people}`);
+      L.push(`   Date: ${it.date || '-'} · Guests: ${it.people}`);
       if (tp.ticket && it.ticket) {
         L.push(
-          `   Entrance tickets: YES — ${fmtMoney(tp.ticket.currency, tp.ticket.amount)} / person × ${it.people}` +
+          `   Entrance tickets: YES, ${fmtMoney(tp.ticket.currency, tp.ticket.amount)} / person × ${it.people}` +
             (it.skip ? ` + skip-the-line ${fmtMoney('EUR', tp.ticket.premium)} / person` : ''),
         );
       }
@@ -235,7 +235,7 @@ export default function BookingClient({
                         }
                       />
                       <span>
-                        {u.add_ticket} — {fmtMoneyD(tp.ticket.currency, tp.ticket.amount)}{' '}
+                        {u.add_ticket}: {fmtMoneyD(tp.ticket.currency, tp.ticket.amount)}{' '}
                         {u.per_person}
                       </span>
                     </label>
@@ -247,7 +247,7 @@ export default function BookingClient({
                         onChange={(e) => update(idx, { skip: e.target.checked })}
                       />
                       <span>
-                        {u.skip_add || 'Add skip-the-line ticket'} — {fmtMoneyD('EUR', tp.ticket.premium)}{' '}
+                        {u.skip_add || 'Add skip-the-line ticket'}: {fmtMoneyD('EUR', tp.ticket.premium)}{' '}
                         {u.per_person}
                       </span>
                     </label>
@@ -288,7 +288,7 @@ export default function BookingClient({
                 }}
               >
                 {/* Audit #12: the closed button shows the dial code
-                    only — "Turkey +90" was clipped to "+9" by the
+                    only: "Turkey +90" was clipped to "+9" by the
                     chevron at phone widths. Full names live in the
                     panel (and in the aria-label/title). */}
                 <span className="bk-cc-label">{country.dial}</span>

@@ -65,9 +65,9 @@ function HagiaSophiaArt() {
   return (
     <>
       <g fill="none" stroke={GOLD} strokeLinecap="round">
-        {/* the great dome — wide, shallow saucer (rise ~0.45 D) */}
+        {/* the great dome: wide, shallow saucer (rise ~0.45 D) */}
         <path d="M80,54 C92,28 106,20 120,20 C134,20 148,28 160,54" strokeWidth="4.5" />
-        {/* the ribbed window band at the dome's foot — no drum */}
+        {/* the ribbed window band at the dome's foot: no drum */}
         <path d="M77,54 L163,54" strokeWidth="4" />
         <path d="M83,54 L83,65 M89.2,54 L89.2,65 M95.4,54 L95.4,65 M101.6,54 L101.6,65 M107.8,54 L107.8,65 M114,54 L114,65 M120.2,54 L120.2,65 M126.4,54 L126.4,65 M132.6,54 L132.6,65 M138.8,54 L138.8,65 M145,54 L145,65 M151.2,54 L151.2,65 M157.4,54 L157.4,65" strokeWidth="2.2" />
         <path d="M79,65 L161,65" strokeWidth="3.5" />
@@ -83,7 +83,7 @@ function HagiaSophiaArt() {
             level with the dome's base ring, cascading E-W */}
         <path d="M72,60 C54,64 40,78 34,100" strokeWidth="4.5" />
         <path d="M168,60 C186,64 200,78 206,100" strokeWidth="4.5" />
-        {/* exedra semi-domes — the third, lower step */}
+        {/* exedra semi-domes: the third, lower step */}
         <path d="M34,100 C24,106 16,116 14,130" strokeWidth="4" />
         <path d="M206,100 C216,106 224,116 226,130" strokeWidth="4" />
         {/* aisle roofline steps + body outline + base */}
@@ -93,7 +93,7 @@ function HagiaSophiaArt() {
       {/* buttress medallions */}
       <circle cx="71" cy="77" r="2" fill="none" stroke={GOLD} strokeWidth="1.8" />
       <circle cx="169" cy="77" r="2" fill="none" stroke={GOLD} strokeWidth="1.8" />
-      {/* the four minarets at the block's outer corners — the front
+      {/* the four minarets at the block's outer corners: the front
           (southern) pair at the extremes, the rear pair slightly
           inset, rising behind the semi-domes (frame 2 onwards) */}
       <g className="ss-minarets">

@@ -162,40 +162,40 @@ const COMPARE_LABELS: Record<
   en: {
     tour: 'Tour',
     direct: 'Direct on BYZIST (per group)',
-    each4: 'Direct — each in a group of 4',
-    platform: 'On a platform — total for 4*',
+    each4: 'Direct: each in a group of 4',
+    platform: 'On a platform: total for 4*',
     luxury: 'luxury',
     note: '*Illustration: what a platform booking would have to charge your group in total for the guide to receive the same fee, if the platform keeps 25–30% of the payment. Actual platform prices vary by listing and date.',
   },
   de: {
     tour: 'Tour',
     direct: 'Direkt bei BYZIST (pro Gruppe)',
-    each4: 'Direkt — pro Person in einer 4er-Gruppe',
-    platform: 'Auf einer Plattform — Gesamtpreis für 4*',
+    each4: 'Direkt: pro Person in einer 4er-Gruppe',
+    platform: 'Auf einer Plattform: Gesamtpreis für 4*',
     luxury: 'Luxus',
     note: '*Rechenbeispiel: Was eine Plattformbuchung Ihrer Gruppe insgesamt kosten müsste, damit der Guide dieselbe Gebühr erhält, wenn die Plattform 25–30% der Zahlung behält. Die tatsächlichen Plattformpreise variieren je nach Angebot und Datum.',
   },
   zh: {
     tour: '行程',
     direct: '在 BYZIST 直接预订(每组)',
-    each4: '直接预订——4 人团每人',
-    platform: '在平台预订——4 人总价*',
+    each4: '直接预订：4 人团每人',
+    platform: '在平台预订：4 人总价*',
     luxury: '豪华',
     note: '*示意计算:若平台抽取付款的 25–30%,平台预订需要向您的团队收取的总价,才能让导游收到同样的费用。平台实际价格因 listing 与日期而异。',
   },
   tr: {
     tour: 'Tur',
     direct: 'BYZIST’te doğrudan (grup başına)',
-    each4: 'Doğrudan — 4 kişilik grupta kişi başı',
-    platform: 'Platformda — 4 kişi için toplam*',
+    each4: 'Doğrudan: 4 kişilik grupta kişi başı',
+    platform: 'Platformda: 4 kişi için toplam*',
     luxury: 'lüks',
     note: '*Örnek hesap: Platform, ödemenin %25–30’unu keserse, rehberin aynı ücreti alması için platform rezervasyonunun grubunuza toplam ne kadar yazması gerekir. Gerçek platform fiyatları ilana ve tarihe göre değişir.',
   },
   ru: {
     tour: 'Тур',
     direct: 'Напрямую на BYZIST (за группу)',
-    each4: 'Напрямую — с человека в группе из 4',
-    platform: 'На платформе — итого за 4*',
+    each4: 'Напрямую: с человека в группе из 4',
+    platform: 'На платформе: итого за 4*',
     luxury: 'люкс',
     note: '*Иллюстративный расчёт: сколько бронирование на платформе должно стоить вашей группе в общей сложности, чтобы гид получил ту же сумму, если платформа удерживает 25–30% платежа. Фактические цены на платформах зависят от предложения и даты.',
   },
@@ -273,54 +273,54 @@ const CROSS_LINK: Record<
     en: {
       text: 'Booking this guide? Before you pay, ',
       link: 'compare booking direct vs through a platform',
-      after: ' — the same tour, two very different receipts.',
+      after: ': the same tour, two very different receipts.',
     },
     de: {
       text: 'Diesen Guide buchen? Vergleichen Sie vor dem Bezahlen ',
       link: 'Direktbuchung und Plattformbuchung',
-      after: ' — dieselbe Tour, zwei sehr unterschiedliche Rechnungen.',
+      after: ': dieselbe Tour, zwei sehr unterschiedliche Rechnungen.',
     },
     zh: {
       text: '准备预订这位导游?付款前先',
       link: '比较直接预订与通过平台预订',
-      after: '——同一趟行程,两张很不同的账单。',
+      after: '：同一趟行程,两张很不同的账单。',
     },
     tr: {
       text: 'Bu rehberi rezerve edecek misiniz? Ödemeden önce ',
       link: 'doğrudan rezervasyon ile platform rezervasyonunu karşılaştırın',
-      after: ' — aynı tur, iki çok farklı fatura.',
+      after: ': aynı tur, iki çok farklı fatura.',
     },
     ru: {
       text: 'Собираетесь забронировать этого гида? Перед оплатой ',
       link: 'сравните прямое бронирование и бронирование через платформу',
-      after: ' — тот же тур, но два очень разных чека.',
+      after: ': тот же тур, но два очень разных чека.',
     },
   },
   'is-a-private-tour-guide-in-istanbul-worth-it': {
     en: {
       text: 'Not sure a private guide is worth it in the first place? ',
       link: 'Here is the honest maths',
-      after: ' on what the fee buys — and when to skip it.',
+      after: ' on what the fee buys: and when to skip it.',
     },
     de: {
       text: 'Noch unsicher, ob sich ein privater Guide überhaupt lohnt? ',
       link: 'Hier ist die ehrliche Rechnung',
-      after: ', was die Gebühr kauft — und wann Sie sie sich sparen können.',
+      after: ', was die Gebühr kauft: und wann Sie sie sich sparen können.',
     },
     zh: {
       text: '还不确定私人导游到底值不值得?',
       link: '这里有一笔诚实的账',
-      after: ':这笔费用买到了什么——以及什么时候可以省下它。',
+      after: ':这笔费用买到了什么：以及什么时候可以省下它。',
     },
     tr: {
       text: 'Özel rehberin değer olup olmadığından hâlâ emin değil misiniz? ',
       link: 'İşte dürüst hesap',
-      after: ': ücret neyi satın alır — ve ne zaman vazgeçmeli.',
+      after: ': ücret neyi satın alır: ve ne zaman vazgeçmeli.',
     },
     ru: {
       text: 'Всё ещё не уверены, стоит ли вообще брать частного гида? ',
       link: 'Вот честная математика',
-      after: ' того, что покупает эта стоимость, — и когда от неё можно отказаться.',
+      after: ' того, что покупает эта стоимость,: и когда от неё можно отказаться.',
     },
   },
 };
@@ -359,7 +359,7 @@ export function BookingLinks({ locale }: { locale: Locale }) {
     <p>
       {labels.lead}{' '}
       <Link href={`/${loc}/booking`}>{labels.book}</Link>
-      {' — '}
+      {': '}
       {labels.tours}:{' '}
       {tourIds.map((id, i) => (
         <span key={id}>

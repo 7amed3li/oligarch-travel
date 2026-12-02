@@ -16,7 +16,7 @@ const TEASER: Record<
     kicker: 'Your Licensed Guide · Since 1995',
     headline: 'Thirty-two years behind the gates of Constantinople.',
     pitch:
-      'Ergin Karakoyun is a Founding Delegate of the Chamber of Turkey Guides who leads private tours personally in English, German, and Chinese — backed by a 9-language licensed team.',
+      'Ergin Karakoyun is a Founding Delegate of the Chamber of Turkey Guides who leads private tours personally in English, German, and Chinese, backed by a 9-language licensed team.',
     caption: 'Ergin Karakoyun · Sultanahmet',
     stats: [
       ['32 yrs', 'Sultanahmet'],
@@ -29,7 +29,7 @@ const TEASER: Record<
     kicker: 'Ihr lizenzierter Guide · Seit 1995',
     headline: 'Zweiunddreißig Jahre hinter den Toren Konstantinopels.',
     pitch:
-      'Ergin Karakoyun ist Gründungsdelegierter der Kammer der türkischen Guides und führt persönlich auf Deutsch, Englisch und Chinesisch — mit einem 9-sprachigen lizenzierten Team.',
+      'Ergin Karakoyun ist Gründungsdelegierter der Kammer der türkischen Guides und führt persönlich auf Deutsch, Englisch und Chinesisch, mit einem 9-sprachigen lizenzierten Team.',
     caption: 'Ergin Karakoyun · Sultanahmet',
     stats: [
       ['32 Jahre', 'Sultanahmet'],
@@ -69,7 +69,7 @@ const TEASER: Record<
    "cta": "Познакомиться с Эргином и посмотреть документы",
    "headline": "Тридцать два года за вратами Константинополя.",
    "kicker": "Ваш лицензированный гид · С 1995 года",
-   "pitch": "Эргин Каракоюн — делегат-основатель Палаты гидов Турции; он лично проводит частные туры на английском, немецком и китайском языках, а за ним стоит лицензированная команда, работающая на 9 языках.",
+   "pitch": "Эргин Каракоюн, делегат-основатель Палаты гидов Турции; он лично проводит частные туры на английском, немецком и китайском языках, а за ним стоит лицензированная команда, работающая на 9 языках.",
    "stats": [
     [
      "32 года",

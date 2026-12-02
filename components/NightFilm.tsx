@@ -23,7 +23,7 @@ export default function NightFilm({
         {on ? (
           <iframe
             src="https://www.youtube-nocookie.com/embed/F_U0Zlypl54?start=25&autoplay=1&rel=0"
-            title="Topkapi Palace — the first night museum tour"
+            title="Topkapi Palace: the first night museum tour"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             allowFullScreen
           />

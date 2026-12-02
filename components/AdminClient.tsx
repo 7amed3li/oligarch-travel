@@ -74,9 +74,9 @@ export default function AdminClient() {
     });
     if (r.ok) {
       setCfg(await r.json());
-      setStatus('Saved ✓ — the new prices are live on the site now.');
+      setStatus('Saved ✓: the new prices are live on the site now.');
     } else if (r.status === 401) {
-      setStatus('Session expired — reloading to the login form…');
+      setStatus('Session expired: reloading to the login form…');
       setTimeout(() => window.location.reload(), 800);
     } else {
       const e = await r.json().catch(() => ({}));
@@ -92,7 +92,7 @@ export default function AdminClient() {
   return (
     <main className="adm">
       <div className="adm-wrap">
-        <h2 className="sec">BYZIST — Price admin</h2>
+        <h2 className="sec">BYZIST: Price admin</h2>
         <p className="sec-sub">
           Edit prices only. The tour list is fixed. Changes are saved to the server and appear on
           the site immediately.

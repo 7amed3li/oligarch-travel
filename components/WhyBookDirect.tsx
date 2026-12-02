@@ -16,7 +16,7 @@ const WBD_META: Record<
     directLabel: 'Oligarch Direct',
     otaLabel: 'Booking Platforms',
     rows: [
-      ['Platform commission', '0% — guide’s direct price', '20–30% platform markup'],
+      ['Platform commission', '0%: guide’s direct price', '20–30% platform markup'],
       ['Who leads your tour', 'Ergin confirms personally', 'Assigned randomly on the day'],
       ['Payment at booking', '€0 card online · WhatsApp confirm', '100% charged upfront online'],
     ],
@@ -27,7 +27,7 @@ const WBD_META: Record<
     directLabel: 'Direkt bei Oligarch',
     otaLabel: 'Buchungsplattformen',
     rows: [
-      ['Plattformprovision', '0 % — Direktpreis vom Guide', '20–30 % Plattform-Aufschlag'],
+      ['Plattformprovision', '0 %: Direktpreis vom Guide', '20–30 % Plattform-Aufschlag'],
       ['Wer führt Ihre Tour', 'Ergin bestätigt persönlich', 'Zufällige Zuteilung vor Ort'],
       ['Zahlung bei Buchung', '0 € online · WhatsApp-Zusage', '100 % Vorauszahlung online'],
     ],
@@ -38,7 +38,7 @@ const WBD_META: Record<
     directLabel: 'Oligarch 直订',
     otaLabel: '第三方平台 (OTA)',
     rows: [
-      ['平台抽佣', '0% —— 导游本人直报价', '通常含 20–30% 平台加价'],
+      ['平台抽佣', '0% ： 导游本人直报价', '通常含 20–30% 平台加价'],
       ['带队导游', 'Ergin 本人亲自确认接待', '当天随机指派导游'],
       ['预订付款', '无需在线刷卡 · WhatsApp 确认', '下单即全额线上预付'],
     ],
@@ -49,7 +49,7 @@ const WBD_META: Record<
     directLabel: 'Doğrudan Oligarch',
     otaLabel: 'Aracı Platformlar',
     rows: [
-      ['Platform komisyonu', '%0 — doğrudan rehber fiyatı', '%20–30 platform ek ücreti'],
+      ['Platform komisyonu', '%0: doğrudan rehber fiyatı', '%20–30 platform ek ücreti'],
       ['Turu kim yönetir', 'Ergin bizzat onaylar', 'Tur günü rastgele atanır'],
       ['Rezervasyonda ödeme', 'Online kart yok · WhatsApp teyit', '%100 peşin online tahsilat'],
     ],
@@ -66,7 +66,7 @@ const WBD_META: Record<
    "rows": [
     [
      "Комиссия платформы",
-     "0% — прямая цена гида",
+     "0%: прямая цена гида",
      "Наценка платформы 20–30%"
     ],
     [

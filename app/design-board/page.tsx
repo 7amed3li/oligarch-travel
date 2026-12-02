@@ -1,14 +1,14 @@
 import Logo from '@/components/Logo';
 
 const PALETTE: [string, string, string][] = [
-  ['Paper White', '#FFFFFF', 'Page base — clean marketplace canvas'],
-  ['Navy Ink', '#1A2B49', 'Text, headings, footer — dark navy, never black. 14.13:1 on white (AAA)'],
-  ['Brand Gold', '#C6A15B', 'Graphic accent — rating stars, large non-text marks and fine rules'],
-  ['Istanbul Navy', '#1A2B49', 'Every filled button, badge chip & accent text — white on it passes AA'],
+  ['Paper White', '#FFFFFF', 'Page base: clean marketplace canvas'],
+  ['Navy Ink', '#1A2B49', 'Text, headings, footer, dark navy, never black. 14.13:1 on white (AAA)'],
+  ['Brand Gold', '#C6A15B', 'Graphic accent, rating stars, large non-text marks and fine rules'],
+  ['Istanbul Navy', '#1A2B49', 'Every filled button, badge chip & accent text, white on it passes AA'],
   ['Istanbul Navy · Hover', '#10283E', 'Hover state of filled actions'],
   ['Mist', '#F5F7FA', 'Alternating section background'],
-  ['Line Grey', '#E3E8EF', 'Card borders and dividers — never used for text'],
-  ['Ink Soft', '#5D6B82', 'Secondary text, durations, labels — 5.40:1 on white, 5.03:1 on Mist (AA)'],
+  ['Line Grey', '#E3E8EF', 'Card borders and dividers: never used for text'],
+  ['Ink Soft', '#5D6B82', 'Secondary text, durations, labels, 5.40:1 on white, 5.03:1 on Mist (AA)'],
 ];
 
 const boardCss = `
@@ -49,9 +49,9 @@ export default function DesignBoard() {
       <style>{boardCss}</style>
       <section style={{ background: '#fff', borderBottom: '1px solid #E3E8EF' }}>
         <div className="wrap">
-          <h1>BYZIST — Website Design</h1>
+          <h1>BYZIST: Website Design</h1>
           <p className="lead">
-            <strong>Vision:</strong> a booking page as clear as the big marketplaces — a visitor
+            <strong>Vision:</strong> a booking page as clear as the big marketplaces: a visitor
             lands, searches, and books in under a minute. One dominant search bar over the Hagia
             Sophia hero, tour cards that show photo, rating and price at a glance, and proof (real
             TripAdvisor / Viator / Airbnb numbers) printed on the cards themselves. Clarity first;
@@ -61,7 +61,7 @@ export default function DesignBoard() {
             <strong>Why this palette:</strong> clean white and dark navy read as trustworthy and
             scannable on a phone in bright sunlight. One navy/gold system: the brand gold #C6A15B
             is the graphic accent (stars, large non-text marks), while every surface that carries
-            text — the search button, booking buttons, badge chips — uses the ink navy #1A2B49,
+            text: the search button, booking buttons, badge chips: uses the ink navy #1A2B49,
             so every label passes WCAG AA and the eye still always knows the next step.
           </p>
         </div>
@@ -90,7 +90,7 @@ export default function DesignBoard() {
           <h2>Typography</h2>
           <div className="typebox">
             <div style={{ fontSize: 30, fontWeight: 900 }}>
-              Inter — bold, friendly, marketplace-clear
+              Inter: bold, friendly, marketplace-clear
             </div>
             <p style={{ color: '#5D6B82', margin: '8px 0 0' }}>
               One sans-serif family for everything: heavy weights for headlines and prices, regular
@@ -121,7 +121,7 @@ export default function DesignBoard() {
               <li><strong>Gold never carries small text.</strong> #C6A15B is graphics-first; any surface with text uses the ink navy #1A2B49 (AA). Hover deepens to #10283E.</li>
               <li><strong>Cards scan in one fixed order:</strong> photo → title → ★ rating → duration / meta → price. Same order on every card, in every language.</li>
               <li><strong>One geometry:</strong> 12px radius on cards and panels, 9px on buttons, one resting shadow (0 2px 10px, navy 8%) and one lifted shadow (0 14px 34px, navy 18%) for hover and the hero search bar.</li>
-              <li><strong>Contrast floor:</strong> every text/background pair is ≥ 4.5:1 (WCAG AA) — Ink on White 14.13:1, Ink Soft on White 5.40:1, Ink Soft on Mist 5.03:1, White on Navy passes AA.</li>
+              <li><strong>Contrast floor:</strong> every text/background pair is ≥ 4.5:1 (WCAG AA), Ink on White 14.13:1, Ink Soft on White 5.40:1, Ink Soft on Mist 5.03:1, White on Navy passes AA.</li>
             </ul>
           </div>
         </div>
@@ -129,7 +129,7 @@ export default function DesignBoard() {
 
       <section style={{ paddingTop: 0 }}>
         <div className="wrap">
-          <h2>Logo — two variants</h2>
+          <h2>Logo: two variants</h2>
           <div className="logo-grid">
             <div className="logo-panel light">
               <Logo />
@@ -147,7 +147,7 @@ export default function DesignBoard() {
 
       <section style={{ paddingTop: 0 }}>
         <div className="wrap">
-          <h2>Homepage — the design to approve</h2>
+          <h2>Homepage: the design to approve</h2>
           <p style={{ color: '#5D6B82', marginTop: 0 }}>
             Live preview of the real homepage (English). The search bar, tour cards, ratings and
             prices below are the actual site, not a mockup.

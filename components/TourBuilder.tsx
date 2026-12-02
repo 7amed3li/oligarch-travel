@@ -587,15 +587,15 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
       return;
     }
     setSendState('sending');
-    const L: string[] = ['NEW TOUR BUILDER REQUEST — BYZIST website', ''];
+    const L: string[] = ['NEW TOUR BUILDER REQUEST: BYZIST website', ''];
     L.push(`Tour duration: ${duration} hours (private guide ${fmtMoney('EUR', GUIDE_FEES[duration])} / group)`);
-    L.push(`Date: ${date || '—'}`);
+    L.push(`Date: ${date || '-'}`);
     L.push(`Guests: ${guests}`);
     L.push(`Guide language: ${LANGS.find((l) => l.code === lang)?.en || 'English'}`);
     if (meeting === 'hotel') {
       L.push(`Meeting point: guest's hotel (+${fmtMoney('EUR', HOTEL_FEE)} / group)`);
-      L.push(`Hotel: ${hotelName || '—'}`);
-      L.push(`Hotel address: ${hotelAddr || '—'}`);
+      L.push(`Hotel: ${hotelName || '-'}`);
+      L.push(`Hotel address: ${hotelAddr || '-'}`);
       if (hotelPin)
         L.push(
           `Hotel pin: https://maps.google.com/?q=${hotelPin.lat.toFixed(6)},${hotelPin.lng.toFixed(6)}`,
@@ -609,14 +609,14 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
       const en = l.a.content.en;
       if (l.a.kind === 'ticket' && l.sel.ticket) {
         L.push(
-          `${i + 1}. ${en.name} — ${l.sel.ticket === 'fast' ? 'Fast-Track' : 'Normal'} ticket × ${guests} guests — ${fmtMoney('EUR', l.amount ?? 0)}`,
+          `${i + 1}. ${en.name}, ${l.sel.ticket === 'fast' ? 'Fast-Track' : 'Normal'} ticket × ${guests} guests, ${fmtMoney('EUR', l.amount ?? 0)}`,
         );
       } else if (l.a.kind === 'group') {
-        L.push(`${i + 1}. ${en.name} — ${fmtMoney('EUR', l.amount ?? 0)} / group`);
+        L.push(`${i + 1}. ${en.name}, ${fmtMoney('EUR', l.amount ?? 0)} / group`);
       } else if (l.a.kind === 'request') {
-        L.push(`${i + 1}. ${en.name} — PRICE ON REQUEST (seasonal evening programme)`);
+        L.push(`${i + 1}. ${en.name}, PRICE ON REQUEST (seasonal evening programme)`);
       } else {
-        L.push(`${i + 1}. ${en.name} — Free`);
+        L.push(`${i + 1}. ${en.name}, Free`);
       }
     });
     L.push('', `Estimated total: ${fmtMoney('EUR', total)}`);
@@ -673,7 +673,7 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
                   {l.a.content[locale].name}
                   {l.a.kind === 'ticket' && l.sel.ticket && (
                     <span className="tb-line-detail">
-                      {' — '}
+                      {': '}
                       {l.sel.ticket === 'fast' ? u.ticket_fast : u.ticket_normal} · {guests}{' '}
                       {guests === 1 ? u.guest_one : u.guest_many}
                       <select
@@ -688,7 +688,7 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
                     </span>
                   )}
                   {l.a.kind === 'group' && (
-                    <span className="tb-line-detail"> — {fmtMoney('EUR', l.a.groupPrice ?? 0)} {u.per_group}</span>
+                    <span className="tb-line-detail">, {fmtMoney('EUR', l.a.groupPrice ?? 0)} {u.per_group}</span>
                   )}
                 </span>
                 <span className="tb-line-right">
@@ -1047,7 +1047,7 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
                           `full` and `discover` back to back, and the
                           two repeat the same facts (bazaar: oldest
                           covered market / 61 streets / thousands of
-                          shops twice). One text per card now — the
+                          shops twice). One text per card now, the
                           richer `full`. The discover strings stay in
                           the data, unused here. */}
                       <p className="tb-card-full">{c.full}</p>
@@ -1180,7 +1180,7 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
 
         </section>
 
-        {/* Map — its own section since 2026-12-02 (was a sub-block of
+        {/* Map: its own section since 2026-12-02 (was a sub-block of
             the basket section): on desktop the basket now sits sticky
             beside the itinerary, so the map needs its own full-width
             row. DOM order and mobile stacking are unchanged. */}

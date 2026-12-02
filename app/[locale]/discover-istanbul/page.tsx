@@ -66,7 +66,7 @@ export default async function DiscoverIstanbulPage({
           ),
         }}
       />
-      {/* Hero — Hagia Sophia under a navy scrim, title + intro. */}
+      {/* Hero, Hagia Sophia under a navy scrim, title + intro. */}
       <section className="di-hero">
         <img
           className="di-hero-bg"
@@ -85,7 +85,7 @@ export default async function DiscoverIstanbulPage({
         </div>
       </section>
 
-      {/* Istanbul at a glance — the facts block. */}
+      {/* Istanbul at a glance, the facts block. */}
       <section className="di-facts-sec">
         <div className="wrap">
           <h2 className="sec">{copy.factsTitle}</h2>
@@ -100,7 +100,7 @@ export default async function DiscoverIstanbulPage({
         </div>
       </section>
 
-      {/* From Byzantium to Istanbul — the city's story in short. */}
+      {/* From Byzantium to Istanbul, the city's story in short. */}
       <section className="di-history-sec">
         <div className="wrap">
           <h2 className="sec">{copy.historyTitle}</h2>
@@ -112,7 +112,7 @@ export default async function DiscoverIstanbulPage({
         </div>
       </section>
 
-      {/* The places — fuller presentation of the homepage cards. */}
+      {/* The places, fuller presentation of the homepage cards. */}
       <section className="di-places-sec">
         <div className="wrap">
           <h2 className="sec">{copy.placesTitle}</h2>
@@ -152,7 +152,7 @@ export default async function DiscoverIstanbulPage({
         </div>
       </section>
 
-      {/* Turkish Culture — article cards linking to the blog pages. */}
+      {/* Turkish Culture, article cards linking to the blog pages. */}
       <section className="di-culture-sec">
         <div className="wrap">
           <h2 className="sec">{copy.cultureTitle}</h2>
@@ -194,7 +194,7 @@ export default async function DiscoverIstanbulPage({
         </div>
       </section>
 
-      {/* Soft close — one line, one link back to the builder. */}
+      {/* Soft close, one line, one link back to the builder. */}
       <section className="di-cta-sec">
         <div className="wrap di-cta">
           <p>{copy.ctaLine}</p>

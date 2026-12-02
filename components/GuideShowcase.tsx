@@ -276,7 +276,7 @@ export default function GuideShowcase({
                 </p>
               ))}
               {/* Ergin (2026-11-24): his bio text belongs here, beside his
-                  photo — written once, not repeated in a section below. */}
+                  photo, written once, not repeated in a section below. */}
               <p className="gp-bio-langs">{GUIDE_BIO[locale].langs}</p>
               <p className="gp-bio-tag">{GUIDE_BIO[locale].tagline}</p>
               <p className="press-note">{GUIDE_BIO[locale].pressNote}</p>
@@ -309,7 +309,7 @@ export default function GuideShowcase({
                 <p className="gs-lang-quote-text" lang={activeLang}>
                   “{currentGreeting.quote}”
                 </p>
-                <span className="gs-lang-quote-by">— Ergin Karakoyun</span>
+                <span className="gs-lang-quote-by">- Ergin Karakoyun</span>
               </div>
             </div>
 
@@ -395,7 +395,7 @@ export default function GuideShowcase({
         {/* TV feature, designed as its own section in the page flow:
             section head in the route-head pattern, then a click-to-play
             facade (the video's own thumbnail + play button) so no YouTube
-            iframe loads until the visitor chooses to watch — faster page,
+            iframe loads until the visitor chooses to watch: faster page,
             cleaner first paint. Playback starts at 0:25, where Ergin
             appears in the Topkapi Palace Night Museum programme. */}
         <div className="gs-video">
@@ -407,7 +407,7 @@ export default function GuideShowcase({
             {videoOn ? (
               <iframe
                 src="https://www.youtube-nocookie.com/embed/F_U0Zlypl54?start=25&autoplay=1&rel=0"
-                title="Topkapi Palace Night Museum — TV feature with Ergin Karakoyun"
+                title="Topkapi Palace Night Museum: TV feature with Ergin Karakoyun"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                 allowFullScreen
               />
@@ -441,7 +441,7 @@ export default function GuideShowcase({
         </div>
 
         {/* National Geographic, 1996: Ergin's own archive clip of the
-            channel broadcast — self-hosted file behind the same kind of
+            channel broadcast: self-hosted file behind the same kind of
             click-to-play facade, so nothing heavy loads until clicked. */}
         <div className="gs-video">
           <div className="gs-video-head">

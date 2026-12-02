@@ -50,9 +50,9 @@ export const metadata = {
       'shenma-site-verification': 'e133ea2b7f6171d6337b46ef0b55eed7_1796243537',
     },
   },
-  title: 'Istanbul Tours — BYZIST',
+  title: 'Istanbul Tours | BYZIST',
   description:
-    'Skip-the-line tickets and private guided tours of Hagia Sophia, Topkapi Palace, Grand Bazaar, and Bosphorus yacht cruises with licensed guide Ergin Karakoyun. Book direct — 25% deposit, confirmed on WhatsApp.',
+    'Skip-the-line tickets and private guided tours of Hagia Sophia, Topkapi Palace, Grand Bazaar, and Bosphorus yacht cruises with licensed guide Ergin Karakoyun. Book direct, 25% deposit, confirmed on WhatsApp.',
   icons: { icon: '/icon.svg' },
 };
 

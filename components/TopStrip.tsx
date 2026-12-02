@@ -67,7 +67,7 @@ export default function TopStrip() {
   }, []);
 
   return (
-    <div className="topstrip" aria-label="Istanbul — date, time and weather">
+    <div className="topstrip" aria-label="Istanbul: date, time and weather">
       <span className="ts-item">Istanbul{now ? `, ${fmtDate(now)}` : ''}</span>
       {now && (
         <>
