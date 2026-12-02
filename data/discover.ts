@@ -37,7 +37,7 @@ export const DISCOVER_UI: Record<
   },
   zh: {
     title: '探索伊斯坦布尔',
-    sub: '老城与金角湾的八处风景：在规划您的旅程之前，先来认识它们。',
+    sub: '老城和金角湾一共有八处景点。规划行程前，先认识一下它们。',
     pageLink: '了解更多伊斯坦布尔',
     cardCta: '探索',
   },
@@ -135,27 +135,27 @@ export const DISCOVER_PAGE: Record<Locale, DiscoverPageCopy> = {
   },
   zh: {
     home: '首页',
-    intro: '在漫步之前，先花几分钟从容地认识这座城市：它的海峡与伟大景观。',
+    intro: '出发前，先花几分钟认识一下这座城市，它的海峡和主要景点。',
     factsTitle: '伊斯坦布尔速览',
     facts: [
       { value: '约 31 公里', label: '博斯普鲁斯海峡，北起黑海，南至马尔马拉海' },
-      { value: '约 1600 万', label: '居民生活于此：土耳其最大的城市' },
+      { value: '约 1600 万', label: '人住在这里，是土耳其最大的城市' },
       { value: '2', label: '大洲同城：欧洲与亚洲' },
-      { value: '3', label: '帝国曾以此为首都：罗马、拜占庭与奥斯曼' },
+      { value: '3', label: '个帝国先后定都于此：罗马、拜占庭和奥斯曼' },
       { value: '1453 年', label: '征服伊斯坦布尔' },
       { value: '公元 537 年', label: '圣索菲亚大教堂竣工之年' },
     ],
     historyTitle: '从拜占庭到伊斯坦布尔',
     history: [
-      '这座城市始于拜占庭，公元前 7 世纪的一处希腊定居点。公元 330 年，罗马皇帝君士坦丁以此为首都：先称新罗马，后以自己的名字改称君士坦丁堡。此后近 1,600 年，它一直是帝国首都：先属罗马与拜占庭，1453 年被征服后归于奥斯曼。',
-      '1923 年，安卡拉成为土耳其共和国的首都；1930 年，这座城市正式更名为伊斯坦布尔。两个数字能说明它的规模：它占地约 5,343 平方公里，夹在两片海之间，北临黑海，南濒马尔马拉海，并且是欧洲最大的城市。',
+      '这座城市最早叫拜占庭，是公元前 7 世纪的一处希腊定居点。公元 330 年，罗马皇帝君士坦丁定都于此，先叫新罗马，后来用自己的名字改叫君士坦丁堡。此后近 1,600 年，这里一直是帝国首都，先是罗马和拜占庭，1453 年被征服后属于奥斯曼。',
+      '1923 年，安卡拉成为土耳其共和国的首都。1930 年，这座城市正式改名伊斯坦布尔。它的规模可以看两个数字：面积约 5,343 平方公里，夹在两片海之间，北边是黑海，南边是马尔马拉海，也是欧洲最大的城市。',
     ],
     placesTitle: '从这八处开始',
-    placesSub: '从老城到金角湾：八处景观，合在一起讲述完整的故事。',
+    placesSub: '从老城到金角湾，八处景点合起来，就是这座城市的完整故事。',
     cultureTitle: '小品土耳其文化',
-    cultureSub: '短篇小文，介绍您将在巴扎遇到的味道与工艺：从果仁蜜饼到咸酸奶。',
+    cultureSub: '几篇短文，介绍您在巴扎会遇到的味道和手艺，从果仁蜜饼到咸酸奶。',
     backToIndex: '返回探索伊斯坦布尔',
-    ctaLine: '看得差不多了？把这些地方排进属于您自己的一天。',
+    ctaLine: '看得差不多了？把这些地方排进您自己的一天里。',
     ctaLink: '规划您的一天',
   },
   tr: {
@@ -238,28 +238,28 @@ export const DISCOVER_PLACES: DiscoverPlace[] = [
     name: {
       en: 'Topkapı Palace',
       de: 'Topkapi-Palast',
-      zh: '托普卡珀宫',
+      zh: '托普卡帕宫',
       tr: 'Topkapı Sarayı',
       ru: "Дворец Топкапы",
     },
     text: {
       en: 'Home of the Ottoman sultans for nearly 400 years, shaded courtyards, a glittering treasury and the Harem, high above the Bosphorus.',
       de: 'Fast 400 Jahre der Sitz der osmanischen Sultane, schattige Höfe, eine glitzernde Schatzkammer und der Harem, hoch über dem Bosporus.',
-      zh: '奥斯曼苏丹近 400 年的居所：林荫庭院、璀璨的珍宝馆与后宫，高踞博斯普鲁斯海峡之上。',
+      zh: '奥斯曼苏丹住了近 400 年的地方：有树荫的庭院、珍宝馆和后宫，位置高，能俯瞰博斯普鲁斯海峡。',
       tr: "Osmanlı sultanlarının yaklaşık 400 yıl evi, gölgeli avlular, göz kamaştıran hazine ve Harem, Boğaz'ın tam üzerinde.",
       ru: "Дом османских султанов почти 400 лет, тенистые дворы, сверкающая сокровищница и Гарем, высоко над Босфором.",
     },
     seoTitle: {
       en: 'Topkapı Palace: Home of the Ottoman Sultans | Discover Istanbul',
       de: 'Topkapi-Palast: Sitz der osmanischen Sultane | Istanbul entdecken',
-      zh: '托普卡珀宫：奥斯曼苏丹的居所 | 探索伊斯坦布尔',
+      zh: '托普卡帕宫：奥斯曼苏丹的居所 | 探索伊斯坦布尔',
       tr: "Topkapı Sarayı: Osmanlı Sultanlarının Evi | İstanbul'u Keşfedin",
       ru: "Дворец Топкапы: дом османских султанов | Открыть Стамбул",
     },
     seoDesc: {
       en: 'Home of the Ottoman sultans for nearly 400 years, shaded courtyards, a glittering treasury and the Harem, high above the Bosphorus.',
       de: 'Fast 400 Jahre der Sitz der osmanischen Sultane, schattige Höfe, eine glitzernde Schatzkammer und der Harem, hoch über dem Bosporus.',
-      zh: '奥斯曼苏丹近 400 年的居所：林荫庭院、璀璨的珍宝馆与后宫，高踞博斯普鲁斯海峡之上。',
+      zh: '奥斯曼苏丹住了近 400 年的地方：有树荫的庭院、珍宝馆和后宫，位置高，能俯瞰博斯普鲁斯海峡。',
       tr: "Osmanlı sultanlarının yaklaşık 400 yıl evi, gölgeli avlular, göz kamaştıran hazine ve Harem, Boğaz'ın tam üzerinde.",
       ru: "Дом османских султанов почти 400 лет, тенистые дворы, сверкающая сокровищница и Гарем, высоко над Босфором.",
     },
@@ -278,7 +278,7 @@ export const DISCOVER_PLACES: DiscoverPlace[] = [
     text: {
       en: 'Raised in 537 and still standing beneath its immense dome, cathedral, mosque and marvel, fifteen centuries in the making.',
       de: 'Erbaut 537 und noch immer unter ihrer gewaltigen Kuppel, Kathedrale, Moschee und Wunderwerk, fünfzehn Jahrhunderte alt.',
-      zh: '建于 537 年，至今仍耸立于巨大的穹顶之下：大教堂、清真寺与奇迹，跨越十五个世纪。',
+      zh: '建于 537 年，大穹顶至今还在。它做过大教堂，也做过清真寺，历史跨越十五个世纪。',
       tr: "537'de yükseldi ve dev kubbesinin altında hâlâ ayakta, katedral, cami ve mucize; on beş yüzyıllık bir hikâye.",
       ru: "Поднятая в 537 году и до сих пор стоящая под своим огромным куполом, собор, мечеть и чудо, создававшееся пятнадцать веков.",
     },
@@ -292,7 +292,7 @@ export const DISCOVER_PLACES: DiscoverPlace[] = [
     seoDesc: {
       en: 'Raised in 537 and still standing beneath its immense dome, cathedral, mosque and marvel, fifteen centuries in the making.',
       de: 'Erbaut 537 und noch immer unter ihrer gewaltigen Kuppel, Kathedrale, Moschee und Wunderwerk, fünfzehn Jahrhunderte alt.',
-      zh: '建于 537 年，至今仍耸立于巨大的穹顶之下：大教堂、清真寺与奇迹，跨越十五个世纪。',
+      zh: '建于 537 年，大穹顶至今还在。它做过大教堂，也做过清真寺，历史跨越十五个世纪。',
       tr: "537'de yükseldi ve dev kubbesinin altında hâlâ ayakta, katedral, cami ve mucize; on beş yüzyıllık bir hikâye.",
       ru: "Поднятая в 537 году и до сих пор стоящая под своим огромным куполом, собор, мечеть и чудо, создававшееся пятнадцать веков.",
     },
@@ -311,7 +311,7 @@ export const DISCOVER_PLACES: DiscoverPlace[] = [
     text: {
       en: "Built for Sultan Ahmed I in 1609–1616, facing Hagia Sophia across the square, six minarets, and an interior lined with over 20,000 blue İznik tiles in more than 50 tulip designs. Its architect, Sedefkâr Mehmed Ağa, was a pupil of Sinan, and he combined Byzantine and Islamic forms in one cascading crown of five main domes and eight smaller ones. It rose on the site of the Byzantine emperors' Great Palace, beside the Hippodrome, as Ahmed reasserted Ottoman power after a hard war with Persia. Inside, look for the finely carved marble mihrab, the canopied minbar and light falling through stained glass once gifted by Venice. Ahmed's tomb, a madrasa and an infirmary complete its külliye; after dark, floodlights bathe the domes in blue, the colour that gave it its famous name.",
       de: 'Erbaut für Sultan Ahmed I. 1609–1616, der Hagia Sophia über den Platz gegenüber, sechs Minarette und ein Inneres mit über 20.000 blauen İznik-Fliesen in mehr als 50 Tulpenmustern. Ihr Architekt Sedefkâr Mehmed Ağa, ein Schüler Sinans, verwob byzantinische und islamische Formen zu einer Kaskade aus fünf Hauptkuppeln und acht kleineren. Sie erhob sich auf dem Gelände des Großen Palasts der byzantinischen Kaiser, neben dem Hippodrom, als Ahmed nach einem harten Krieg mit Persien die osmanische Macht neu bekräftigen wollte. Im Inneren fallen der fein geschnitzte Marmor-Mihrab, die überdachte Minbar und das Licht durch Glasfenster auf, einst ein Geschenk Venedigs. Ahmeds Grab, eine Medrese und ein Spital vervollständigen ihre Külliye; nach Einbruch der Dunkelheit baden Flutlichter die Kuppeln in Blau, der Farbe, der sie ihren berühmten Namen verdankt.',
-      zh: '1609–1616 年为苏丹艾哈迈德一世而建，与圣索菲亚隔广场相望，六座宣礼塔，内部饰有两万多块蓝色伊兹尼克瓷砖，郁金香纹样超过 50 种。其建筑师塞德夫卡尔·穆罕默德阿迦是锡南的弟子，他将拜占庭与伊斯兰形式编织成五座主穹顶与八座小穹顶的层叠冠冕。清真寺建在拜占庭皇帝大宫殿的旧址上，紧邻竞技场，在与波斯苦战之后，艾哈迈德以此重申奥斯曼的威权。内部请留意精雕的大理石米哈拉布、带华盖的宣礼台，以及透过威尼斯赠送的彩色玻璃落下的光线。艾哈迈德的陵墓、经学院与医院构成完整的库里耶建筑群；入夜后，泛光灯把穹顶浸成蓝色，这正是它那个著名名字的由来。',
+      zh: '苏丹艾哈迈德清真寺在 1609 到 1616 年为苏丹艾哈迈德一世而建，和圣索菲亚隔着广场相望。它有六座宣礼塔，内部有两万多块蓝色伊兹尼克瓷砖，郁金香纹样超过 50 种。建筑师塞德夫卡尔·穆罕默德阿迦是锡南的学生。他把拜占庭和伊斯兰的形式结合起来，做了五座主穹顶和八座小穹顶，一层叠一层。清真寺建在拜占庭皇帝大宫殿的旧址上，紧挨着竞技场。和波斯打完一场苦战后，艾哈迈德用它重申奥斯曼的权威。进去后请留意雕刻精细的大理石米哈拉布、带华盖的宣礼台，还有透过威尼斯赠送的彩色玻璃照进来的光。艾哈迈德的陵墓、经学院和医院组成完整的库里耶建筑群。到了夜里，灯光把穹顶照成蓝色，这就是“蓝色清真寺”这个名字的由来。',
       tr: "Sultan I. Ahmed için 1609–1616'da yapıldı; meydanın karşısında Ayasofya'ya bakar, altı minare ve 50'den fazla lale desenine sahip 20.000'den fazla mavi İznik çinisiyle kaplı bir iç mekân. Mimarı, Sinan'ın öğrencisi Sedefkâr Mehmed Ağa, Bizans ve İslam biçimlerini beş ana kubbe ve sekiz küçük kubbeden oluşan basamaklı bir taçta birleştirdi. Cami, Bizans imparatorlarının Büyük Saray'ının arazisinde, Hipodrom'un yanında yükseldi; Ahmed, Perslerle zorlu bir savaşın ardından Osmanlı gücünü yeniden ilan ediyordu. İçeride ince oymalı mermer mihrap, kubbeli minber ve bir zamanlar Venedik'in hediyesi olan vitraylardan düşen ışık dikkat çeker. Ahmed'in türbesi, medrese ve darüşşifa, külliyesini tamamlar; hava karardığında projektörler kubbeleri maviye boyar, caminin ünlü adını aldığı renk.",
       ru: "Построенная для султана Ахмеда I в 1609–1616 годах, лицом к Айя-Софии через площадь, шесть минаретов и интерьер, выложенный более чем 20 000 синих изникских плиток в более чем 50 узорах тюльпанов. Её архитектор, Седефкар Мехмед Ага, был учеником Синана и вплел византийские и исламские формы в единую каскадную корону из пяти главных куполов и восьми меньших. Она поднялась на месте Большого дворца византийских императоров, рядом с Ипподромом, когда Ахмед вновь утверждал османскую мощь после тяжёлой войны с Персией. Внутри найдите тонко вырезанный мраморный михраб, минбар с балдахином и свет, падающий сквозь витражи, когда-то подаренные Венецией. Гробница Ахмеда, медресе и больница завершают её кюллие; после наступления темноты прожекторы купают купола в синем, цвете, который дал ей её знаменитое имя.",
     },
@@ -344,7 +344,7 @@ export const DISCOVER_PLACES: DiscoverPlace[] = [
     text: {
       en: 'An underground forest of 336 marble columns from the age of Justinian, standing in cool, still water beneath the Old City.',
       de: 'Ein unterirdischer Wald aus 336 Marmorsäulen aus der Zeit Justinians, in kühlem, stillem Wasser unter der Altstadt.',
-      zh: '查士丁尼时代的地下世界：336 根大理石柱静静立于老城之下的清凉水面之中。',
+      zh: '查士丁尼时代的地下蓄水池：336 根大理石柱立在老城下面的水中，又凉快又安静。',
       tr: "Justinianus döneminden yeraltında bir dünya: Eski Şehir'in altında, serin ve durgun suda duran 336 mermer sütun.",
       ru: "Подземный лес из 336 мраморных колонн эпохи Юстиниана, стоящих в прохладной, тихой воде под Старым городом.",
     },
@@ -358,7 +358,7 @@ export const DISCOVER_PLACES: DiscoverPlace[] = [
     seoDesc: {
       en: 'An underground forest of 336 marble columns from the age of Justinian, standing in cool, still water beneath the Old City.',
       de: 'Ein unterirdischer Wald aus 336 Marmorsäulen aus der Zeit Justinians, in kühlem, stillem Wasser unter der Altstadt.',
-      zh: '查士丁尼时代的地下世界：336 根大理石柱静静立于老城之下的清凉水面之中。',
+      zh: '查士丁尼时代的地下蓄水池：336 根大理石柱立在老城下面的水中，又凉快又安静。',
       tr: "Justinianus döneminden yeraltında bir dünya: Eski Şehir'in altında, serin ve durgun suda duran 336 mermer sütun.",
       ru: "Подземный лес из 336 мраморных колонн эпохи Юстиниана, стоящих в прохладной, тихой воде под Старым городом.",
     },
@@ -377,7 +377,7 @@ export const DISCOVER_PLACES: DiscoverPlace[] = [
     text: {
       en: "In the gardens below Topkapı: the empire's first museum, opened in 1891, a million artefacts, and Osman Hamdi Bey's Alexander Sarcophagus.",
       de: 'In den Gärten unterhalb des Topkapi: das erste Museum des Reiches, eröffnet 1891, eine Million Artefakte und Osman Hamdi Beys Alexander-Sarkophag.',
-      zh: '位于托普卡珀宫下方的花园中：帝国第一座博物馆，1891 年开放：一百万件文物，以及奥斯曼·哈姆迪贝伊发掘的亚历山大石棺。',
+      zh: '博物馆在托普卡帕宫下面的花园里，是帝国第一座博物馆，1891 年开放。馆里有一百万件文物，还有奥斯曼·哈姆迪贝伊发掘的亚历山大石棺。',
       tr: "Topkapı'nın altındaki bahçelerde: imparatorluğun ilk müzesi, 1891'de açıldı, bir milyon eser ve Osman Hamdi Bey'in İskender Lahdi.",
       ru: "В садах под Топкапы: первый музей империи, открытый в 1891 году, миллион артефактов и саркофаг Александра работы Османа Хамди Бея.",
     },
@@ -391,7 +391,7 @@ export const DISCOVER_PLACES: DiscoverPlace[] = [
     seoDesc: {
       en: "In the gardens below Topkapı: the empire's first museum, opened in 1891, a million artefacts, and Osman Hamdi Bey's Alexander Sarcophagus.",
       de: 'In den Gärten unterhalb des Topkapi: das erste Museum des Reiches, eröffnet 1891, eine Million Artefakte und Osman Hamdi Beys Alexander-Sarkophag.',
-      zh: '位于托普卡珀宫下方的花园中：帝国第一座博物馆，1891 年开放：一百万件文物，以及奥斯曼·哈姆迪贝伊发掘的亚历山大石棺。',
+      zh: '博物馆在托普卡帕宫下面的花园里，是帝国第一座博物馆，1891 年开放。馆里有一百万件文物，还有奥斯曼·哈姆迪贝伊发掘的亚历山大石棺。',
       tr: "Topkapı'nın altındaki bahçelerde: imparatorluğun ilk müzesi, 1891'de açıldı, bir milyon eser ve Osman Hamdi Bey'in İskender Lahdi.",
       ru: "В садах под Топкапы: первый музей империи, открытый в 1891 году, миллион артефактов и саркофаг Александра работы Османа Хамди Бея.",
     },
@@ -410,7 +410,7 @@ export const DISCOVER_PLACES: DiscoverPlace[] = [
     text: {
       en: "The Genoese raised this stone tower in 1348, then the city's tallest, at nearly 63 metres. Its observation deck still owns the view over the Golden Horn.",
       de: 'Die Genuesen errichteten diesen Steinturm 1348, damals mit fast 63 Metern der höchste der Stadt. Seine Aussichtsplattform besitzt bis heute den Blick über das Goldene Horn.',
-      zh: '热那亚人于 1348 年建起这座石塔：近 63 米高，是当时全城最高的建筑。它的观景台至今仍坐拥金角湾的景色。',
+      zh: '这座石塔是热那亚人 1348 年建的，近 63 米高，是当时全城最高的建筑。从观景台到现在还能看金角湾。',
       tr: "Cenevizliler bu taş kuleyi 1348'de yükseltti, yaklaşık 63 metresiyle o zaman şehrin en yükseğiydi. Seyir terası, Haliç manzarasının hâlâ sahibidir.",
       ru: "Генуэзцы подняли эту каменную башню в 1348 году, тогда самую высокую в городе, почти 63 метра. Её смотровая площадка до сих пор владеет видом на Золотой Рог.",
     },
@@ -424,7 +424,7 @@ export const DISCOVER_PLACES: DiscoverPlace[] = [
     seoDesc: {
       en: "The Genoese raised this stone tower in 1348, then the city's tallest, at nearly 63 metres. Its observation deck still owns the view over the Golden Horn.",
       de: 'Die Genuesen errichteten diesen Steinturm 1348, damals mit fast 63 Metern der höchste der Stadt. Seine Aussichtsplattform besitzt bis heute den Blick über das Goldene Horn.',
-      zh: '热那亚人于 1348 年建起这座石塔：近 63 米高，是当时全城最高的建筑。它的观景台至今仍坐拥金角湾的景色。',
+      zh: '这座石塔是热那亚人 1348 年建的，近 63 米高，是当时全城最高的建筑。从观景台到现在还能看金角湾。',
       tr: "Cenevizliler bu taş kuleyi 1348'de yükseltti, yaklaşık 63 metresiyle o zaman şehrin en yükseğiydi. Seyir terası, Haliç manzarasının hâlâ sahibidir.",
       ru: "Генуэзцы подняли эту каменную башню в 1348 году, тогда самую высокую в городе, почти 63 метра. Её смотровая площадка до сих пор владеет видом на Золотой Рог.",
     },
@@ -443,21 +443,21 @@ export const DISCOVER_PLACES: DiscoverPlace[] = [
     text: {
       en: "Sinan built the Süleymaniye in 1550–1557 for Süleyman the Magnificent, crowning the third hill above the Golden Horn. Its dome climbs 47 metres over the prayer hall, carried by two great semi-domes, while four minarets mark the corners of a courtyard columned in marble, granite and porphyry. Behind the qibla wall rest the domed mausoleums of Süleyman and his wife Hürrem, the patron and the most powerful woman of his age, buried within sight of the city they ruled. For 462 years this was Istanbul's largest mosque, until the Çamlıca Mosque surpassed it in 2019. Fire in 1660, an earthquake in 1766 and a wartime blaze all scarred it; the full restoration came only in 1956. Sinan counted it among his masterpieces, stand on its terrace at dusk, and the whole Golden Horn agrees.",
       de: 'Sinan erbaute die Süleymaniye 1550–1557 für Süleyman den Prächtigen; sie krönt den dritten Hügel über dem Goldenen Horn. Ihre Kuppel steigt 47 Meter über die Gebetshalle, getragen von zwei großen Halbkuppeln, während vier Minarette die Ecken eines Hofes markieren, dessen Säulen aus Marmor, Granit und Porphyr bestehen. Hinter der Qibla-Wand ruhen die Mausoleen Süleymans und seiner Frau Hürrem, des Stifters und der mächtigsten Frau ihres Zeitalters, begraben mit Blick auf die Stadt, die sie regierten. 462 Jahre lang war sie Istanbuls größte Moschee, bis die Çamlıca-Moschee sie 2019 übertraf. Ein Brand 1660, ein Erdbeben 1766 und ein Feuer im Weltkrieg zeichneten sie; vollständig restauriert wurde sie erst 1956. Sinan zählte sie zu seinen Meisterwerken, stehen Sie in der Abenddämmerung auf ihrer Terrasse, und das ganze Goldene Horn stimmt zu.',
-      zh: '锡南于 1550–1557 年为苏莱曼大帝建造了苏莱曼尼耶清真寺，它雄踞金角湾上方的第三座山丘。穹顶在祈祷大厅上方升起 47 米，由两座大半穹顶承托；四座宣礼塔标示着庭院的四角，院中石柱由大理石、花岗岩与斑岩制成。朝向墙之后安息着苏莱曼与妻子许蕾姆的陵墓，捐建者与他那个时代最有权势的女人，葬在他们统治过的城市的视野之内。462 年里，它一直是伊斯坦布尔最大的清真寺，直到 2019 年被查姆利贾清真寺超越。1660 年的火灾、1766 年的地震与一战期间的大火都曾伤害它，直到 1956 年才全面修复。锡南把它列为自己的杰作，黄昏时站在它的平台上，整个金角湾都会同意。',
+      zh: '苏莱曼尼耶清真寺是锡南在 1550 到 1557 年为苏莱曼大帝建的，立在金角湾上方的第三座山丘上。穹顶高出祈祷大厅 47 米，由两座大半穹顶托着。四座宣礼塔立在庭院四角，院里的石柱用大理石、花岗岩和斑岩做成。朝向墙后面是苏莱曼和妻子许蕾姆的陵墓，两个人葬在这里，能望见他们统治过的城市。462 年里，它一直是伊斯坦布尔最大的清真寺，直到 2019 年才被查姆利贾清真寺超过。1660 年的火灾、1766 年的地震和一战期间的大火都损坏过它，直到 1956 年才全面修复。锡南把这座清真寺算作自己的代表作。黄昏时站在它的平台上看金角湾，您多半会同意。',
       tr: "Sinan, Süleymaniye'yi 1550–1557'de Kanuni Sultan Süleyman için yaptı; cami, Haliç'in üzerindeki üçüncü tepeyi taçlandırır. Kubbesi, iki büyük yarım kubbenin taşıdığı ibadet mekânının üzerinde 47 metre yükselir; dört minare, sütunları mermer, granit ve porfir olan avlunun köşelerini işaretler. Kıble duvarının ardında Süleyman ile eşi Hürrem'in kubbeli türbeleri yatar, bani ile çağının en güçlü kadını, yönettikleri şehrin görüş alanında gömülüdür. 462 yıl boyunca İstanbul'un en büyük camisiydi; 2019'da Çamlıca Camisi onu geçti. 1660 yangını, 1766 depremi ve Dünya Savaşı'ndaki bir yangın onu yaraladı; tam restorasyonu ancak 1956'da geldi. Sinan onu şaheserleri arasında sayardı, gün batımında terasında durun, bütün Haliç size hak verir.",
       ru: "Синан построил Сулеймание в 1550–1557 годах для Сулеймана Великолепного, увенчав третий холм над Золотым Рогом. Её купол поднимается на 47 метров над молитвенным залом, опираясь на два великих полукупола, а четыре минарета отмечают углы двора, вымощенного мрамором, гранитом и порфиром. За стеной киблы покоятся купольные мавзолеи Сулеймана и его жены Хюррем, покровителя и самой могущественной женщины его эпохи, похороненных в виду города, которым они правили. 462 года это была самая большая мечеть Стамбула, пока её не превзошла мечеть Чамлыджа в 2019 году. Пожар 1660 года, землетрясение 1766 года и военный пожар оставили на ней шрамы; полная реставрация пришла только в 1956 году. Синан считал её одним из своих шедевров, встаньте на её террасе в сумерках, и весь Золотой Рог согласится.",
     },
     seoTitle: {
       en: "Süleymaniye Mosque: Sinan's Crown Above the Golden Horn | Discover Istanbul",
       de: 'Süleymaniye-Moschee: Sinans Krone über dem Goldenen Horn | Istanbul entdecken',
-      zh: '苏莱曼尼耶清真寺：锡南在金角湾之上的冠冕 | 探索伊斯坦布尔',
+      zh: '苏莱曼尼耶清真寺：锡南在金角湾上方的大作 | 探索伊斯坦布尔',
       tr: "Süleymaniye Camii: Sinan'ın Haliç Üzerindeki Tacı | İstanbul'u Keşfedin",
       ru: "Мечеть Сулеймание: корона Синана над Золотым Рогом | Открыть Стамбул",
     },
     seoDesc: {
       en: "Sinan built the Süleymaniye in 1550–1557 for Süleyman the Magnificent, a dome climbing 47 metres above the Golden Horn, and for 462 years Istanbul's largest mosque.",
       de: 'Sinan erbaute die Süleymaniye 1550–1557 für Süleyman den Prächtigen, eine Kuppel, die 47 Meter über dem Goldenen Horn steigt, und 462 Jahre lang Istanbuls größte Moschee.',
-      zh: '锡南于 1550–1557 年为苏莱曼大帝建造此寺：穹顶在金角湾上方升起 47 米，它曾是伊斯坦布尔最大的清真寺，长达 462 年。',
+      zh: '锡南在 1550 到 1557 年为苏莱曼大帝建了这座清真寺。穹顶高 47 米，俯瞰金角湾。它做了伊斯坦布尔最大的清真寺，长达 462 年。',
       tr: "Sinan, Süleymaniye'yi 1550–1557'de Kanuni Sultan Süleyman için yaptı, Haliç'in üzerinde 47 metre yükselen bir kubbe ve 462 yıl boyunca İstanbul'un en büyük camisi.",
       ru: "Синан построил Сулеймание в 1550–1557 годах для Сулеймана Великолепного, купол, поднимающийся на 47 метров над Золотым Рогом, и 462 года, самая большая мечеть Стамбула.",
     },
@@ -476,7 +476,7 @@ export const DISCOVER_PLACES: DiscoverPlace[] = [
     text: {
       en: "One of the world's oldest covered markets, trading since 1461: 61 streets of carpets, ceramics, jewellery and spice.",
       de: 'Einer der ältesten überdachten Märkte der Welt, seit 1461, 61 Gassen mit Teppichen, Keramik, Schmuck und Gewürzen.',
-      zh: '世界上最古老的有顶市场之一，自 1461 年贸易至今：61 条街道，遍布地毯、陶瓷、珠宝与香料。',
+      zh: '世界上最古老的有顶市场之一，从 1461 年营业到现在。这里有 61 条街道，到处是地毯、陶瓷、珠宝和香料。',
       tr: "1461'den beri ticaretin sürdüğü, dünyanın en eski kapalı çarşılarından biri, halı, seramik, mücevher ve baharatla dolu 61 sokak.",
       ru: "Один из старейших крытых рынков мира, торгующий с 1461 года, 61 улица ковров, керамики, ювелирных изделий и специй.",
     },
@@ -490,7 +490,7 @@ export const DISCOVER_PLACES: DiscoverPlace[] = [
     seoDesc: {
       en: "One of the world's oldest covered markets, trading since 1461: 61 streets of carpets, ceramics, jewellery and spice.",
       de: 'Einer der ältesten überdachten Märkte der Welt, seit 1461, 61 Gassen mit Teppichen, Keramik, Schmuck und Gewürzen.',
-      zh: '世界上最古老的有顶市场之一，自 1461 年贸易至今：61 条街道，遍布地毯、陶瓷、珠宝与香料。',
+      zh: '世界上最古老的有顶市场之一，从 1461 年营业到现在。这里有 61 条街道，到处是地毯、陶瓷、珠宝和香料。',
       tr: "1461'den beri ticaretin sürdüğü, dünyanın en eski kapalı çarşılarından biri, halı, seramik, mücevher ve baharatla dolu 61 sokak.",
       ru: "Один из старейших крытых рынков мира, торгующий с 1461 года, 61 улица ковров, керамики, ювелирных изделий и специй.",
     },
@@ -569,7 +569,7 @@ export const CULTURE_TOPICS: CultureTopic[] = [
     seoDesc: {
       en: 'Turkish carpets explained: hand-knotted in wool or silk, dyed with roots and plants, patterned with motifs that speak of protection, abundance and home.',
       de: 'Türkische Teppiche erklärt: von Hand geknüpft aus Wolle oder Seide, gefärbt mit Wurzeln und Pflanzen, gemustert mit Motiven, die von Schutz, Fülle und Heimat erzählen.',
-      zh: '土耳其地毯详解：以羊毛或丝线手工打结，用根茎与植物染色，纹样诉说着守护、丰饶与家园。',
+      zh: '土耳其地毯详解：用羊毛或丝线手工打结，用根茎和植物染色，纹样讲的是守护、丰饶和家。',
       tr: 'Türk halıları anlatılıyor: yün ya da ipekten elle düğümlenir, kök ve bitkilerle boyanır; motifleri korumayı, bereketi ve yuvayı anlatır.',
       ru: "Турецкие ковры: связанные вручную из шерсти или шёлка, окрашенные корнями и растениями, с узорами-мотивами, говорящими о защите, изобилии и доме.",
     },
@@ -585,9 +585,9 @@ export const CULTURE_TOPICS: CultureTopic[] = [
         'Die Tour umfasst eine Teppichpräsentation, bei der Gäste diese Sprache lesen lernen, Knoten, Naturfarben und Motive, mit echten Stücken in den Händen.',
       ],
       zh: [
-        '一张手工打结地毯由成千上万：有时是数百万：个绳结组成，在织机上以羊毛或丝线织就。一件作品凝聚着数月乃至数年的心血，而世上没有两张完全相同。',
-        '安纳托利亚织毯已有数百年历史，从游牧民族的平织基里姆到奥斯曼宫廷地毯。纹样自成一种语言：象征守护、丰饶与家园的符号，在织工之间代代相传。',
-        '行程中包含一场专门的地毯讲解，客人可以亲手触摸真品，学习读懂这门语言：绳结、天然染料与纹样。',
+        '一张手工打结的地毯有成千上万个结，有时有几百万个。地毯在织机上用羊毛或丝线织成。一张要做几个月，甚至几年，世上没有两张完全一样。',
+        '安纳托利亚织毯已有几百年历史，从游牧民族的平织基里姆到奥斯曼宫廷地毯。纹样自成一种语言。守护、丰饶和家的符号，在织工之间一代代传下来。',
+        '行程里有一场专门的地毯讲解。客人可以亲手摸真地毯，学着读懂这门语言：结、天然染料和纹样。',
       ],
       tr: [
         'El dokuması bir halı, tezgahta yün ya da ipekle atılmış binlerce, bazen milyonlarca, tek tek düğümden oluşur. Tek bir parçada ayların, yılların emeği vardır ve hiçbiri diğerinin aynısı değildir.',
@@ -629,7 +629,7 @@ export const CULTURE_TOPICS: CultureTopic[] = [
     seoDesc: {
       en: 'İznik ceramics explained: quartz-rich pottery painted under the glaze in cobalt, turquoise and raised red, and the 20,000 handmade tiles inside the Blue Mosque.',
       de: 'İznik-Keramik erklärt: quarzreiche Ware, unter der Glasur in Kobalt, Türkis und erhabenem Rot bemalt, und die 20.000 handgemachten Fliesen in der Blauen Moschee.',
-      zh: '伊兹尼克陶瓷详解：富含石英的陶胎，釉下绘以钴蓝、绿松石与凸红：以及蓝色清真寺内的两万块手工瓷砖。',
+      zh: '伊兹尼克陶瓷详解：陶胎富含石英，釉下画钴蓝、绿松石和凸红。蓝色清真寺里有两万块这样的手工瓷砖。',
       tr: 'İznik seramiği anlatılıyor: kuvarsça zengin hamur, sır altında kobalt, turkuaz ve kabarık kırmızı, ve Sultanahmet Camii\u2019ndeki 20.000 el yapımı çini.',
       ru: "Изникская керамика: богатая кварцем керамика, расписанная под глазурью в кобальт, бирюзу и приподнятый красный, и 20 000 плиток ручной работы внутри Голубой мечети.",
     },
@@ -643,8 +643,8 @@ export const CULTURE_TOPICS: CultureTopic[] = [
         'Allein die Blaue Moschee besitzt mehr als 20.000 handgemachte İznik-Fliesen in über fünfzig verschiedenen Tulpenmustern. Werkstätten in İznik und Kütahya bemalen Teller, Schalen und Fliesentafeln bis heute von Hand, und im Großen Basar sind die Keramikgeschäfte der Ort, an dem die Gäste der Tour die Muster aus der Nähe erleben.',
       ],
       zh: [
-        '16 世纪，伊斯坦布尔东南湖畔小镇伊兹尼克的陶工完善了一种富含石英的陶瓷：釉下彩绘，先是深邴蓝，继而绿松石与绿色，最后是一种其他作坊烧不出的凸起珊瑚红。皇家宫廷成千上万地订购它们，用于帝国各地的清真寺与宫殿。',
-        '仅蓝色清真寺一处，就有两万多块手工伊兹尼克瓷砖，五十多种郁金香纹样。如今伊兹尼克与屈塔希亚的作坊仍在手工绘制盘、碗与瓷砖画板，在大巴扎，陶瓷店正是行程中客人近距离接触这些纹样的地方。',
+        '16 世纪，伊兹尼克的陶工把一种富含石英的陶瓷做成熟了。伊兹尼克是伊斯坦布尔东南边湖畔的一座小镇。做法是釉下彩绘，颜色先有深钴蓝，后来有绿松石和绿色，最后还有一种别的作坊烧不出来的凸起珊瑚红。皇家宫廷大批订购，用在帝国各地的清真寺和宫殿。',
+        '光蓝色清真寺一处，就有两万多块手工伊兹尼克瓷砖，郁金香纹样五十多种。现在伊兹尼克和屈塔希亚的作坊还在手工画盘子、碗和瓷砖画板。行程走到大巴扎的陶瓷店，客人可以近距离看这些纹样。',
       ],
       tr: [
         "16. yüzyılda, İstanbul'un güneydoğusundaki göl kıyısı kasabası İznik'in çömlekçileri, sır altında boyanan kuvarsça zengin bir seramiği mükemmelleştirdi, önce derin kobalt mavisi, sonra turkuaz ve yeşil, sonunda da başka hiçbir atölyenin pişiremediği kabarık mercan kırmızısı. Saray, işlerini imparatorluğun dört yanındaki camiler ve saraylar için binlerce sipariş etti.",
@@ -698,8 +698,8 @@ export const CULTURE_TOPICS: CultureTopic[] = [
         'Ein Stück wird nach seinem Goldgewicht plus der Arbeit des Handwerkers berechnet, und der Händler wiegt es auf Wunsch vor Ihren Augen. In den kleinen Ateliers im und um den Basar fertigen und reparieren Juweliere noch von Hand, auf der Tour sind die Goldgassen der Ort, an dem Gäste sehen, wie Istanbul Gold für Hochzeiten, Geschenke und Ersparnisse kauft.',
       ],
       zh: [
-        '自大巴扎的核心，石砌 bedesten 于 1455–1461 年建起以来，黄金就在这里交易：那是商人们锁存最贵重货物的拱顶大厅。在它周围，一整条街一整条街的 kuyumcu（金匠）成长起来，这门生意从未离开：黄金与珠宝至今仍填满巴扎六十一条街道中的许多条。',
-        '一件金饰按黄金重量加工匠的手工费计价，只要您要求，店主会当面称给您看。在巴扎内外的小作坊里，珠宝匠仍在手工制作与修理，在行程中，黄金街正是客人了解伊斯坦布尔人如何为婚礼、礼物与储蓄购买黄金的地方。',
+        '大巴扎的核心是石砌的 bedesten，建于 1455 到 1461 年。从那时起，黄金就在这里买卖。那是一座拱顶大厅，商人把最贵重的货物锁在里面。周围一条街接一条街，全是 kuyumcu（金匠）。这门生意一直没离开过，黄金和珠宝到现在还摆满巴扎六十一条街道里的很多条。',
+        '一件金饰的价格，按黄金重量加上工匠的手工费算。您要求的话，店主会当面称给您看。巴扎内外的小作坊里，珠宝匠还在手工做首饰、修首饰。行程走到黄金街，客人能了解伊斯坦布尔人怎么为婚礼、礼物和储蓄买黄金。',
       ],
       tr: [
         "Kapalıçarşı'da altın, çekirdeği olan taş bedestenin 1455–1461'de yükselmesinden beri alınıp satılır, tüccarların en kıymetli mallarını kilitlediği kubbeli han. Çevresinde kuyumcu sokakları büyüdü ve bu ticaret hiç gitmedi: altın ve mücevher, çarşının altmış bir sokağının pek çoğunu hâlâ doldurur.",
@@ -739,7 +739,7 @@ export const CULTURE_TOPICS: CultureTopic[] = [
     seoDesc: {
       en: 'Saffron explained: three hand-picked threads per crocus flower, a harvest of patience, and the Black Sea town of Safranbolu that carries its name.',
       de: 'Safran erklärt: drei handgepflückte Fäden pro Krokusblüte, eine Ernte der Geduld, und die Schwarzmeerstadt Safranbolu, die seinen Namen trägt.',
-      zh: '藏红花详解：每朵番红花只有三根花丝，全靠手工采摘，是一场耐心的收获：以及以它命名的黑海小镇萨夫兰博卢。',
+      zh: '藏红花详解：每朵番红花只有三根花丝，全靠手工采摘，采收很费耐心。还有一座以它命名的黑海小镇，萨夫兰博卢。',
       tr: "Safran anlatılıyor: her çiğdem çiçeğinde elle toplanan üç tel, sabır isteyen bir hasat, ve adını ondan alan Karadeniz kasabası Safranbolu.",
       ru: "Шафран: три собранные вручную нити с каждого цветка крокуса, урожай терпения, и черноморский город Сафранболу, который носит его имя.",
     },
@@ -755,9 +755,9 @@ export const CULTURE_TOPICS: CultureTopic[] = [
         'Im Gewürzbasar sehen Gäste die echten Fäden aus der Nähe, und lernen, sie von Imitationen zu unterscheiden.',
       ],
       zh: [
-        '藏红花取自紫色小番红花的红色柱头，晒干而成。每朵花只有三根花丝，必须手工采摘：要凑齐一公斤，需要十几万朵花。这正是它位列世界上最昂贵香料之列的原因。',
-        '在土耳其，藏红花属于萨夫兰博卢：这座黑海小镇以这种花命名，至今每年秋天仍在收获。只需一小撮，就能为米饭和甜点染上深金色，带来蜜一般的泥土香气。',
-        '在香料巴扎，客人可以近距离看到真正的花丝：并学会如何分辨仿冒品。',
+        '藏红花取自紫色小番红花的红色柱头，晒干而成。每朵花只有三根花丝，必须手工采摘。凑齐一公斤，要十几万朵花。它是世界上最贵的香料之一，原因就在这里。',
+        '在土耳其，说到藏红花就想到萨夫兰博卢。这座黑海小镇以这种花命名，到现在每年秋天还在采收。只要一小撮，就能把米饭和甜点染成深金色，带一点蜜一样的泥土香。',
+        '在香料巴扎，客人可以近距离看真正的花丝，也能学会怎么分辨假货。',
       ],
       tr: [
         'Safran, küçük mor bir çiğdemin kurutulmuş kırmızı tepeciğidir. Her çiçek yalnızca üç tel verir ve bunlar elle toplanmak zorundadır; tek bir kilo için yüz binden fazla çiçek gerekir. Safranın dünyanın en pahalı baharatları arasında olmasının sebebi budur.',
@@ -799,7 +799,7 @@ export const CULTURE_TOPICS: CultureTopic[] = [
     seoDesc: {
       en: 'Bazaar spices explained: the colourful mounds of the Spice Bazaar (opened 1664), pul biber, isot, sumac and dried herbs, sold by weight and tasted first.',
       de: 'Basar-Gewürze erklärt: die farbigen Hügel des Gewürzbasars (eröffnet 1664), Pul Biber, Isot, Sumach und getrocknete Kräuter, nach Gewicht verkauft und zuerst probiert.',
-      zh: '巴扎香料详解：香料巴扎（1664 年开业）色彩斑斓的香料堆：辣椒片、isot、漆树粉与干香草，按重量出售，先尝后买。',
+      zh: '巴扎香料详解：香料巴扎（1664 年开业）里一堆堆颜色鲜明的香料：辣椒片、isot、漆树粉和干香草，按重量卖，先尝后买。',
       tr: 'Çarşı baharatları anlatılıyor: Mısır Çarşısı\u2019nın (1664) rengârenk tepeleri, pul biber, isot, sumak ve kuru otlar; tartıyla satılır, önce tadılır.',
       ru: "Специи базаров: красочные горки Египетского базара (открыт в 1664 году), пул бибер, исот, сумах и сушёные травы, продающиеся на вес и сначала пробующиеся.",
     },
@@ -813,8 +813,8 @@ export const CULTURE_TOPICS: CultureTopic[] = [
         'Gewürze werden hier nach Gewicht verkauft und vor dem Kauf probiert, eine Prise auf der Handfläche ist die Einladung des Händlers. Der Gewürzbasar-Stopp der Tour ist ein Probier-Stopp: Gäste kosten, vergleichen und entscheiden erst dann, was in den Koffer kommt.',
       ],
       zh: [
-        '这些香料堆是香料店的财富，堆成圆锥：红色的辣椒片、乌尔法深色 isot、紫色漆树粉、干薄荷与百里香，还有十几种茶。它们之家是香料巴扎，Mısır Çarşısı，1664 年作为新清真寺建筑群的一部分开业，其店铺租金曾用于清真寺的维护。',
-        '这里的香料按重量出售，买前先尝：店主把一小撮放在您掌心，就是邀请。在行程中，香料巴扎这一站是品尝站：客人先尝、比较，然后才决定什么装进行李箱。',
+        '香料堆是香料店的招牌，堆成一个个圆锥：红色的辣椒片、乌尔法的深色 isot、紫色漆树粉、干薄荷和百里香，还有十几种茶。它们都在香料巴扎，也就是 Mısır Çarşısı。巴扎 1664 年开业，是新清真寺建筑群的一部分，当年店铺的租金用来维护清真寺。',
+        '这里的香料按重量卖，买前可以先尝。店主把一小撮放在您手心，就是请您尝的意思。行程里香料巴扎这一站就是品尝站，客人先尝、再比，最后决定买什么带走。',
       ],
       tr: [
         "Tepeler, bir baharatçının servetidir; koniler hâlinde yığılır: kırmızı pul biber, Urfa'nın koyu isotu, mor sumak, kuru nane ve kekik, bir düzine çeşit çay. Evleri Mısır Çarşısı'dır, 1664'te Yeni Cami külliyesinin parçası olarak açılan, dükkân kiraları bir zamanlar caminin bakımını karşılayan çarşı.",
@@ -854,7 +854,7 @@ export const CULTURE_TOPICS: CultureTopic[] = [
     seoDesc: {
       en: "Baklava explained: paper-thin filo, pistachio and syrup, perfected in the Ottoman palace kitchens, and why Gaziantep's version is the most prized.",
       de: 'Baklava erklärt: hauchdünner Filoteig, Pistazie und Sirup, vollendet in den Küchen des osmanischen Palastes, und warum die Version aus Gaziantep als die beste gilt.',
-      zh: '果仁蜜饼详解：薄如纸的酥皮、开心果与糖浆，在奥斯曼宫廷厨房中臻于完美：以及为何加济安泰普的版本最负盛名。',
+      zh: '果仁蜜饼详解：薄得像纸的酥皮、开心果和糖浆。它在奥斯曼宫廷厨房里做到了最好。这一篇也讲加济安泰普的版本为什么最有名。',
       tr: "Baklava anlatılıyor: incecik yufka, fıstık ve şerbet; Osmanlı saray mutfağında mükemmelleşti, Gaziantep'inkinin neden en makbulü olduğunu da.",
       ru: "Пахлава: тончайшее, как бумага, фило, фисташка и сироп, усовершенствованные в дворцовых кухнях османов, и почему версия из Газиантепа самая ценимая.",
     },
@@ -868,8 +868,8 @@ export const CULTURE_TOPICS: CultureTopic[] = [
         'Vollendet wurde Baklava in den Palastküchen der osmanischen Sultane in Istanbul. Die begehrteste Version stammt aus Gaziantep im Südosten, berühmt für seine leuchtend grünen Pistazien, Kenner beurteilen ein Geschäft an der Farbe der Füllung.',
       ],
       zh: [
-        '薄如纸的酥皮层层刷上黄油，撒上碎开心果或核桃，烤至酥脆，再浸入清淡的糖浆。表面一咬即碎，内里却保持柔嫩：做得好时，甜而不腻。',
-        '果仁蜜饼在伊斯坦布尔奥斯曼苏丹的宫廷厨房中臻于完美。最负盛名的版本来自东南部的加济安泰普，那里以色泽鲜绿的开心果闻名：懂行的人看馅料的颜色，就能判断一家店的水准。',
+        '酥皮薄得像纸，一层层刷上黄油，撒上碎开心果或核桃，烤到酥脆，再浸进清淡的糖浆。表面一咬就碎，里面还是软的。做得好，甜但不腻。',
+        '果仁蜜饼是在伊斯坦布尔奥斯曼苏丹的宫廷厨房里做到最好的。最有名的版本来自东南部的加济安泰普，那里的开心果颜色鲜绿。懂行的人看一眼馅料的颜色，就知道一家店做得怎么样。',
       ],
       tr: [
         'İncecik yufka katları tereyağıyla yağlanır, dövülmüş fıstık ya da ceviz serpilir, çıtır çıtır kızartılıp hafif bir şerbete batırılır. Üstü dağılır, altı yumuşak kalır, iyi yapıldığında tatlıdır ama asla ağır değildir.',
@@ -909,7 +909,7 @@ export const CULTURE_TOPICS: CultureTopic[] = [
     seoDesc: {
       en: 'Turkish coffee explained: finely ground, simmered in a cezve, served unfiltered, and why UNESCO listed its culture as Intangible Cultural Heritage in 2013.',
       de: 'Türkischer Kaffee erklärt: fein gemahlen, im Cezve gekocht, ungefiltert serviert, und warum die UNESCO seine Kultur 2013 in die Liste des immateriellen Kulturerbes aufnahm.',
-      zh: '土耳其咖啡详解：研磨极细，在 cezve 中慢煮，不滤渣直接上桌：以及为何联合国教科文组织于 2013 年将其文化列入非物质文化遗产名录。',
+      zh: '土耳其咖啡详解：咖啡磨得极细，在 cezve 里慢煮，不滤渣直接上桌。还有联合国教科文组织为什么在 2013 年把土耳其咖啡文化列入非物质文化遗产名录。',
       tr: "Türk kahvesi anlatılıyor: incecik öğütülür, cezvede pişer, telvesiyle sunulur, UNESCO'nun 2013'te kültürünü neden Somut Olmayan Kültürel Miras listesine aldığını da.",
       ru: "Турецкий кофе: мелко молотый, сваренный в джезве, подающийся нефильтрованным, и почему ЮНЕСКО внесла его культуру в список нематериального культурного наследия в 2013 году.",
     },
@@ -925,9 +925,9 @@ export const CULTURE_TOPICS: CultureTopic[] = [
         'Auf der Tour erleben Gäste an den Basar-Stationen das Original, Kaffee frisch aus dem Cezve, mit einem Stück Lokum daneben.',
       ],
       zh: [
-        '咖啡被研磨成粉，在一只叫 cezve 的小铜壶中加水慢煮，然后不滤渣直接倒入小杯，让咖啡渣沉淀杯底。口感浓厚强烈，旁边总要配一点甜食。',
-        '咖啡馆自 16 世纪起遍布伊斯坦布尔，围绕这杯咖啡的仪式源远流长：2013 年，联合国教科文组织将土耳其咖啡文化列入非物质文化遗产名录。',
-        '在行程中，巴扎的停留正是客人品尝正宗风味的地方：咖啡刚从 cezve 中煮好，旁边配一块土耳其软糖。',
+        '咖啡豆磨成粉，在一只叫 cezve 的小铜壶里加水慢煮，然后不滤渣，直接倒进小杯，让咖啡渣沉在杯底。味道很浓，旁边总要配一点甜的。',
+        '咖啡馆从 16 世纪起遍布伊斯坦布尔，围着这杯咖啡有一套老规矩。2013 年，联合国教科文组织把土耳其咖啡文化列入非物质文化遗产名录。',
+        '行程停在巴扎时，客人可以尝一杯刚用 cezve 煮好的咖啡，旁边配一块土耳其软糖。',
       ],
       tr: [
         'Kahve toz hâline gelene kadar öğütülür, cezve denen küçük bakır kapta suyla ağır ağır pişirilir ve telvesiyle küçücük fincana konur; telve dibe çöker. Sonuç yoğun ve güçlüdür; yanında her zaman tatlı bir şey ikram edilir.',
@@ -969,7 +969,7 @@ export const CULTURE_TOPICS: CultureTopic[] = [
     seoDesc: {
       en: 'Lokum explained: rosewater, mastic and pomegranate cubes that took shape in Istanbul in the late 18th century, in the shop of the confectioner Hacı Bekir.',
       de: 'Lokum erklärt: Würfel mit Rosenwasser, Mastix und Granatapfel, die im späten 18. Jahrhundert in Istanbul Form annahmen, im Geschäft des Zuckerbäckers Hacı Bekir.',
-      zh: '软糖详解：玫瑰水、乳香与石榴风味的方块，18 世纪末在伊斯坦布尔成形：出自糖果师哈吉·贝基尔之店。',
+      zh: '软糖详解：用玫瑰水、乳香或石榴调味的方块。它在 18 世纪末的伊斯坦布尔成形，出自糖果师哈吉·贝基尔的店。',
       tr: "Lokum anlatılıyor: gül suyu, sakız ve nar aromalı küpler; 18. yüzyılın sonlarında İstanbul'da, şekerci Hacı Bekir'in dükkânında bugünkü hâlini aldı.",
       ru: "Лукум: кубики с розовой водой, мастикой и гранатом, принявшие форму в Стамбуле в конце XVIII века, в магазине кондитера Хаджи Бекира.",
     },
@@ -985,9 +985,9 @@ export const CULTURE_TOPICS: CultureTopic[] = [
         'Im Gewürzbasar probieren Gäste auf der Tour Lokum so, wie es sein soll, frisch, weich und auf Wunsch geschnitten.',
       ],
       zh: [
-        '软糖是一种柔软如宝石的甜点：轻轻凝固的胶体裹上糖粉，以玫瑰水、乳香或石榴调味，常嵌着坚果。口感就是它的一切：柔嫩、有嚼劲、慢慢融化。',
-        '它在 18 世纪末的伊斯坦布尔成形，出自糖果师哈吉·贝基尔之店，他的名字至今与软糖相连。旅行者把一盒盒软糖带回家，世界便以英文记住了它：Turkish delight。',
-        '在香料巴扎，行程中的品尝站让客人尝到软糖应有的样子：新鲜、柔软、现切现包。',
+        '软糖是一种软软的甜点，像宝石一样。凝固的胶体裹上糖粉，用玫瑰水、乳香或石榴调味，里面常有坚果。吃的就是口感：软，有嚼劲，在嘴里慢慢化开。',
+        '它在 18 世纪末的伊斯坦布尔成形，出自糖果师哈吉·贝基尔的店，他的名字到现在还和软糖连在一起。旅行者一盒盒把它带回家，英语世界就记住了这个名字：Turkish delight。',
+        '在香料巴扎的品尝站，客人能尝到软糖该有的样子：新鲜、柔软、现切现包。',
       ],
       tr: [
         'Lokum yumuşak, mücevher gibi bir tatlıdır: pudra şekerine bulanmış, gül suyu, sakız ya da narla aromalandırılmış, çoğu zaman fındık fıstıklı, nazikçe tutmuş bir pelte. Bütün mesele kıvamındadır, yumuşak, çiğnenebilir, ağızda yavaşça eriyen.',
@@ -1029,7 +1029,7 @@ export const CULTURE_TOPICS: CultureTopic[] = [
     seoDesc: {
       en: "Turkish tea explained: brewed in a stacked çaydanlık, poured into a tulip-shaped glass, grown around Rize, the drink that keeps Türkiye's day moving.",
       de: 'Türkischer Tee erklärt: im gestapelten Çaydanlık gebrüht, ins Tulpenglas gegossen, angebaut rund um Rize, das Getränk, das den türkischen Tag in Gang hält.',
-      zh: '土耳其茶详解：在双层茶壶 çaydanlık 中冲泡，倒入郁金香形玻璃杯，茶叶产自里泽周边：让土耳其的一天运转的饮品。',
+      zh: '土耳其茶详解：用双层茶壶 çaydanlık 冲泡，倒进郁金香形玻璃杯，茶叶产自里泽周边。这是土耳其人一天离不开的饮品。',
       tr: "Türk çayı anlatılıyor: çaydanlıkta demlenir, ince belli bardağa konur, Rize çevresinde yetişir, Türkiye'nin gününü döndüren içecek.",
       ru: "Турецкий чай: заваренный в двухъярусном чайданлыке, наливаемый в стакан в форме тюльпана, выращенный вокруг Ризе, напиток, который держит день Турции в движении.",
     },
@@ -1043,8 +1043,8 @@ export const CULTURE_TOPICS: CultureTopic[] = [
         'Der größte Teil des Tees wächst rund um Rize an der regnerischen Schwarzmeerküste. Tee ist der Rhythmus des Tages in der Türkei, angeboten in Geschäften, Basaren, Büros und auf Fähren, und ein Glas abzulehnen ist schwerer, als es anzunehmen.',
       ],
       zh: [
-        '土耳其茶用一种叫 çaydanlık 的双层茶壶冲泡：下层烧水，上层浓茶：然后倒入小巧的郁金香形玻璃杯，再按各人口味加热水稀释。不加奶；顶多加方糖。',
-        '大部分茶叶产自多雨的黑海沿岸城市里泽周边。茶是土耳其日常的节奏：商店、巴扎、办公室和渡轮上都会奉茶：拒绝一杯，比接受一杯更难。',
+        '土耳其茶用 çaydanlık 冲泡，这是一种双层茶壶：下层烧水，上层是浓茶。倒进小巧的郁金香形玻璃杯，再按个人口味加热水稀释。不加奶，最多加方糖。',
+        '大部分茶叶产自多雨的黑海沿岸城市里泽周边。茶就是土耳其日常的节奏。商店、巴扎、办公室和渡轮上都有人请您喝茶。拒绝一杯茶，比接受一杯还难。',
       ],
       tr: [
         'Türk çayı, üst üste oturan çaydanlıkta demlenir, altta su kaynar, üstte dem yoğunlaşır, sonra ince belli bardağa konur ve herkesin zevkine göre sıcak suyla açılır. Süt yok; istenirse sadece kesme şeker.',
@@ -1098,8 +1098,8 @@ export const CULTURE_TOPICS: CultureTopic[] = [
         'Geschaffen wurde das Gericht 1867 in Bursa von İskender Efendi, dessen Familie es bis heute in derselben Stadt serviert. Fragen Sie Türken, welchen Teller ein Besucher zuerst probieren muss, hören Sie am häufigsten: İskender.',
       ],
       zh: [
-        'Döner 是把调味肉层层叠在竖直的烤叉上，边转边烤，再削成薄片。伊斯肯德尔则把同样的 döner 铺在抹了黄油的皮塔饼上，浇上番茄酱和滋滋作响的焦黄油，旁边配一勺清凉的酸奶。',
-        '这道菜于 1867 年由布尔萨的伊斯肯德尔师傅创制，他的家族至今仍在同一座城市经营。问土耳其人客人最先该尝哪道菜，最常听到的答案就是伊斯肯德尔。',
+        'Döner 是把调味肉一层层叠在竖直的烤叉上，边转边烤，再削成薄片。伊斯肯德尔是把同样的 döner 铺在抹了黄油的皮塔饼上，淋上番茄酱和烧热的黄油，旁边配一勺清凉的酸奶。',
+        '这道菜是布尔萨的伊斯肯德尔师傅 1867 年创制的，他的家族到现在还在同一座城市经营。问土耳其人，客人最先该尝哪道菜，最常听到的答案就是伊斯肯德尔。',
       ],
       tr: [
         "Döner, dik bir şişe dizilmiş terbiyeli etin döne döne kızarıp ince ince kesilmesidir. İskender, aynı döneri tereyağlı pide parçalarının üzerine yatırır; üstüne domates sosu ve kızgın tereyağı, yanına da serin bir kaşık yoğurt.",
@@ -1139,7 +1139,7 @@ export const CULTURE_TOPICS: CultureTopic[] = [
     seoDesc: {
       en: "Ayran explained: yogurt, water and a pinch of salt, whisked frothy and served ice cold, the everyday drink of the Turkish table, and the kebab's best friend.",
       de: 'Ayran erklärt: Joghurt, Wasser und eine Prise Salz, schaumig geschlagen und eiskalt serviert, das Alltagsgetränk des türkischen Tisches und der beste Freund des Kebabs.',
-      zh: 'Ayran 详解：酸奶、水和一撮盐，搅打至起泡，冰镇上桌：土耳其餐桌的日常饮品，也是烤肉的最佳搭档。',
+      zh: 'Ayran 详解：酸奶、水和一撮盐，搅打到起泡，冰镇上桌。它是土耳其餐桌的日常饮品，配烤肉最合适。',
       tr: 'Ayran anlatılıyor: yoğurt, su ve bir tutam tuz; köpürene kadar çırpılır, buz gibi servis edilir, Türk sofrasının günlük içeceği ve kebabın en iyi dostu.',
       ru: "Айран: йогурт, вода и щепотка соли, взбитые до пены и подающиеся ледяными, повседневный напиток турецкого стола и лучший друг кебаба.",
     },
@@ -1153,8 +1153,8 @@ export const CULTURE_TOPICS: CultureTopic[] = [
         'Er ist das Alltagsgetränk des türkischen Tisches, zu Hause wie in der bescheidensten Lokanta, und wird oft das Nationalgetränk genannt. Ein Kupferbecher Ayran, am Rand schäumend, ist eine kleine Zeremonie für sich.',
       ],
       zh: [
-        'Ayran 只有三样东西：酸奶、水和一撮盐：搅打至起泡，冰镇上桌。仅此而已，但配上滚烫浓郁的烤肉，近乎完美：清凉、微酸、解腻。',
-        '它是土耳其餐桌的日常饮品，无论在家还是在最朴素的小餐馆，常被称为国民饮料。一只铜杯盛着 ayran，杯沿泛着泡沫，本身就是一个小小的仪式。',
+        'Ayran 只有三样东西：酸奶、水和一撮盐，搅打到起泡，冰镇上桌。就这些，但配上滚烫的烤肉正合适：清凉、微酸、解腻。',
+        '它是土耳其餐桌的日常饮品，在家吃、在最朴素的小餐馆吃都有，常被称为国民饮料。用铜杯装 ayran，杯口泛着泡沫，这本身就是个小仪式。',
       ],
       tr: [
         'Ayran yalnızca üç şeydir, yoğurt, su ve bir tutam tuz, köpürene kadar çırpılır, buz gibi servis edilir. Hepsi budur; sıcak ve yağlı bir kebabın yanında neredeyse kusursuzdur: serin, ekşimsi ve ferahlatıcı.',
@@ -1180,7 +1180,7 @@ export const CULTURE_TOPICS: CultureTopic[] = [
     teaser: {
       en: "Three sultans, fifty years, 300 buildings: one man drew Istanbul's skyline.",
       de: 'Drei Sultane, fünfzig Jahre, 300 Bauten: ein Mann zeichnete Istanbuls Skyline.',
-      zh: '三位苏丹、五十年、三百多座建筑：一个人绘就了伊斯坦布尔的天际线。',
+      zh: '三位苏丹，五十年，三百多座建筑。伊斯坦布尔的天际线，是一个人画出来的。',
       tr: "Üç padişah, elli yıl, 300 yapı: İstanbul'un silüetini tek adam çizdi.",
       ru: "Три султана, пятьдесят лет, 300 зданий, один человек нарисовал линию горизонта Стамбула.",
     },
@@ -1212,10 +1212,10 @@ export const CULTURE_TOPICS: CultureTopic[] = [
         'Mit etwa fünfzig wurde er in das Amt berufen und behielt es fast fünfzig Jahre, bis zu seinem Tod 1588. Das krönende Werk kam spät: die Selimiye-Moschee in Edirne (1568–1575), die Sinan selbst als sein Meisterwerk ansah, und der die Jahrhunderte seither nicht widersprochen haben.',
       ],
       zh: [
-        '无论站在金角湾何处，天际线都会以一个名字作答：米马尔·锡南。半个世纪里，他是帝国的首席建筑师，先后为苏莱曼大帝、塞利姆二世与穆拉德三世效力，后世只称他为“大锡南”。在他主持下建起的建筑超过三百座：清真寺、宫殿、学校、浴场与陵墓。',
-        '他在伊斯坦布尔最著名的作品是苏莱曼尼耶（1550–1557），这座宏伟的穹顶建筑群俯瞰金角湾。他的影响通过学生延续：他把皇家建筑署办成一所学校，学徒塞德夫卡尔·穆罕默德阿迦后来建成了苏丹艾哈迈德清真寺，与圣索菲亚大教堂隔广场相望的蓝色清真寺。',
-        '他的道路并不寻常。锡南约 1488 年出生在开塞利附近的小镇阿厄尔纳斯，父母是基督徒，希腊人还是亚美尼亚人，史载并不确定，他受洗时名为约瑟夫。他先随父亲做石匠与木匠，1512 年被送往君士坦丁堡，在禁卫军中受训成为军官。他改信伊斯兰教，军旅生涯成了他的工程学校：征战教会他筑城、修路、造桥与引水渠，他一路升至禁卫军指挥官。',
-        '约五十岁时，他登上这一职位，此后近五十年未曾离开，直至 1588 年去世。巅峰之作来得最晚：埃迪尔内的塞利米耶清真寺（1568–1575），锡南本人视之为杰作，此后数个世纪也无人提出异议。',
+        '站在金角湾任何地方看天际线，答案都是一个名字：米马尔·锡南。半个世纪里，他是帝国的首席建筑师，先后为苏莱曼大帝、塞利姆二世和穆拉德三世做事，后人只叫他“大锡南”。他主持建的建筑超过三百座，有清真寺、宫殿、学校、浴场和陵墓。',
+        '他在伊斯坦布尔最有名的作品是苏莱曼尼耶（1550 到 1557 年），这座大穹顶建筑群俯瞰金角湾。他的影响靠学生传下去：他把皇家建筑署办成了一所学校，学徒塞德夫卡尔·穆罕默德阿迦后来建了苏丹艾哈迈德清真寺，就是和圣索菲亚隔广场相望的蓝色清真寺。',
+        '他的路走得不寻常。锡南约 1488 年出生在开塞利附近的小镇阿厄尔纳斯，父母是基督徒，是希腊人还是亚美尼亚人，史料说法不一。他受洗时叫约瑟夫，先跟父亲做石匠和木匠，1512 年被送到君士坦丁堡，在禁卫军里受训做军官。他改信伊斯兰教。军旅生涯成了他的工程学校：打仗教会他筑城、修路、造桥和引水渠。他一路升到禁卫军指挥官。',
+        '快五十岁时，他当上首席建筑师，此后近五十年都在这个位置上，直到 1588 年去世。他最好的作品来得最晚：埃迪尔内的塞利米耶清真寺（1568 到 1575 年）。锡南本人把它看作自己的代表作，几百年里没人反对。',
       ],
       tr: [
         "Haliç'in neresinde durursanız durun, silüet tek bir isimle cevap verir: Mimar Sinan. Yarım yüzyıl boyunca imparatorluğun baş mimarıydı; Kanuni Sultan Süleyman'a, II. Selim'e ve III. Murad'a hizmet etti, sonraki kuşaklar onu kısaca Büyük Sinan diye andı. Onun yönetiminde 300'den fazla yapı yükseldi: camiler, saraylar, okullar, hamamlar ve türbeler.",
@@ -1319,7 +1319,7 @@ export const CULTURE_TOPICS: CultureTopic[] = [
     teaser: {
       en: 'Hagia Sophia, Rüstem Pasha, the New Mosque and Ortaköy, four masterpieces, four centuries of faith in stone.',
       de: 'Hagia Sophia, Rüstem Pasha, die Neue Moschee und Ortaköy, vier Meisterwerke, vier Jahrhunderte Glaube in Stein.',
-      zh: '圣索菲亚、吕斯泰姆帕夏、新清真寺与奥塔科伊：四座杰作，四个世纪的石头信仰。',
+      zh: '圣索菲亚、吕斯泰姆帕夏、新清真寺和奥塔科伊：四座清真寺，四个世纪。',
       tr: 'Ayasofya, Rüstem Paşa, Yeni Cami ve Ortaköy: dört şaheser, taşta dört yüzyıllık inanç.',
       ru: "Айя-София, Рустем Паша, Новая мечеть и Ортакёй, четыре шедевра, четыре века веры в камне.",
     },
@@ -1333,7 +1333,7 @@ export const CULTURE_TOPICS: CultureTopic[] = [
     seoDesc: {
       en: 'Four great mosques of Istanbul in one guide: Hagia Sophia, the tile-covered Rüstem Pasha, the New Mosque of two queen mothers, and Ortaköy on the Bosphorus, plus how to visit them.',
       de: 'Vier große Moscheen Istanbuls in einem Führer: Hagia Sophia, die fliesenbedeckte Rüstem-Pascha-Moschee, die Neue Moschee zweier Sultaninnen und Ortaköy am Bosporus, samt Besuchstipps.',
-      zh: '一篇文章看懂伊斯坦布尔四座伟大清真寺：圣索菲亚、满墙瓷砖的吕斯泰姆帕夏清真寺、两位皇太后的新清真寺，以及博斯普鲁斯岸边的奥塔科伊清真寺：附参观须知。',
+      zh: '一篇文章看懂伊斯坦布尔四座重要清真寺：圣索菲亚、满墙瓷砖的吕斯泰姆帕夏清真寺、两位皇太后建的新清真寺，还有博斯普鲁斯岸边的奥塔科伊清真寺。附参观须知。',
       tr: "İstanbul'un dört büyük camisi tek yazıda: Ayasofya, çinileriyle ünlü Rüstem Paşa, iki valide sultanın Yeni Camisi ve Boğaz kıyısındaki Ortaköy, ziyaret adabıyla birlikte.",
       ru: "Четыре великие мечети Стамбула в одном гиде: Айя-София, покрытая плиткой мечеть Рустема Паши, Новая мечеть двух королев-матерей и Ортакёй на Босфоре, плюс то, как их посетить.",
     },
@@ -1371,20 +1371,20 @@ export const CULTURE_TOPICS: CultureTopic[] = [
         'Wer sie besucht, braucht ein wenig Rücksicht. Der Eintritt ist frei, und alle sind außerhalb der fünf täglichen Gebete für Besucher geöffnet, der Freitagmittag ist die Stunde, die man meiden sollte. Kleiden Sie sich bescheiden, bedecken Sie Schultern und Knie; Frauen werden gebeten, ihr Haar zu bedecken, Tücher liegen oft am Eingang bereit. Schuhe bleiben draußen, Stimmen leise, und Fotos sollten niemals Betende abbilden. Eine kleine Spende am Eingang ist willkommen.',
       ],
       zh: [
-        '伊斯坦布尔有 3000 多座清真寺，而其中最宏伟的从来不只是礼拜场所。苏丹的清真寺是一座库里耶建筑群的核心，学校、医院、施粥所与市场环绕四周，是用石头建成的慈善。这其中最伟大的两座，蓝色清真寺与苏莱曼尼耶清真寺，在上方的景点栏目中有各自的条目；这篇文章带您走完另外四座，补全整幅图景。',
-        '圣索菲亚，它们中最年长的一位，最初是一座教堂。532 年，查士丁尼一世下令建造，希腊几何学家特拉勒斯的安提米乌斯与米利都的伊西多尔在不到六年内将它建成，首次以如此规模把巨大的穹顶架在帆拱之上。它矗立在城市七座山丘的第一座上，位于半岛尖端，三面环水。',
-        '1453 年，征服者穆罕默德把它改为自己的皇家清真寺，此后几个世纪层层叠加：四座宣礼塔、米哈拉布与宣礼台、净洗喷泉、图书馆与施粥所；而锡南，在穆拉德三世时期受召，加固了屡被地震震裂的穹顶与墙体。五位苏丹的陵墓安息在它的庭院范围内。',
-        '1935 年至 2020 年，它作为博物馆开放，之后重新成为礼拜场所；今天，它的两种生命同时可见，楼廊里的拜占庭马赛克，正厅中巨大的书法圆牌。在这里多停留一会儿：伊斯坦布尔没有哪座建筑，每平方米承载的历史比它更多。',
-        '吕斯泰姆帕夏清真寺就藏在埃米诺努的眼皮底下，离香料巴扎只有几步，建在一排商铺之上。它的捐建者是吕斯泰姆帕夏：苏莱曼大帝的大维齐尔与女婿，帝国最富有、最能干的政治家之一。',
+        '伊斯坦布尔有 3,000 多座清真寺，其中最宏伟的几座从来不只是礼拜场所。苏丹的清真寺是一座库里耶建筑群的中心，周围有学校、医院、施粥所和市场，是用石头做成的慈善。最有名的两座，蓝色清真寺和苏莱曼尼耶清真寺，在上面的景点栏目里有各自的条目。这一篇带您看另外四座，把整幅图补全。',
+        '圣索菲亚是它们中最老的一座，最早是教堂。532 年，查士丁尼一世下令建造。希腊几何学家特拉勒斯的安提米乌斯和米利都的伊西多尔用不到六年把它建成，第一次以这么大的规模把大穹顶架在帆拱上。它立在城市七座山丘的第一座上，在半岛尖端，三面环水。',
+        '1453 年，征服者穆罕默德把它改成自己的皇家清真寺。此后几个世纪，一样样加上去：四座宣礼塔、米哈拉布和宣礼台、净洗喷泉、图书馆和施粥所。锡南在穆拉德三世时期受召，加固了多次被地震震裂的穹顶和墙体。五位苏丹的陵墓就在它的庭院范围里。',
+        '1935 年到 2020 年，它作为博物馆开放，后来重新成为礼拜场所。今天，两种样子能同时看到：楼廊里是拜占庭马赛克，正厅里挂着巨大的书法圆牌。在这里多待一会儿。论历史密度，伊斯坦布尔没有哪座建筑比得上它。',
+        '吕斯泰姆帕夏清真寺就藏在埃米诺努，离香料巴扎只有几步，建在一排商铺上面。捐建者是吕斯泰姆帕夏，苏莱曼大帝的大维齐尔和女婿，也是帝国最富有、最能干的政治家之一。',
         '锡南为它做了设计，清真寺于 1561–1563 年建成，在帕夏去世后经苏丹批准续建完成。从外面看，它紧凑而近乎朴素：惊喜在里面等着。',
-        '内部，伊兹尼克瓷砖覆盖了几乎每一面墙，是这门工艺最精美的组合之一：深蓝、青绿与著名的凸起红，花卉纹样如花园般爬满墙壁。它曾长期关闭修复，2021 年重新向礼拜者开放，色彩焕然一新。',
-        '新清真寺（Yeni Cami）坐落在埃米诺努、金角湾的尽头，它的故事始于一位女性。穆拉德三世之妻、穆罕默德三世之母萨菲耶苏丹后于 1597 年下令建造，这是第一座由皇太后下令兴建的皇家清真寺，锡南的弟子达武德阿迦绘制了图纸。',
+        '里面，伊兹尼克瓷砖几乎盖满每一面墙，是这门手艺最好的组合之一：深蓝、青绿和有名的凸起红，花纹像花园一样爬满墙。它关了很久做修复，2021 年重新向礼拜者开放，颜色焕然一新。',
+        '新清真寺（Yeni Cami）在埃米诺努，金角湾的尽头。它的故事从一位女性开始。1597 年，穆拉德三世的妻子、穆罕默德三世的母亲萨菲耶苏丹后下令建造。这是第一座由皇太后下令建的皇家清真寺，图纸是锡南的学生达武德阿迦画的。',
         '1603 年，政治纷争使工程停顿；建筑外壳日渐破败，又在 1660 年的大火中焚毁。第二位皇太后图尔汗·哈提婕在同年接手这一工程，于 1663 年建成清真寺，并在旁边建起香料巴扎，用它的收入维持清真寺的开支，使巴扎成为清真寺库里耶的一部分。',
-        '数一数它的轮廓：66 座穹顶与半穹顶如金字塔般层叠，两座宣礼塔，内部由四根巨柱支撑，蓝色、绿色与白色的伊兹尼克瓷砖环绕着镀金的米哈拉布。它后面的皇家陵墓群安葬着图尔汗、她的儿子穆罕默德四世以及后来的五位苏丹。',
-        '奥塔科伊清真寺：正式名称为大迈吉迪耶清真寺：完全属于另一个时代。它立在奥塔科伊的码头广场上，就在博斯普鲁斯岸边，是街区居民喝茶看水的地方。',
-        '1850 年代，苏丹阿卜杜勒迈吉德一世下令建造，巴尔扬家族，多尔玛巴赫切宫的亚美尼亚建筑师加拉贝特与儿子尼科戈斯，在 1854–1856 年前后将它建成。如果说锡南的清真寺是石头的逻辑，这一座则是穿着奥斯曼外衣的欧洲趣味：新巴洛克的曲线、雕刻的石浮雕，以及两排高窗把光线倾泻进内部。',
-        '一座穹顶、两座纤细的宣礼塔，规模不过是一座街区清真寺：然而伊斯坦布尔很少有景象比它被拍得更多：白石映着蓝水，身后升起第一座博斯普鲁斯大桥。日落时来吧，那时它的立面会变成金色。',
-        '参观任何一座清真寺，都需要一点体贴。入场免费，每日五次礼拜之外都对游客开放，周五中午是最该避开的时段。请穿着端庄，遮住肩膀与膝盖；女士请包头巾，门口通常备有头巾。进门脱鞋，保持低声，拍照时切勿拍到正在礼拜的人。门口的小额捐赠会受到欢迎。',
+        '数一数它的轮廓：66 座穹顶和半穹顶像金字塔一样一层层叠着，两座宣礼塔，内部由四根巨柱撑着，蓝色、绿色和白色的伊兹尼克瓷砖围着镀金的米哈拉布。它后面的皇家陵墓群里，葬着图尔汗、她的儿子穆罕默德四世和后来的五位苏丹。',
+        '奥塔科伊清真寺的正式名字是大迈吉迪耶清真寺，完全是另一个时代的建筑。它立在奥塔科伊的码头广场上，就在博斯普鲁斯岸边，是街区居民喝茶看水的地方。',
+        '1850 年代，苏丹阿卜杜勒迈吉德一世下令建造。巴尔扬家族，就是多尔玛巴赫切宫的亚美尼亚建筑师加拉贝特和他的儿子尼科戈斯，在 1854 到 1856 年前后把它建成。如果说锡南的清真寺讲的是石头的逻辑，这一座就是穿着奥斯曼外衣的欧洲趣味：新巴洛克的曲线、雕刻的石浮雕，还有两排高窗，把光洒进内部。',
+        '一座穹顶，两座纤细的宣礼塔，规模只是一座街区清真寺。但伊斯坦布尔很少有景象被拍得比它更多：白石映着蓝水，身后升起第一座博斯普鲁斯大桥。日落时来，它的立面会变成金色。',
+        '参观任何一座清真寺，都要多一点体贴。入场免费，每天五次礼拜之外都对游客开放，周五中午最不适合去。请穿得端庄，遮住肩膀和膝盖。女士请包头巾，门口通常有头巾可借。进门脱鞋，小声说话，拍照不要拍到正在礼拜的人。门口的小额捐赠会受欢迎。',
       ],
       tr: [
         "İstanbul 3.000'den fazla camiye ev sahipliği yapar ve en görkemlileri hiçbir zaman yalnızca ibadethaneler olmadı. Bir sultanın camisi, bütün bir külliyeyi demirlerdi, çevresinde okulu, hastanesi, imareti ve çarşısıyla, taşa işlenmiş bir hayır eseri. En büyüklerinden ikisi, Sultanahmet ve Süleymaniye, yukarıdaki yerler arasında kendi maddelerine sahip; bu yazı, tabloyu tamamlayan dört tanesini daha dolaşıyor.",

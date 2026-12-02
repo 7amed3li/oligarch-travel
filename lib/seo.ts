@@ -96,7 +96,7 @@ export function tourDescription(
     case 'de':
       return `${content.name} mit lizenziertem Guide Ergin Karakoyun, ${f}. Treffpunkt: ${meeting}.`;
     case 'zh':
-      return `${content.name}：持证导游 Ergin Karakoyun 带队:${f}。集合地点:${meeting}。`;
+      return `${content.name}：持证导游 Ergin Karakoyun 带队：${f}。集合地点：${meeting}。`;
     case 'tr':
       return `${content.name}, lisanslı rehber Ergin Karakoyun ile: ${f}. Buluşma noktası: ${meeting}.`;
     case 'ru':
