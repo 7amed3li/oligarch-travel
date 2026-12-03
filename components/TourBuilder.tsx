@@ -1105,7 +1105,10 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
                         )}
                         {a.id !== 'grand-bazaar' && (
                           <span className="tb-meta-price">
-                            {a.id === 'topkapi' && a.ticket
+                            {(a.id === 'topkapi' ||
+                              a.id === 'hagia-sophia' ||
+                              a.id === 'basilica-cistern') &&
+                            a.ticket
                               ? u.add_fee_line.replace(
                                   '{price}',
                                   fmtMoney('EUR', a.ticket.normal),
