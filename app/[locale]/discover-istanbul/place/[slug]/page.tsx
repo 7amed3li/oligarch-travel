@@ -5,6 +5,7 @@ import { DISCOVER_PAGE, DISCOVER_PLACES, DISCOVER_UI } from '@/data/discover';
 import { LOCALES, type Locale } from '@/data/tours';
 import { altFor } from '@/lib/seo';
 import { articleJsonLd, breadcrumbJsonLd, jsonLdString } from '@/lib/schema';
+import ZoomImg from '@/components/ZoomImg';
 
 export const dynamic = 'force-dynamic';
 
@@ -102,10 +103,11 @@ export default async function DiscoverPlacePage({
       <article className="di-article">
         <div className="wrap di-article-in">
           <h1>{place.name[loc]}</h1>
-          <img
+          <ZoomImg
             className="di-article-img"
             src={place.img}
             alt={place.name[loc]}
+            locale={loc}
           />
           <p>{place.text[loc]}</p>
 
@@ -116,7 +118,7 @@ export default async function DiscoverPlacePage({
               }
             >
               {place.gallery.map((g) => (
-                <img key={g} src={g} alt={place.name[loc]} loading="lazy" />
+                <ZoomImg key={g} src={g} alt={place.name[loc]} locale={loc} loading="lazy" />
               ))}
             </div>
           ) : null}

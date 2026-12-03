@@ -6,6 +6,7 @@ import { CULTURE_TOPICS, DISCOVER_PAGE, DISCOVER_UI } from '@/data/discover';
 import { LOCALES, type Locale } from '@/data/tours';
 import { altFor } from '@/lib/seo';
 import { articleJsonLd, breadcrumbJsonLd, jsonLdString } from '@/lib/schema';
+import ZoomImg from '@/components/ZoomImg';
 
 export const dynamic = 'force-dynamic';
 
@@ -102,20 +103,22 @@ export default async function CultureArticlePage({
         <div className="wrap di-article-in">
           <h1>{topic.title[loc]}</h1>
           {topic.img ? (
-            <img
+            <ZoomImg
               className="di-article-img"
               src={topic.img}
               alt={topic.title[loc]}
+              locale={loc}
             />
           ) : null}
           {topic.body[loc].map((para, i) => (
             <Fragment key={i}>
               {topic.sectionImgs?.[i] ? (
                 <figure className="di-article-fig">
-                  <img
+                  <ZoomImg
                     className="di-article-img"
                     src={topic.sectionImgs[i].src}
                     alt={topic.sectionImgs[i].alt[loc]}
+                    locale={loc}
                   />
                   {topic.sectionImgs[i].credit ? (
                     <figcaption className="di-article-credit">
@@ -141,10 +144,11 @@ export default async function CultureArticlePage({
               ) : null}
               <p>{para}</p>
               {i === 0 && topic.img2 ? (
-                <img
+                <ZoomImg
                   className="di-article-img"
                   src={topic.img2}
                   alt={topic.title[loc]}
+                  locale={loc}
                 />
               ) : null}
             </Fragment>
