@@ -308,6 +308,13 @@ export const BEST_GUIDE_PAGE: GuidePageDef = {
       "heading": "Ce qu'il faut vérifier avant d'appeler qui que ce soit « le meilleur »",
       "paras": [
        "Guider des visiteurs à l'intérieur des musées et des palais d'Istanbul est une profession agréée en Turquie. Avant les superlatifs, vérifiez les bases. Elles séparent un professionnel d'un rabatteur avec un drapeau :"
+      ],
+      "bullets": [
+       "Une vraie licence de guide, et un opérateur agréé derrière la visite (ici : Oligarch Tour, document TÜRSAB n° 14998).",
+       "Des avis sur des plateformes indépendantes que vous pouvez ouvrir vous-même : pas des captures d'écran sur une page de vente.",
+       "Des prix publiés, indiqués par groupe ou par personne, avant de vous engager à quoi que ce soit.",
+       "La personne que vous réservez est celle qui vous guide : pas un remplaçant envoyé le jour même.",
+       "Un guidage dans votre langue, par le guide lui-même."
       ]
      },
      {
@@ -725,7 +732,7 @@ export const WORTH_IT_PAGE: GuidePageDef = {
     ],
     "fr": [
      {
-      "heading": "Les chiffres : par groupe bat par personne plus tôt qu'on ne pense",
+      "heading": "Les chiffres : le tarif par groupe l'emporte sur le tarif par personne plus vite qu'on ne le pense",
       "paras": [
        "Une visite de groupe facture chaque tête, à chaque fois. Un guide privé facture une fois pour le groupe ; avec BYZIST, un prix forfaitaire couvre jusqu'à 8 invités. Cette seule différence renverse la comparaison dès que vous n'êtes pas seul :"
       ]
@@ -734,12 +741,24 @@ export const WORTH_IT_PAGE: GuidePageDef = {
       "heading": "Ce que l'argent achète réellement",
       "paras": [
        "Les frais ne paient pas une compagnie ; ils achètent quatre choses concrètes :"
+      ],
+      "bullets": [
+       "Un spécialiste agréé : Ergin Karakoyun guide à Sultanahmet depuis 32 ans et il est délégué fondateur de la Chambre des guides de Turquie ; le bâtiment vous est expliqué par quelqu'un qui sait quelle mosaïque, quelle relique et quelle cour comptent vraiment.",
+       "Votre rythme et votre heure de départ : aucun drapeau à suivre, aucune attente de trente inconnus, et lors de visites comme Sainte-Sophie, vous pouvez rester à l'intérieur après la partie guidée jusqu'à la fermeture.",
+       "La gestion des billets : les billets coupe-file peuvent être ajoutés à la réservation, la file d'attente n'est donc pas votre problème.",
+       "Un contact direct : vous réservez auprès du guide lui-même et confirmez sur WhatsApp ; vos questions, avant comme après, vont à la personne qui a marché avec vous."
       ]
      },
      {
       "heading": "Quand un guide privé ne vaut PAS le coup",
       "paras": [
        "L'honnêteté est le propos de cette page, alors voici l'autre côté :"
+      ],
+      "bullets": [
+       "Vous voyagez seul avec un budget serré. Tout le tarif de groupe repose sur une seule personne : Sainte-Sophie coûte 75 € seul, contre 9,38 € par personne dans un groupe complet de 8. Un billet et un audioguide vous rendront davantage service.",
+       "Vous voulez surtout entrer et prendre des photos. Si l'histoire n'est pas la raison de votre venue, les explications d'un guide sont un coût, pas un bénéfice.",
+       "Vous aimez les visites en grand groupe. Certains voyageurs apprécient le côté social et la routine fixe ; une visite privée est délibérément l'inverse.",
+       "Vous avez une heure et un seul bâtiment. Pour un coup d'œil rapide, l'audioguide à l'entrée est le choix rationnel."
       ]
      },
      {
@@ -1220,6 +1239,13 @@ export const BOOK_DIRECT_PAGE: GuidePageDef = {
       "heading": "Les deux façons d'acheter la même visite",
       "paras": [
        "Chaque visite BYZIST est accessible de deux façons. En direct : vous réservez ici, auprès de l'opérateur agréé derrière les visites, Oligarch Tour, licence TÜRSAB groupe A n° 14998, et le prix est le prix publié par groupe, un point c'est tout. Via une plateforme : vous réservez l'annonce du guide dans une application de place de marché, facturée par personne, la plateforme gardant sa commission et se tenant entre vous et le guide jusqu'à la confirmation de la visite."
+      ],
+      "bullets": [
+       "Base de prix : un tarif unique par groupe privé de 8 personnes maximum, contre une tarification par personne qui se multiplie avec chaque voyageur.",
+       "Commission : 0 % en direct, contre les 25 à 30 % que les plateformes retiennent habituellement sur ce que vous payez.",
+       "Contact avant la visite : WhatsApp avec Ergin Karakoyun lui-même, contre une messagerie de plateforme qui ne s'ouvre qu'après la réservation.",
+       "Paiement : un acompte de 25 % confirme une réservation directe ; les plateformes demandent habituellement le paiement intégral à l'avance.",
+       "Départ et itinéraire : convenus avec le guide, flexibles le jour même, contre des créneaux fixes et une description d'annonce figée."
       ]
      },
      {
@@ -1232,12 +1258,26 @@ export const BOOK_DIRECT_PAGE: GuidePageDef = {
       "heading": "Ce que la réservation directe change au-delà du prix",
       "paras": [
        "L'économie n'est que la première différence :"
+      ],
+      "bullets": [
+       "Vous parlez au guide avant de payer quoi que ce soit : point de rendez-vous, rythme, un musée qui compte pour vous, tout se règle avec la personne qui marchera avec vous.",
+       "L'acompte de 25 % suffit à confirmer la date ; le solde n'est pas bloqué sur une plateforme des mois à l'avance.",
+       "Les changements sont une conversation, pas un ticket d'assistance : un retard, un arrêt échangé, les bazars ajoutés, un seul message WhatsApp.",
+       "Votre argent reste chez l'opérateur local agréé, Oligarch Tour, licence TÜRSAB n° 14998, au lieu de financer la part d'une place de marché.",
+       "Le guide que vous réservez est celui qui vous accueille : Ergin confirme personnellement chaque réservation directe."
       ]
      },
      {
       "heading": "Quand une plateforme est honnêtement meilleure",
       "paras": [
        "Les plateformes gagnent leur commission de vraies façons. Réservez là-bas, sans hésiter, quand :"
+      ],
+      "bullets": [
+       "Vous voulez la protection acheteur d'une grande entreprise : remboursements et litiges gérés par la plateforme, selon son processus, et non par un petit opérateur.",
+       "Il vous faut une confirmation immédiate à 3 heures du matin : une place de marché ne dort jamais ; une réservation directe est confirmée par une personne.",
+       "Vous préférez payer dans une application en laquelle vous avez déjà confiance, dans votre devise, avec une carte déjà enregistrée.",
+       "Vous cumulez les points de fidélité de la plateforme ou vous avez un crédit qui dort sur votre compte.",
+       "Vous n'avez pas encore vérifié l'opérateur : une annonce de plateforme réunit avis, conditions et paiement dans un seul écran familier."
       ]
      },
      {

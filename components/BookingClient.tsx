@@ -102,7 +102,7 @@ export default function BookingClient({
       }
       L.push(`   Price: ${lineText(tp, it)}`);
     });
-    const LANG_EN: Record<string, string> = { en: 'English', de: 'German', zh: 'Chinese', ru: 'Russian' };
+    const LANG_EN: Record<string, string> = { en: 'English', de: 'German', zh: 'Chinese', tr: 'Turkish', ru: 'Russian', fr: 'French' };
     L.push('', `Tour language: ${LANG_EN[meta.lang] || 'English'}`);
     currencies.forEach((cur) => {
       const t = totals[cur];
