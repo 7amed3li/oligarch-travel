@@ -4,7 +4,7 @@ import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import Flag from './Flag';
 
-export default function TrustTicker({ items }: { items: [string, string, (string | null)?, [string, string[]][]?][] }) {
+export default function TrustTicker({ items, note }: { items: [string, string, (string | null)?, [string, string[]][]?][]; note?: string }) {
   const stripRef = useRef<HTMLDivElement>(null);
   const trackWrapRef = useRef<HTMLDivElement>(null);
 
@@ -102,6 +102,7 @@ export default function TrustTicker({ items }: { items: [string, string, (string
           ))}
         </div>
       </div>
+      {note && <div className="trust-note">{note}</div>}
     </div>
   );
 }

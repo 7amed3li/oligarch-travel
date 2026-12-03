@@ -6,7 +6,7 @@ import HeroVideo from './HeroVideo';
 import GuideTeaser from './GuideTeaser';
 import WhyBookDirect from './WhyBookDirect';
 import TrustTicker from './TrustTicker';
-import { TRUST, UI, VIDEO_URL, type Locale } from '@/data/tours';
+import { TRUST, TRUST_NOTE, UI, VIDEO_URL, type Locale } from '@/data/tours';
 import { type PriceConfig } from '@/lib/prices';
 
 function ExternalIcon() {
@@ -68,7 +68,7 @@ export default function HomePage({ locale, prices }: { locale: Locale; prices: P
         </div>
       </div>
 
-      <TrustTicker items={TRUST[locale]} />
+      <TrustTicker items={TRUST[locale]} note={TRUST_NOTE[locale]} />
 
       {/* TÜRSAB band (owner, 2026-11-24): the association logo is a site
           requirement: it sits after the moving trust strip and before

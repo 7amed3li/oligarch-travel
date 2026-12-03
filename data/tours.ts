@@ -1246,7 +1246,7 @@ export const UI: Record<Locale, any> = {
   "about_title": "Your guide: Ergin Karakoyun",
   "about_paras": [
    "Ergin Karakoyun is a licensed professional tourist guide who has worked in Istanbul’s Old City for 32 years. He is a founding delegate of the Chamber of Turkey Guides and specialises in Byzantine and Ottoman heritage, Hagia Sophia, Topkapi Palace and the Sultanahmet district.",
-   "Ergin guides personally in English, German and Chinese. His fellow freelance guides cover nine languages in total, and every tour is led by a licensed guide."
+   "Ergin guides personally in English, German, Turkish and Chinese. His fellow freelance guides cover nine languages in total, and every tour is led by a licensed guide."
   ],
   "about_facts": [
    "32 years guiding",
@@ -1402,7 +1402,7 @@ export const UI: Record<Locale, any> = {
   "about_title": "Ihr Guide: Ergin Karakoyun",
   "about_paras": [
    "Ergin Karakoyun ist lizenzierter Guide und arbeitet seit 32 Jahren in der Istanbuler Altstadt. Er ist Gründungsdelegierter der Kammer der türkischen Guides und spezialisiert auf das byzantinische und osmanische Erbe: Hagia Sophia, Topkapi-Palast und das Viertel Sultanahmet.",
-   "Ergin führt selbst auf Englisch, Deutsch und Chinesisch. Mit seinen freiberuflichen Kollegen kommt das Team auf neun Sprachen, und jede Tour führt ein lizenzierter Guide."
+   "Ergin führt selbst auf Englisch, Deutsch, Türkisch und Chinesisch. Mit seinen freiberuflichen Kollegen kommt das Team auf neun Sprachen, und jede Tour führt ein lizenzierter Guide."
   ],
   "about_facts": [
    "Über 32 Jahre Erfahrung",
@@ -1558,7 +1558,7 @@ export const UI: Record<Locale, any> = {
   "about_title": "您的导游：Ergin Karakoyun",
   "about_paras": [
    "Ergin Karakoyun 是持证专业旅游导游，在伊斯坦布尔老城带团 32 年。他是土耳其导游协会创始代表，专长是拜占庭和奥斯曼文化遗产，熟悉圣索菲亚大教堂、托普卡帕宫和苏丹艾哈迈德区。",
-   "Ergin 本人用英语、德语和中文带团。他的团队一共有九种语言，每次带团的都是持证导游。"
+   "Ergin 本人用英语、德语、土耳其语和中文带团。他的团队一共有九种语言，每次带团的都是持证导游。"
   ],
   "about_facts": [
    "32 年导览经验",
@@ -1714,7 +1714,7 @@ export const UI: Record<Locale, any> = {
    "about_title": "Rehberiniz: Ergin Karakoyun",
    "about_paras": [
      "Ergin Karakoyun, İstanbul'un Tarihi Yarımadası'nda 32 yıldır çalışan lisanslı profesyonel bir turist rehberidir. Türkiye Rehberler Odası kurucu delegesi olup Bizans ve Osmanlı mirası, Ayasofya, Topkapı Sarayı ve Sultanahmet bölgesinde uzmandır.",
-     "Ergin bizzat İngilizce, Almanca ve Çince turlar düzenlemektedir. Serbest çalışan rehber ekibi toplam dokuz dili kapsamakta olup, her tura lisanslı bir rehber liderlik eder."
+     "Ergin bizzat İngilizce, Almanca, Türkçe ve Çince turlar düzenlemektedir. Serbest çalışan rehber ekibi toplam dokuz dili kapsamakta olup, her tura lisanslı bir rehber liderlik eder."
    ],
    "about_facts": [
      "32 yıllık rehberlik deneyimi",
@@ -1811,7 +1811,7 @@ export const UI: Record<Locale, any> = {
   ],
   "about_paras": [
    "Эргин Каракоюн: лицензированный профессиональный гид, который уже 32 года работает в Старом городе Стамбула. Он делегат-основатель Палаты гидов Турции, а его специализация: наследие Византии и Османской империи, Айя-София, дворец Топкапы и весь район Султанахмет.",
-   "Эргин сам проводит экскурсии на английском, немецком и китайском. Его коллеги, лицензированные гиды, вместе с ним покрывают девять языков, и каждый тур ведёт именно лицензированный гид."
+   "Эргин сам проводит экскурсии на английском, немецком, турецком и китайском. Его коллеги, лицензированные гиды, вместе с ним покрывают девять языков, и каждый тур ведёт именно лицензированный гид."
   ],
   "about_title": "Ваш гид: Эргин Каракоюн",
   "add": "Добавить",
@@ -1973,7 +1973,7 @@ export const UI: Record<Locale, any> = {
   ],
   "about_paras": [
    "Ergin Karakoyun est un guide touristique professionnel agréé qui travaille dans la vieille ville d'Istanbul depuis 32 ans. Il est délégué fondateur de la Chambre des guides de Turquie et se spécialise dans le patrimoine byzantin et ottoman, Sainte-Sophie, le palais de Topkapi et le quartier de Sultanahmet.",
-   "Ergin guide personnellement en anglais, en allemand et en chinois. Ses confrères guides indépendants couvrent neuf langues au total, et chaque visite est menée par un guide agréé."
+   "Ergin guide personnellement en anglais, en allemand, en turc et en chinois. Ses confrères guides indépendants couvrent neuf langues au total, et chaque visite est menée par un guide agréé."
   ],
   "about_title": "Votre guide : Ergin Karakoyun",
   "add": "Ajouter",
@@ -2127,7 +2127,7 @@ export const UI: Record<Locale, any> = {
   "your_phone": "Votre téléphone / WhatsApp"
  }
 };
-export const TRUST: Record<Locale, [string, string, (string | null)?, [string, string[]][]?][]> = {"en":[["4.7 / 5","TripAdvisor · 58 reviews","/img/logo-tripadvisor.svg"],["Badge of Excellence","Viator","/img/logo-viator.png"],["4.86","Airbnb · 36 reviews","/img/logo-airbnb.svg"],["Licensed","Professional tourist guide","/img/logo-iro.png"],["Founding Delegate","Chamber of Turkey Guides","/img/logo-tureb.png"],["32 Years","of Experience","/img/icon-medal.svg"],["Official · 6 Languages","German · English · Chinese · Russian · Turkish",null,[["German",["de"]],["English",["us"]],["Chinese",["zh"]],["Russian",["ru"]],["Turkish",["tr"]]]]],"de":[["4,7 / 5","TripAdvisor · 58 Bewertungen","/img/logo-tripadvisor.svg"],["Badge of Excellence","Viator","/img/logo-viator.png"],["4,86","Airbnb · 36 Bewertungen","/img/logo-airbnb.svg"],["Lizenziert","Lizenzierter Guide","/img/logo-iro.png"],["Gründungsdelegierter","Kammer der türkischen Guides","/img/logo-tureb.png"],["32 Jahre","Erfahrung","/img/icon-medal.svg"],["Offiziell · 6 Sprachen","Deutsch · Englisch · Chinesisch · Russisch · Türkisch",null,[["Deutsch",["de"]],["Englisch",["us"]],["Chinesisch",["zh"]],["Russisch",["ru"]],["Türkisch",["tr"]]]]],"zh":[["4.7 / 5","TripAdvisor · 58 条评价","/img/logo-tripadvisor.svg"],["卓越徽章","Viator","/img/logo-viator.png"],["4.86","Airbnb · 36 条评价","/img/logo-airbnb.svg"],["持证导游","专业旅游导游","/img/logo-iro.png"],["创始代表","土耳其导游协会","/img/logo-tureb.png"],["32 年","经验","/img/icon-medal.svg"],["官方 · 6 种语言","德语 · 英语 · 中文 · 俄语 · 土耳其语",null,[["德语",["de"]],["英语",["us"]],["中文",["zh"]],["俄语",["ru"]],["土耳其语",["tr"]]]]],"tr":[["4,7 / 5","TripAdvisor · 58 yorum","/img/logo-tripadvisor.svg"],["Mükemmellik Rozeti","Viator","/img/logo-viator.png"],["4,86","Airbnb · 36 yorum","/img/logo-airbnb.svg"],["Lisanslı","Profesyonel Turist Rehberi","/img/logo-iro.png"],["Kurucu Delege","Türkiye Rehberler Odası","/img/logo-tureb.png"],["32 Yıllık","Deneyim","/img/icon-medal.svg"],["Resmî · 6 Dil","Almanca · İngilizce · Çince · Rusça · Türkçe",null,[["Almanca",["de"]],["İngilizce",["us"]],["Çince",["zh"]],["Rusça",["ru"]],["Türkçe",["tr"]]]]],
+export const TRUST: Record<Locale, [string, string, (string | null)?, [string, string[]][]?][]> = {"en":[["4.7 / 5","TripAdvisor · 58 reviews","/img/logo-tripadvisor.svg"],["Badge of Excellence","Viator","/img/logo-viator.png"],["4.86","Airbnb · 36 reviews","/img/logo-airbnb.svg"],["Licensed","Professional tourist guide","/img/logo-iro.png"],["Founding Delegate","Chamber of Turkey Guides","/img/logo-tureb.png"],["32 Years","of Experience","/img/icon-medal.svg"],["Official · 6 Languages","German · English · Chinese · Russian · Turkish · French",null,[["German",["de"]],["English",["us"]],["Chinese",["zh"]],["Russian",["ru"]],["Turkish",["tr"]],["French",["fr"]]]]],"de":[["4,7 / 5","TripAdvisor · 58 Bewertungen","/img/logo-tripadvisor.svg"],["Badge of Excellence","Viator","/img/logo-viator.png"],["4,86","Airbnb · 36 Bewertungen","/img/logo-airbnb.svg"],["Lizenziert","Lizenzierter Guide","/img/logo-iro.png"],["Gründungsdelegierter","Kammer der türkischen Guides","/img/logo-tureb.png"],["32 Jahre","Erfahrung","/img/icon-medal.svg"],["Offiziell · 6 Sprachen","Deutsch · Englisch · Chinesisch · Russisch · Türkisch · Französisch",null,[["Deutsch",["de"]],["Englisch",["us"]],["Chinesisch",["zh"]],["Russisch",["ru"]],["Türkisch",["tr"]],["Französisch",["fr"]]]]],"zh":[["4.7 / 5","TripAdvisor · 58 条评价","/img/logo-tripadvisor.svg"],["卓越徽章","Viator","/img/logo-viator.png"],["4.86","Airbnb · 36 条评价","/img/logo-airbnb.svg"],["持证导游","专业旅游导游","/img/logo-iro.png"],["创始代表","土耳其导游协会","/img/logo-tureb.png"],["32 年","经验","/img/icon-medal.svg"],["官方 · 6 种语言","德语 · 英语 · 中文 · 俄语 · 土耳其语 · 法语",null,[["德语",["de"]],["英语",["us"]],["中文",["zh"]],["俄语",["ru"]],["土耳其语",["tr"]],["法语",["fr"]]]]],"tr":[["4,7 / 5","TripAdvisor · 58 yorum","/img/logo-tripadvisor.svg"],["Mükemmellik Rozeti","Viator","/img/logo-viator.png"],["4,86","Airbnb · 36 yorum","/img/logo-airbnb.svg"],["Lisanslı","Profesyonel Turist Rehberi","/img/logo-iro.png"],["Kurucu Delege","Türkiye Rehberler Odası","/img/logo-tureb.png"],["32 Yıllık","Deneyim","/img/icon-medal.svg"],["Resmî · 6 Dil","Almanca · İngilizce · Çince · Rusça · Türkçe · Fransızca",null,[["Almanca",["de"]],["İngilizce",["us"]],["Çince",["zh"]],["Rusça",["ru"]],["Türkçe",["tr"]],["Fransızca",["fr"]]]]],
 "ru": [
  [
   "4,7 / 5",
@@ -2161,7 +2161,7 @@ export const TRUST: Record<Locale, [string, string, (string | null)?, [string, s
  ],
  [
   "Официально · 6 языков",
-  "Немецкий · Английский · Китайский · Русский · Турецкий",
+  "Немецкий · Английский · Китайский · Русский · Турецкий · Французский",
   null,
   [
    [
@@ -2192,6 +2192,12 @@ export const TRUST: Record<Locale, [string, string, (string | null)?, [string, s
     "Турецкий",
     [
      "tr"
+    ]
+   ],
+   [
+    "Французский",
+    [
+     "fr"
     ]
    ]
   ]
@@ -2230,7 +2236,7 @@ export const TRUST: Record<Locale, [string, string, (string | null)?, [string, s
  ],
  [
   "Officiel · 6 langues",
-  "Allemand · Anglais · Chinois · Russe · Turc",
+  "Allemand · Anglais · Chinois · Russe · Turc · Français",
   null,
   [
    [
@@ -2262,10 +2268,24 @@ export const TRUST: Record<Locale, [string, string, (string | null)?, [string, s
     [
      "tr"
     ]
+   ],
+   [
+    "Français",
+    [
+     "fr"
+    ]
    ]
   ]
  ]
 ]};
+export const TRUST_NOTE: Record<Locale, string> = {
+  en: 'Russian and French tours are led by guides Ergin personally chooses.',
+  de: 'Touren auf Russisch und Französisch werden von Guides geleitet, die Ergin persönlich auswählt.',
+  zh: '俄语和法语团由 Ergin 亲自挑选的导游带领。',
+  tr: 'Rusça ve Fransızca turlar, Ergin’in bizzat seçtiği rehberler tarafından yapılır.',
+  ru: 'Туры на русском и французском языках ведут гиды, которых Эргин выбирает лично.',
+  fr: 'Les visites en russe et en français sont menées par des guides qu’Ergin choisit personnellement.',
+};
 export const RATINGS: Record<string, any> = {
  "hagia-sophia": {
   "en": "5.0 (25 reviews) · Viator",

@@ -16,7 +16,7 @@ const TEASER: Record<
     kicker: 'Your Licensed Guide · Since 1995',
     headline: 'Thirty-two years behind the gates of Constantinople.',
     pitch:
-      'Ergin Karakoyun is a Founding Delegate of the Chamber of Turkey Guides who leads private tours personally in English, German, and Chinese, backed by a 9-language licensed team.',
+      'Ergin Karakoyun is a Founding Delegate of the Chamber of Turkey Guides who leads private tours personally in English, German, Turkish, and Chinese, backed by a 9-language licensed team.',
     caption: 'Ergin Karakoyun · Sultanahmet',
     stats: [
       ['32 yrs', 'Sultanahmet'],
@@ -29,7 +29,7 @@ const TEASER: Record<
     kicker: 'Ihr lizenzierter Guide · Seit 1995',
     headline: 'Zweiunddreißig Jahre hinter den Toren Konstantinopels.',
     pitch:
-      'Ergin Karakoyun ist Gründungsdelegierter der Kammer der türkischen Guides. Er führt selbst auf Deutsch, Englisch und Chinesisch, sein lizenziertes Team deckt neun Sprachen ab.',
+      'Ergin Karakoyun ist Gründungsdelegierter der Kammer der türkischen Guides. Er führt selbst auf Deutsch, Englisch, Türkisch und Chinesisch, sein lizenziertes Team deckt neun Sprachen ab.',
     caption: 'Ergin Karakoyun · Sultanahmet',
     stats: [
       ['32 Jahre', 'Sultanahmet'],
@@ -42,7 +42,7 @@ const TEASER: Record<
     kicker: '您的持证导游 · 从 1995 年至今',
     headline: '三十二年，走过君士坦丁堡的一道道宫门。',
     pitch:
-      'Ergin Karakoyun 是土耳其导游协会创始代表。他亲自用中文、英语和德语带私人团，团队里还有持证导游，一共覆盖 9 种语言。',
+      'Ergin Karakoyun 是土耳其导游协会创始代表。他亲自用中文、英语、德语和土耳其语带私人团，团队里还有持证导游，一共覆盖 9 种语言。',
     caption: 'Ergin Karakoyun · 苏丹艾哈迈德',
     stats: [
       ['32 年', '深耕老城区'],
@@ -55,7 +55,7 @@ const TEASER: Record<
     kicker: 'Lisanslı Rehberiniz · 1995’ten Beri',
     headline: 'Otuz iki yıldır aynı sokaklarda: Sultanahmet’te rehberlik.',
     pitch:
-      'Türkiye Rehberler Odası Kurucu Delegesi Ergin Karakoyun, turlara İngilizce, Almanca ve Çince bizzat rehberlik eder; lisanslı ekibiyle toplam 9 dilde hizmet verir.',
+      'Türkiye Rehberler Odası Kurucu Delegesi Ergin Karakoyun, turlara İngilizce, Almanca, Türkçe ve Çince bizzat rehberlik eder; lisanslı ekibiyle toplam 9 dilde hizmet verir.',
     caption: 'Ergin Karakoyun · Sultanahmet',
     stats: [
       ['32 Yıl', 'Sultanahmet'],
@@ -69,7 +69,7 @@ const TEASER: Record<
    "cta": "Познакомиться с Эргином и посмотреть его документы",
    "headline": "Тридцать два года за вратами Константинополя.",
    "kicker": "Ваш лицензированный гид · С 1995 года",
-   "pitch": "Эргин Каракоюн: делегат-основатель Палаты гидов Турции. Сам он проводит частные туры на английском, немецком и китайском, а его лицензированная команда работает на 9 языках.",
+   "pitch": "Эргин Каракоюн: делегат-основатель Палаты гидов Турции. Сам он проводит частные туры на английском, немецком, турецком и китайском, а его лицензированная команда работает на 9 языках.",
    "stats": [
     [
      "32 года",
@@ -90,7 +90,7 @@ const TEASER: Record<
    "cta": "Rencontrez Ergin et voyez ses titres",
    "headline": "Trente-deux ans derrière les portes de Constantinople.",
    "kicker": "Votre guide agréé · Depuis 1995",
-   "pitch": "Ergin Karakoyun est un délégué fondateur de la Chambre des guides de Turquie qui mène des visites privées personnellement en anglais, allemand et chinois, soutenu par une équipe agréée de 9 langues.",
+   "pitch": "Ergin Karakoyun est un délégué fondateur de la Chambre des guides de Turquie qui mène des visites privées personnellement en anglais, allemand, turc et chinois, soutenu par une équipe agréée de 9 langues.",
    "stats": [
     [
      "32 ans",
