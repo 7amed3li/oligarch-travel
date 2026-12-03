@@ -5,7 +5,7 @@ import { notFound } from 'next/navigation';
 import { CULTURE_TOPICS, DISCOVER_PAGE, DISCOVER_UI } from '@/data/discover';
 import { LOCALES, type Locale } from '@/data/tours';
 import { altFor } from '@/lib/seo';
-import { breadcrumbJsonLd, jsonLdString } from '@/lib/schema';
+import { articleJsonLd, breadcrumbJsonLd, jsonLdString } from '@/lib/schema';
 
 export const dynamic = 'force-dynamic';
 
@@ -54,6 +54,22 @@ export default async function CultureArticlePage({
 
   return (
     <>
+      {/* Item 15: Article — author Ergin, same seoTitle/seoDesc/image
+          the page itself renders. */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: jsonLdString(
+            articleJsonLd({
+              headline: topic.seoTitle[loc],
+              description: topic.seoDesc[loc],
+              image: topic.img,
+              url: `https://www.byzist.com/${loc}/discover-istanbul/${slug}`,
+              locale: loc,
+            }),
+          ),
+        }}
+      />
       {/* Item 16: mirrors the visible breadcrumb row below. */}
       <script
         type="application/ld+json"

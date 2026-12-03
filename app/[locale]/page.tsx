@@ -4,7 +4,7 @@ import HomePage from '@/components/HomePage';
 import { LOCALES, UI, type Locale } from '@/data/tours';
 import { altFor } from '@/lib/seo';
 import { getPrices } from '@/lib/prices';
-import { jsonLdString, travelAgencyNode } from '@/lib/schema';
+import { jsonLdString, travelAgencyNode, websiteNode } from '@/lib/schema';
 
 export const dynamic = 'force-dynamic';
 
@@ -61,9 +61,13 @@ export async function generateMetadata({
 export default async function LocaleHome({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   if (!LOCALES.includes(locale as Locale)) notFound();
-  // Sitewide TravelAgency entity (item 11) — same stable @id the tour
-  // pages reference as provider.
-  const jsonLd = { '@context': 'https://schema.org', ...travelAgencyNode() };
+  // Sitewide TravelAgency entity (item 11) + WebSite node (item 15)
+  // completing the Organization ↔ WebSite ↔ Person graph. Same stable
+  // @ids the tour pages reference as provider/publisher.
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [travelAgencyNode(), websiteNode()],
+  };
   return (
     <>
       <script

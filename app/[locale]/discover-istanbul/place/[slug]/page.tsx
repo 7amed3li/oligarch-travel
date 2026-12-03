@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import { DISCOVER_PAGE, DISCOVER_PLACES, DISCOVER_UI } from '@/data/discover';
 import { LOCALES, type Locale } from '@/data/tours';
 import { altFor } from '@/lib/seo';
-import { breadcrumbJsonLd, jsonLdString } from '@/lib/schema';
+import { articleJsonLd, breadcrumbJsonLd, jsonLdString } from '@/lib/schema';
 
 export const dynamic = 'force-dynamic';
 
@@ -55,6 +55,22 @@ export default async function DiscoverPlacePage({
 
   return (
     <>
+      {/* Item 15: Article — author Ergin, same seoTitle/seoDesc/image
+          the page itself renders. */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: jsonLdString(
+            articleJsonLd({
+              headline: place.seoTitle[loc],
+              description: place.seoDesc[loc],
+              image: place.img,
+              url: `https://www.byzist.com/${loc}/discover-istanbul/place/${slug}`,
+              locale: loc,
+            }),
+          ),
+        }}
+      />
       {/* Item 16: mirrors the visible breadcrumb row below. */}
       <script
         type="application/ld+json"

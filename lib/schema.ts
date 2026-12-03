@@ -148,6 +148,55 @@ export function breadcrumbJsonLd(items: CrumbItem[]) {
   return { '@context': 'https://schema.org', ...breadcrumbNode(items) };
 }
 
+/**
+ * Article node (item 15): Discover articles + place pages. Same shape
+ * as the guide pages' Article (components/GuideArticle.tsx): headline
+ * and description are the page's own seoTitle/seoDesc, image is the
+ * page's own hero image as an absolute URL, author is Person Ergin
+ * with his /guide URL. No dates: no publication date is displayed
+ * anywhere on these pages, and item 17 forbids marking up
+ * non-visible facts — the GuideArticle pattern carries no dates
+ * either, so this stays consistent.
+ */
+export function articleJsonLd(args: {
+  headline: string;
+  description: string;
+  image: string;
+  url: string;
+  locale: Locale;
+}) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: args.headline,
+    description: args.description,
+    image: `${SITE_URL}${args.image}`,
+    mainEntityOfPage: args.url,
+    author: {
+      '@type': 'Person',
+      name: 'Ergin Karakoyun',
+      url: `${SITE_URL}/${args.locale}/guide`,
+    },
+    publisher: { '@id': AGENCY_ID },
+  };
+}
+
+/**
+ * WebSite node (item 15): on the locale homepages, completing the
+ * Organization ↔ WebSite ↔ Person graph. inLanguage lists the five
+ * locales the site actually publishes (data/tours.ts LOCALES).
+ */
+export function websiteNode() {
+  return {
+    '@type': 'WebSite',
+    '@id': `${SITE_URL}/#website`,
+    url: `${SITE_URL}/`,
+    name: 'BYZIST',
+    publisher: { '@id': AGENCY_ID },
+    inLanguage: ['en', 'de', 'zh', 'tr', 'ru'],
+  };
+}
+
 export interface FaqEntry {
   q: string;
   a: string;
