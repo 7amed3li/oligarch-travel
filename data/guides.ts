@@ -121,7 +121,7 @@ export const BEST_GUIDE_PAGE: GuidePageDef = {
         heading: 'Ergin Karakoyun’s credentials',
         paras: [
           'Ergin has guided in Sultanahmet for 32 years and is a founding delegate of the Chamber of Turkey Guides, the body that represents the profession he helped organise. He guided on the first night Topkapi Palace ever opened after dark, on 29 June 2024, and has run that night tour every season since. Cameras have followed him for a while: National Geographic filmed him guiding at Topkapi Palace in 1996, and he is the guide in episode 7 of TRT tabii’s “Like a Dream: Istanbul”.',
-          'Tours run in English, German, Chinese and Turkish, the four languages this site is published in, and every tour is private: your group only, up to 8 guests.',
+          'Ergin guides personally in English, German, Chinese and Turkish; tours in Russian and French are led by guides he personally chooses. This site is published in all six languages, and every tour is private: your group only, up to 8 guests.',
         ],
       },
       {
@@ -161,7 +161,7 @@ export const BEST_GUIDE_PAGE: GuidePageDef = {
         heading: 'Ergin Karakoyuns Qualifikationen',
         paras: [
           'Ergin führt seit 32 Jahren durch Sultanahmet und ist Gründungsdelegierter der türkischen Guide-Kammer, des Berufsverbands, den er mit aufgebaut hat. In der ersten Nacht, in der der Topkapi-Palast je nach Einbruch der Dunkelheit öffnete, am 29. Juni 2024, war er als Guide dabei, und er leitet diese Nachttour seitdem in jeder Saison. Vor der Kamera steht er schon lange: National Geographic filmte ihn 1996 als Guide im Topkapi-Palast, und er ist der Guide in Folge 7 der TRT-tabii-Serie “Like a Dream: Istanbul”.',
-          'Geführt wird auf Englisch, Deutsch, Chinesisch und Türkisch, den vier Sprachen dieser Website. Und jede Tour ist privat: nur Ihre Gruppe, bis 8 Gäste.',
+          'Ergin führt persönlich auf Englisch, Deutsch, Chinesisch und Türkisch; Touren auf Russisch und Französisch leiten Guides, die er persönlich auswählt. Diese Website erscheint in allen sechs Sprachen, und jede Tour ist privat: nur Ihre Gruppe, bis 8 Gäste.',
         ],
       },
       {
@@ -201,7 +201,7 @@ export const BEST_GUIDE_PAGE: GuidePageDef = {
         heading: 'Ergin Karakoyun 的资历',
         paras: [
           'Ergin 在苏丹艾哈迈德区带团 32 年，是土耳其导游协会创始代表，这个协会就是他参与创建的。2024 年 6 月 29 日，托普卡帕宫第一次夜间开放，带队的是他，此后每季的夜游也都由他带。镜头早就拍过他：1996 年，国家地理频道拍他在托普卡帕宫带团；他还出演了 TRT tabii 剧集《Like a Dream: Istanbul》第 7 集。',
-          '行程有英语、德语、中文和土耳其语讲解，也就是本网站用的四种语言。每条行程都是私人团，只有您的团，最多 8 人。',
+          'Ergin 本人提供英语、德语、中文和土耳其语讲解；俄语和法语行程由他亲自挑选的导游带领。本网站以全部六种语言发布，每条行程都是私人团，只有您的团，最多 8 人。',
         ],
       },
       {
@@ -241,7 +241,7 @@ export const BEST_GUIDE_PAGE: GuidePageDef = {
         heading: 'Ergin Karakoyun’un nitelikleri',
         paras: [
           'Ergin, Sultanahmet’te 32 yıldır rehberlik yapıyor ve kurulmasına katkı verdiği meslek örgütü Türkiye Rehberler Odası’nın kurucu delegesidir. Topkapı Sarayı’nın karanlık çöktükten sonra ilk kez açıldığı gece, 29 Haziran 2024’te rehberlik yaptı ve o günden beri her sezon bu gece turunu yönetiyor. Kameralar onu uzun zamandır izliyor: National Geographic 1996’da Topkapı Sarayı’nda rehberlik yaparken onu filme aldı; TRT tabii’nin “Like a Dream: Istanbul” dizisinin 7. bölümündeki rehber de odur.',
-          'Turlar İngilizce, Almanca, Çince ve Türkçe yapılır, bu sitenin yayınlandığı dört dil, ve her tur özeldir: sadece sizin grubunuz, en fazla 8 kişi.',
+          'Ergin bizzat İngilizce, Almanca, Çince ve Türkçe rehberlik yapar; Rusça ve Fransızca turları bizzat seçtiği rehberler yapar. Bu site altı dilin tamamında yayınlanır ve her tur özeldir: sadece sizin grubunuz, en fazla 8 kişi.',
         ],
       },
       {
@@ -281,7 +281,7 @@ export const BEST_GUIDE_PAGE: GuidePageDef = {
       "heading": "Документы Эргина Каракоюна",
       "paras": [
        "Эргин работает гидом в Султанахмете уже 32 года. Он делегат-основатель Палаты гидов Турции, организации, которая представляет профессию и которую он сам помог создать. Он работал гидом в первую ночь, когда дворец Топкапы впервые открылся после темноты, 29 июня 2024 года, и с тех пор проводит этот ночной тур каждый сезон. Камеры следуют за ним давно: ещё в 1996 году National Geographic снимал, как он ведёт экскурсию по дворцу Топкапы, а ещё он появляется как гид в 7-й серии сериала TRT tabii «Like a Dream: Istanbul».",
-       "Экскурсии проходят на английском, немецком, китайском, турецком и русском, на всех пяти языках этого сайта. Каждый тур частный: только ваша группа, до 8 гостей."
+       "Эргин лично проводит экскурсии на английском, немецком, китайском и турецком языках; экскурсии на русском и французском ведут гиды, которых он выбирает лично. Этот сайт опубликован на всех шести языках. Каждый тур частный: только ваша группа, до 8 гостей."
       ]
      },
      {
@@ -314,7 +314,7 @@ export const BEST_GUIDE_PAGE: GuidePageDef = {
       "heading": "Les titres d'Ergin Karakoyun",
       "paras": [
        "Ergin guide à Sultanahmet depuis 32 ans et est un délégué fondateur de la Chambre des guides de Turquie, l'organisme qui représente la profession qu'il a aidé à organiser. Il a guidé lors de la première ouverture nocturne du palais de Topkapi, le 29 juin 2024, et mène cette visite nocturne chaque saison depuis. Les caméras le suivent depuis un moment : National Geographic l'a filmé guidant au palais de Topkapi en 1996, et c'est lui le guide dans l'épisode 7 de « Like a Dream: Istanbul » sur TRT tabii.",
-       "Les visites se déroulent en anglais, allemand, chinois et turc, les quatre langues dans lesquelles ce site est publié, et chaque visite est privée : votre groupe uniquement, jusqu'à 8 invités."
+       "Ergin guide personnellement en anglais, allemand, chinois et turc ; les visites en russe et en français sont menées par des guides qu'il choisit personnellement. Ce site est publié dans les six langues, et chaque visite est privée : votre groupe uniquement, jusqu'à 8 invités."
       ]
      },
      {
@@ -349,7 +349,7 @@ export const BEST_GUIDE_PAGE: GuidePageDef = {
       },
       {
         q: 'Which languages does he guide in?',
-        a: 'Tours run in English, German, Chinese and Turkish, and this site is published in all four languages.',
+        a: 'Ergin guides personally in English, German, Chinese and Turkish. Tours are also offered in Russian and French, led by guides he personally chooses, and this site is published in all six languages.',
       },
       {
         q: 'Where do the tours start?',
@@ -371,7 +371,7 @@ export const BEST_GUIDE_PAGE: GuidePageDef = {
       },
       {
         q: 'In welchen Sprachen führt er?',
-        a: 'Geführt wird auf Englisch, Deutsch, Chinesisch und Türkisch. Diese Website gibt es in allen vier Sprachen.',
+        a: 'Ergin führt persönlich auf Englisch, Deutsch, Chinesisch und Türkisch. Touren werden auch auf Russisch und Französisch angeboten, geleitet von Guides, die er persönlich auswählt, und diese Website gibt es in allen sechs Sprachen.',
       },
       {
         q: 'Wo beginnen die Touren?',
@@ -393,7 +393,7 @@ export const BEST_GUIDE_PAGE: GuidePageDef = {
       },
       {
         q: '他提供哪些语言的讲解？',
-        a: '行程提供英语、德语、中文和土耳其语讲解：本网站以这四种语言发布。',
+        a: 'Ergin 本人提供英语、德语、中文和土耳其语讲解。行程也提供俄语和法语，由他亲自挑选的导游带领，本网站以全部六种语言发布。',
       },
       {
         q: '行程从哪里开始？',
@@ -415,7 +415,7 @@ export const BEST_GUIDE_PAGE: GuidePageDef = {
       },
       {
         q: 'Hangi dillerde rehberlik yapıyor?',
-        a: 'Turlar İngilizce, Almanca, Çince ve Türkçe yapılır: bu site dört dilde de yayınlanır.',
+        a: 'Ergin bizzat İngilizce, Almanca, Çince ve Türkçe rehberlik yapar. Turlar Rusça ve Fransızca da sunulur; onları bizzat seçtiği rehberler yapar ve bu site altı dilde yayınlanır.',
       },
       {
         q: 'Turlar nereden başlıyor?',
@@ -436,7 +436,7 @@ export const BEST_GUIDE_PAGE: GuidePageDef = {
       "q": "Эргин Каракоюн: лицензированный гид?"
      },
      {
-      "a": "Экскурсии проходят на английском, немецком, китайском, турецком и русском языках. Этот сайт опубликован на всех пяти.",
+      "a": "Он лично проводит экскурсии на английском, немецком, китайском и турецком языках. Туры также предлагаются на русском и французском, их ведут гиды, которых он выбирает лично, а этот сайт опубликован на всех шести языках.",
       "q": "На каких языках он проводит экскурсии?"
      },
      {
@@ -458,7 +458,7 @@ export const BEST_GUIDE_PAGE: GuidePageDef = {
       "q": "Ergin Karakoyun est-il un guide agréé ?"
      },
      {
-      "a": "Les visites se déroulent en anglais, allemand, chinois et turc, et ce site est publié dans ces quatre langues.",
+      "a": "Ergin guide personnellement en anglais, allemand, chinois et turc. Les visites sont aussi proposées en russe et en français, menées par des guides qu'il choisit personnellement, et ce site est publié dans les six langues.",
       "q": "Dans quelles langues guide-t-il ?"
      },
      {
