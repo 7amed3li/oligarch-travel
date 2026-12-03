@@ -59,13 +59,23 @@ const DIAL_CODES: { name: string; dial: string }[] = [
   { name: 'Iran', dial: '+98' },
 ];
 
-const LANGS: { code: Locale; label: string; en: string }[] = [
+// Guide languages are wider than the site locales: French is offered
+// as a guide language (led by a colleague, see lang_guides_note) even
+// though the site itself has no French locale.
+type GuideLang = Locale | 'fr';
+
+const LANGS: { code: GuideLang; label: string; en: string }[] = [
   { code: 'en', label: 'ENGLISH', en: 'English' },
   { code: 'de', label: 'DEUTSCH', en: 'German' },
   { code: 'zh', label: '中文', en: 'Chinese' },
   { code: 'tr', label: 'TÜRKÇE', en: 'Turkish' },
   { code: 'ru', label: 'РУССКИЙ', en: 'Russian' },
+  { code: 'fr', label: 'FRANÇAIS', en: 'French' },
 ];
+
+// Ergin's start times (2026-12-03): the 10.00 start is offered only
+// on the 6-hour tour.
+const START_TIMES = ['8.30', '9.00', '9.30', '10.00'];
 
 interface Sel {
   id: string;
@@ -118,21 +128,17 @@ function Chevron({ open }: { open: boolean }) {
   );
 }
 
-// Ergin emphasises key phrases with *asterisks* in his copy
-// (e.g. "Vehicle transfer *IS NOT* included") — render the marked
-// segments in bold.
-function renderEm(txt: string) {
-  return txt
-    .split('*')
-    .map((part, i) => (i % 2 === 1 ? <strong key={i}>{part}</strong> : part));
-}
+// (The renderEm asterisk helper was retired on 2026-12-03: its only
+// use, the hotel card's transfer line, was replaced by Ergin's fuller
+// transportation wording, which needs no marked emphasis.)
 
 export default function TourBuilder({ locale }: { locale: Locale }) {
   const u = BUILDER_UI[locale];
   const [duration, setDuration] = useState<3 | 6>(3);
   const [date, setDate] = useState('');
+  const [startTime, setStartTime] = useState('9.00');
   const [guests, setGuests] = useState(2);
-  const [lang, setLang] = useState<Locale>(locale);
+  const [lang, setLang] = useState<GuideLang>(locale);
   const [meeting, setMeeting] = useState<'guide' | 'hotel'>('guide');
   const [hotelName, setHotelName] = useState('');
   const [hotelAddr, setHotelAddr] = useState('');
@@ -286,8 +292,8 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
   // without JS still shows everything.
   const [pulse, setPulse] = useState(false);
   // Ergin (2026-11-30): the cart bar appears only once the guest
-  // scrolls into section 03 (Build Your Own Itinerary) — never over
-  // the hero or steps 01–02 — and hides again when the guest scrolls
+  // scrolls into section 04 (Build Your Own Itinerary) — never over
+  // the hero or the earlier steps — and hides again when the guest scrolls
   // back above it. Once past 03 it stays up (the basket/form/footer
   // auto-hide below still takes over at the end of the page).
   const [scrolled, setScrolled] = useState(false);
@@ -464,6 +470,12 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
   }, [sel, guests]);
 
   const ticketsTotal = lines.reduce((sum, l) => sum + (l.amount ?? 0), 0);
+  // The basket's TOTAL TICKETS FEE row counts ticketed places only;
+  // the yacht's per-group price is not a ticket.
+  const ticketsFeeTotal = lines.reduce(
+    (sum, l) => sum + (l.a.kind === 'ticket' ? l.amount ?? 0 : 0),
+    0,
+  );
   const hotelFee = meeting === 'hotel' ? HOTEL_FEE : 0;
   const total = GUIDE_FEES[duration] + hotelFee + ticketsTotal;
   const visitMinutes = lines.reduce(
@@ -507,6 +519,12 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tourDay]);
+
+  // The 10.00 start belongs to the 6-hour tour only: falling back to
+  // the 3-hour tour moves a chosen 10.00 start back to 9.00.
+  useEffect(() => {
+    if (duration === 3 && startTime === '10.00') setStartTime('9.00');
+  }, [duration, startTime]);
 
   const mapStops = useMemo(
     () =>
@@ -590,6 +608,7 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
     const L: string[] = ['NEW TOUR BUILDER REQUEST: BYZIST website', ''];
     L.push(`Tour duration: ${duration} hours (private guide ${fmtMoney('EUR', GUIDE_FEES[duration])} / group)`);
     L.push(`Date: ${date || '-'}`);
+    L.push(`Start time: ${startTime}`);
     L.push(`Guests: ${guests}`);
     L.push(`Guide language: ${LANGS.find((l) => l.code === lang)?.en || 'English'}`);
     if (meeting === 'hotel') {
@@ -676,6 +695,8 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
                       {': '}
                       {l.sel.ticket === 'fast' ? u.ticket_fast : u.ticket_normal} · {guests}{' '}
                       {guests === 1 ? u.guest_one : u.guest_many}
+                      {' · '}
+                      {u.approx} {fmtTime(l.a.minutes)}
                       <select
                         className="tb-line-select"
                         value={l.sel.ticket}
@@ -688,7 +709,21 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
                     </span>
                   )}
                   {l.a.kind === 'group' && (
-                    <span className="tb-line-detail">, {fmtMoney('EUR', l.a.groupPrice ?? 0)} {u.per_group}</span>
+                    <span className="tb-line-detail">
+                      , {fmtMoney('EUR', l.a.groupPrice ?? 0)} {u.per_group}
+                      {' · '}
+                      {guests} {guests === 1 ? u.guest_one : u.guest_many}
+                      {' · '}
+                      {u.approx} {fmtTime(l.a.minutes)}
+                    </span>
+                  )}
+                  {l.a.kind === 'free' && l.a.minutes > 0 && (
+                    <span className="tb-line-detail">
+                      {': '}
+                      {guests} {guests === 1 ? u.guest_one : u.guest_many}
+                      {' · '}
+                      {l.a.minTime ? u.min_word : u.approx} {fmtTime(l.a.minutes)}
+                    </span>
                   )}
                 </span>
                 <span className="tb-line-right">
@@ -706,6 +741,10 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
                 </span>
               </div>
             ))}
+            <div className="tb-line">
+              <span>{u.tickets_total_label}</span>
+              <span className="tb-line-amt">{fmtMoney('EUR', ticketsFeeTotal)}</span>
+            </div>
             {meeting === 'hotel' && (
               <div className="tb-line">
                 <span>{u.hotel_line}</span>
@@ -769,59 +808,33 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
       </div>
 
       <div className="wrap">
-        {/* ---------- 01 Tour details ---------- */}
+        {/* ---------- 01 Tour details (Ergin, 2026-12-03: guide
+            language, guests, date and start time come first, in
+            exactly this order; the duration is its own step below) */}
         <section className="tb-sec" aria-label={u.s1}>
           <h3 className="tb-sec-title">
             <span className="tb-sec-num">01</span> {u.s1}
           </h3>
           <div className="tb-panel">
-            <div>
-              <p className="tb-time-q">{u.time_q}</p>
-              <p className="tb-time-sub">{u.time_sub}</p>
-              <div className="tb-duration-grid">
-                {([3, 6] as const).map((h) => (
+            <div className="tb-field">
+              <span className="tb-field-label">{u.lang_heading}</span>
+              <div className="tb-lang-grid">
+                {LANGS.map((l) => (
                   <button
-                    key={h}
+                    key={l.code}
                     type="button"
-                    className={`tb-duration-card${duration === h ? ' on' : ''}`}
-                    onClick={() => setDuration(h)}
-                    aria-pressed={duration === h}
+                    className={`tb-lang-card${lang === l.code ? ' on' : ''}`}
+                    onClick={() => setLang(l.code)}
+                    aria-pressed={lang === l.code}
                   >
-                    {duration === h && (
-                      <span className="tb-selected">
-                        <CheckIcon /> {u.selected}
-                      </span>
-                    )}
-                    <span className="tb-duration-big">
-                      {u.max_word} {h} {u.hours_word}
-                    </span>
-                    <span className="tb-duration-price">{fmtMoney('EUR', GUIDE_FEES[h])}</span>
-                    <span className="tb-duration-upto">{u.dur_upto}</span>
+                    <Flag code={l.code} />
+                    {l.label}
                   </button>
                 ))}
               </div>
-              <p className="tb-note tb-fee-note">{u.dur_fee_note}</p>
+              <p className="tb-note">{u.lang_guides_note}</p>
             </div>
             <div className="tb-grid2">
-              <div className="tb-field">
-                <label htmlFor="tb-date">{u.date_label}</label>
-                <div className="tb-date">
-                  <span className="tb-date-icon">
-                    <CalendarIcon />
-                  </span>
-                  <input
-                    id="tb-date"
-                    type="date"
-                    min={new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/Istanbul' })}
-                    lang={locale === 'en' ? 'en-GB' : locale}
-                    value={date}
-                    onChange={(e) => setDate(e.target.value)}
-                  />
-                  <span className={`tb-date-text${date ? ' set' : ''}`} aria-hidden="true">
-                    {date ? dateText : u.date_hint}
-                  </span>
-                </div>
-              </div>
               <div className="tb-field">
                 <span className="tb-field-label">{u.guests_label}</span>
                 <div className="tb-stepper">
@@ -845,32 +858,88 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
                 </div>
                 <p className="tb-note">{u.guests_note}</p>
               </div>
+              <div className="tb-field">
+                <label htmlFor="tb-date">{u.date_label}</label>
+                <div className="tb-date">
+                  <span className="tb-date-icon">
+                    <CalendarIcon />
+                  </span>
+                  <input
+                    id="tb-date"
+                    type="date"
+                    min={new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/Istanbul' })}
+                    lang={locale === 'en' ? 'en-GB' : locale}
+                    value={date}
+                    onChange={(e) => setDate(e.target.value)}
+                  />
+                  <span className={`tb-date-text${date ? ' set' : ''}`} aria-hidden="true">
+                    {date ? dateText : u.date_hint}
+                  </span>
+                </div>
+              </div>
             </div>
             <div className="tb-field">
-              <span className="tb-field-label">{u.lang_heading}</span>
-              <div className="tb-lang-grid">
-                {LANGS.map((l) => (
-                  <button
-                    key={l.code}
-                    type="button"
-                    className={`tb-lang-card${lang === l.code ? ' on' : ''}`}
-                    onClick={() => setLang(l.code)}
-                    aria-pressed={lang === l.code}
-                  >
-                    <Flag code={l.code} />
-                    {l.label}
-                  </button>
-                ))}
+              <span className="tb-field-label">{u.start_label}</span>
+              <div className="tb-lang-grid tb-start-grid">
+                {START_TIMES.map((t) => {
+                  const only6 = t === '10.00';
+                  const off = only6 && duration === 3;
+                  return (
+                    <button
+                      key={t}
+                      type="button"
+                      className={`tb-lang-card${startTime === t ? ' on' : ''}`}
+                      onClick={() => setStartTime(t)}
+                      disabled={off}
+                      aria-pressed={startTime === t}
+                    >
+                      {t}
+                      {only6 && <span className="tb-start-hint">{u.start_only6}</span>}
+                    </button>
+                  );
+                })}
               </div>
-              <p className="tb-note">{u.lang_note}</p>
             </div>
           </div>
         </section>
 
-        {/* ---------- 02 Meeting point ---------- */}
+        {/* ---------- 02 Step 1: how much time do you have ---------- */}
+        <section className="tb-sec" aria-label={u.time_q}>
+          <h3 className="tb-sec-title">
+            <span className="tb-sec-num">02</span> {u.time_q}
+          </h3>
+          <p className="tb-sec-sub">{u.time_sub}</p>
+          <div className="tb-panel">
+            <div className="tb-duration-grid">
+              {([3, 6] as const).map((h) => (
+                <button
+                  key={h}
+                  type="button"
+                  className={`tb-duration-card${duration === h ? ' on' : ''}`}
+                  onClick={() => setDuration(h)}
+                  aria-pressed={duration === h}
+                >
+                  {duration === h && (
+                    <span className="tb-selected">
+                      <CheckIcon /> {u.selected}
+                    </span>
+                  )}
+                  <span className="tb-duration-big">
+                    {u.max_word} {h} {u.hours_word}
+                  </span>
+                  <span className="tb-duration-price">{fmtMoney('EUR', GUIDE_FEES[h])}</span>
+                  <span className="tb-duration-upto">{u.dur_upto}</span>
+                </button>
+              ))}
+            </div>
+            <p className="tb-fee-disclaimer">{u.fee_disclaimer}</p>
+          </div>
+        </section>
+
+        {/* ---------- 03 Step 2: Meeting point ---------- */}
         <section className="tb-sec" id="tb-meeting" aria-label={u.s2}>
           <h3 className="tb-sec-title">
-            <span className="tb-sec-num">02</span> {u.s2}
+            <span className="tb-sec-num">03</span> {u.s2}
           </h3>
           <div className="tb-grid2">
             <button
@@ -881,7 +950,10 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
             >
               <span className="tb-meet-badge">{u.free_badge}</span>
               <span className="tb-meet-title">{u.meet_guide_title}</span>
-              <span className="tb-meet-desc">{u.meet_guide_desc}</span>
+              <span className="tb-meet-desc">
+                <span className="tb-meet-line">{u.meet_guide_desc}</span>
+                <span className="tb-meet-line">{u.meet_guide_line2}</span>
+              </span>
             </button>
             <button
               type="button"
@@ -893,7 +965,8 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
               <span className="tb-meet-title">{u.meet_hotel_title}</span>
               <span className="tb-meet-desc">
                 <span className="tb-meet-line">{u.hotel_line1}</span>
-                <span className="tb-meet-line">{renderEm(u.hotel_line2)}</span>
+                <span className="tb-meet-line">{u.hotel_cost_line}</span>
+                <span className="tb-meet-line">{u.hotel_transport_line}</span>
                 <span className="tb-meet-line tb-meet-fee">{u.hotel_fee_line}</span>
               </span>
             </button>
@@ -985,10 +1058,10 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
         </section>
 
         <div className="tb-cols">
-        {/* ---------- 03 Itinerary ---------- */}
+        {/* ---------- 04 Step 3: Itinerary ---------- */}
         <section className="tb-sec" id="itinerary" aria-label={u.s3}>
           <h3 className="tb-sec-title">
-            <span className="tb-sec-num">03</span> {u.s3}
+            <span className="tb-sec-num">04</span> {u.s3}
           </h3>
           <p className="tb-sec-sub">{u.s3_sub}</p>
           <div className="tb-attractions-head">
@@ -1031,7 +1104,14 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
                           </span>
                         )}
                         {a.id !== 'grand-bazaar' && (
-                          <span className="tb-meta-price">{priceLine(a)}</span>
+                          <span className="tb-meta-price">
+                            {a.id === 'topkapi' && a.ticket
+                              ? u.add_fee_line.replace(
+                                  '{price}',
+                                  fmtMoney('EUR', a.ticket.normal),
+                                )
+                              : priceLine(a)}
+                          </span>
                         )}
                         {a.kind === 'request' && <span className="tb-night-badge">{u.night_badge}</span>}
                       </span>
@@ -1171,10 +1251,10 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
           </div>
         </section>
 
-        {/* ---------- 04 Basket + Map (one section) ---------- */}
+        {/* ---------- 05 Step 4: Basket + Map (one section) ---------- */}
         <section className="tb-sec" id="tb-basket" aria-label={u.s5}>
           <h3 className="tb-sec-title">
-            <span className="tb-sec-num">04</span> {u.s5}
+            <span className="tb-sec-num">05</span> {u.s5}
           </h3>
           <div className="tb-basket">{renderBasketInner(false)}</div>
 
@@ -1217,7 +1297,7 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
         {/* ---------- 05 Booking request ---------- */}
         <section className="tb-sec" id="tb-booking" aria-label={u.s6}>
           <h3 className="tb-sec-title">
-            <span className="tb-sec-num">05</span> {u.s6}
+            <span className="tb-sec-num">06</span> {u.s6}
           </h3>
           <p className="tb-sec-sub">{u.s6_sub}</p>
           <div className="tb-form">

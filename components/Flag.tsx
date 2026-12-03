@@ -1,6 +1,6 @@
 // Inline SVG flags for the language menu. Emoji flags do not render on
 // Windows (they fall back to the country-code letters, which produced a
-// doubled "DE DE" in the header pill), so the four flags are drawn as
+// doubled "DE DE" in the header pill), so the flags are drawn as
 // small vector graphics that look identical on every platform.
 const STAR =
   'M0,-1 L0.235,-0.324 L0.951,-0.309 L0.38,0.124 L0.588,0.809 L0,0.4 L-0.588,0.809 L-0.38,0.124 L-0.951,-0.309 L-0.235,-0.324 Z';
@@ -32,6 +32,13 @@ export default function Flag({ code }: { code: string }) {
             <path d={STAR} fill="#FFDE00" transform="translate(10.8 4.6) scale(0.95)" />
             <path d={STAR} fill="#FFDE00" transform="translate(10.8 7.4) scale(0.95)" />
             <path d={STAR} fill="#FFDE00" transform="translate(9.6 10) scale(0.95)" />
+          </>
+        )}
+        {code === 'fr' && (
+          <>
+            <rect width="6.7" height="15" fill="#0055A4" />
+            <rect x="6.7" width="6.7" height="15" fill="#FFFFFF" />
+            <rect x="13.4" width="6.6" height="15" fill="#EF4135" />
           </>
         )}
         {code === 'ru' && (

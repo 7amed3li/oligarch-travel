@@ -2016,6 +2016,15 @@ footer.site a.gp-chan-btn{color:#fff}
 .tb-fee-note{text-align:center}
 .tb-lang-card{display:flex;flex-direction:column;align-items:center;gap:7px}
 .tb-lang-card .flag-ic{width:36px;height:27px}
+/* Six guide languages now (French added 2026-12-03): two even rows of
+   three on desktop; the start-time grid keeps its four-across row. */
+.tb-lang-grid{grid-template-columns:repeat(3,1fr)}
+.tb-start-grid{grid-template-columns:repeat(4,1fr)}
+.tb-lang-card:disabled{opacity:.45;cursor:not-allowed}
+.tb-start-hint{font-size:11px;font-weight:700;letter-spacing:.03em;color:#8A97A8}
+/* Ergin (2026-12-03): the guide-fee disclaimer closes the duration
+   step, bold and italic. */
+.tb-fee-disclaimer{font-size:15px;font-weight:700;font-style:italic;color:var(--tb-navy);text-align:center;margin:0}
 .tb-basket-notes{margin:10px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
 .tb-basket-notes li{font-size:13.5px;color:#5D6B82;line-height:1.5}
 .ft-logos{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:30px}
