@@ -1935,6 +1935,7 @@ footer.site a.gp-chan-btn{color:#fff}
 .tb-pin-wrap{background:none;border:0}
 .tb-pin{display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:var(--tb-navy);color:#fff;font-weight:900;font-size:15px;border:2.5px solid #fff;box-shadow:0 2px 8px rgba(16,40,62,.4)}
 .tb-pin-start{background:var(--tb-gold);color:var(--tb-navy2)}
+.tb-pin-boat{background:var(--tb-gold);color:var(--tb-navy2)}
 .tb-pin-all{display:flex;align-items:center;gap:5px;cursor:pointer}
 .tb-pin-dot{flex:none;width:13px;height:13px;border-radius:50%;background:#8A97A8;border:2px solid #fff;box-shadow:0 1px 4px rgba(16,40,62,.35)}
 .tb-pin-name{font-size:12px;font-weight:700;color:#40506B;background:rgba(255,255,255,.88);padding:2px 7px;border-radius:999px;white-space:nowrap;box-shadow:0 1px 4px rgba(16,40,62,.18)}

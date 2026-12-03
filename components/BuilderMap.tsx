@@ -39,6 +39,7 @@ const carLegCache = new Map<string, number>();
 
 export default function BuilderMap({
   stops,
+  boatStops = [],
   allStops,
   start,
   startLabel,
@@ -49,6 +50,7 @@ export default function BuilderMap({
   onPick,
 }: {
   stops: MapStop[];
+  boatStops?: MapStop[];
   allStops: MapStop[];
   start: MapPoint;
   startLabel: string;
@@ -131,7 +133,7 @@ export default function BuilderMap({
   useEffect(() => {
     draw();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [stops, allStops, start, startLabel]);
+  }, [stops, boatStops, allStops, start, startLabel]);
 
   function draw() {
     const L = LRef.current;
@@ -199,6 +201,23 @@ export default function BuilderMap({
         .on('click', () => focusRef.current?.(s.id));
       pts.push([s.lat, s.lng]);
     });
+    // Boat stops (the Bosphorus yachts): the departure point is shown
+    // as an unnumbered gold anchor marker only. A yacht is not a
+    // walking stop, so it never joins the route points and adds no
+    // walking time (bug fix, 2026-12-03: the route used to draw a
+    // foot path across the Bosphorus to the yacht's coordinates).
+    boatStops.forEach((s) => {
+      const icon = L.divIcon({
+        className: 'tb-pin-wrap',
+        html: `<span class="tb-pin tb-pin-boat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="3"/><path d="M12 22V8"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/></svg></span>`,
+        iconSize: [32, 32],
+        iconAnchor: [16, 16],
+      });
+      L.marker([s.lat, s.lng], { icon, zIndexOffset: 900 })
+        .addTo(layer)
+        .bindPopup(s.name)
+        .on('click', () => focusRef.current?.(s.id));
+    });
     if (stops.length === 0) {
       routeCbRef.current?.(null);
       // Nothing selected yet: frame the meeting point and all the pins
@@ -208,6 +227,7 @@ export default function BuilderMap({
           L.latLngBounds([
             [start.lat, start.lng],
             ...allStops.map((s): [number, number] => [s.lat, s.lng]),
+            ...boatStops.map((s): [number, number] => [s.lat, s.lng]),
           ]).pad(0.22),
         );
       }

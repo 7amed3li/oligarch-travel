@@ -536,6 +536,18 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
       })),
     [lines, locale],
   );
+  // The Bosphorus yachts (kind 'group') are not walking stops: they
+  // stay out of the route polyline and the walking-time calculation
+  // entirely, and reach the map only as unnumbered boat markers. Their
+  // visit duration still counts in the basket totals (countsToTime).
+  const routeStops = useMemo(
+    () => mapStops.filter((s) => attractionById(s.id)?.kind !== 'group'),
+    [mapStops],
+  );
+  const boatStops = useMemo(
+    () => mapStops.filter((s) => attractionById(s.id)?.kind === 'group'),
+    [mapStops],
+  );
   // The itinerary attractions are always pinned on the map (the night
   // tour and the yachts have no fixed stop, so they are not pinned);
   // closed-day attractions keep their pin, dimmed (Ergin, 2026-11-30).
@@ -1021,7 +1033,8 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
           )}
           <div className="tb-hotel-map">
             <BuilderMap
-              stops={mapStops}
+              stops={routeStops}
+              boatStops={boatStops}
               allStops={mapAllStops}
               start={mapStart}
               startLabel={
@@ -1280,7 +1293,8 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
             </button>
           )}
           <BuilderMap
-            stops={mapStops}
+            stops={routeStops}
+            boatStops={boatStops}
             allStops={mapAllStops}
             start={mapStart}
             startLabel={
