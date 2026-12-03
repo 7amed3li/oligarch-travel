@@ -1978,6 +1978,9 @@ footer.site a.gp-chan-btn{color:#fff}
 .tb-visit-total{color:var(--tb-navy);font-size:14.5px;border-top:1px solid var(--tb-line);margin-top:4px;padding-top:9px}
 .tb-visit-amt{font-size:16px;font-weight:900;color:var(--tb-navy);white-space:nowrap}
 .tb-warning{background:#FDF0EC;border:1.5px solid #D97757;color:#8C2D12;border-radius:12px;padding:13px 15px;font-size:14.5px;font-weight:700;margin:14px 0 0;line-height:1.5}
+.tb-closed-guard{background:#FDF0EC;border:1.5px solid #D97757;color:#8C2D12;border-radius:12px;padding:13px 15px;margin:0 0 18px;display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+.tb-closed-guard p{margin:0;font-size:14.5px;font-weight:700;line-height:1.5}
+.tb-closed-guard .tb-remove-btn{flex:none;padding:9px 14px}
 .tb-review-btn{width:100%;margin-top:18px;padding:15px;background:var(--tb-gold);color:var(--tb-navy2);border:0;border-radius:13px;font-size:16px;font-weight:900;letter-spacing:.12em;cursor:pointer;font-family:inherit}
 .tb-review-btn:disabled{opacity:.45;cursor:default}
 .tb-form{border:1.5px solid var(--tb-line);border-radius:18px;padding:22px 20px;background:#FBFCFE}
