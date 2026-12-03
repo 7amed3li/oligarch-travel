@@ -748,11 +748,6 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
                   {l.a.content[locale].name}
                   {l.a.kind === 'ticket' && l.sel.ticket && (
                     <span className="tb-line-detail">
-                      {': '}
-                      {l.sel.ticket === 'fast' ? u.ticket_fast : u.ticket_normal} · {guests}{' '}
-                      {guests === 1 ? u.guest_one : u.guest_many}
-                      {' · '}
-                      {u.approx} {fmtTime(l.a.minutes)}
                       <select
                         className="tb-line-select"
                         value={l.sel.ticket}
@@ -762,11 +757,16 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
                         <option value="normal">{u.ticket_normal}</option>
                         <option value="fast">{u.ticket_fast}</option>
                       </select>
+                      {' · '}
+                      {guests}{' '}
+                      {guests === 1 ? u.guest_one : u.guest_many}
+                      {' · '}
+                      {u.approx} {fmtTime(l.a.minutes)}
                     </span>
                   )}
                   {l.a.kind === 'group' && (
                     <span className="tb-line-detail">
-                      , {fmtMoney('EUR', l.a.groupPrice ?? 0)} {u.per_group}
+                      {fmtMoney('EUR', l.a.groupPrice ?? 0)} {u.per_group}
                       {' · '}
                       {guests} {guests === 1 ? u.guest_one : u.guest_many}
                       {' · '}
@@ -775,7 +775,6 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
                   )}
                   {l.a.kind === 'free' && l.a.minutes > 0 && (
                     <span className="tb-line-detail">
-                      {': '}
                       {guests} {guests === 1 ? u.guest_one : u.guest_many}
                       {' · '}
                       {l.a.minTime ? u.min_word : u.approx} {fmtTime(l.a.minutes)}

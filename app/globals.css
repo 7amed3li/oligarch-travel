@@ -1962,8 +1962,8 @@ footer.site a.gp-chan-btn{color:#fff}
 .tb-suggest6:active{transform:scale(.99)}
 .tb-line{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--tb-line);font-size:15.5px;color:var(--tb-navy)}
 .tb-line-name{font-weight:700}
-.tb-line-detail{font-weight:600;color:#5D6B82;font-size:14px}
-.tb-line-select{margin-left:10px;padding:10px 8px;min-height:44px;border:1.5px solid var(--tb-line);border-radius:8px;font-family:inherit;font-size:13.5px;color:var(--tb-navy)}
+.tb-line-detail{display:block;font-weight:600;color:#5D6B82;font-size:14px;margin-top:2px}
+.tb-line-select{margin:0;padding:0 2px 1px;min-height:0;border:0;border-bottom:1.5px solid var(--tb-line);border-radius:0;background:transparent;font-family:inherit;font-size:14px;font-weight:700;color:var(--tb-navy);cursor:pointer}
 .tb-line-right{display:inline-flex;align-items:center;gap:10px;flex:none}
 .tb-line-amt{font-weight:900;white-space:nowrap}
 .tb-total-added{margin:8px 0 0;font-size:12.5px;font-weight:800;letter-spacing:.14em;color:#8F6D2F}
