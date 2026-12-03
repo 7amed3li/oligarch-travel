@@ -1145,7 +1145,7 @@ footer.site a.ft-btn-maps:active,.ft-btn-copy:active{transform:scale(.98)}
 /* Smart Splash — Hagia Sophia (Byzantine form) gains its minarets, splits, and the official BYZIST logo reveals (Ergin concept, final spec 2026-11-30; Atatürk beat tried and removed the same night — see SmartSplash.tsx) */
 html.splash-done .ss-root{display:none!important}
 @keyframes ssFailSafe{0%,92%{opacity:1;visibility:visible;pointer-events:auto}100%{opacity:0;visibility:hidden;pointer-events:none}}
-.ss-root{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent;background:linear-gradient(165deg,#1A2B49 0%,#0E192E 100%);animation:ssFailSafe 4.2s ease forwards}
+.ss-root{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent;background:linear-gradient(165deg,#1A2B49 0%,#0E192E 100%);animation:ssFailSafe 1.6s ease forwards}
 .ss-stage{position:relative;width:min(320px,84vw);height:360px}
 .ss-seam{position:absolute;left:50%;top:50%;width:2px;height:180px;transform:translate(-50%,-50%);background:linear-gradient(180deg,transparent 0%,rgba(198,161,91,.55) 18%,#C6A15B 50%,rgba(198,161,91,.55) 82%,transparent 100%);box-shadow:0 0 22px 2px rgba(198,161,91,.55);opacity:0;pointer-events:none}
 .ss-hs{position:absolute;left:50%;top:50%;width:264px;height:183px;opacity:0;filter:drop-shadow(0 0 16px rgba(198,161,91,.35));pointer-events:none}
@@ -1965,6 +1965,9 @@ footer.site a.gp-chan-btn{color:#fff}
 .tb-line-select{margin-left:10px;padding:10px 8px;min-height:44px;border:1.5px solid var(--tb-line);border-radius:8px;font-family:inherit;font-size:13.5px;color:var(--tb-navy)}
 .tb-line-right{display:inline-flex;align-items:center;gap:10px;flex:none}
 .tb-line-amt{font-weight:900;white-space:nowrap}
+.tb-total-added{margin:8px 0 0;font-size:12.5px;font-weight:800;letter-spacing:.14em;color:#8F6D2F}
+.tb-basket-map{margin-top:22px;border-top:1px solid var(--tb-line);padding-top:2px}
+.tb-basket-map .tb-sub-title{margin:14px 0 10px}
 /* Audit #13: the glyph stays small but the hit area becomes 44x44
    (was 20x25); negative margins keep the row's height and the visual
    position of the x exactly where they were. */
@@ -2095,26 +2098,12 @@ footer.site a.gp-chan-btn{color:#fff}
   .tb-cartbar-btn{background:#C6A15B;color:#10283E;border:none;font-family:inherit;font-weight:800;font-size:13.5px;padding:10px 14px;border-radius:10px;cursor:pointer;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center}
 }
 @media (min-width:1024px){
-  /* Builder columns (2026-12-02, Ergin's instruction): the old grid
-     reserved a 400px second column that no section was ever placed
-     in, so the itinerary cards rendered squeezed into the left ~63%
-     of the wrap with a dead empty column beside them (his PC
-     screenshot). Now the column earns its place: the itinerary sits
-     left and MY TOUR BASKET sits right as a sticky panel, updating
-     live as attractions are added. The map and the booking form
-     take full-width rows below; the form panel is capped near its
-     previous rendered width. */
-  .tb-cols{display:grid;grid-template-columns:minmax(0,1fr) 400px;column-gap:28px;align-items:start}
-  .tb-cols>.tb-sec{min-width:0}
-  #itinerary{grid-column:1;grid-row:1}
-  #tb-basket{grid-column:2;grid-row:1;position:sticky;top:114px;max-height:calc(100vh - 130px);overflow-y:auto}
-  #tb-map{grid-column:1 / -1;grid-row:2}
-  #tb-booking{grid-column:1 / -1;grid-row:3}
+  /* Builder flow (2026-12-03): the steps now run in one numbered
+     column, 01 places through 06 booking request, so the 2026-12-02
+     two-column grid (itinerary left, sticky basket right) is gone.
+     The booking form panel keeps its capped width. */
   #tb-booking .tb-form{max-width:820px}
 }
-/* The map is its own section since 2026-12-02; as a sub-block of
-   the basket section it needed no top padding of its own. */
-#tb-map{padding-top:4px}
 @media (max-width:1023px){
   /* Mobile basket sheet (2026-12-02): opened from the sticky bottom
      bar once at least one attraction is in the basket; renders the

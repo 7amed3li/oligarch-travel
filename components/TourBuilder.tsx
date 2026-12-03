@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useRef, useState, useEffect } from 'react';
+import { useMemo, useRef, useState, useEffect, type ReactNode } from 'react';
 import dynamic from 'next/dynamic';
 import type { Locale } from '@/data/tours';
 import {
@@ -76,6 +76,10 @@ const LANGS: { code: GuideLang; label: string; en: string }[] = [
 // Ergin's start times (2026-12-03): the 10.00 start is offered only
 // on the 6-hour tour.
 const START_TIMES = ['8.30', '9.00', '9.30', '10.00'];
+
+// Shared empty stop list for the meeting step's location-only map:
+// a stable reference, so that map does not redraw on every render.
+const NO_STOPS: { id: string; name: string; lat: number; lng: number; closed?: boolean }[] = [];
 
 interface Sel {
   id: string;
@@ -590,6 +594,32 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
     return stopsText;
   })();
 
+  // The tour map lives inside the basket section (Ergin, 2026-12-03):
+  // prices first, then the programme on the map, then the booking
+  // request. It is passed to the basket panel as an extra block, so
+  // the mobile basket sheet keeps the plain panel without a map.
+  const basketMap = (
+    <div className="tb-basket-map">
+      <h4 className="tb-sub-title">{u.s4}</h4>
+      <p className="tb-sec-sub">{u.s4_sub}</p>
+      <BuilderMap
+        stops={routeStops}
+        boatStops={boatStops}
+        allStops={mapAllStops}
+        start={mapStart}
+        startLabel={
+          meeting === 'hotel'
+            ? hotelName || u.map_start_hotel
+            : u.map_start_fs
+        }
+        hotelStart={meeting === 'hotel' && !!effHotel}
+        onRoute={setRouteInfo}
+        onFocus={focusAttraction}
+      />
+      <p className="tb-map-summary">{mapSummary}</p>
+    </div>
+  );
+
   function priceLine(a: (typeof ATTRACTIONS)[number]): string {
     if (a.kind === 'ticket' && a.ticket) {
       const p = fmtMoney('EUR', a.ticket.normal);
@@ -681,7 +711,7 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
   // section panel (desktop sidebar / mobile flow) and the mobile
   // basket sheet that opens from the sticky bottom bar. Same state
   // and handlers, so both always show the same basket.
-  const renderBasketInner = (inSheet: boolean) => (
+  const renderBasketInner = (inSheet: boolean, extras?: ReactNode) => (
     <>
             {sel.length === 0 && <p className="tb-basket-empty">{u.basket_empty}</p>}
             {sel.length === 0 && (
@@ -698,6 +728,9 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
               <span>{u.guide_line.replace('{h}', String(duration))}</span>
               <span className="tb-line-amt">{fmtMoney('EUR', GUIDE_FEES[duration])}</span>
             </div>
+            <p className="tb-total-added">
+              {u.total_added}: {sel.length}
+            </p>
             {lines.map((l) => (
               <div className="tb-line tb-line-attraction" key={l.a.id}>
                 <span className="tb-line-name">
@@ -796,6 +829,7 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
                   .replace('{h}', String(duration))}
               </p>
             )}
+            {extras}
             <button
               type="button"
               className="tb-review-btn"
@@ -820,269 +854,12 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
       </div>
 
       <div className="wrap">
-        {/* ---------- 01 Tour details (Ergin, 2026-12-03: guide
-            language, guests, date and start time come first, in
-            exactly this order; the duration is its own step below) */}
-        <section className="tb-sec" aria-label={u.s1}>
-          <h3 className="tb-sec-title">
-            <span className="tb-sec-num">01</span> {u.s1}
-          </h3>
-          <div className="tb-panel">
-            <div className="tb-field">
-              <span className="tb-field-label">{u.lang_heading}</span>
-              <div className="tb-lang-grid">
-                {LANGS.map((l) => (
-                  <button
-                    key={l.code}
-                    type="button"
-                    className={`tb-lang-card${lang === l.code ? ' on' : ''}`}
-                    onClick={() => setLang(l.code)}
-                    aria-pressed={lang === l.code}
-                  >
-                    <Flag code={l.code} />
-                    {l.label}
-                  </button>
-                ))}
-              </div>
-              <p className="tb-note">{u.lang_guides_note}</p>
-            </div>
-            <div className="tb-grid2">
-              <div className="tb-field">
-                <span className="tb-field-label">{u.guests_label}</span>
-                <div className="tb-stepper">
-                  <button
-                    type="button"
-                    aria-label="−"
-                    onClick={() => setGuests((g) => Math.max(1, g - 1))}
-                    disabled={guests <= 1}
-                  >
-                    −
-                  </button>
-                  <span className="tb-stepper-val">{guests}</span>
-                  <button
-                    type="button"
-                    aria-label="+"
-                    onClick={() => setGuests((g) => Math.min(8, g + 1))}
-                    disabled={guests >= 8}
-                  >
-                    +
-                  </button>
-                </div>
-                <p className="tb-note">{u.guests_note}</p>
-              </div>
-              <div className="tb-field">
-                <label htmlFor="tb-date">{u.date_label}</label>
-                <div className="tb-date">
-                  <span className="tb-date-icon">
-                    <CalendarIcon />
-                  </span>
-                  <input
-                    id="tb-date"
-                    type="date"
-                    min={new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/Istanbul' })}
-                    lang={locale === 'en' ? 'en-GB' : locale}
-                    value={date}
-                    onChange={(e) => setDate(e.target.value)}
-                  />
-                  <span className={`tb-date-text${date ? ' set' : ''}`} aria-hidden="true">
-                    {date ? dateText : u.date_hint}
-                  </span>
-                </div>
-              </div>
-            </div>
-            <div className="tb-field">
-              <span className="tb-field-label">{u.start_label}</span>
-              <div className="tb-lang-grid tb-start-grid">
-                {START_TIMES.map((t) => {
-                  const only6 = t === '10.00';
-                  const off = only6 && duration === 3;
-                  return (
-                    <button
-                      key={t}
-                      type="button"
-                      className={`tb-lang-card${startTime === t ? ' on' : ''}`}
-                      onClick={() => setStartTime(t)}
-                      disabled={off}
-                      aria-pressed={startTime === t}
-                    >
-                      {t}
-                      {only6 && <span className="tb-start-hint">{u.start_only6}</span>}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ---------- 02 Step 1: how much time do you have ---------- */}
-        <section className="tb-sec" aria-label={u.time_q}>
-          <h3 className="tb-sec-title">
-            <span className="tb-sec-num">02</span> {u.time_q}
-          </h3>
-          <p className="tb-sec-sub">{u.time_sub}</p>
-          <div className="tb-panel">
-            <div className="tb-duration-grid">
-              {([3, 6] as const).map((h) => (
-                <button
-                  key={h}
-                  type="button"
-                  className={`tb-duration-card${duration === h ? ' on' : ''}`}
-                  onClick={() => setDuration(h)}
-                  aria-pressed={duration === h}
-                >
-                  {duration === h && (
-                    <span className="tb-selected">
-                      <CheckIcon /> {u.selected}
-                    </span>
-                  )}
-                  <span className="tb-duration-big">
-                    {u.max_word} {h} {u.hours_word}
-                  </span>
-                  <span className="tb-duration-price">{fmtMoney('EUR', GUIDE_FEES[h])}</span>
-                  <span className="tb-duration-upto">{u.dur_upto}</span>
-                </button>
-              ))}
-            </div>
-            <p className="tb-fee-disclaimer">{u.fee_disclaimer}</p>
-          </div>
-        </section>
-
-        {/* ---------- 03 Step 2: Meeting point ---------- */}
-        <section className="tb-sec" id="tb-meeting" aria-label={u.s2}>
-          <h3 className="tb-sec-title">
-            <span className="tb-sec-num">03</span> {u.s2}
-          </h3>
-          <div className="tb-grid2">
-            <button
-              type="button"
-              className={`tb-meet-card${meeting === 'guide' ? ' on' : ''}`}
-              onClick={() => setMeeting('guide')}
-              aria-pressed={meeting === 'guide'}
-            >
-              <span className="tb-meet-badge">{u.free_badge}</span>
-              <span className="tb-meet-title">{u.meet_guide_title}</span>
-              <span className="tb-meet-desc">
-                <span className="tb-meet-line">{u.meet_guide_desc}</span>
-                <span className="tb-meet-line">{u.meet_guide_line2}</span>
-              </span>
-            </button>
-            <button
-              type="button"
-              className={`tb-meet-card${meeting === 'hotel' ? ' on' : ''}`}
-              onClick={() => setMeeting('hotel')}
-              aria-pressed={meeting === 'hotel'}
-            >
-              <span className="tb-meet-badge gold">+{fmtMoney('EUR', HOTEL_FEE)}</span>
-              <span className="tb-meet-title">{u.meet_hotel_title}</span>
-              <span className="tb-meet-desc">
-                <span className="tb-meet-line">{u.hotel_line1}</span>
-                <span className="tb-meet-line">{u.hotel_cost_line}</span>
-                <span className="tb-meet-line">{u.hotel_transport_line}</span>
-                <span className="tb-meet-line tb-meet-fee">{u.hotel_fee_line}</span>
-              </span>
-            </button>
-          </div>
-          {meeting === 'hotel' && (
-            <div className="tb-grid2 tb-hotel-fields">
-              <div className="tb-field">
-                <label htmlFor="tb-hotel-name">{u.hotel_name_label}</label>
-                <div className="tb-hotel-search">
-                  <input
-                    id="tb-hotel-name"
-                    value={hotelName}
-                    onChange={(e) => onHotelNameChange(e.target.value)}
-                    onFocus={() => suggestions.length > 0 && setSugOpen(true)}
-                    onBlur={() => window.setTimeout(() => setSugOpen(false), 150)}
-                    placeholder={u.hotel_name_ph}
-                    autoComplete="off"
-                    role="combobox"
-                    aria-expanded={sugOpen}
-                    aria-controls="tb-hotel-sug"
-                  />
-                  {sugOpen && suggestions.length > 0 && (
-                    <ul className="tb-sug" id="tb-hotel-sug" role="listbox">
-                      {suggestions.map((s, i) => (
-                        <li key={`${s.name}-${i}`} role="option" aria-selected="false">
-                          <button
-                            type="button"
-                            onMouseDown={(e) => {
-                              e.preventDefault();
-                              pickSuggestion(s);
-                            }}
-                          >
-                            <span className="tb-sug-name">{s.name}</span>
-                            {s.address && <span className="tb-sug-addr">{s.address}</span>}
-                          </button>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
-              </div>
-              <div className="tb-field">
-                <label htmlFor="tb-hotel-addr">{u.hotel_addr_label}</label>
-                <input
-                  id="tb-hotel-addr"
-                  value={hotelAddr}
-                  onChange={(e) => setHotelAddr(e.target.value)}
-                  placeholder={u.hotel_addr_ph}
-                />
-              </div>
-            </div>
-          )}
-          <div className="tb-hotel-map">
-            <BuilderMap
-              stops={routeStops}
-              boatStops={boatStops}
-              allStops={mapAllStops}
-              start={mapStart}
-              startLabel={
-                meeting === 'hotel'
-                  ? hotelName || u.map_start_hotel
-                  : u.map_start_fs
-              }
-              hotelStart={meeting === 'hotel' && !!effHotel}
-              onRoute={setRouteInfo}
-              onFocus={focusAttraction}
-              picking={picking && meeting === 'hotel'}
-              onPick={applyPin}
-            />
-          </div>
-          {meeting === 'hotel' && (
-            <button
-              type="button"
-              className={`tb-pick-btn${picking ? ' on' : ''}`}
-              onClick={() => setPicking((v) => !v)}
-            >
-              {picking ? u.pin_tap_hint : hotelPin ? u.hotel_pinned : u.set_hotel_map}
-            </button>
-          )}
-          {meeting === 'guide' && (
-            <div className="tb-meeting-card">
-              <FooterMeetingCard
-                locale={locale}
-                address={MEETING_DEFAULT[locale]}
-                meetingNote={TOURS_UI[locale].meeting}
-                label={TOURS_UI[locale].meeting_label}
-              />
-            </div>
-          )}
-        </section>
-
-        <div className="tb-cols">
-        {/* ---------- 04 Step 3: Itinerary ---------- */}
+        {/* ---------- 01 Step 1: Itinerary (places first) ---------- */}
         <section className="tb-sec" id="itinerary" aria-label={u.s3}>
           <h3 className="tb-sec-title">
-            <span className="tb-sec-num">04</span> {u.s3}
+            <span className="tb-sec-num">01</span> {u.s3}
           </h3>
           <p className="tb-sec-sub">{u.s3_sub}</p>
-          <div className="tb-attractions-head">
-            <span>{u.your_attractions}</span>
-            <span className="tb-added-count">
-              {u.added_count.replace('{n}', String(sel.length))}
-            </span>
-          </div>
           <p className="tb-note">{u.tap_hint}</p>
           <div className="tb-cards">
             {visibleAttractions.map((a) => {
@@ -1267,22 +1044,232 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
           </div>
         </section>
 
-        {/* ---------- 05 Step 4: Basket + Map (one section) ---------- */}
-        <section className="tb-sec" id="tb-basket" aria-label={u.s5}>
+        {/* ---------- 02 Step 2: duration and start time in one block ---------- */}
+        <section className="tb-sec" aria-label={u.time_q}>
           <h3 className="tb-sec-title">
-            <span className="tb-sec-num">05</span> {u.s5}
+            <span className="tb-sec-num">02</span> {u.time_q}
           </h3>
-          <div className="tb-basket">{renderBasketInner(false)}</div>
-
+          <p className="tb-sec-sub">{u.time_sub}</p>
+          <div className="tb-panel">
+            <div className="tb-duration-grid">
+              {([3, 6] as const).map((h) => (
+                <button
+                  key={h}
+                  type="button"
+                  className={`tb-duration-card${duration === h ? ' on' : ''}`}
+                  onClick={() => setDuration(h)}
+                  aria-pressed={duration === h}
+                >
+                  {duration === h && (
+                    <span className="tb-selected">
+                      <CheckIcon /> {u.selected}
+                    </span>
+                  )}
+                  <span className="tb-duration-big">
+                    {u.max_word} {h} {u.hours_word}
+                  </span>
+                  <span className="tb-duration-price">{fmtMoney('EUR', GUIDE_FEES[h])}</span>
+                  <span className="tb-duration-upto">{u.dur_upto}</span>
+                </button>
+              ))}
+            </div>
+            <p className="tb-fee-disclaimer">{u.fee_disclaimer}</p>
+            <div className="tb-field">
+              <span className="tb-field-label">{u.start_label}</span>
+              <div className="tb-lang-grid tb-start-grid">
+                {START_TIMES.map((t) => {
+                  const only6 = t === '10.00';
+                  const off = only6 && duration === 3;
+                  return (
+                    <button
+                      key={t}
+                      type="button"
+                      className={`tb-lang-card${startTime === t ? ' on' : ''}`}
+                      onClick={() => setStartTime(t)}
+                      disabled={off}
+                      aria-pressed={startTime === t}
+                    >
+                      {t}
+                      {only6 && <span className="tb-start-hint">{u.start_only6}</span>}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
         </section>
 
-        {/* Map: its own section since 2026-12-02 (was a sub-block of
-            the basket section): on desktop the basket now sits sticky
-            beside the itinerary, so the map needs its own full-width
-            row. DOM order and mobile stacking are unchanged. */}
-        <section className="tb-sec" id="tb-map" aria-label={u.s4}>
-          <h4 className="tb-sub-title">{u.s4}</h4>
-          <p className="tb-sec-sub">{u.s4_sub}</p>
+        {/* ---------- 03 Step 3: date, guests and guide language ---------- */}
+        <section className="tb-sec" aria-label={u.s1}>
+          <h3 className="tb-sec-title">
+            <span className="tb-sec-num">03</span> {u.s1}
+          </h3>
+          <div className="tb-panel">
+            <div className="tb-grid2">
+              <div className="tb-field">
+                <label htmlFor="tb-date">{u.date_label}</label>
+                <div className="tb-date">
+                  <span className="tb-date-icon">
+                    <CalendarIcon />
+                  </span>
+                  <input
+                    id="tb-date"
+                    type="date"
+                    min={new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/Istanbul' })}
+                    lang={locale === 'en' ? 'en-GB' : locale}
+                    value={date}
+                    onChange={(e) => setDate(e.target.value)}
+                  />
+                  <span className={`tb-date-text${date ? ' set' : ''}`} aria-hidden="true">
+                    {date ? dateText : u.date_hint}
+                  </span>
+                </div>
+              </div>
+              <div className="tb-field">
+                <span className="tb-field-label">{u.guests_label}</span>
+                <div className="tb-stepper">
+                  <button
+                    type="button"
+                    aria-label="−"
+                    onClick={() => setGuests((g) => Math.max(1, g - 1))}
+                    disabled={guests <= 1}
+                  >
+                    −
+                  </button>
+                  <span className="tb-stepper-val">{guests}</span>
+                  <button
+                    type="button"
+                    aria-label="+"
+                    onClick={() => setGuests((g) => Math.min(8, g + 1))}
+                    disabled={guests >= 8}
+                  >
+                    +
+                  </button>
+                </div>
+                <p className="tb-note">{u.guests_note}</p>
+              </div>
+            </div>
+            <div className="tb-field">
+              <span className="tb-field-label">{u.lang_heading}</span>
+              <div className="tb-lang-grid">
+                {LANGS.map((l) => (
+                  <button
+                    key={l.code}
+                    type="button"
+                    className={`tb-lang-card${lang === l.code ? ' on' : ''}`}
+                    onClick={() => setLang(l.code)}
+                    aria-pressed={lang === l.code}
+                  >
+                    <Flag code={l.code} />
+                    {l.label}
+                  </button>
+                ))}
+              </div>
+              <p className="tb-note">{u.lang_guides_note}</p>
+            </div>
+          </div>
+        </section>
+
+        {/* ---------- 04 Step 4: Meeting point (location map only:
+            the itinerary route map lives in the basket, step 05) ---------- */}
+        <section className="tb-sec" id="tb-meeting" aria-label={u.s2}>
+          <h3 className="tb-sec-title">
+            <span className="tb-sec-num">04</span> {u.s2}
+          </h3>
+          <div className="tb-grid2">
+            <button
+              type="button"
+              className={`tb-meet-card${meeting === 'guide' ? ' on' : ''}`}
+              onClick={() => setMeeting('guide')}
+              aria-pressed={meeting === 'guide'}
+            >
+              <span className="tb-meet-badge">{u.free_badge}</span>
+              <span className="tb-meet-title">{u.meet_guide_title}</span>
+              <span className="tb-meet-desc">
+                <span className="tb-meet-line">{u.meet_guide_desc}</span>
+                <span className="tb-meet-line">{u.meet_guide_line2}</span>
+              </span>
+            </button>
+            <button
+              type="button"
+              className={`tb-meet-card${meeting === 'hotel' ? ' on' : ''}`}
+              onClick={() => setMeeting('hotel')}
+              aria-pressed={meeting === 'hotel'}
+            >
+              <span className="tb-meet-badge gold">+{fmtMoney('EUR', HOTEL_FEE)}</span>
+              <span className="tb-meet-title">{u.meet_hotel_title}</span>
+              <span className="tb-meet-desc">
+                <span className="tb-meet-line">{u.hotel_line1}</span>
+                <span className="tb-meet-line">{u.hotel_cost_line}</span>
+                <span className="tb-meet-line">{u.hotel_transport_line}</span>
+                <span className="tb-meet-line tb-meet-fee">{u.hotel_fee_line}</span>
+              </span>
+            </button>
+          </div>
+          {meeting === 'hotel' && (
+            <div className="tb-grid2 tb-hotel-fields">
+              <div className="tb-field">
+                <label htmlFor="tb-hotel-name">{u.hotel_name_label}</label>
+                <div className="tb-hotel-search">
+                  <input
+                    id="tb-hotel-name"
+                    value={hotelName}
+                    onChange={(e) => onHotelNameChange(e.target.value)}
+                    onFocus={() => suggestions.length > 0 && setSugOpen(true)}
+                    onBlur={() => window.setTimeout(() => setSugOpen(false), 150)}
+                    placeholder={u.hotel_name_ph}
+                    autoComplete="off"
+                    role="combobox"
+                    aria-expanded={sugOpen}
+                    aria-controls="tb-hotel-sug"
+                  />
+                  {sugOpen && suggestions.length > 0 && (
+                    <ul className="tb-sug" id="tb-hotel-sug" role="listbox">
+                      {suggestions.map((s, i) => (
+                        <li key={`${s.name}-${i}`} role="option" aria-selected="false">
+                          <button
+                            type="button"
+                            onMouseDown={(e) => {
+                              e.preventDefault();
+                              pickSuggestion(s);
+                            }}
+                          >
+                            <span className="tb-sug-name">{s.name}</span>
+                            {s.address && <span className="tb-sug-addr">{s.address}</span>}
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              </div>
+              <div className="tb-field">
+                <label htmlFor="tb-hotel-addr">{u.hotel_addr_label}</label>
+                <input
+                  id="tb-hotel-addr"
+                  value={hotelAddr}
+                  onChange={(e) => setHotelAddr(e.target.value)}
+                  placeholder={u.hotel_addr_ph}
+                />
+              </div>
+            </div>
+          )}
+          <div className="tb-hotel-map">
+            <BuilderMap
+              stops={NO_STOPS}
+              boatStops={NO_STOPS}
+              allStops={NO_STOPS}
+              start={mapStart}
+              startLabel={
+                meeting === 'hotel'
+                  ? hotelName || u.map_start_hotel
+                  : u.map_start_fs
+              }
+              hotelStart={meeting === 'hotel' && !!effHotel}
+              picking={picking && meeting === 'hotel'}
+              onPick={applyPin}
+            />
+          </div>
           {meeting === 'hotel' && (
             <button
               type="button"
@@ -1292,26 +1279,28 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
               {picking ? u.pin_tap_hint : hotelPin ? u.hotel_pinned : u.set_hotel_map}
             </button>
           )}
-          <BuilderMap
-            stops={routeStops}
-            boatStops={boatStops}
-            allStops={mapAllStops}
-            start={mapStart}
-            startLabel={
-              meeting === 'hotel'
-                ? hotelName || u.map_start_hotel
-                : u.map_start_fs
-            }
-            hotelStart={meeting === 'hotel' && !!effHotel}
-            onRoute={setRouteInfo}
-            onFocus={focusAttraction}
-            picking={picking && meeting === 'hotel'}
-            onPick={applyPin}
-          />
-          <p className="tb-map-summary">{mapSummary}</p>
+          {meeting === 'guide' && (
+            <div className="tb-meeting-card">
+              <FooterMeetingCard
+                locale={locale}
+                address={MEETING_DEFAULT[locale]}
+                meetingNote={TOURS_UI[locale].meeting}
+                label={TOURS_UI[locale].meeting_label}
+              />
+            </div>
+          )}
         </section>
 
-        {/* ---------- 05 Booking request ---------- */}
+        {/* ---------- 05 Step 5: Basket, with the tour map inside ---------- */}
+        <section className="tb-sec" id="tb-basket" aria-label={u.s5}>
+          <h3 className="tb-sec-title">
+            <span className="tb-sec-num">05</span> {u.s5}
+          </h3>
+          <div className="tb-basket">{renderBasketInner(false, basketMap)}</div>
+
+        </section>
+
+        {/* ---------- 06 Booking request ---------- */}
         <section className="tb-sec" id="tb-booking" aria-label={u.s6}>
           <h3 className="tb-sec-title">
             <span className="tb-sec-num">06</span> {u.s6}
@@ -1402,7 +1391,6 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
             <p className="tb-note">{u.request_note}</p>
           </div>
         </section>
-        </div>
       </div>
       {basketOpen && (
         <>

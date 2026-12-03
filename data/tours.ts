@@ -1183,7 +1183,7 @@ export const UI: Record<Locale, any> = {
   "grp_fullday": "Ganztägiges Istanbul",
   "discover_title": "Lernen Sie Ihren Guide kennen",
   "discover_sub": "Ergin Karakoyun, lizenzierter Spezialist für das Kulturerbe · Seit 1995",
-  "hero_topline": "Von Byzanz nach Istanbul: BYZIST",
+  "hero_topline": "Von Byzanz bis Istanbul",
   "footer_form": "Kontaktformular",
   "form_title": "Ergin kontaktieren",
   "form_sub": "Schreiben Sie eine Nachricht, sie geht direkt an Ergin. Seine E-Mail-Adresse wird dabei nicht angezeigt.",

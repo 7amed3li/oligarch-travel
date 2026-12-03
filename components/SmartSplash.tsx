@@ -23,7 +23,13 @@ import Logo from './Logo';
    globals.css remains the hard backstop. The intro plays on EVERY
    page load (owner ruling, 2026-11-30: the earlier once-per-session
    sessionStorage guard was removed — reviewers reopening the site
-   must always see it). Tap-to-skip still applies per load. */
+   must always see it). Tap-to-skip still applies per load.
+   SUPERSEDED 2026-12-03 (Ergin/Hamed): the every-load ruling is
+   reversed. The splash now plays ONCE per browser session
+   (sessionStorage 'byzist-splash-seen'; the layout's inline script
+   pre-hides it on later loads so it never covers the bottom
+   navigation bar again), and the same choreography is compressed
+   to ≈1.2s via timeline timeScale. Tap-to-skip still applies. */
 
 const GOLD = '#C6A15B';
 
@@ -127,6 +133,24 @@ export default function SmartSplash() {
       setVisible(false);
       return;
     }
+    // Once per browser session (2026-12-03): a guest who has seen
+    // the intro in this session never sees it again; the flag is set
+    // as the animation starts, so even a mid-intro reload counts.
+    let seen = false;
+    try {
+      seen = !!window.sessionStorage.getItem('byzist-splash-seen');
+    } catch {
+      seen = false;
+    }
+    if (seen) {
+      finishSplash();
+      return;
+    }
+    try {
+      window.sessionStorage.setItem('byzist-splash-seen', '1');
+    } catch {
+      // Storage unavailable: the intro simply plays, as before.
+    }
 
     const root = rootRef.current;
     if (!root) return;
@@ -143,6 +167,9 @@ export default function SmartSplash() {
 
       const tl = gsap.timeline({ onComplete: finishSplash });
       tlRef.current = tl;
+      // The choreography below is timed for ≈3.5s; since 2026-12-03
+      // it plays compressed to ≈1.2s (3.5 / 2.92), same beats.
+      tl.timeScale(2.92);
 
       // 1) Hagia Sophia in its Byzantine form — dome, semi-domes,
       //    exedrae, NO minarets (0 → ~0.7s)
@@ -165,7 +192,7 @@ export default function SmartSplash() {
         .to(root, { opacity: 0, duration: 0.45, ease: 'power1.out' }, 3.05);
     }, root);
 
-    const safetyTimer = setTimeout(finishSplash, 4200);
+    const safetyTimer = setTimeout(finishSplash, 1800);
 
     return () => {
       clearTimeout(safetyTimer);

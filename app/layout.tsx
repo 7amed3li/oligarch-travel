@@ -66,7 +66,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{var r=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;var p=location.pathname;var skip=p.indexOf('/admin')===0||p.indexOf('/design-board')===0;if(r||skip){document.documentElement.classList.add('splash-done');}}catch(e){}`,
+            __html: `try{var r=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;var p=location.pathname;var skip=p.indexOf('/admin')===0||p.indexOf('/design-board')===0;var seen=false;try{seen=!!sessionStorage.getItem('byzist-splash-seen');}catch(e2){}if(r||skip||seen){document.documentElement.classList.add('splash-done');}}catch(e){}`,
           }}
         />
       </head>

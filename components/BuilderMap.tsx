@@ -230,6 +230,11 @@ export default function BuilderMap({
             ...boatStops.map((s): [number, number] => [s.lat, s.lng]),
           ]).pad(0.22),
         );
+      } else {
+        // Location-only use (the meeting step's map since 2026-12-03):
+        // no pins to frame, so centre on the start point itself; the
+        // start moves when the guest picks or pins a hotel.
+        map.setView([start.lat, start.lng], Math.max(map.getZoom(), 14));
       }
       return;
     }
