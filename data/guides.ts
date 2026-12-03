@@ -47,6 +47,7 @@ export const BEST_GUIDE_PAGE: GuidePageDef = {
         zh: 'Ergin 在圣索菲亚大教堂内为私人团讲解',
         tr: "Ergin, Ayasofya'da özel bir gruba rehberlik ederken",
         ru: 'Эргин ведёт частную экскурсию внутри собора Святой Софии',
+        "fr": "Ergin guidant un groupe privé à l'intérieur de Sainte-Sophie"
       },
     },
     {
@@ -57,6 +58,7 @@ export const BEST_GUIDE_PAGE: GuidePageDef = {
         zh: 'Ergin 与私人团在伊斯坦布尔一座清真寺内',
         tr: "Ergin, İstanbul'da bir camide özel grubuyla",
         ru: 'Эргин с частной группой внутри стамбульской мечети',
+        "fr": "Ergin avec un groupe privé à l'intérieur d'une mosquée d'Istanbul"
       },
     },
   ],
@@ -66,6 +68,7 @@ export const BEST_GUIDE_PAGE: GuidePageDef = {
     zh: '伊斯坦布尔最佳私人导游：持证，32 年经验 | BYZIST',
     tr: 'İstanbul’un En İyi Özel Tur Rehberi: Lisanslı, 32 Yıl | BYZIST',
     ru: "Лучший частный гид в Стамбуле: лицензированный, 32 года опыта | BYZIST",
+    "fr": "Meilleur guide privé à Istanbul : agréé, 32 ans | BYZIST"
   },
   seoDesc: {
     en: 'What makes the best private tour guide in Istanbul, and how Ergin Karakoyun measures up: licensed guide, founding delegate of the Chamber of Turkey Guides, 32 years in Sultanahmet, TripAdvisor 4.7/5 (58 reviews), Airbnb 4.86 (36). Private tours from €50 per group.',
@@ -73,6 +76,7 @@ export const BEST_GUIDE_PAGE: GuidePageDef = {
     zh: '伊斯坦布尔最佳私人导游的标准是什么，Ergin Karakoyun 如何达标：持证导游、土耳其导游协会创始代表、苏丹艾哈迈德 32 年经验、TripAdvisor 4.7/5（58 条评价）、Airbnb 4.86（36 条）。私人游每组 €50 起。',
     tr: 'İstanbul’da özel rehber seçerken neye bakılır, Ergin Karakoyun bu ölçütleri karşılıyor mu: lisanslı rehber, Türkiye Rehberler Odası kurucu delegesi, Sultanahmet’te 32 yıl, TripAdvisor 4,7/5 (58 yorum), Airbnb 4,86 (36). Özel turlar grup başına €50’den başlar.',
     ru: "Что отличает хорошего частного гида в Стамбуле и как этим критериям соответствует Эргин Каракоюн: лицензированный гид, делегат-основатель Палаты гидов Турции, 32 года в Султанахмете, TripAdvisor 4,7/5 (58 отзывов), Airbnb 4,86 (36). Частные туры от €50 за группу.",
+    "fr": "Ce qui fait le meilleur guide privé à Istanbul, et comment Ergin Karakoyun s'y mesure : guide agréé, délégué fondateur de la Chambre des guides de Turquie, 32 ans à Sultanahmet, TripAdvisor 4,7/5 (58 avis), Airbnb 4,86 (36). Visites privées à partir de €50 par groupe."
   },
   h1: {
     en: 'Best Private Tour Guide in Istanbul',
@@ -80,6 +84,7 @@ export const BEST_GUIDE_PAGE: GuidePageDef = {
     zh: '伊斯坦布尔最佳私人导游',
     tr: 'İstanbul’un En İyi Özel Tur Rehberi',
     ru: "Лучший частный гид в Стамбуле",
+    "fr": "Meilleur guide privé à Istanbul"
   },
   crumbLabel: {
     en: 'Best Private Tour Guide',
@@ -87,6 +92,7 @@ export const BEST_GUIDE_PAGE: GuidePageDef = {
     zh: '最佳私人导游',
     tr: 'En İyi Özel Tur Rehberi',
     ru: "Лучший частный гид",
+    "fr": "Meilleur guide privé"
   },
   intro: {
     en: 'If you’re comparing private guides in Istanbul, the honest answer is that “best” is a checklist, not a slogan: a real licence, decades on these streets, reviews you can verify on independent platforms, and prices published before you book. Ergin Karakoyun ticks every line, licensed professional tourist guide, founding delegate of the Chamber of Turkey Guides, 32 years guiding in Sultanahmet, and the guide who led the very first Topkapi Palace night tour on 29 June 2024.',
@@ -94,6 +100,7 @@ export const BEST_GUIDE_PAGE: GuidePageDef = {
     zh: '如果您正在比较伊斯坦布尔的私人导游，先说实话：“最好”不是一句口号，要看一张清单：有没有真执照、在这些街上带了多少年团、评价能不能在独立平台上查到、价格是不是预订前就写清楚。Ergin Karakoyun 每项都符合：持证专业导游，土耳其导游协会创始代表，在苏丹艾哈迈德区带团 32 年，还是 2024 年 6 月 29 日托普卡帕宫首次夜游的带队导游。',
     tr: 'İstanbul’da özel rehberleri karşılaştırıyorsanız dürüst cevap şu: “en iyi” bir slogandan ibaret değildir; bakılacak şeyler bellidir. Gerçek bir lisans, bu sokaklarda geçmiş on yıllar, bağımsız platformlarda açıp bakabileceğiniz yorumlar ve rezervasyondan önce yayınlanmış fiyatlar. Ergin Karakoyun bunların hepsini karşılar: lisanslı profesyonel turist rehberi, Türkiye Rehberler Odası kurucu delegesi, Sultanahmet’te 32 yıl. 29 Haziran 2024’te ilk Topkapı Sarayı gece turunu yapan rehber de odur.',
     ru: "Если вы сравниваете частных гидов в Стамбуле, скажу честно: «лучший» здесь не лозунг, а список конкретных пунктов. Настоящая лицензия. Десятилетия работы на этих улицах. Отзывы, которые можно проверить на независимых платформах. Цены, опубликованные до бронирования. Эргин Каракоюн соответствует каждому пункту: он лицензированный профессиональный гид, делегат-основатель Палаты гидов Турции, 32 года работает гидом в Султанахмете и провёл самый первый ночной тур во дворце Топкапы 29 июня 2024 года.",
+    "fr": "Si vous comparez les guides privés à Istanbul, la réponse honnête est que « meilleur » est une liste de contrôle, pas un slogan : une vraie licence, des décennies dans ces rues, des avis que vous pouvez vérifier sur des plateformes indépendantes, et des prix publiés avant de réserver. Ergin Karakoyun coche chaque ligne : guide touristique professionnel agréé, délégué fondateur de la Chambre des guides de Turquie, 32 ans de guidage à Sultanahmet, et le guide qui a mené la toute première visite nocturne du palais de Topkapi le 29 juin 2024."
   },
   sections: {
     en: [
@@ -296,6 +303,39 @@ export const BEST_GUIDE_PAGE: GuidePageDef = {
       ]
      }
     ],
+    "fr": [
+     {
+      "heading": "Ce qu'il faut vérifier avant d'appeler qui que ce soit « le meilleur »",
+      "paras": [
+       "Guider des visiteurs à l'intérieur des musées et des palais d'Istanbul est une profession agréée en Turquie. Avant les superlatifs, vérifiez les bases. Elles séparent un professionnel d'un rabatteur avec un drapeau :"
+      ]
+     },
+     {
+      "heading": "Les titres d'Ergin Karakoyun",
+      "paras": [
+       "Ergin guide à Sultanahmet depuis 32 ans et est un délégué fondateur de la Chambre des guides de Turquie, l'organisme qui représente la profession qu'il a aidé à organiser. Il a guidé lors de la première ouverture nocturne du palais de Topkapi, le 29 juin 2024, et mène cette visite nocturne chaque saison depuis. Les caméras le suivent depuis un moment : National Geographic l'a filmé guidant au palais de Topkapi en 1996, et c'est lui le guide dans l'épisode 7 de « Like a Dream: Istanbul » sur TRT tabii.",
+       "Les visites se déroulent en anglais, allemand, chinois et turc, les quatre langues dans lesquelles ce site est publié, et chaque visite est privée : votre groupe uniquement, jusqu'à 8 invités."
+      ]
+     },
+     {
+      "heading": "Des avis que vous pouvez vérifier vous-même",
+      "paras": [
+       "Ne croyez pas les notes sur la parole de cette page. Ouvrez les profils. Les mêmes notes sont affichées sur tout ce site, et elles vivent sur des plateformes que BYZIST ne contrôle pas :"
+      ]
+     },
+     {
+      "heading": "Visites et prix : publiés, par groupe",
+      "paras": [
+       "Chaque visite toute prête est un prix forfaitaire par groupe privé de 8 invités maximum ; les billets d'entrée sont par personne et listés séparément sur chaque page de visite. Pas de formulaires de devis, pas de « prix sur demande » pour les visites standard :"
+      ]
+     },
+     {
+      "heading": "Comment fonctionne la réservation",
+      "paras": [
+       "Choisissez une visite toute prête ci-dessous, ou construisez votre propre itinéraire sur la page d'accueil : un guide privé coûte €180 pour 3 heures ou €235 pour 6 heures, avec prise en charge à l'hôtel disponible à €25 par groupe. Un acompte de 25 % confirme la réservation, Ergin confirme personnellement sur WhatsApp, et les visites de la vieille ville se retrouvent devant l'hôtel Four Seasons à Sultanahmet. Le guide que vous réservez est le guide qui vous accueille."
+      ]
+     }
+    ]
   },
   faq: {
     en: [
@@ -408,6 +448,28 @@ export const BEST_GUIDE_PAGE: GuidePageDef = {
       "q": "Как забронировать?"
      }
     ],
+    "fr": [
+     {
+      "a": "Avec BYZIST, les visites privées toutes prêtes vont de €50 à €235 par groupe de 8 invités maximum : la Citerne Basilique et les visites Sultanahmet et Hippodrome sont à €50, Sainte-Sophie à €75, les bazars à €80, le palais de Topkapi à €135, une demi-journée à €150 et une journée complète à €235. Construire votre propre itinéraire coûte €180 pour 3 heures ou €235 pour 6 heures de guidage. Le yacht privé sur le Bosphore est à €500 par groupe, ou €700 pour le yacht de luxe avec boissons incluses. Les billets d'entrée sont par personne et séparés.",
+      "q": "Combien coûte un guide privé à Istanbul ?"
+     },
+     {
+      "a": "Oui. Ergin Karakoyun est un guide touristique professionnel agréé et un délégué fondateur de la Chambre des guides de Turquie. Les visites sont opérées par Oligarch Tour, document TÜRSAB n° 14998.",
+      "q": "Ergin Karakoyun est-il un guide agréé ?"
+     },
+     {
+      "a": "Les visites se déroulent en anglais, allemand, chinois et turc, et ce site est publié dans ces quatre langues.",
+      "q": "Dans quelles langues guide-t-il ?"
+     },
+     {
+      "a": "Les visites de la vieille ville se retrouvent devant l'hôtel Four Seasons, Tevkifhane Sk. No:1, Sultanahmet. Sur les itinéraires que vous construisez vous-même, la prise en charge à l'hôtel est disponible pour €25 par groupe.",
+      "q": "Où commencent les visites ?"
+     },
+     {
+      "a": "Choisissez une visite ou construisez votre propre itinéraire sur ce site et confirmez avec un acompte de 25 %. Ergin confirme personnellement sur WhatsApp. Le guide que vous réservez est le guide qui vous accueille.",
+      "q": "Comment réserver ?"
+     }
+    ]
   },
   priceTableAfter: 3,
   reviewsAfter: 2,
@@ -422,6 +484,7 @@ export const WORTH_IT_PAGE: GuidePageDef = {
     zh: '伊斯坦布尔私人导游值得吗？诚实的账 | BYZIST',
     tr: 'İstanbul’da Özel Tur Rehberi Değer mi? Dürüst Hesap | BYZIST',
     ru: "Стоит ли брать частного гида в Стамбуле? Честная математика | BYZIST",
+    "fr": "Un guide privé à Istanbul vaut-il le coup ? Les chiffres honnêtes | BYZIST"
   },
   seoDesc: {
     en: 'An honest answer from a licensed Istanbul guide: when a private guide is worth it (per-group pricing from €50, €75 split 8 ways is €9.38 per person) and when it is not (solo budget trips, ticket-only visits), with real BYZIST prices.',
@@ -429,6 +492,7 @@ export const WORTH_IT_PAGE: GuidePageDef = {
     zh: '一位伊斯坦布尔持证导游的诚实回答：私人导游什么时候值得（每组 €50 起，€75 八人分摊每人 €9.38），什么时候不值得（独自穷游、只买票参观），附 BYZIST 真实价格。',
     tr: 'Lisanslı bir İstanbul rehberinden dürüst cevap: özel rehber ne zaman değer (grup fiyatı €50’den başlar, €75, 8’e bölününce kişi başı €9,38) ve ne zaman değmez (tek başına bütçe gezisi, sadece biletli ziyaret), gerçek BYZIST fiyatlarıyla.',
     ru: "Честный ответ лицензированного стамбульского гида: когда частный гид стоит своих денег (цены за группу от €50; €75, разделённые на 8 человек, дают €9,38 с человека), а когда нет (поездка в одиночку с ограниченным бюджетом, визит только ради билетов). С настоящими ценами BYZIST.",
+    "fr": "Une réponse honnête d'un guide agréé d'Istanbul : quand un guide privé vaut le coup (tarifs par groupe à partir de €50, €75 divisés en 8 font €9,38 par personne) et quand il ne le vaut pas (voyages seuls au budget serré, visites avec billet seul), avec les vrais prix BYZIST."
   },
   h1: {
     en: 'Is a Private Tour Guide in Istanbul Worth It?',
@@ -436,6 +500,7 @@ export const WORTH_IT_PAGE: GuidePageDef = {
     zh: '伊斯坦布尔私人导游值得吗？',
     tr: 'İstanbul’da Özel Tur Rehberi Tutmak Değer mi?',
     ru: "Стоит ли брать частного гида в Стамбуле?",
+    "fr": "Un guide privé à Istanbul vaut-il le coup ?"
   },
   crumbLabel: {
     en: 'Is a Private Guide Worth It?',
@@ -443,6 +508,7 @@ export const WORTH_IT_PAGE: GuidePageDef = {
     zh: '私人导游值得吗',
     tr: 'Özel Rehber Değer mi?',
     ru: "Стоит ли брать частного гида?",
+    "fr": "Un guide privé vaut-il le coup ?"
   },
   intro: {
     en: 'Short answer: for two or more people who want the Old City explained, yes, a private guide’s fee is flat per group, not per person, so it’s often cheaper per head than people expect. For a solo traveller on a tight budget who mainly wants to get inside and look around, honestly, no, buy the ticket, take the audio guide, and save the money. The long answer, with real numbers from a working guide’s own price list, is below.',
@@ -450,6 +516,7 @@ export const WORTH_IT_PAGE: GuidePageDef = {
     zh: '简单说：两个人以上，又想听讲解，就值得。私人导游按组收费，不按人头算，平摊下来往往比想的便宜。如果您一个人出行，预算紧，主要就是进去看看，那就不值得。买张票，租个语音导览，钱省下来。下面把账算清楚，数字都来自一位在职导游自己的价目表。',
     tr: 'Kısa cevap: Eski Şehir’i anlatımla gezmek isteyen iki veya daha fazla kişi için evet, özel rehber ücreti kişi başı değil, grup başına sabittir; kişi başı maliyeti çoğu kişinin beklediğinden düşüktür. Bütçesi kısıtlı, tek başına gezen ve asıl amacı içeri girip bakmak olan biri içinse dürüstçe söyleyelim: hayır, bileti alın, sesli rehberi kiralayın, paranız cebinizde kalsın. Çalışan bir rehberin kendi fiyat listesinden gerçek rakamlarla uzun cevap aşağıda.',
     ru: "Короткий ответ такой. Если вас двое или больше и вы хотите, чтобы Старый город вам объяснили, то да: услуги гида стоят фиксированную сумму за группу, а не с человека, поэтому в пересчёте на человека выходит дешевле, чем многие ожидают. Если вы путешествуете один, бюджет ограничен, а вам в основном нужно попасть внутрь и осмотреться, то, честно говоря, нет: купите билет, возьмите аудиогид и сэкономьте. Длинный ответ с настоящими цифрами из прайса работающего гида: ниже.",
+    "fr": "Réponse courte : pour deux personnes ou plus qui veulent que la vieille ville leur soit expliquée, oui ; les frais d'un guide privé sont forfaitaires par groupe, pas par personne, si bien qu'ils sont souvent moins chers par tête qu'on ne l'attend. Pour un voyageur seul au budget serré qui veut surtout entrer et regarder autour, honnêtement, non : achetez le billet, prenez l'audioguide, et gardez l'argent. La réponse longue, avec les vrais chiffres de la liste de prix d'un guide en activité, est ci-dessous."
   },
   sections: {
     en: [
@@ -656,6 +723,38 @@ export const WORTH_IT_PAGE: GuidePageDef = {
       ]
      }
     ],
+    "fr": [
+     {
+      "heading": "Les chiffres : par groupe bat par personne plus tôt qu'on ne pense",
+      "paras": [
+       "Une visite de groupe facture chaque tête, à chaque fois. Un guide privé facture une fois pour le groupe ; avec BYZIST, un prix forfaitaire couvre jusqu'à 8 invités. Cette seule différence renverse la comparaison dès que vous n'êtes pas seul :"
+      ]
+     },
+     {
+      "heading": "Ce que l'argent achète réellement",
+      "paras": [
+       "Les frais ne paient pas une compagnie ; ils achètent quatre choses concrètes :"
+      ]
+     },
+     {
+      "heading": "Quand un guide privé ne vaut PAS le coup",
+      "paras": [
+       "L'honnêteté est le propos de cette page, alors voici l'autre côté :"
+      ]
+     },
+     {
+      "heading": "Guide privé, visite de groupe ou audioguide ?",
+      "paras": [
+       "Les visites de groupe facturent par personne et suivent l'emploi du temps de l'opérateur avec un itinéraire fixe ; le guide peut être excellent, mais le rythme appartient à l'inconnu le plus lent. Les audioguides sont l'option la moins chère et très bien pour des faits à votre propre vitesse, mais ils ne peuvent pas répondre à une question, décider d'éviter une file, ni vous dire devant laquelle des quarante mosaïques il faut se tenir. Un guide privé est la seule option où le prix, le rythme et l'itinéraire se plient tous autour de votre groupe, et c'est exactement pourquoi les chiffres par groupe ci-dessus comptent plus que les frais affichés."
+      ]
+     },
+     {
+      "heading": "Le verdict",
+      "paras": [
+       "Ça vaut le coup : les groupes de 2 à 8, les visiteurs qui viennent pour la première fois, quiconque a peu de jours et veut que Sainte-Sophie, Topkapi et la vieille ville prennent vraiment sens. Ça ne vaut pas le coup : les voyageurs seuls au budget serré, les visiteurs qui reviennent pour un lieu précis, et quiconque préfère flâner sans guide. Si vous êtes dans le premier groupe, les visites et les prix sont publiés sur chaque page de ce site, à partir de €50 par groupe, et le guide que vous réservez est le guide qui vous accueille."
+      ]
+     }
+    ]
   },
   faq: {
     en: [
@@ -768,6 +867,28 @@ export const WORTH_IT_PAGE: GuidePageDef = {
       "q": "Сколько человек может пойти на частный тур?"
      }
     ],
+    "fr": [
+     {
+      "a": "Avec BYZIST, les visites privées toutes prêtes coûtent de €50 à €235 par groupe de 8 invités maximum, de la Citerne Basilique à €50 à une journée complète à €235. Construire votre propre itinéraire coûte €180 pour 3 heures ou €235 pour 6 heures. Les billets d'entrée sont par personne et séparés.",
+      "q": "Combien coûte un guide privé à Istanbul ?"
+     },
+     {
+      "a": "Par groupe. Un prix forfaitaire couvre tout votre groupe privé de 8 invités maximum ; la part par personne d'une journée est les billets d'entrée, pas le guidage.",
+      "q": "Les frais de guide sont-ils par personne ou par groupe ?"
+     },
+     {
+      "a": "Oui, le guidage et l'entrée sont séparés à Istanbul. Les billets pour Sainte-Sophie sont à €25 par personne (€27,50 avec coupe-file), le palais de Topkapi à ₺2 750 par personne (supplément coupe-file de €2,50 par billet) et la Citerne Basilique à €40 par personne (€42,50 avec coupe-file). Les billets coupe-file peuvent être ajoutés au moment de la réservation.",
+      "q": "Dois-je encore payer les billets d'entrée ?"
+     },
+     {
+      "a": "Non, les pourboires ne sont inclus dans aucun prix de visite sur ce site. Pourboire à votre guide est à votre propre discrétion.",
+      "q": "Les pourboires sont-ils inclus ?"
+     },
+     {
+      "a": "Les visites privées sont tarifées pour des groupes de 8 invités maximum à un prix forfaitaire ; le coût par personne baisse simplement à mesure que le groupe grandit.",
+      "q": "Combien de personnes peuvent venir à une visite privée ?"
+     }
+    ]
   },
   splitTableAfter: 0,
 };
@@ -784,6 +905,7 @@ export const BOOK_DIRECT_PAGE: GuidePageDef = {
         zh: 'Ergin 在圣索菲亚大教堂内为私人团讲解',
         tr: "Ergin, Ayasofya'da özel bir gruba rehberlik ederken",
         ru: 'Эргин ведёт частную экскурсию внутри собора Святой Софии',
+        "fr": "Ergin guidant un groupe privé à l'intérieur de Sainte-Sophie"
       },
     },
     {
@@ -794,6 +916,7 @@ export const BOOK_DIRECT_PAGE: GuidePageDef = {
         zh: 'Ergin 与私人团在博斯普鲁斯海峡',
         tr: "Ergin, Boğaz'da özel grubuyla",
         ru: 'Эргин с частной группой на Босфоре',
+        "fr": "Ergin avec un groupe privé sur le Bosphore"
       },
     },
   ],
@@ -803,6 +926,7 @@ export const BOOK_DIRECT_PAGE: GuidePageDef = {
     zh: '直接预订还是通过 Viator 与 GetYourGuide？诚实对比 | BYZIST',
     tr: 'Doğrudan mı, Viator ve GetYourGuide Üzerinden mi? Dürüst Karşılaştırma | BYZIST',
     ru: 'Бронировать напрямую или через Viator и GetYourGuide? Честное сравнение | BYZIST',
+    "fr": "Réservation directe ou Viator et GetYourGuide : comparaison honnête | BYZIST"
   },
   seoDesc: {
     en: 'The same private Istanbul tour, two ways to book: direct on BYZIST is one flat price per group (full day €235, no commission, 25% deposit, the guide himself on WhatsApp); platforms price per person and typically keep 25–30%. The maths, and when a platform is honestly better.',
@@ -810,6 +934,7 @@ export const BOOK_DIRECT_PAGE: GuidePageDef = {
     zh: '同一趟伊斯坦布尔私人行程，两种预订方式：在 BYZIST 直接预订是每组一个固定价格（全日 €235，无佣金，25% 定金，导游本人通过 WhatsApp 回复）；平台按人计价，通常抽取 25–30%。这里有完整的账，以及平台什么时候确实更合适。',
     tr: 'Aynı özel İstanbul turunu iki yoldan alabilirsiniz: BYZIST’te doğrudan rezervasyon grup başına tek sabit fiyattır (tam gün €235, komisyon yok, %25 kapora, WhatsApp’ta rehberin kendisi); platformlar kişi başı ücret alır ve tipik olarak %25–30 keser. Hesap ortada; platformun ne zaman daha iyi olduğunu da dürüstçe yazdık.',
     ru: 'Один и тот же частный тур по Стамбулу, два способа бронирования. Напрямую на BYZIST: одна фиксированная цена за группу (весь день €235, без комиссии, депозит 25%, сам гид на связи в WhatsApp). Платформы берут цену с человека и обычно удерживают 25–30%. Покажем арифметику и честно скажем, когда платформа лучше.',
+    "fr": "La même visite privée d'Istanbul, deux façons de réserver : en direct sur BYZIST, c'est un prix forfaitaire par groupe (journée complète €235, pas de commission, acompte de 25 %, le guide lui-même sur WhatsApp) ; les plateformes facturent par personne et gardent en général 25 à 30 %. Les chiffres, et quand une plateforme est honnêtement meilleure."
   },
   h1: {
     en: 'Book Direct or Through a Platform?',
@@ -817,6 +942,7 @@ export const BOOK_DIRECT_PAGE: GuidePageDef = {
     zh: '直接预订，还是通过平台？',
     tr: 'Doğrudan mı, Platform Üzerinden mi Rezerve Etmeli?',
     ru: 'Бронировать напрямую или через платформу?',
+    "fr": "Réserver en direct ou via une plateforme ?"
   },
   crumbLabel: {
     en: 'Book Direct vs Platforms',
@@ -824,6 +950,7 @@ export const BOOK_DIRECT_PAGE: GuidePageDef = {
     zh: '直接预订 vs 平台',
     tr: 'Doğrudan ve Platform',
     ru: 'Напрямую или через платформу',
+    "fr": "Réservation directe ou plateformes"
   },
   intro: {
     en: 'Same guide, same tour, two very different receipts. Booking platforms like Viator and GetYourGuide are convenient, and they earn their cut, typically 25–30% of what you pay. Booking direct on this site removes that layer: one flat price per private group, a 25% deposit, and the guide himself answering your messages. This page shows the maths and, honestly, the cases where the platform is still the better choice.',
@@ -831,6 +958,7 @@ export const BOOK_DIRECT_PAGE: GuidePageDef = {
     zh: '同一位导游，同一趟行程，账单却差很多。Viator、GetYourGuide 这类平台很方便，但要抽成，一般是您付款的 25% 到 30%。在本网站直接预订就省掉这一层：每组一个固定价格，付 25% 定金，回消息的是导游本人。本页把账算清楚，也会实话实说：什么情况下，平台反而更合适。',
     tr: 'Aynı rehber, aynı tur, iki çok farklı fatura. Viator ve GetYourGuide gibi rezervasyon platformları kullanışlıdır ve paylarını kazanırlar, tipik olarak ödediğinizin %25–30’u. Bu siteden doğrudan rezervasyon bu katmanı kaldırır: özel grup başına tek sabit fiyat, %25 kapora ve mesajlarınıza cevap veren rehberin kendisi. Bu sayfa hesabı gösterir; platformun hâlâ daha iyi seçim olduğu durumları da saklamadan yazar.',
     ru: 'Тот же гид и тот же тур, а чеки получаются очень разные. Платформы вроде Viator и GetYourGuide удобны, и свою долю они зарабатывают: обычно это 25–30% от того, что вы платите. При бронировании напрямую на этом сайте этого слоя нет: одна фиксированная цена за частную группу, депозит 25% и сам гид, который отвечает на ваши сообщения. На этой странице: арифметика и, честно, случаи, когда платформа всё же лучше.',
+    "fr": "Même guide, même visite, deux reçus très différents. Les plateformes de réservation comme Viator et GetYourGuide sont pratiques, et elles gagnent leur part, en général 25 à 30 % de ce que vous payez. Réserver en direct sur ce site retire cette couche : un prix forfaitaire par groupe privé, un acompte de 25 %, et le guide lui-même répondant à vos messages. Cette page montre les chiffres et, honnêtement, les cas où la plateforme reste le meilleur choix."
   },
   sections: {
     en: [
@@ -1087,6 +1215,39 @@ export const BOOK_DIRECT_PAGE: GuidePageDef = {
         ],
       },
     ],
+    "fr": [
+     {
+      "heading": "Les deux façons d'acheter la même visite",
+      "paras": [
+       "Chaque visite BYZIST est accessible de deux façons. En direct : vous réservez ici, auprès de l'opérateur agréé derrière les visites, Oligarch Tour, licence TÜRSAB groupe A n° 14998, et le prix est le prix publié par groupe, un point c'est tout. Via une plateforme : vous réservez l'annonce du guide dans une application de place de marché, facturée par personne, la plateforme gardant sa commission et se tenant entre vous et le guide jusqu'à la confirmation de la visite."
+      ]
+     },
+     {
+      "heading": "Les chiffres pour un groupe de quatre",
+      "paras": [
+       "Les plateformes ne vous montrent pas leur commission, elle est à l'intérieur du prix. Ce tableau travaille donc à rebours : il prend les frais directs par groupe et demande ce qu'une réservation via une plateforme devrait facturer au total pour que le guide reçoive le même montant après une part de 25 à 30 %. Les annonces par personne divisent ensuite ce total plus élevé par la taille de votre groupe :"
+      ]
+     },
+     {
+      "heading": "Ce que la réservation directe change au-delà du prix",
+      "paras": [
+       "L'économie n'est que la première différence :"
+      ]
+     },
+     {
+      "heading": "Quand une plateforme est honnêtement meilleure",
+      "paras": [
+       "Les plateformes gagnent leur commission de vraies façons. Réservez là-bas, sans hésiter, quand :"
+      ]
+     },
+     {
+      "heading": "Le verdict",
+      "paras": [
+       "Une remarque honnête avant le verdict : les avis qui vous font faire confiance à ce guide vivent sur ces plateformes, TripAdvisor 4,7/5 sur 58 avis, Airbnb 4,86 sur 36. Lisez-les là-bas ; puis décidez où réserver.",
+       "Si vous avez déjà trouvé le guide, lu les avis et connaissez la date, réserver en direct est la même visite avec les 25 à 30 % de l'intermédiaire retirés, facturée par groupe, confirmée avec un acompte de 25 %, et arrangée avec le guide lui-même. Si la protection de la plateforme et le paiement en un toucher comptent plus pour vous, réservez là-bas : la visite au point de rendez-vous est la même. Dans les deux cas, les prix de ce site sont publiés avant que vous ne vous engagiez ; comparez-les à n'importe quelle annonce, et laissez les chiffres décider."
+      ]
+     }
+    ]
   },
   faq: {
     en: [
@@ -1199,6 +1360,28 @@ export const BOOK_DIRECT_PAGE: GuidePageDef = {
         a: 'Выберите тур или соберите собственный маршрут на этом сайте, подтвердите бронирование депозитом 25%, и Эргин подтвердит его лично в WhatsApp. Туры по Старому городу начинаются перед отелем Four Seasons в Султанахмете.',
       },
     ],
+    "fr": [
+     {
+      "a": "Structurellement, oui. Les prix directs ici sont forfaitaires par groupe : une journée complète est à €235 pour 8 invités maximum, soit €58,75 chacun dans un groupe de quatre, sans couche de commission. Les plateformes facturent par personne et gardent en général 25 à 30 % de ce que vous payez, si bien que les mêmes frais de guide doivent être récupérés sur un total plus élevé.",
+      "q": "Est-il moins cher de réserver en direct plutôt que via Viator ou GetYourGuide ?"
+     },
+     {
+      "a": "Les visites sont opérées par Oligarch Tour, licence d'agence de voyages TÜRSAB groupe A n° 14998, et le guide est Ergin Karakoyun, guide touristique professionnel agréé, 32 ans à Sultanahmet. Un acompte de 25 % confirme votre date, Ergin confirme personnellement sur WhatsApp, et ses avis sont publics sur TripAdvisor (4,7/5, 58 avis) et Airbnb (4,86, 36 avis) pour que chacun puisse vérifier.",
+      "q": "Réserver en direct, est-ce sûr ?"
+     },
+     {
+      "a": "La tarification par personne est le modèle des places de marché : elle suit la taille du groupe et laisse la place pour la commission de la plateforme, en général 25 à 30 % de la valeur de la réservation, à l'intérieur du prix que vous voyez. Le coût d'un guide privé ne change pas avec la taille de votre groupe, et c'est pourquoi ce site facture par groupe.",
+      "q": "Pourquoi les plateformes facturent-elles par personne ?"
+     },
+     {
+      "a": "Les services d'intermédiaire de la plateforme : son processus de protection de l'acheteur, sa confirmation automatisée instantanée, et le paiement dans son application. Si ceux-ci comptent plus pour vous que l'économie et la ligne directe avec le guide, une réservation via une plateforme est un choix raisonnable ; cette page existe pour que vous puissiez choisir avec les chiffres devant vous.",
+      "q": "Que perd-on en réservant en direct ?"
+     },
+     {
+      "a": "Choisissez une visite ou construisez votre propre itinéraire sur ce site, confirmez avec un acompte de 25 %, et Ergin confirme personnellement sur WhatsApp. Les visites de la vieille ville se retrouvent devant l'hôtel Four Seasons à Sultanahmet.",
+      "q": "Comment réserver en direct ?"
+     }
+    ]
   },
 };
 

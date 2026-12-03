@@ -64,6 +64,15 @@ const COPY: Record<
    "hours": "Ежедневно · 09:00–17:00",
    "landmark": "Сердце Султанахмета"
   },
+  "fr": {
+   "copied": "Copié",
+   "copy": "Copier l'adresse",
+   "copyAria": "Copier l'adresse du point de rendez-vous",
+   "directions": "Itinéraire",
+   "directionsAria": "Ouvrir le point de rendez-vous dans Google Maps",
+   "hours": "Tous les jours · 09:00–17:00",
+   "landmark": "Cœur de Sultanahmet"
+  }
 };
 
 export default function FooterMeetingCard({

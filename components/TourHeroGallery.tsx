@@ -32,6 +32,12 @@ const LABELS: Record<
    "prev": "Предыдущее фото",
    "viewPhotos": "Смотреть фотографии"
   },
+  "fr": {
+   "close": "Fermer la galerie",
+   "next": "Photo suivante",
+   "prev": "Photo précédente",
+   "viewPhotos": "Voir les photos"
+  }
 };
 
 export default function TourHeroGallery({

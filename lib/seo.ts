@@ -20,6 +20,7 @@ const PRIVATE_WORD: Record<Locale, string> = {
   zh: '私人',
   tr: 'Özel',
   ru: "Частная",
+  fr: 'Privée',
 };
 
 const PRICE_WORDS: Record<Locale, { perGroup: string; perPerson: string; free: string }> = {
@@ -32,6 +33,7 @@ const PRICE_WORDS: Record<Locale, { perGroup: string; perPerson: string; free: s
    "perGroup": "за группу",
    "perPerson": "с человека"
   },
+  fr: { perGroup: 'par groupe', perPerson: 'par personne', free: 'Gratuit' },
 };
 
 /** Money in the price's own currency (metadata is currency-cookie-free). */
@@ -64,7 +66,8 @@ export function tourTitle(loc: Locale, slug: string, content: TourContent): stri
   let core = content.name;
   if (isPrivateTour(slug)) {
     const pw = PRIVATE_WORD[loc];
-    if (!core.includes(pw) && !core.includes('Privat')) {
+    const hasPrivate = loc === 'fr' ? /priv/i.test(core) : core.includes(pw) || core.includes('Privat');
+    if (!hasPrivate) {
       core = loc === 'zh' ? `${pw}${core}` : `${pw} ${core}`;
     }
   }
@@ -73,6 +76,7 @@ export function tourTitle(loc: Locale, slug: string, content: TourContent): stri
   if (loc === 'zh' && !core.includes('之旅') && !core.includes('游')) core += '之旅';
   if (loc === 'tr' && !/tur/i.test(core)) core += ' Turu';
   if (loc === 'ru' && !/экскурси|тур|прогулк|презентаци/i.test(core)) core += ': экскурсия';
+  if (loc === 'fr' && !/visite|croisière|excursion/i.test(core)) core += ' : visite guidée';
   return `${core} | BYZIST`;
 }
 
@@ -101,6 +105,8 @@ export function tourDescription(
       return `${content.name}, lisanslı rehber Ergin Karakoyun ile: ${f}. Buluşma noktası: ${meeting}.`;
     case 'ru':
       return `${content.name} с лицензированным гидом Эргином Каракоюном: ${f}. Место встречи: ${meeting}.`;
+    case 'fr':
+      return `${content.name} avec le guide agréé Ergin Karakoyun, ${f}. Point de rendez-vous : ${meeting}.`;
     default:
       return `${content.name} with licensed guide Ergin Karakoyun, ${f}. Meeting point: ${meeting}.`;
   }
@@ -125,6 +131,7 @@ export function tourFactLine(
     zh: '持证导游 Ergin Karakoyun',
     tr: 'Lisanslı rehber Ergin Karakoyun',
     ru: "Лицензированный гид Эргин Каракоюн",
+    fr: 'Guide agréé Ergin Karakoyun',
   };
   const parts = [who[loc]];
   if (!seasonal) parts.push(priceText(loc, price));

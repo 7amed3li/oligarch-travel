@@ -81,6 +81,33 @@ const WBD_META: Record<
     ]
    ]
   },
+  "fr": {
+   "badges": [
+    "0 % de frais",
+    "WhatsApp direct",
+    "TÜRSAB 14998"
+   ],
+   "directLabel": "Oligarch Direct",
+   "otaLabel": "Plateformes de réservation",
+   "overline": "Avantage de la réservation directe",
+   "rows": [
+    [
+     "Commission de plateforme",
+     "0 % : le prix direct du guide",
+     "20 à 30 % de majoration plateforme"
+    ],
+    [
+     "Qui mène votre visite",
+     "Ergin confirme personnellement",
+     "Attribué au hasard le jour même"
+    ],
+    [
+     "Paiement à la réservation",
+     "€0 par carte en ligne · Confirmation WhatsApp",
+     "100 % facturé d'avance en ligne"
+    ]
+   ]
+  }
 };
 
 export default function WhyBookDirect({

@@ -65,7 +65,7 @@ export default function CartProvider({ children }: { children: ReactNode }) {
           setMetaState({
             date: parsed.date || '',
             people: Math.min(46, Math.max(1, parsed.people)),
-            lang: ['en', 'de', 'zh', 'ru'].includes(parsed.lang) ? parsed.lang : 'en',
+            lang: ['en', 'de', 'zh', 'tr', 'ru', 'fr'].includes(parsed.lang) ? parsed.lang : 'en',
           });
         }
       }

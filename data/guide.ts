@@ -335,6 +335,68 @@ export const GUIDE_COPY: Record<Locale, GuideCopy> = {
     "title": "ДВОРЕЦ ТОПКАПЫ НОЧЬЮ: первая программа «Ночной музей», 29 июня 2024 года"
    }
   },
+  "fr": {
+   "coordPlace": "Sultanahmet, vieille ville",
+   "cred": {
+    "backTitle": "Titres officiels",
+    "flipToBack": "Voir les titres officiels",
+    "flipToFront": "Recto",
+    "frontKicker": "Guide touristique agréé",
+    "frontRole": "Délégué fondateur · Chambre des guides de Turquie",
+    "rows": [
+     [
+      "Agence",
+      "Oligarch Tour · TÜRSAB n° 14998"
+     ],
+     [
+      "Chambre",
+      "Délégué fondateur, Chambre des guides de Turquie"
+     ],
+     [
+      "Langues",
+      "EN · DE · 中文 (+6 avec l'équipe agréée)"
+     ],
+     [
+      "Bureau quotidien",
+      "Billetterie de Sainte-Sophie, 09:00–17:00"
+     ]
+    ]
+   },
+   "langSection": {
+    "heading": "Guidé personnellement en",
+    "teamBadge": "9 langues avec une équipe agréée"
+   },
+   "metrics": {
+    "langsLabel": "Langues personnelles / 9 langues avec l'équipe",
+    "legacyLabel": "Héritage familial depuis 1887",
+    "yearsLabel": "Années dans la vieille ville d'Istanbul"
+   },
+   "natgeo": {
+    "caption": "Diffusé sur la chaîne National Geographic en 1996, Ergin guidant au palais de Topkapi.",
+    "kicker": "National Geographic · 1996",
+    "play": "Lire la vidéo",
+    "title": "Un jeune Ergin sur National Geographic"
+   },
+   "overline": "Spécialiste du patrimoine agréé · Depuis 1995",
+   "stamps": {
+    "caption": "Titres vérifiés et parcours sur le terrain",
+    "s1Bottom": "DEPUIS 1995",
+    "s1Main": "32 ANS",
+    "s1Top": "VIEILLE VILLE D'ISTANBUL",
+    "s2Bottom": "DÉLÉGUÉ · TURQUIE",
+    "s2Main": "FONDATEUR",
+    "s2Top": "CHAMBRE DES GUIDES",
+    "s3Bottom": "LICENCE TÜRSAB",
+    "s3Main": "14998",
+    "s3Top": "OLIGARCH TOUR"
+   },
+   "video": {
+    "caption": "Filmé alors qu'Ergin menait la première visite nocturne au palais de Topkapi, produite en coopération avec le ministère de la Culture et du Tourisme et SICPA. Ergin apparaît à partir de 0:25, la lecture commence donc là.",
+    "kicker": "",
+    "play": "Lire la vidéo",
+    "title": "LE PALAIS DE TOPKAPI LA NUIT, premier programme « Musée de nuit » au palais de Topkapi, tenu le 29 juin 2024"
+   }
+  }
 };
 
 export interface GuideBio {
@@ -420,6 +482,20 @@ export const GUIDE_BIO: Record<Locale, GuideBio> = {
    "role": "Лицензированный гид, специалист по наследию Стамбула",
    "tagline": "Это больше, чем экскурсия: знакомство с наследием и путешествие сквозь историю."
   },
+  "fr": {
+   "kicker": "Votre guide",
+   "langs": "Guidage professionnel et expériences culturelles en anglais, allemand, russe et chinois.",
+   "name": "Ergin Karakoyun",
+   "paras": [
+    "Avec plus de 30 ans d'expérience, je me spécialise dans l'histoire byzantine et ottomane.",
+    "Diplômé de l'université de Marmara, avec un parcours international façonné en Allemagne, je combine les connaissances académiques avec une vaste expérience de terrain.",
+    "En 2010, j'ai produit 9 documentaires sur le patrimoine historique et culturel de la Turquie, chacun d'environ 45 minutes et disponible en 16 langues, couvrant des destinations d'Istanbul et de la Cappadoce à Sainte-Sophie, au palais de Topkapi et à Éphèse.",
+    "Issu d'une famille dont les racines à Istanbul remontent à 1887, j'offre un regard unique, façonné par des générations d'héritage local."
+   ],
+   "pressNote": "Ergin Karakoyun a servi de guide pour des journalistes et des visiteurs lors du premier programme « Musée de nuit » au palais de Topkapi, tenu le 29 juin 2024.",
+   "role": "Guide touristique agréé | Spécialiste du patrimoine d'Istanbul",
+   "tagline": "Guide agréé d'Istanbul depuis 1995."
+  }
 };
 
 // Batch E (2026-12-02): Ergin's own photos of real tours, shown as the
@@ -432,6 +508,7 @@ export const GUIDE_FIELD_TITLE: Record<Locale, string> = {
   zh: 'Ergin 带团现场',
   tr: 'Ergin sahada',
   ru: 'Эргин на экскурсиях',
+  "fr": "Ergin sur le terrain"
 };
 
 export interface GuideFieldPhoto {
@@ -448,6 +525,7 @@ export const GUIDE_FIELD_PHOTOS: GuideFieldPhoto[] = [
       zh: 'Ergin 在圣索菲亚大教堂内为私人团讲解',
       tr: "Ergin, Ayasofya'da özel bir gruba rehberlik ederken",
       ru: 'Эргин ведёт частную экскурсию внутри собора Святой Софии',
+      "fr": "Ergin guidant un groupe privé à l'intérieur de Sainte-Sophie"
     },
   },
   {
@@ -458,6 +536,7 @@ export const GUIDE_FIELD_PHOTOS: GuideFieldPhoto[] = [
       zh: 'Ergin 与私人团在伊斯坦布尔一座清真寺内',
       tr: "Ergin, İstanbul'da bir camide özel grubuyla",
       ru: 'Эргин с частной группой внутри стамбульской мечети',
+      "fr": "Ergin avec un groupe privé à l'intérieur d'une mosquée d'Istanbul"
     },
   },
   {
@@ -468,6 +547,7 @@ export const GUIDE_FIELD_PHOTOS: GuideFieldPhoto[] = [
       zh: 'Ergin 与私人团在博斯普鲁斯海峡',
       tr: "Ergin, Boğaz'da özel grubuyla",
       ru: 'Эргин с частной группой на Босфоре',
+      "fr": "Ergin avec un groupe privé sur le Bosphore"
     },
   },
   {
@@ -478,6 +558,7 @@ export const GUIDE_FIELD_PHOTOS: GuideFieldPhoto[] = [
       zh: 'Ergin 为来自德国的游客讲解圣索菲亚大教堂',
       tr: "Ergin, Ayasofya'da Almanya'dan gelen misafirlerine rehberlik ederken",
       ru: 'Эргин ведёт экскурсию для гостей из Германии внутри собора Святой Софии',
+      "fr": "Ergin guidant des invités venus d'Allemagne à l'intérieur de Sainte-Sophie"
     },
   },
   {
@@ -488,6 +569,7 @@ export const GUIDE_FIELD_PHOTOS: GuideFieldPhoto[] = [
       zh: 'Ergin 与 Nusret（Salt Bae）在他伊斯坦布尔的餐厅',
       tr: "Ergin, Nusret (Salt Bae) ile İstanbul'daki restoranında",
       ru: 'Эргин с Нусретом (Salt Bae) в его стамбульском ресторане',
+      "fr": "Ergin avec Nusret (Salt Bae) dans son restaurant d'Istanbul"
     },
   },
   {
@@ -498,6 +580,7 @@ export const GUIDE_FIELD_PHOTOS: GuideFieldPhoto[] = [
       zh: 'Ergin 与私人团在托普卡帕宫',
       tr: "Ergin, Topkapı Sarayı'nda özel grubuyla",
       ru: 'Эргин с частной группой во дворце Топкапы',
+      "fr": "Ergin avec un groupe privé au palais de Topkapi"
     },
   },
   {
@@ -508,6 +591,7 @@ export const GUIDE_FIELD_PHOTOS: GuideFieldPhoto[] = [
       zh: '私人团与 Ergin 在圣索菲亚大教堂内',
       tr: "Ayasofya'da Ergin ile özel bir grup",
       ru: 'Частная группа с Эргином внутри собора Святой Софии',
+      "fr": "Un groupe privé avec Ergin à l'intérieur de Sainte-Sophie"
     },
   },
   {
@@ -518,6 +602,7 @@ export const GUIDE_FIELD_PHOTOS: GuideFieldPhoto[] = [
       zh: 'Ergin 与游客在圣索菲亚大教堂的吊灯下',
       tr: "Ergin, Ayasofya'nın avizeleri altında misafirleriyle",
       ru: 'Эргин с гостями под люстрами собора Святой Софии',
+      "fr": "Ergin avec des invités sous les lustres de Sainte-Sophie"
     },
   },
   {
@@ -528,6 +613,7 @@ export const GUIDE_FIELD_PHOTOS: GuideFieldPhoto[] = [
       zh: 'Ergin 与两位游客在圣索菲亚大教堂内',
       tr: "Ergin, Ayasofya'da iki misafiriyle",
       ru: 'Эргин с двумя гостями внутри собора Святой Софии',
+      "fr": "Ergin avec deux invités à l'intérieur de Sainte-Sophie"
     },
   },
   {
@@ -538,6 +624,7 @@ export const GUIDE_FIELD_PHOTOS: GuideFieldPhoto[] = [
       zh: 'Ergin 与四位游客在圣索菲亚大教堂内',
       tr: "Ergin, Ayasofya'da dört misafiriyle",
       ru: 'Эргин с четырьмя гостями внутри собора Святой Софии',
+      "fr": "Ergin avec quatre invités à l'intérieur de Sainte-Sophie"
     },
   },
 ];

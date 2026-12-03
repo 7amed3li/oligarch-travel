@@ -59,9 +59,9 @@ const DIAL_CODES: { name: string; dial: string }[] = [
   { name: 'Iran', dial: '+98' },
 ];
 
-// Guide languages are wider than the site locales: French is offered
-// as a guide language (led by a colleague, see lang_guides_note) even
-// though the site itself has no French locale.
+// Guide languages match the six site locales. Russian and French
+// tours are led by a guide personally chosen by Ergin Karakoyun
+// (see lang_guides_note in data/builder.ts).
 type GuideLang = Locale | 'fr';
 
 const LANGS: { code: GuideLang; label: string; en: string }[] = [

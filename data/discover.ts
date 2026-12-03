@@ -53,6 +53,12 @@ export const DISCOVER_UI: Record<
    "sub": "Восемь уголков Старого города и Золотого Рога. Познакомьтесь с ними, прежде чем собирать свой тур.",
    "title": "Открыть Стамбул"
   },
+  "fr": {
+   "cardCta": "Découvrir",
+   "pageLink": "En savoir plus sur Istanbul",
+   "sub": "Huit coins de la vieille ville et de la Corne d'Or. Apprenez à les connaître avant de construire votre visite.",
+   "title": "Découvrir Istanbul"
+  }
 };
 
 // Copy for the standalone /[locale]/discover-istanbul page (Ergin,
@@ -229,6 +235,49 @@ export const DISCOVER_PAGE: Record<Locale, DiscoverPageCopy> = {
    "placesSub": "От Старого города до Золотого Рога: восемь мест, которые вместе рассказывают всю историю.",
    "placesTitle": "Восемь мест для начала"
   },
+  "fr": {
+   "backToIndex": "Retour à Découvrir Istanbul",
+   "ctaLine": "Vous en avez assez vu pour commencer à rêver ? Mettez ces lieux dans une journée à vous.",
+   "ctaLink": "Planifiez votre journée",
+   "cultureSub": "De courtes lectures sur les goûts et les métiers que vous rencontrerez dans les bazars : du baklava à l'ayran.",
+   "cultureTitle": "La culture turque, en petites bouchées",
+   "facts": [
+    {
+     "label": "Le Bosphore, de la mer Noire à la mer de Marmara",
+     "value": "≈ 31 km"
+    },
+    {
+     "label": "de personnes habitent Istanbul : la plus grande ville de Turquie",
+     "value": "≈ 16 millions"
+    },
+    {
+     "label": "continents dans une seule ville : l'Europe et l'Asie",
+     "value": "2"
+    },
+    {
+     "label": "empires en ont fait leur capitale : romain, byzantin et ottoman",
+     "value": "3"
+    },
+    {
+     "label": "La conquête d'Istanbul",
+     "value": "1453"
+    },
+    {
+     "label": "Sainte-Sophie a été achevée",
+     "value": "537 ap. J.-C."
+    }
+   ],
+   "factsTitle": "Istanbul en un coup d'œil",
+   "history": [
+    "La ville a commencé comme Byzance, une colonie grecque du VIIe siècle av. J.-C. En 330, l'empereur romain Constantin en fit sa capitale, l'appelant d'abord Nouvelle Rome, puis Constantinople, d'après son propre nom. Pendant près de 1 600 ans, elle resta une capitale impériale : romaine et byzantine d'abord, puis ottomane, après la conquête de 1453.",
+    "En 1923, Ankara devint la capitale de la nouvelle République de Turquie, et en 1930 le nom de la ville fut officiellement changé en Istanbul. Deux chiffres donnent son échelle : elle s'étend sur quelque 5 343 km² entre deux mers, la mer Noire au nord, la mer de Marmara au sud, et c'est la plus grande ville d'Europe."
+   ],
+   "historyTitle": "De Byzance à Istanbul",
+   "home": "Accueil",
+   "intro": "Avant de la parcourir à pied, apprenez à la connaître : la ville, son détroit et ses grands sites, en quelques minutes sans se presser.",
+   "placesSub": "De la vieille ville à la Corne d'Or : huit sites qui, ensemble, racontent toute l'histoire.",
+   "placesTitle": "Huit lieux pour commencer"
+  }
 };
 
 export const DISCOVER_PLACES: DiscoverPlace[] = [
@@ -241,6 +290,7 @@ export const DISCOVER_PLACES: DiscoverPlace[] = [
       zh: '托普卡帕宫',
       tr: 'Topkapı Sarayı',
       ru: "Дворец Топкапы",
+      "fr": "Palais de Topkapi"
     },
     text: {
       en: 'Home of the Ottoman sultans for nearly 400 years, shaded courtyards, a glittering treasury and the Harem, high above the Bosphorus.',
@@ -248,6 +298,7 @@ export const DISCOVER_PLACES: DiscoverPlace[] = [
       zh: '奥斯曼苏丹住了近 400 年的地方：有树荫的庭院、珍宝馆和后宫，位置高，能俯瞰博斯普鲁斯海峡。',
       tr: "Osmanlı sultanlarının yaklaşık 400 yıl evi: gölgeli avlular, ünlü Hazinesi ve Harem, Boğaz'ın tam üzerinde.",
       ru: "Почти 400 лет здесь жили османские султаны: тенистые дворы, сверкающая Сокровищница и Гарем высоко над Босфором.",
+      "fr": "Demeure des sultans ottomans pendant près de 400 ans, cours ombragées, un trésor scintillant et le Harem, bien au-dessus du Bosphore."
     },
     seoTitle: {
       en: 'Topkapı Palace: Home of the Ottoman Sultans | Discover Istanbul',
@@ -255,6 +306,7 @@ export const DISCOVER_PLACES: DiscoverPlace[] = [
       zh: '托普卡帕宫：奥斯曼苏丹的居所 | 探索伊斯坦布尔',
       tr: "Topkapı Sarayı: Osmanlı Sultanlarının Evi | İstanbul'u Keşfedin",
       ru: "Дворец Топкапы: дом османских султанов | Открыть Стамбул",
+      "fr": "Palais de Topkapi : la demeure des sultans ottomans | Découvrir Istanbul"
     },
     seoDesc: {
       en: 'Home of the Ottoman sultans for nearly 400 years, shaded courtyards, a glittering treasury and the Harem, high above the Bosphorus.',
@@ -262,6 +314,7 @@ export const DISCOVER_PLACES: DiscoverPlace[] = [
       zh: '奥斯曼苏丹住了近 400 年的地方：有树荫的庭院、珍宝馆和后宫，位置高，能俯瞰博斯普鲁斯海峡。',
       tr: "Osmanlı sultanlarının yaklaşık 400 yıl evi: gölgeli avlular, ünlü Hazinesi ve Harem, Boğaz'ın tam üzerinde.",
       ru: "Почти 400 лет здесь жили османские султаны: тенистые дворы, сверкающая Сокровищница и Гарем высоко над Босфором.",
+      "fr": "Demeure des sultans ottomans pendant près de 400 ans, cours ombragées, un trésor scintillant et le Harem, bien au-dessus du Bosphore."
     },
     gallery: ['/img/gal-topkapi-gate.webp', '/img/tour-topkapi-night.webp'],
   },
@@ -274,6 +327,7 @@ export const DISCOVER_PLACES: DiscoverPlace[] = [
       zh: '圣索菲亚大教堂',
       tr: 'Ayasofya',
       ru: "Айя-София",
+      "fr": "Sainte-Sophie"
     },
     text: {
       en: 'Raised in 537 and still standing beneath its immense dome, cathedral, mosque and marvel, fifteen centuries in the making.',
@@ -281,6 +335,7 @@ export const DISCOVER_PLACES: DiscoverPlace[] = [
       zh: '建于 537 年，大穹顶至今还在。它做过大教堂，也做过清真寺，历史跨越十五个世纪。',
       tr: "537'de yapıldı; önce katedral, sonra cami oldu. Dev kubbesi ve on beş yüzyıllık hikâyesi hâlâ ayakta.",
       ru: "Построена в 537 году и до сих пор стоит под своим огромным куполом. Собор, мечеть и чудо, которое создавалось пятнадцать веков.",
+      "fr": "Élevée en 537 et toujours debout sous son immense coupole, cathédrale, mosquée et merveille, quinze siècles en devenir."
     },
     seoTitle: {
       en: 'Hagia Sophia: Cathedral, Mosque and Marvel | Discover Istanbul',
@@ -288,6 +343,7 @@ export const DISCOVER_PLACES: DiscoverPlace[] = [
       zh: '圣索菲亚大教堂：大教堂、清真寺与奇迹 | 探索伊斯坦布尔',
       tr: "Ayasofya: Katedral, Cami ve Mucize | İstanbul'u Keşfedin",
       ru: "Айя-София: собор, мечеть и чудо | Открыть Стамбул",
+      "fr": "Sainte-Sophie : cathédrale, mosquée et merveille | Découvrir Istanbul"
     },
     seoDesc: {
       en: 'Raised in 537 and still standing beneath its immense dome, cathedral, mosque and marvel, fifteen centuries in the making.',
@@ -295,6 +351,7 @@ export const DISCOVER_PLACES: DiscoverPlace[] = [
       zh: '建于 537 年，大穹顶至今还在。它做过大教堂，也做过清真寺，历史跨越十五个世纪。',
       tr: "537'de yapıldı; önce katedral, sonra cami oldu. Dev kubbesi ve on beş yüzyıllık hikâyesi hâlâ ayakta.",
       ru: "Построена в 537 году и до сих пор стоит под своим огромным куполом. Собор, мечеть и чудо, которое создавалось пятнадцать веков.",
+      "fr": "Élevée en 537 et toujours debout sous son immense coupole, cathédrale, mosquée et merveille, quinze siècles en devenir."
     },
     gallery: ['/img/tour-hs-private.webp', '/img/gal-hs-mosaic1.webp'],
   },
@@ -307,6 +364,7 @@ export const DISCOVER_PLACES: DiscoverPlace[] = [
       zh: '苏丹艾哈迈德清真寺（蓝色清真寺）',
       tr: 'Sultanahmet Camii',
       ru: "Султанахмет (Голубая мечеть)",
+      "fr": "Sultanahmet (Mosquée bleue)"
     },
     text: {
       en: "Built for Sultan Ahmed I in 1609–1616, facing Hagia Sophia across the square, six minarets, and an interior lined with over 20,000 blue İznik tiles in more than 50 tulip designs. Its architect, Sedefkâr Mehmed Ağa, was a pupil of Sinan, and he combined Byzantine and Islamic forms in one cascading crown of five main domes and eight smaller ones. It rose on the site of the Byzantine emperors' Great Palace, beside the Hippodrome, as Ahmed reasserted Ottoman power after a hard war with Persia. Inside, look for the finely carved marble mihrab, the canopied minbar and light falling through stained glass once gifted by Venice. Ahmed's tomb, a madrasa and an infirmary complete its külliye; after dark, floodlights bathe the domes in blue, the colour that gave it its famous name.",
@@ -314,6 +372,7 @@ export const DISCOVER_PLACES: DiscoverPlace[] = [
       zh: '苏丹艾哈迈德清真寺在 1609 到 1616 年为苏丹艾哈迈德一世而建，和圣索菲亚隔着广场相望。它有六座宣礼塔，内部有两万多块蓝色伊兹尼克瓷砖，郁金香纹样超过 50 种。建筑师塞德夫卡尔·穆罕默德阿迦是锡南的学生。他把拜占庭和伊斯兰的形式结合起来，做了五座主穹顶和八座小穹顶，一层叠一层。清真寺建在拜占庭皇帝大宫殿的旧址上，紧挨着竞技场。和波斯打完一场苦战后，艾哈迈德用它重申奥斯曼的权威。进去后请留意雕刻精细的大理石米哈拉布、带华盖的宣礼台，还有透过威尼斯赠送的彩色玻璃照进来的光。艾哈迈德的陵墓、经学院和医院组成完整的库里耶建筑群。到了夜里，灯光把穹顶照成蓝色，这就是“蓝色清真寺”这个名字的由来。',
       tr: "Sultan I. Ahmed için 1609–1616'da yapıldı; meydanın karşısında Ayasofya'ya bakar, altı minare ve 50'den fazla lale desenine sahip 20.000'den fazla mavi İznik çinisiyle kaplı bir iç mekân. Mimarı, Sinan'ın öğrencisi Sedefkâr Mehmed Ağa, Bizans ve İslam biçimlerini beş ana kubbe ve sekiz küçük kubbeden oluşan basamaklı bir taçta birleştirdi. Cami, Bizans imparatorlarının Büyük Saray'ının arazisinde, Hipodrom'un yanında yükseldi; Ahmed, İran'la zorlu bir savaşın ardından Osmanlı gücünü yeniden göstermek istiyordu. İçeride ince oymalı mermer mihrap, kubbeli minber ve bir zamanlar Venedik'in hediyesi olan vitraylardan düşen ışık dikkat çeker. Ahmed'in türbesi, medrese ve darüşşifa, külliyesini tamamlar; akşam ışıklandırmada kubbeler maviye döner; caminin 'Mavi Cami' adının geldiği renk de budur.",
       ru: "Мечеть построили для султана Ахмеда I в 1609–1616 годах. Она стоит лицом к Айя-Софии через площадь: шесть минаретов, а внутри больше 20 000 синих изникских плиток с тюльпанами, узоров больше пятидесяти. Архитектор Седефкар Мехмед Ага, ученик Синана, соединил византийские и исламские формы в каскад из пяти главных куполов и восьми малых. Мечеть выросла на месте Большого дворца византийских императоров, рядом с Ипподромом, когда Ахмед заново утверждал османскую мощь после тяжёлой войны с Персией. Внутри обратите внимание на тонко вырезанный мраморный михраб, минбар с балдахином и свет, который падает сквозь витражи, когда-то подаренные Венецией. Кюллие мечети дополняют гробница Ахмеда, медресе и больница. А после темноты прожекторы окрашивают купола в синий цвет, тот самый, что дал мечети её знаменитое имя.",
+      "fr": "Construite pour le sultan Ahmed Ier en 1609–1616, face à Sainte-Sophie de l'autre côté de la place, six minarets, et un intérieur tapissé de plus de 20 000 carreaux bleus d'İznik dans plus de 50 motifs de tulipes. Son architecte, Sedefkâr Mehmed Ağa, était un élève de Sinan, et il a combiné les formes byzantines et islamiques en une couronne en cascade de cinq coupoles principales et huit plus petites. Elle s'est élevée sur le site du Grand Palais des empereurs byzantins, à côté de l'Hippodrome, alors qu'Ahmed réaffirmait la puissance ottomane après une dure guerre contre la Perse. À l'intérieur, cherchez le mihrab en marbre finement sculpté, le minbar à baldaquin et la lumière tombant à travers des vitraux autrefois offerts par Venise. Le tombeau d'Ahmed, une médersa et un hospice complètent son külliye ; après la tombée de la nuit, des projecteurs baignent les coupoles de bleu, la couleur qui lui a donné son nom célèbre."
     },
     seoTitle: {
       en: "Sultanahmet: Istanbul's Blue Mosque | Discover Istanbul",
@@ -321,6 +380,7 @@ export const DISCOVER_PLACES: DiscoverPlace[] = [
       zh: '苏丹艾哈迈德清真寺：伊斯坦布尔的蓝色清真寺 | 探索伊斯坦布尔',
       tr: "Sultanahmet Camii: İstanbul'un Mavi Camisi | İstanbul'u Keşfedin",
       ru: "Султанахмет: Голубая мечеть Стамбула | Открыть Стамбул",
+      "fr": "Sultanahmet : la Mosquée bleue d'Istanbul | Découvrir Istanbul"
     },
     seoDesc: {
       en: 'Built for Sultan Ahmed I in 1609–1616, facing Hagia Sophia across the square, six minarets and an interior lined with over 20,000 blue İznik tiles.',
@@ -328,6 +388,7 @@ export const DISCOVER_PLACES: DiscoverPlace[] = [
       zh: '1609–1616 年为苏丹艾哈迈德一世而建，与圣索菲亚隔广场相望：六座宣礼塔，内部饰有两万多块蓝色伊兹尼克瓷砖。',
       tr: "Sultan I. Ahmed için 1609–1616'da yapıldı; meydanın karşısında Ayasofya'ya bakar, altı minare ve 20.000'den fazla mavi İznik çinisiyle kaplı bir iç mekân.",
       ru: "Построена для султана Ахмеда I в 1609–1616 годах, стоит лицом к Айя-Софии через площадь. Шесть минаретов, а внутри больше 20 000 синих изникских плиток.",
+      "fr": "Construite pour le sultan Ahmed Ier en 1609–1616, face à Sainte-Sophie de l'autre côté de la place, six minarets et un intérieur tapissé de plus de 20 000 carreaux bleus d'İznik."
     },
     gallery: ['/img/tour-bluemosque.webp', '/img/gal-hippodrome-obelisk.webp'],
   },
@@ -340,6 +401,7 @@ export const DISCOVER_PLACES: DiscoverPlace[] = [
       zh: '地下水宫',
       tr: 'Yerebatan Sarnıcı',
       ru: "Цистерна Базилика",
+      "fr": "Citerne Basilique"
     },
     text: {
       en: 'An underground forest of 336 marble columns from the age of Justinian, standing in cool, still water beneath the Old City.',
@@ -347,6 +409,7 @@ export const DISCOVER_PLACES: DiscoverPlace[] = [
       zh: '查士丁尼时代的地下蓄水池：336 根大理石柱立在老城下面的水中，又凉快又安静。',
       tr: "Justinianus döneminden yeraltında bir dünya: Eski Şehir'in altında, serin ve durgun suda duran 336 mermer sütun.",
       ru: "Подземный лес из 336 мраморных колонн эпохи Юстиниана. Они стоят в прохладной тихой воде под Старым городом.",
+      "fr": "Une forêt souterraine de 336 colonnes de marbre de l'époque de Justinien, debout dans une eau fraîche et immobile sous la vieille ville."
     },
     seoTitle: {
       en: "Basilica Cistern: Justinian's Sunken Palace | Discover Istanbul",
@@ -354,6 +417,7 @@ export const DISCOVER_PLACES: DiscoverPlace[] = [
       zh: '地下水宫：查士丁尼的沉没宫殿 | 探索伊斯坦布尔',
       tr: "Yerebatan Sarnıcı: Justinianus'un Batık Sarayı | İstanbul'u Keşfedin",
       ru: "Цистерна Базилика: затонувший дворец Юстиниана | Открыть Стамбул",
+      "fr": "Citerne Basilique : le palais englouti de Justinien | Découvrir Istanbul"
     },
     seoDesc: {
       en: 'An underground forest of 336 marble columns from the age of Justinian, standing in cool, still water beneath the Old City.',
@@ -361,6 +425,7 @@ export const DISCOVER_PLACES: DiscoverPlace[] = [
       zh: '查士丁尼时代的地下蓄水池：336 根大理石柱立在老城下面的水中，又凉快又安静。',
       tr: "Justinianus döneminden yeraltında bir dünya: Eski Şehir'in altında, serin ve durgun suda duran 336 mermer sütun.",
       ru: "Подземный лес из 336 мраморных колонн эпохи Юстиниана. Они стоят в прохладной тихой воде под Старым городом.",
+      "fr": "Une forêt souterraine de 336 colonnes de marbre de l'époque de Justinien, debout dans une eau fraîche et immobile sous la vieille ville."
     },
     gallery: ['/img/gal-cistern-columns.webp', '/img/gal-cistern-medusa.webp'],
   },
@@ -373,6 +438,7 @@ export const DISCOVER_PLACES: DiscoverPlace[] = [
       zh: '考古博物馆',
       tr: 'Arkeoloji Müzesi',
       ru: "Археологический музей",
+      "fr": "Musée d'archéologie"
     },
     text: {
       en: "In the gardens below Topkapı: the empire's first museum, opened in 1891, a million artefacts, and Osman Hamdi Bey's Alexander Sarcophagus.",
@@ -380,6 +446,7 @@ export const DISCOVER_PLACES: DiscoverPlace[] = [
       zh: '博物馆在托普卡帕宫下面的花园里，是帝国第一座博物馆，1891 年开放。馆里有一百万件文物，还有奥斯曼·哈姆迪贝伊发掘的亚历山大石棺。',
       tr: "Topkapı'nın altındaki bahçelerde: imparatorluğun ilk müzesi, 1891'de açıldı, bir milyon eser ve Osman Hamdi Bey'in İskender Lahdi.",
       ru: "В садах под Топкапы. Первый музей империи, открыт в 1891 году: миллион экспонатов и саркофаг Александра работы Османа Хамди Бея.",
+      "fr": "Dans les jardins en contrebas de Topkapi : le premier musée de l'empire, ouvert en 1891, un million d'objets, et le sarcophage d'Alexandre d'Osman Hamdi Bey."
     },
     seoTitle: {
       en: 'Istanbul Archaeology Museum: A Million Artefacts | Discover Istanbul',
@@ -387,6 +454,7 @@ export const DISCOVER_PLACES: DiscoverPlace[] = [
       zh: '伊斯坦布尔考古博物馆：一百万件文物 | 探索伊斯坦布尔',
       tr: "İstanbul Arkeoloji Müzesi: Bir Milyon Eser | İstanbul'u Keşfedin",
       ru: "Стамбульский археологический музей: миллион экспонатов | Открыть Стамбул",
+      "fr": "Musée d'archéologie d'Istanbul : un million d'objets | Découvrir Istanbul"
     },
     seoDesc: {
       en: "In the gardens below Topkapı: the empire's first museum, opened in 1891, a million artefacts, and Osman Hamdi Bey's Alexander Sarcophagus.",
@@ -394,6 +462,7 @@ export const DISCOVER_PLACES: DiscoverPlace[] = [
       zh: '博物馆在托普卡帕宫下面的花园里，是帝国第一座博物馆，1891 年开放。馆里有一百万件文物，还有奥斯曼·哈姆迪贝伊发掘的亚历山大石棺。',
       tr: "Topkapı'nın altındaki bahçelerde: imparatorluğun ilk müzesi, 1891'de açıldı, bir milyon eser ve Osman Hamdi Bey'in İskender Lahdi.",
       ru: "В садах под Топкапы. Первый музей империи, открыт в 1891 году: миллион экспонатов и саркофаг Александра работы Османа Хамди Бея.",
+      "fr": "Dans les jardins en contrebas de Topkapi : le premier musée de l'empire, ouvert en 1891, un million d'objets, et le sarcophage d'Alexandre d'Osman Hamdi Bey."
     },
     gallery: [],
   },
@@ -406,6 +475,7 @@ export const DISCOVER_PLACES: DiscoverPlace[] = [
       zh: '加拉塔塔',
       tr: 'Galata Kulesi',
       ru: "Галатская башня",
+      "fr": "Tour de Galata"
     },
     text: {
       en: "The Genoese raised this stone tower in 1348, then the city's tallest, at nearly 63 metres. Its observation deck still owns the view over the Golden Horn.",
@@ -413,6 +483,7 @@ export const DISCOVER_PLACES: DiscoverPlace[] = [
       zh: '这座石塔是热那亚人 1348 年建的，近 63 米高，是当时全城最高的建筑。从观景台到现在还能看金角湾。',
       tr: "Cenevizliler bu taş kuleyi 1348'de yükseltti, yaklaşık 63 metresiyle o zaman şehrin en yükseğiydi. Seyir terası bugün de Haliç'e en güzel bakan yerlerden biridir.",
       ru: "Эту каменную башню генуэзцы построили в 1348 году, и тогда она была самой высокой в городе: почти 63 метра. Со смотровой площадки до сих пор открывается лучший вид на Золотой Рог.",
+      "fr": "Les Génois ont élevé cette tour de pierre en 1348, alors la plus haute de la ville, à près de 63 mètres. Sa terrasse d'observation domine toujours la vue sur la Corne d'Or."
     },
     seoTitle: {
       en: 'Galata Tower: The Genoese Tower of 1348 | Discover Istanbul',
@@ -420,6 +491,7 @@ export const DISCOVER_PLACES: DiscoverPlace[] = [
       zh: '加拉塔塔：1348 年的热那亚石塔 | 探索伊斯坦布尔',
       tr: "Galata Kulesi: 1348'in Ceneviz Kulesi | İstanbul'u Keşfedin",
       ru: "Галатская башня: генуэзская башня 1348 года | Открыть Стамбул",
+      "fr": "Tour de Galata : la tour génoise de 1348 | Découvrir Istanbul"
     },
     seoDesc: {
       en: "The Genoese raised this stone tower in 1348, then the city's tallest, at nearly 63 metres. Its observation deck still owns the view over the Golden Horn.",
@@ -427,6 +499,7 @@ export const DISCOVER_PLACES: DiscoverPlace[] = [
       zh: '这座石塔是热那亚人 1348 年建的，近 63 米高，是当时全城最高的建筑。从观景台到现在还能看金角湾。',
       tr: "Cenevizliler bu taş kuleyi 1348'de yükseltti, yaklaşık 63 metresiyle o zaman şehrin en yükseğiydi. Seyir terası bugün de Haliç'e en güzel bakan yerlerden biridir.",
       ru: "Эту каменную башню генуэзцы построили в 1348 году, и тогда она была самой высокой в городе: почти 63 метра. Со смотровой площадки до сих пор открывается лучший вид на Золотой Рог.",
+      "fr": "Les Génois ont élevé cette tour de pierre en 1348, alors la plus haute de la ville, à près de 63 mètres. Sa terrasse d'observation domine toujours la vue sur la Corne d'Or."
     },
     gallery: [],
   },
@@ -439,6 +512,7 @@ export const DISCOVER_PLACES: DiscoverPlace[] = [
       zh: '苏莱曼尼耶清真寺',
       tr: 'Süleymaniye Camii',
       ru: "Мечеть Сулеймание",
+      "fr": "Mosquée Süleymaniye"
     },
     text: {
       en: "Sinan built the Süleymaniye in 1550–1557 for Süleyman the Magnificent, crowning the third hill above the Golden Horn. Its dome climbs 47 metres over the prayer hall, carried by two great semi-domes, while four minarets mark the corners of a courtyard columned in marble, granite and porphyry. Behind the qibla wall rest the domed mausoleums of Süleyman and his wife Hürrem, the patron and the most powerful woman of his age, buried within sight of the city they ruled. For 462 years this was Istanbul's largest mosque, until the Çamlıca Mosque surpassed it in 2019. Fire in 1660, an earthquake in 1766 and a wartime blaze all scarred it; the full restoration came only in 1956. Sinan counted it among his masterpieces, stand on its terrace at dusk, and the whole Golden Horn agrees.",
@@ -446,6 +520,7 @@ export const DISCOVER_PLACES: DiscoverPlace[] = [
       zh: '苏莱曼尼耶清真寺是锡南在 1550 到 1557 年为苏莱曼大帝建的，立在金角湾上方的第三座山丘上。穹顶高出祈祷大厅 47 米，由两座大半穹顶托着。四座宣礼塔立在庭院四角，院里的石柱用大理石、花岗岩和斑岩做成。朝向墙后面是苏莱曼和妻子许蕾姆的陵墓，两个人葬在这里，能望见他们统治过的城市。462 年里，它一直是伊斯坦布尔最大的清真寺，直到 2019 年才被查姆利贾清真寺超过。1660 年的火灾、1766 年的地震和一战期间的大火都损坏过它，直到 1956 年才全面修复。锡南把这座清真寺算作自己的代表作。黄昏时站在它的平台上看金角湾，您多半会同意。',
       tr: "Sinan, Süleymaniye'yi 1550–1557'de Kanuni Sultan Süleyman için yaptı; cami, Haliç'in üzerindeki üçüncü tepeyi taçlandırır. Kubbesi, iki büyük yarım kubbenin taşıdığı ibadet mekânının üzerinde 47 metre yükselir; dört minare, sütunları mermer, granit ve porfir olan avlunun köşelerini işaretler. Kıble duvarının ardında Süleyman ile eşi Hürrem'in kubbeli türbeleri yatar; ikisi de yönettikleri şehre bakarak gömülüdür. 462 yıl boyunca İstanbul'un en büyük camisiydi; 2019'da Çamlıca Camisi onu geçti. 1660 yangını, 1766 depremi ve Dünya Savaşı'ndaki bir yangın onu yaraladı; tam restorasyonu ancak 1956'da geldi. Sinan onu şaheserleri arasında sayardı; gün batımında terasında durursanız nedenini anlarsınız.",
       ru: "Сулеймание Синан построил в 1550–1557 годах для Сулеймана Великолепного, и мечеть увенчала третий холм над Золотым Рогом. Купол поднимается на 47 метров над молитвенным залом и опирается на два больших полукупола, а четыре минарета отмечают углы двора, вымощенного мрамором, гранитом и порфиром. За стеной киблы стоят купольные мавзолеи Сулеймана и его жены Хюррем, самой влиятельной женщины своей эпохи. Отсюда виден город, которым они правили. 462 года Сулеймание оставалась самой большой мечетью Стамбула, пока в 2019 году её не превзошла мечеть Чамлыджа. Пожар 1660 года, землетрясение 1766 года и ещё один пожар во время войны оставили на ней следы, а полная реставрация прошла только в 1956 году. Синан считал её одним из своих шедевров. Встаньте на её террасе в сумерках, и весь Золотой Рог с ним согласится.",
+      "fr": "Sinan a construit la Süleymaniye en 1550–1557 pour Soliman le Magnifique, couronnant la troisième colline au-dessus de la Corne d'Or. Sa coupole s'élève à 47 mètres au-dessus de la salle de prière, portée par deux grandes demi-coupoles, tandis que quatre minarets marquent les coins d'une cour à colonnes de marbre, de granit et de porphyre. Derrière le mur de la qibla reposent les mausolées à coupole de Soliman et de son épouse Hürrem, le commanditaire et la femme la plus puissante de son époque, enterrés à vue de la ville qu'ils ont gouvernée. Pendant 462 ans, ce fut la plus grande mosquée d'Istanbul, jusqu'à ce que la mosquée de Çamlıca la dépasse en 2019. Un incendie en 1660, un tremblement de terre en 1766 et un incendie en temps de guerre l'ont marquée ; la restauration complète n'est venue qu'en 1956. Sinan la comptait parmi ses chefs-d'œuvre ; tenez-vous sur sa terrasse au crépuscule, et toute la Corne d'Or est d'accord."
     },
     seoTitle: {
       en: "Süleymaniye Mosque: Sinan's Crown Above the Golden Horn | Discover Istanbul",
@@ -453,6 +528,7 @@ export const DISCOVER_PLACES: DiscoverPlace[] = [
       zh: '苏莱曼尼耶清真寺：锡南在金角湾上方的大作 | 探索伊斯坦布尔',
       tr: "Süleymaniye Camii: Sinan'ın Haliç Üzerindeki Tacı | İstanbul'u Keşfedin",
       ru: "Мечеть Сулеймание: корона Синана над Золотым Рогом | Открыть Стамбул",
+      "fr": "Mosquée Süleymaniye : la couronne de Sinan au-dessus de la Corne d'Or | Découvrir Istanbul"
     },
     seoDesc: {
       en: "Sinan built the Süleymaniye in 1550–1557 for Süleyman the Magnificent, a dome climbing 47 metres above the Golden Horn, and for 462 years Istanbul's largest mosque.",
@@ -460,6 +536,7 @@ export const DISCOVER_PLACES: DiscoverPlace[] = [
       zh: '锡南在 1550 到 1557 年为苏莱曼大帝建了这座清真寺。穹顶高 47 米，俯瞰金角湾。它做了伊斯坦布尔最大的清真寺，长达 462 年。',
       tr: "Sinan, Süleymaniye'yi 1550–1557'de Kanuni Sultan Süleyman için yaptı, Haliç'in üzerinde 47 metre yükselen bir kubbe ve 462 yıl boyunca İstanbul'un en büyük camisi.",
       ru: "Синан построил Сулеймание в 1550–1557 годах для Сулеймана Великолепного. Купол поднимается на 47 метров над Золотым Рогом, а мечеть 462 года оставалась самой большой в Стамбуле.",
+      "fr": "Sinan a construit la Süleymaniye en 1550–1557 pour Soliman le Magnifique, une coupole s'élevant à 47 mètres au-dessus de la Corne d'Or, et pendant 462 ans la plus grande mosquée d'Istanbul."
     },
     gallery: ['/img/tour-istanbul-day.webp'],
   },
@@ -472,6 +549,7 @@ export const DISCOVER_PLACES: DiscoverPlace[] = [
       zh: '大巴扎',
       tr: 'Kapalıçarşı',
       ru: "Гранд-базар",
+      "fr": "Grand Bazar"
     },
     text: {
       en: "One of the world's oldest covered markets, trading since 1461: 61 streets of carpets, ceramics, jewellery and spice.",
@@ -479,6 +557,7 @@ export const DISCOVER_PLACES: DiscoverPlace[] = [
       zh: '世界上最古老的有顶市场之一，从 1461 年营业到现在。这里有 61 条街道，到处是地毯、陶瓷、珠宝和香料。',
       tr: "1461'den beri ticaretin sürdüğü, dünyanın en eski kapalı çarşılarından biri, halı, seramik, mücevher ve baharatla dolu 61 sokak.",
       ru: "Один из старейших крытых рынков мира, торговля здесь идёт с 1461 года: 61 улица ковров, керамики, ювелирных изделий и специй.",
+      "fr": "L'un des plus anciens marchés couverts du monde, en activité depuis 1461 : 61 rues de tapis, de céramiques, de bijoux et d'épices."
     },
     seoTitle: {
       en: 'Grand Bazaar: 61 Streets of Trade Since 1461 | Discover Istanbul',
@@ -486,6 +565,7 @@ export const DISCOVER_PLACES: DiscoverPlace[] = [
       zh: '大巴扎：自 1461 年贸易至今的 61 条街道 | 探索伊斯坦布尔',
       tr: "Kapalıçarşı: 1461'den Beri Ticaretin 61 Sokağı | İstanbul'u Keşfedin",
       ru: "Гранд-базар: 61 улица торговли с 1461 года | Открыть Стамбул",
+      "fr": "Grand Bazar : 61 rues de commerce depuis 1461 | Découvrir Istanbul"
     },
     seoDesc: {
       en: "One of the world's oldest covered markets, trading since 1461: 61 streets of carpets, ceramics, jewellery and spice.",
@@ -493,6 +573,7 @@ export const DISCOVER_PLACES: DiscoverPlace[] = [
       zh: '世界上最古老的有顶市场之一，从 1461 年营业到现在。这里有 61 条街道，到处是地毯、陶瓷、珠宝和香料。',
       tr: "1461'den beri ticaretin sürdüğü, dünyanın en eski kapalı çarşılarından biri, halı, seramik, mücevher ve baharatla dolu 61 sokak.",
       ru: "Один из старейших крытых рынков мира, торговля здесь идёт с 1461 года: 61 улица ковров, керамики, ювелирных изделий и специй.",
+      "fr": "L'un des plus anciens marchés couverts du monde, en activité depuis 1461 : 61 rues de tapis, de céramiques, de bijoux et d'épices."
     },
     gallery: ['/img/gal-bazaar-gold.webp', '/img/gal-tiles.webp'],
   },
@@ -551,6 +632,7 @@ export const CULTURE_TOPICS: CultureTopic[] = [
       zh: '土耳其地毯有何特别之处？',
       tr: 'Türk halısını özel kılan ne?',
       ru: "Что делает турецкий ковёр особенным?",
+      "fr": "Qu'est-ce qui rend un tapis turc spécial ?"
     },
     teaser: {
       en: 'Millions of knots: each carpet a story in wool and silk.',
@@ -558,6 +640,7 @@ export const CULTURE_TOPICS: CultureTopic[] = [
       zh: '数百万个绳结：每张地毯都是羊毛与丝线织成的故事。',
       tr: 'Milyonlarca düğüm: her halı, yün ve ipekten bir hikâye.',
       ru: "Миллионы узлов, и в каждом ковре своя история, в шерсти и шёлке.",
+      "fr": "Des millions de nœuds : chaque tapis, une histoire en laine et en soie."
     },
     seoTitle: {
       en: 'Turkish Carpets: Knots, Dyes and Motifs | Discover Istanbul',
@@ -565,6 +648,7 @@ export const CULTURE_TOPICS: CultureTopic[] = [
       zh: '土耳其地毯：绳结、染料与纹样 | 探索伊斯坦布尔',
       tr: "Türk Halıları: Düğüm, Boya ve Motif | İstanbul'u Keşfedin",
       ru: "Турецкие ковры: узлы, красители и мотивы | Открыть Стамбул",
+      "fr": "Tapis turcs : nœuds, teintures et motifs | Découvrir Istanbul"
     },
     seoDesc: {
       en: 'Turkish carpets explained: hand-knotted in wool or silk, dyed with roots and plants, patterned with motifs that speak of protection, abundance and home.',
@@ -572,6 +656,7 @@ export const CULTURE_TOPICS: CultureTopic[] = [
       zh: '土耳其地毯详解：用羊毛或丝线手工打结，用根茎和植物染色，纹样讲的是守护、丰饶和家。',
       tr: 'Türk halıları: yün ya da ipekten elle düğümlenir, kök ve bitkilerle boyanır; motifleri korumayı, bereketi ve yuvayı anlatır.',
       ru: "Турецкие ковры ткут вручную из шерсти или шёлка, красят корнями и растениями, а их узоры рассказывают о защите, изобилии и доме.",
+      "fr": "Les tapis turcs expliqués : noués main en laine ou en soie, teints avec des racines et des plantes, ornés de motifs qui parlent de protection, d'abondance et de foyer."
     },
     body: {
       en: [
@@ -599,6 +684,11 @@ export const CULTURE_TOPICS: CultureTopic[] = [
        "В Анатолии ковры ткут веками: от плоских килимов кочевников до дворцовых ковров османских султанов. Их узоры: отдельный язык, знаки защиты, изобилия и дома, которые передаются от ткача к ткачу.",
        "В тур входит презентация ковров, где гости учатся читать этот язык: узлы, натуральные красители и узоры, держа в руках настоящие изделия."
       ],
+      "fr": [
+       "Un tapis noué main, ce sont des milliers, parfois des millions, de nœuds individuels noués sur un métier à tisser, en laine ou en soie. Le travail de mois ou d'années tient dans une seule pièce, et il n'y en a jamais deux pareils.",
+       "L'Anatolie tisse des tapis depuis des siècles, des kilims plats des nomades aux tapis de cour du palais ottoman. Leurs motifs sont un langage à part entière, des signes de protection, d'abondance et de foyer, transmis de tisserand en tisserand.",
+       "La visite comprend une présentation de tapis où les invités apprennent à lire ce langage, nœuds, teintures naturelles et motifs, avec de vraies pièces entre les mains."
+      ]
     },
   },
   {
@@ -611,6 +701,7 @@ export const CULTURE_TOPICS: CultureTopic[] = [
       zh: '伊兹尼克瓷砖为何如此之蓝？',
       tr: 'İznik çinileri neden bu kadar mavi?',
       ru: "Почему изникская плитка такая синяя?",
+      "fr": "Pourquoi les carreaux d'İznik sont-ils si bleus ?"
     },
     teaser: {
       en: 'Cobalt, turquoise and a famous raised red: the tiles of the imperial mosques.',
@@ -618,6 +709,7 @@ export const CULTURE_TOPICS: CultureTopic[] = [
       zh: '钴蓝、绿松石与著名的凸红：皇家清真寺的瓷砖。',
       tr: 'Kobalt, turkuaz ve meşhur kabarık kırmızı: imparatorluk camilerinin çinileri.',
       ru: "Кобальт, бирюза и знаменитый выпуклый красный: плитка султанских мечетей.",
+      "fr": "Cobalt, turquoise et un célèbre rouge en relief : les carreaux des mosquées impériales."
     },
     seoTitle: {
       en: 'İznik Tiles & Pottery: The Blue of the Mosques | Discover Istanbul',
@@ -625,6 +717,7 @@ export const CULTURE_TOPICS: CultureTopic[] = [
       zh: '伊兹尼克瓷砖与陶器：清真寺的蓝色 | 探索伊斯坦布尔',
       tr: "İznik Çinileri ve Seramiği: Camilerin Mavisi | İstanbul'u Keşfedin",
       ru: "Изникская плитка и керамика: синь мечетей | Открыть Стамбул",
+      "fr": "Carreaux et poterie d'İznik : le bleu des mosquées | Découvrir Istanbul"
     },
     seoDesc: {
       en: 'İznik ceramics explained: quartz-rich pottery painted under the glaze in cobalt, turquoise and raised red, and the 20,000 handmade tiles inside the Blue Mosque.',
@@ -632,6 +725,7 @@ export const CULTURE_TOPICS: CultureTopic[] = [
       zh: '伊兹尼克陶瓷详解：陶胎富含石英，釉下画钴蓝、绿松石和凸红。蓝色清真寺里有两万块这样的手工瓷砖。',
       tr: 'İznik seramiği: kuvarsça zengin hamur, sır altında kobalt, turkuaz ve kabarık kırmızı; bir de Sultanahmet Camii\u2019ndeki 20.000 el yapımı çini.',
       ru: "Изникская керамика: изделия с высоким содержанием кварца расписывают под глазурью в кобальт, бирюзу и выпуклый красный. А внутри Голубой мечети 20 000 плиток ручной работы.",
+      "fr": "La céramique d'İznik expliquée : une poterie riche en quartz, peinte sous la glaçure en cobalt, turquoise et rouge en relief, et les 20 000 carreaux faits main à l'intérieur de la Mosquée bleue."
     },
     body: {
       en: [
@@ -654,6 +748,10 @@ export const CULTURE_TOPICS: CultureTopic[] = [
        "В XVI веке гончары Изника, города у озера к юго-востоку от Стамбула, довели до совершенства керамику с высоким содержанием кварца. Её расписывали под глазурью: сначала глубоким кобальтово-синим, потом бирюзовым и зелёным, а в конце появился выпуклый кораллово-красный, который не умела обжигать никакая другая мастерская. Султанский двор заказывал такие изделия тысячами, для мечетей и дворцов по всей империи.",
        "В одной только Голубой мечети больше 20 000 изникских плиток ручной работы, а узоров тюльпанов там больше пятидесяти. Мастерские в Изнике и Кютахье до сих пор расписывают вручную тарелки, чаши и панно, а на Гранд-базаре гости тура видят эти узоры совсем вблизи, в керамических лавках."
       ],
+      "fr": [
+       "Au XVIe siècle, les potiers d'İznik, une ville au bord d'un lac au sud-est d'Istanbul, ont perfectionné une céramique riche en quartz, peinte sous la glaçure, d'abord en bleu cobalt profond, puis en turquoise et en vert, et enfin en un rouge corail en relief qu'aucun autre atelier ne savait cuire. La cour impériale commandait leur travail par milliers, pour les mosquées et les palais de tout l'empire.",
+       "La Mosquée bleue à elle seule renferme plus de 20 000 carreaux d'İznik faits main, dans plus de cinquante motifs de tulipes différents. Les ateliers d'İznik et de Kütahya peignent encore aujourd'hui assiettes, bols et panneaux de carreaux à la main, et au Grand Bazar, les boutiques de céramique sont l'endroit où les invités de la visite rencontrent les motifs de près."
+      ]
     },
   },
   {
@@ -666,6 +764,7 @@ export const CULTURE_TOPICS: CultureTopic[] = [
       zh: '大巴扎为何满是黄金？',
       tr: 'Kapalıçarşı neden altınla dolu?',
       ru: "Почему Гранд-базар полон золота?",
+      "fr": "Pourquoi le Grand Bazar est-il plein d'or ?"
     },
     teaser: {
       en: 'Goldsmiths have worked the bazaar\u2019s streets since its first stone hall rose.',
@@ -673,6 +772,7 @@ export const CULTURE_TOPICS: CultureTopic[] = [
       zh: '自巴扎第一座石厅建起，金匠们就在它的街道上工作。',
       tr: 'Çarşının ilk taş hanı yükseldiğinden beri kuyumcular sokaklarında çalışır.',
       ru: "Ювелиры работают на улицах базара с тех пор, как построили его первый каменный зал.",
+      "fr": "Les orfèvres travaillent dans les rues du bazar depuis que sa première halle de pierre s'est élevée."
     },
     seoTitle: {
       en: 'Gold of the Grand Bazaar: The Kuyumcu Goldsmiths | Discover Istanbul',
@@ -680,6 +780,7 @@ export const CULTURE_TOPICS: CultureTopic[] = [
       zh: '大巴扎的黄金：kuyumcu 金匠 | 探索伊斯坦布尔',
       tr: "Kapalıçarşı'nın Altını: Kuyumcular | İstanbul'u Keşfedin",
       ru: "Золото Гранд-базара: ювелиры-куюмджу | Открыть Стамбул",
+      "fr": "L'or du Grand Bazar : les orfèvres kuyumcu | Découvrir Istanbul"
     },
     seoDesc: {
       en: 'Bazaar gold explained: the bedesten where valuables were stored, streets of kuyumcu goldsmiths, and how gold is priced by weight plus the maker\u2019s work.',
@@ -687,6 +788,7 @@ export const CULTURE_TOPICS: CultureTopic[] = [
       zh: '巴扎黄金详解：存放贵重物品的 bedesten 石厅、满街的 kuyumcu 金匠，以及黄金如何按重量加手工费计价。',
       tr: 'Çarşı altını: kıymetli eşyanın saklandığı bedesten, kuyumcu sokakları ve altın fiyatının ağırlık artı işçilikle hesabı.',
       ru: "Золото базара: бедестен, где хранили ценности, улицы ювелиров-куюмджу и то, как цена складывается из веса золота и работы мастера.",
+      "fr": "L'or du bazar expliqué : le bedesten où l'on gardait les objets de valeur, des rues d'orfèvres kuyumcu, et comment l'or se paie au poids plus le travail de l'artisan."
     },
     body: {
       en: [
@@ -709,6 +811,10 @@ export const CULTURE_TOPICS: CultureTopic[] = [
        "Золотом на Гранд-базаре торгуют с тех пор, как появилось его ядро: каменный бедестен 1455–1461 годов, сводчатый зал, где купцы запирали самые ценные товары. Вокруг него выросли целые улицы куюмджу, ювелиров, и торговля отсюда никогда не уходила: золото и украшения до сих пор заполняют улицу за улицей, а всего их на базаре шестьдесят одна.",
        "Цена изделия складывается из веса золота и работы мастера, и по вашей просьбе продавец взвесит его прямо при вас. В маленьких ателье на базаре и вокруг него ювелиры до сих пор всё делают и чинят вручную. На туре золотые улицы покажут, как Стамбул покупает золото: на свадьбы, в подарок и как сбережения."
       ],
+      "fr": [
+       "L'or se négocie au Grand Bazar depuis que son cœur, le bedesten de pierre, s'est élevé en 1455–1461, la halle voûtée où les marchands enfermaient leurs biens les plus précieux. Autour ont poussé des rues entières de kuyumcu, les orfèvres, et le commerce n'est jamais parti : l'or et les bijoux remplissent encore rue après rue des soixante et une rues du bazar.",
+       "Une pièce se paie à son poids en or plus le travail de l'artisan, et le boutiquier la pèsera devant vous sur demande. Dans les petits ateliers dans le bazar et autour, les bijoutiers fabriquent et réparent encore à la main ; pendant la visite, les rues de l'or sont l'endroit où les invités voient comment Istanbul achète l'or pour les mariages, les cadeaux et l'épargne."
+      ]
     },
   },
   {
@@ -721,6 +827,7 @@ export const CULTURE_TOPICS: CultureTopic[] = [
       zh: '藏红花为何如此珍贵？',
       tr: 'Safran neden bu kadar değerli?',
       ru: "Почему шафран так драгоценен?",
+      "fr": "Pourquoi le safran est-il si précieux ?"
     },
     teaser: {
       en: 'Three red threads in every flower, gathered by hand.',
@@ -728,6 +835,7 @@ export const CULTURE_TOPICS: CultureTopic[] = [
       zh: '每朵花只有三根红色花丝，全靠手工采摘。',
       tr: 'Her çiçekte üç kırmızı tel, hepsi elle toplanır.',
       ru: "Три красные нити в каждом цветке, собранные вручную.",
+      "fr": "Trois fils rouges dans chaque fleur, cueillis à la main."
     },
     seoTitle: {
       en: 'Saffron: The Spice of Safranbolu | Discover Istanbul',
@@ -735,6 +843,7 @@ export const CULTURE_TOPICS: CultureTopic[] = [
       zh: '藏红花：萨夫兰博卢的香料 | 探索伊斯坦布尔',
       tr: "Safran: Safranbolu'nun Baharatı | İstanbul'u Keşfedin",
       ru: "Шафран: специя Сафранболу | Открыть Стамбул",
+      "fr": "Safran : l'épice de Safranbolu | Découvrir Istanbul"
     },
     seoDesc: {
       en: 'Saffron explained: three hand-picked threads per crocus flower, a harvest of patience, and the Black Sea town of Safranbolu that carries its name.',
@@ -742,6 +851,7 @@ export const CULTURE_TOPICS: CultureTopic[] = [
       zh: '藏红花详解：每朵番红花只有三根花丝，全靠手工采摘，采收很费耐心。还有一座以它命名的黑海小镇，萨夫兰博卢。',
       tr: "Safran: her çiğdem çiçeğinde elle toplanan üç tel, sabır isteyen bir hasat ve adını ondan alan Karadeniz kasabası Safranbolu.",
       ru: "Шафран: всего три нити с каждого цветка крокуса, и все собраны вручную. Урожай терпения и черноморский город Сафранболу, который носит его имя.",
+      "fr": "Le safran expliqué : trois fils cueillis à la main par fleur de crocus, une récolte de patience, et la ville de la mer Noire, Safranbolu, qui porte son nom."
     },
     body: {
       en: [
@@ -769,6 +879,11 @@ export const CULTURE_TOPICS: CultureTopic[] = [
        "В Турции шафран связан с Сафранболу, черноморским городом, который получил имя от этого цветка и до сих пор собирает урожай каждую осень. Щепотки хватает: она даёт рису и десертам глубокий золотой цвет и медовый, землистый аромат.",
        "На Египетском базаре гости увидят настоящие нити вблизи и научатся отличать их от подделок."
       ],
+      "fr": [
+       "Le safran est le stigmate rouge séché d'un petit crocus violet. Chaque fleur n'offre que trois fils, et il faut les cueillir à la main, si bien qu'il faut bien plus de cent mille fleurs pour faire un seul kilogramme, ce qui explique pourquoi le safran compte parmi les épices les plus chères du monde.",
+       "En Turquie, le safran appartient à Safranbolu, la ville de la mer Noire qui tire son nom de la fleur et qui récolte encore chaque automne. Une pincée suffit : il parfume le riz et les desserts d'une couleur dorée profonde et d'un parfum miellé et terreux.",
+       "Au Marché aux épices, les invités voient les vrais fils de près, et apprennent à les distinguer des imitations."
+      ]
     },
   },
   {
@@ -781,6 +896,7 @@ export const CULTURE_TOPICS: CultureTopic[] = [
       zh: '巴扎里的香料堆是什么？',
       tr: 'Çarşıların baharat tepeleri nedir?',
       ru: "Что такое горки специй на базарах?",
+      "fr": "Que sont les monticules d'épices des bazars ?"
     },
     teaser: {
       en: 'Pul biber, sumac, isot: colour first, then the tasting.',
@@ -788,6 +904,7 @@ export const CULTURE_TOPICS: CultureTopic[] = [
       zh: '辣椒片、漆树粉、isot：先看颜色，再品尝。',
       tr: 'Pul biber, sumak, isot: önce renk, sonra tadım.',
       ru: "Пул бибер, сумах, исот: сначала цвет, потом дегустация.",
+      "fr": "Pul biber, sumac, isot : la couleur d'abord, puis la dégustation."
     },
     seoTitle: {
       en: 'Spices of the Bazaars: Pul Biber, Sumac & Isot | Discover Istanbul',
@@ -795,6 +912,7 @@ export const CULTURE_TOPICS: CultureTopic[] = [
       zh: '巴扎的香料：辣椒片、漆树粉与 isot | 探索伊斯坦布尔',
       tr: "Çarşıların Baharatları: Pul Biber, Sumak ve İsot | İstanbul'u Keşfedin",
       ru: "Специи базаров: пул бибер, сумах и исот | Открыть Стамбул",
+      "fr": "Épices des bazars : pul biber, sumac et isot | Découvrir Istanbul"
     },
     seoDesc: {
       en: 'Bazaar spices explained: the colourful mounds of the Spice Bazaar (opened 1664), pul biber, isot, sumac and dried herbs, sold by weight and tasted first.',
@@ -802,6 +920,7 @@ export const CULTURE_TOPICS: CultureTopic[] = [
       zh: '巴扎香料详解：香料巴扎（1664 年开业）里一堆堆颜色鲜明的香料：辣椒片、isot、漆树粉和干香草，按重量卖，先尝后买。',
       tr: 'Çarşı baharatları: Mısır Çarşısı\u2019nın (1664) rengârenk tepeleri, pul biber, isot, sumak ve kuru otlar; tartıyla satılır, önce tadılır.',
       ru: "Специи базаров: яркие горки Египетского базара (открыт в 1664 году), пул бибер, исот, сумах и сушёные травы. Всё продаётся на вес, а сначала вам дадут попробовать.",
+      "fr": "Les épices des bazars expliquées : les monticules colorés du Marché aux épices (ouvert en 1664), pul biber, isot, sumac et herbes séchées, vendus au poids et goûtés d'abord."
     },
     body: {
       en: [
@@ -824,6 +943,10 @@ export const CULTURE_TOPICS: CultureTopic[] = [
        "Горки: богатство лавки специй, насыпанное конусами. Красные хлопья пул бибер, тёмный исот из Урфы, фиолетовый сумах, сушёная мята и тимьян, чаи дюжины видов. Их дом: Египетский базар, Мысыр Чаршысы. Его открыли в 1664 году как часть комплекса Новой мечети, а арендная плата лавок когда-то шла на содержание мечети.",
        "Специи здесь продают на вес и перед покупкой дают попробовать: щепотка на ладони: приглашение продавца. Остановка тура на Египетском базаре как раз дегустационная: гости пробуют, сравнивают и только потом решают, что полетит в чемодане домой."
       ],
+      "fr": [
+       "Les monticules sont la richesse d'une boutique d'épices, empilés en cônes : flocons rouges de pul biber, isot sombre d'Urfa, sumac pourpre, menthe et thym séchés, et des thés d'une douzaine de sortes. Leur maison est le Marché aux épices, le Mısır Çarşısı, ouvert en 1664 comme partie du complexe de la Mosquée neuve, dont les loyers des boutiques payaient autrefois l'entretien de la mosquée.",
+       "Ici, les épices se vendent au poids et se goûtent avant l'achat ; une pincée offerte sur la paume est l'invitation du boutiquier. L'arrêt au Marché aux épices pendant la visite est un arrêt de dégustation : les invités goûtent, comparent, et décident seulement ensuite ce qui part dans la valise."
+      ]
     },
   },
   {
@@ -836,6 +959,7 @@ export const CULTURE_TOPICS: CultureTopic[] = [
       zh: '什么是土耳其果仁蜜饼？',
       tr: 'Türk baklavası nedir?',
       ru: "Что такое турецкая пахлава?",
+      "fr": "Qu'est-ce que le baklava turc ?"
     },
     teaser: {
       en: "Forty layers of filo, pistachio and syrup: the sultan's dessert.",
@@ -843,6 +967,7 @@ export const CULTURE_TOPICS: CultureTopic[] = [
       zh: '四十层酥皮、开心果与糖浆：苏丹的甜点。',
       tr: 'Kırk kat yufka, fıstık ve şerbet: sultanın tatlısı.',
       ru: "Сорок слоёв фило, фисташка и сироп: десерт султана.",
+      "fr": "Quarante couches de filo, de pistache et de sirop : le dessert du sultan."
     },
     seoTitle: {
       en: 'What Is Turkish Baklava? | Discover Istanbul',
@@ -850,6 +975,7 @@ export const CULTURE_TOPICS: CultureTopic[] = [
       zh: '什么是土耳其果仁蜜饼？| 探索伊斯坦布尔',
       tr: "Türk Baklavası Nedir? | İstanbul'u Keşfedin",
       ru: "Что такое турецкая пахлава? | Открыть Стамбул",
+      "fr": "Qu'est-ce que le baklava turc ? | Découvrir Istanbul"
     },
     seoDesc: {
       en: "Baklava explained: paper-thin filo, pistachio and syrup, perfected in the Ottoman palace kitchens, and why Gaziantep's version is the most prized.",
@@ -857,6 +983,7 @@ export const CULTURE_TOPICS: CultureTopic[] = [
       zh: '果仁蜜饼详解：薄得像纸的酥皮、开心果和糖浆。它在奥斯曼宫廷厨房里做到了最好。这一篇也讲加济安泰普的版本为什么最有名。',
       tr: "Baklava: incecik yufka, fıstık ve şerbet. Osmanlı saray mutfağında bugünkü hâlini aldı; Gaziantep'inkinin neden en makbulü olduğunu da anlatıyoruz.",
       ru: "Пахлава: тончайшее, как бумага, тесто фило, фисташка и сироп. Рецепт довели до совершенства в дворцовых кухнях османов, а самой ценной считается пахлава из Газиантепа.",
+      "fr": "Le baklava expliqué : un filo fin comme du papier, de la pistache et du sirop, perfectionné dans les cuisines du palais ottoman, et pourquoi la version de Gaziantep est la plus prisée."
     },
     body: {
       en: [
@@ -879,6 +1006,10 @@ export const CULTURE_TOPICS: CultureTopic[] = [
        "Слои тончайшего, как бумага, теста фило смазывают маслом, посыпают дроблёной фисташкой или грецким орехом, запекают до хруста и пропитывают лёгким сиропом. Сверху пахлава крошится, а внутри остаётся нежной. Сладкая, но, если сделана хорошо, совсем не тяжёлая.",
        "Пахлаву довели до совершенства в дворцовых кухнях османских султанов в Стамбуле. Самая ценимая версия родом из Газиантепа на юго-востоке, города, знаменитого ярко-зелёными фисташками. Любители пахлавы судят о лавке по цвету её крошки."
       ],
+      "fr": [
+       "Des couches de pâte filo fine comme du papier sont badigeonnées de beurre, parsemées de pistache ou de noix concassée, cuites jusqu'à devenir croustillantes et trempées dans un sirop léger. Le dessus se brise ; en dessous, il reste tendre, doux, mais jamais lourd quand il est bien fait.",
+       "Le baklava a été perfectionné dans les cuisines du palais des sultans ottomans à Istanbul. La version la plus prisée vient de Gaziantep, dans le sud-est, une ville célèbre pour ses pistaches d'un vert vif. Les amateurs de baklava jugent une boutique à la couleur de sa mie."
+      ]
     },
   },
   {
@@ -891,6 +1022,7 @@ export const CULTURE_TOPICS: CultureTopic[] = [
       zh: '土耳其咖啡有何不同？',
       tr: 'Türk kahvesini farklı kılan ne?',
       ru: "Чем турецкий кофе отличается от другого?",
+      "fr": "Qu'est-ce qui rend le café turc différent ?"
     },
     teaser: {
       en: 'Slow-brewed in a copper cezve: thick, intense, unfiltered.',
@@ -898,6 +1030,7 @@ export const CULTURE_TOPICS: CultureTopic[] = [
       zh: '在铜壶 cezve 中慢煮：浓厚、强烈、不滤渣。',
       tr: 'Bakır cezvede ağır ağır: yoğun, köpüklü, telvesiyle.',
       ru: "Медленно сваренный в медной джезве: густой, интенсивный, нефильтрованный.",
+      "fr": "Préparé lentement dans un cezve en cuivre : épais, intense, non filtré."
     },
     seoTitle: {
       en: 'Turkish Coffee: The Cezve and the Ritual | Discover Istanbul',
@@ -905,6 +1038,7 @@ export const CULTURE_TOPICS: CultureTopic[] = [
       zh: '土耳其咖啡：铜壶与仪式 | 探索伊斯坦布尔',
       tr: "Türk Kahvesi: Cezve ve Ritüel | İstanbul'u Keşfedin",
       ru: "Турецкий кофе: джезве и ритуал | Открыть Стамбул",
+      "fr": "Café turc : le cezve et le rituel | Découvrir Istanbul"
     },
     seoDesc: {
       en: 'Turkish coffee explained: finely ground, simmered in a cezve, served unfiltered, and why UNESCO listed its culture as Intangible Cultural Heritage in 2013.',
@@ -912,6 +1046,7 @@ export const CULTURE_TOPICS: CultureTopic[] = [
       zh: '土耳其咖啡详解：咖啡磨得极细，在 cezve 里慢煮，不滤渣直接上桌。还有联合国教科文组织为什么在 2013 年把土耳其咖啡文化列入非物质文化遗产名录。',
       tr: "Türk kahvesi: incecik öğütülür, cezvede pişer, telvesiyle sunulur. UNESCO'nun 2013'te kültürünü neden Somut Olmayan Kültürel Miras listesine aldığını da anlatıyoruz.",
       ru: "Турецкий кофе мелют очень мелко, варят в джезве и подают нефильтрованным. А ещё о том, почему в 2013 году ЮНЕСКО внесла его культуру в список нематериального культурного наследия.",
+      "fr": "Le café turc expliqué : finement moulu, mijoté dans un cezve, servi non filtré, et pourquoi l'UNESCO a inscrit sa culture au patrimoine culturel immatériel en 2013."
     },
     body: {
       en: [
@@ -939,6 +1074,11 @@ export const CULTURE_TOPICS: CultureTopic[] = [
        "Кофейни распространялись по Стамбулу начиная с XVI века, а ритуал вокруг напитка уходит корнями глубоко. В 2013 году ЮНЕСКО добавила культуру турецкого кофе в свой список нематериального культурного наследия.",
        "На туре остановка на базарах: место, где гости пробуют настоящий кофе, прямо из джезвы и с кусочком лукума рядом."
       ],
+      "fr": [
+       "Le café est moulu en poudre, mijoté lentement avec de l'eau dans un petit pot en cuivre appelé cezve, et versé non filtré dans une minuscule tasse, où le marc se dépose. Le résultat est épais et intense, et il est toujours servi avec quelque chose de sucré à côté.",
+       "Les cafés se sont répandus dans tout Istanbul à partir du XVIe siècle, et le rituel autour de la boisson est profond ; en 2013, l'UNESCO a ajouté la culture du café turc à sa liste du patrimoine culturel immatériel.",
+       "Pendant la visite, les arrêts dans les bazars sont l'endroit où les invités rencontrent le vrai café, frais du cezve, avec un morceau de loukoum à côté."
+      ]
     },
   },
   {
@@ -951,6 +1091,7 @@ export const CULTURE_TOPICS: CultureTopic[] = [
       zh: '什么是土耳其软糖（lokum）？',
       tr: 'Lokum nedir?',
       ru: "Что такое лукум (Turkish delight)?",
+      "fr": "Qu'est-ce que le loukoum ?"
     },
     teaser: {
       en: 'Soft, jewel-like cubes: the sweet Istanbul gave the world.',
@@ -958,6 +1099,7 @@ export const CULTURE_TOPICS: CultureTopic[] = [
       zh: '柔软如宝石的方块：伊斯坦布尔送给世界的甜点。',
       tr: "Yumuşacık, mücevher gibi küpler: İstanbul'un dünyaya armağanı.",
       ru: "Мягкие кубики, похожие на драгоценные камни: сладость, которую Стамбул подарил миру.",
+      "fr": "Des cubes tendres, comme des joyaux : le bonbon qu'Istanbul a donné au monde."
     },
     seoTitle: {
       en: "Turkish Delight (Lokum): Hacı Bekir's Sweet | Discover Istanbul",
@@ -965,6 +1107,7 @@ export const CULTURE_TOPICS: CultureTopic[] = [
       zh: '土耳其软糖（lokum）：哈吉·贝基尔的甜点 | 探索伊斯坦布尔',
       tr: "Lokum: Hacı Bekir'in Tatlısı | İstanbul'u Keşfedin",
       ru: "Лукум (Turkish delight): сладость Хаджи Бекира | Открыть Стамбул",
+      "fr": "Loukoum : le bonbon de Hacı Bekir | Découvrir Istanbul"
     },
     seoDesc: {
       en: 'Lokum explained: rosewater, mastic and pomegranate cubes that took shape in Istanbul in the late 18th century, in the shop of the confectioner Hacı Bekir.',
@@ -972,6 +1115,7 @@ export const CULTURE_TOPICS: CultureTopic[] = [
       zh: '软糖详解：用玫瑰水、乳香或石榴调味的方块。它在 18 世纪末的伊斯坦布尔成形，出自糖果师哈吉·贝基尔的店。',
       tr: "Lokum: gül suyu, sakız ve nar aromalı küpler; 18. yüzyılın sonlarında İstanbul'da, şekerci Hacı Bekir'in dükkânında bugünkü hâlini aldı.",
       ru: "Лукум: кубики с розовой водой, мастикой и гранатом. Свою форму он принял в Стамбуле в конце XVIII века, в магазине кондитера Хаджи Бекира.",
+      "fr": "Le loukoum expliqué : des cubes à l'eau de rose, au mastic et à la grenade, qui ont pris forme à Istanbul à la fin du XVIIIe siècle, dans la boutique du confiseur Hacı Bekir."
     },
     body: {
       en: [
@@ -999,6 +1143,11 @@ export const CULTURE_TOPICS: CultureTopic[] = [
        "Современную форму лукум принял в Стамбуле в конце XVIII века, в магазине Хаджи Бекира, кондитера, чьё имя связано с ним до сих пор. Путешественники везли коробки домой, и мир узнал его английское имя: Turkish delight.",
        "На Египетском базаре у тура дегустационная остановка: гости пробуют лукум таким, каким он и должен быть, свежим, мягким и нарезанным при вас."
       ],
+      "fr": [
+       "Le loukoum est un bonbon tendre, comme un joyau : un gel doucement pris, saupoudré de sucre glace, parfumé à l'eau de rose, au mastic ou à la grenade, souvent parsemé de noix. La texture est tout l'enjeu : tendre, moelleuse, et fondant lentement.",
+       "Il a pris sa forme moderne à Istanbul à la fin du XVIIIe siècle, dans la boutique de Hacı Bekir, le confiseur dont le nom lui reste lié. Les voyageurs en rapportaient des boîtes chez eux, et le monde a appris son nom en anglais : Turkish delight.",
+       "Au Marché aux épices, l'arrêt de dégustation de la visite permet aux invités de goûter le loukoum comme il doit être : frais, tendre, et coupé à la commande."
+      ]
     },
   },
   {
@@ -1011,6 +1160,7 @@ export const CULTURE_TOPICS: CultureTopic[] = [
       zh: '土耳其人如何喝茶？',
       tr: 'Türkler çayını nasıl içer?',
       ru: "Как турки пьют свой чай?",
+      "fr": "Comment les Turcs boivent-ils leur thé ?"
     },
     teaser: {
       en: 'Strong, in a tulip glass, all day long.',
@@ -1018,6 +1168,7 @@ export const CULTURE_TOPICS: CultureTopic[] = [
       zh: '浓烈，用郁金香杯，从早喝到晚。',
       tr: 'Demli, ince belli bardakta, gün boyu.',
       ru: "Крепкий, в стакане-тюльпане, весь день напролёт.",
+      "fr": "Fort, dans un verre en forme de tulipe, toute la journée."
     },
     seoTitle: {
       en: 'Turkish Tea: The Tulip Glass Ritual | Discover Istanbul',
@@ -1025,6 +1176,7 @@ export const CULTURE_TOPICS: CultureTopic[] = [
       zh: '土耳其茶：郁金香杯的仪式 | 探索伊斯坦布尔',
       tr: "Türk Çayı: İnce Belli Bardak Ritüeli | İstanbul'u Keşfedin",
       ru: "Турецкий чай: ритуал стакана-тюльпана | Открыть Стамбул",
+      "fr": "Thé turc : le rituel du verre en tulipe | Découvrir Istanbul"
     },
     seoDesc: {
       en: "Turkish tea explained: brewed in a stacked çaydanlık, poured into a tulip-shaped glass, grown around Rize, the drink that keeps Türkiye's day moving.",
@@ -1032,6 +1184,7 @@ export const CULTURE_TOPICS: CultureTopic[] = [
       zh: '土耳其茶详解：用双层茶壶 çaydanlık 冲泡，倒进郁金香形玻璃杯，茶叶产自里泽周边。这是土耳其人一天离不开的饮品。',
       tr: "Türk çayı: çaydanlıkta demlenir, ince belli bardağa konur, Rize çevresinde yetişir; Türkiye'de günü döndüren içecek.",
       ru: "Турецкий чай заваривают в двухъярусном чайданлыке и наливают в стакан в форме тюльпана. Лист выращивают вокруг Ризе, а сам напиток держит в движении весь день Турции.",
+      "fr": "Le thé turc expliqué : préparé dans un çaydanlık à deux étages, versé dans un verre en forme de tulipe, cultivé autour de Rize, la boisson qui fait avancer la journée de la Turquie."
     },
     body: {
       en: [
@@ -1054,6 +1207,10 @@ export const CULTURE_TOPICS: CultureTopic[] = [
        "Турецкий чай готовят в двухъярусном чайнике, чайданлыке: внизу кипит вода, наверху настаивается крепкая заварка. Потом чай наливают в маленький стакан в форме тюльпана и доливают горячей водой по вкусу того, кто пьёт. Молоко не добавляют, а сахар, если и кладут, то в кубиках.",
        "Большую часть листа выращивают вокруг Ризе, на дождливом черноморском побережье. Чай задаёт ритм дня в Турции: его предлагают в магазинах, на базарах, в офисах и на паромах, и отказаться от стакана труднее, чем принять его."
       ],
+      "fr": [
+       "Le thé turc se prépare dans une double bouilloire empilée, le çaydanlık, l'eau bouillant en bas, le thé fort infusant en haut, puis versé dans un petit verre en forme de tulipe et complété d'eau chaude au goût de chacun. Pas de lait ; des morceaux de sucre seulement, s'il y en a.",
+       "La plupart des feuilles poussent autour de Rize, sur la côte pluvieuse de la mer Noire. Le thé est le rythme de la journée en Turquie, offert dans les boutiques, les bazars, les bureaux et sur les ferries, et refuser un verre est plus difficile que de l'accepter."
+      ]
     },
   },
   {
@@ -1066,6 +1223,7 @@ export const CULTURE_TOPICS: CultureTopic[] = [
       zh: '伊斯肯德尔与 döner：背后有什么故事？',
       tr: 'İskender ve döner: Hikâyesi ne?',
       ru: "Искендер и дёнер: в чём история?",
+      "fr": "İskender et döner : quelle est l'histoire ?"
     },
     teaser: {
       en: 'Döner over buttered pide, born in Bursa in 1867.',
@@ -1073,6 +1231,7 @@ export const CULTURE_TOPICS: CultureTopic[] = [
       zh: '黄油皮塔饼上的 döner，1867 年诞生于布尔萨。',
       tr: 'Tereyağlı pidenin üzerinde döner; 1867, Bursa doğumlu.',
       ru: "Дёнер на пиде с маслом, рождённый в Бурсе в 1867 году.",
+      "fr": "Du döner sur un pide beurré, né à Bursa en 1867."
     },
     seoTitle: {
       en: 'İskender & Döner: The Bursa Original | Discover Istanbul',
@@ -1080,6 +1239,7 @@ export const CULTURE_TOPICS: CultureTopic[] = [
       zh: '伊斯肯德尔与 döner：布尔萨的原创 | 探索伊斯坦布尔',
       tr: "İskender ve Döner: Bursa'nın Klasiği | İstanbul'u Keşfedin",
       ru: "Искендер и дёнер: оригинал из Бурсы | Открыть Стамбул",
+      "fr": "İskender et döner : l'original de Bursa | Découvrir Istanbul"
     },
     seoDesc: {
       en: "İskender explained: döner laid over buttered pide with tomato sauce and browned butter, created in Bursa in 1867 by İskender Efendi, Türkiye's most loved plate.",
@@ -1087,6 +1247,7 @@ export const CULTURE_TOPICS: CultureTopic[] = [
       zh: '伊斯肯德尔详解：döner 铺在黄油皮塔饼上，淋上番茄酱与焦黄油，1867 年由布尔萨的伊斯肯德尔师傅创制：土耳其最受欢迎的一盘菜。',
       tr: "İskender: tereyağlı pidenin üzerinde döner, domates sosu ve kızgın tereyağı; 1867'de Bursa'da İskender Efendi'nin yarattığı, Türkiye'nin en sevilen tabağı.",
       ru: "Искендер: дёнер, выложенный на пиде с маслом, под томатным соусом и топлёным маслом. Блюдо создал в Бурсе в 1867 году Искендер Эфенди, и это самое любимое блюдо Турции.",
+      "fr": "L'İskender expliqué : du döner déposé sur un pide beurré avec une sauce tomate et du beurre doré, créé à Bursa en 1867 par İskender Efendi, l'assiette la plus aimée de Turquie."
     },
     body: {
       en: [
@@ -1109,6 +1270,10 @@ export const CULTURE_TOPICS: CultureTopic[] = [
        "Дёнер: приправленное мясо на вертикальном вертеле. Оно жарится, пока вертел вращается, и срезается тонкими ломтиками. Для искендера тот же дёнер выкладывают на кусочки пиде с маслом, щедро поливают томатным соусом и шипящим топлёным маслом, а рядом кладут прохладную ложку йогурта.",
        "Блюдо создал в Бурсе в 1867 году Искендер Эфенди, и его семья до сих пор подаёт его в том же городе. Спросите турок, какое блюдо гостю стоит попробовать первым, и чаще всего услышите: искендер."
       ],
+      "fr": [
+       "Le döner est une viande assaisonnée empilée sur une broche verticale, rôtissant pendant qu'elle tourne, tranchée en fines lamelles. L'İskender prend ce même döner et le dépose sur des morceaux de pain pide beurré, sous une louche de sauce tomate et de beurre doré grésillant, avec une cuillerée fraîche de yaourt à côté.",
+       "Le plat a été créé à Bursa en 1867 par İskender Efendi, dont la famille le sert encore dans la même ville. Demandez aux Turcs quelle assiette un visiteur doit goûter en premier, et İskender est la réponse que vous entendrez le plus."
+      ]
     },
   },
   {
@@ -1121,6 +1286,7 @@ export const CULTURE_TOPICS: CultureTopic[] = [
       zh: '什么是 ayran（咸酸奶）？',
       tr: 'Ayran nedir?',
       ru: "Что такое айран?",
+      "fr": "Qu'est-ce que l'ayran ?"
     },
     teaser: {
       en: 'Yogurt, water and salt: the cool answer to a hot kebab.',
@@ -1128,6 +1294,7 @@ export const CULTURE_TOPICS: CultureTopic[] = [
       zh: '酸奶、水和盐：热乎烤肉的清凉搭档。',
       tr: 'Yoğurt, su ve tuz: sıcak kebabın serin cevabı.',
       ru: "Йогурт, вода и соль: прохладный ответ горячему кебабу.",
+      "fr": "Yaourt, eau et sel : la réponse fraîche à un kebab chaud."
     },
     seoTitle: {
       en: "Ayran: Türkiye's Yogurt Drink | Discover Istanbul",
@@ -1135,6 +1302,7 @@ export const CULTURE_TOPICS: CultureTopic[] = [
       zh: 'Ayran：土耳其的酸奶饮品 | 探索伊斯坦布尔',
       tr: "Ayran: Türkiye'nin Yoğurt İçeceği | İstanbul'u Keşfedin",
       ru: "Айран: йогуртовый напиток Турции | Открыть Стамбул",
+      "fr": "Ayran : la boisson au yaourt de la Turquie | Découvrir Istanbul"
     },
     seoDesc: {
       en: "Ayran explained: yogurt, water and a pinch of salt, whisked frothy and served ice cold, the everyday drink of the Turkish table, and the kebab's best friend.",
@@ -1142,6 +1310,7 @@ export const CULTURE_TOPICS: CultureTopic[] = [
       zh: 'Ayran 详解：酸奶、水和一撮盐，搅打到起泡，冰镇上桌。它是土耳其餐桌的日常饮品，配烤肉最合适。',
       tr: 'Ayran: yoğurt, su ve bir tutam tuz; köpürene kadar çırpılır, buz gibi servis edilir. Türk sofrasının günlük içeceği, kebabın en iyi dostu.',
       ru: "Айран: йогурт, вода и щепотка соли. Всё взбивают до пены и подают ледяным. Повседневный напиток турецкого стола и лучший друг кебаба.",
+      "fr": "L'ayran expliqué : du yaourt, de l'eau et une pincée de sel, fouettés jusqu'à mousser et servis glacés, la boisson quotidienne de la table turque, et le meilleur ami du kebab."
     },
     body: {
       en: [
@@ -1164,6 +1333,10 @@ export const CULTURE_TOPICS: CultureTopic[] = [
        "В айране всего три вещи: йогурт, вода и щепотка соли. Всё взбивают до пены и подают ледяным. Это всё, а рядом с горячим, насыщенным кебабом он близок к совершенству: прохладный, кисловатый, освежающий.",
        "Это повседневный напиток турецкого стола, его пьют дома и в самой скромной локанте, а ещё его часто называют национальным напитком. Медная чашка айрана с пеной у краёв: сама по себе маленькая церемония."
       ],
+      "fr": [
+       "L'ayran, ce ne sont que trois choses : du yaourt, de l'eau et une pincée de sel, fouettés jusqu'à mousser et servis glacés. C'est tout, et à côté d'un kebab chaud et riche, il est proche de la perfection : frais, acidulé et purifiant.",
+       "C'est la boisson quotidienne de la table turque, à la maison comme dans la plus humble lokanta, et on l'appelle souvent la boisson nationale. Une coupe en cuivre d'ayran, moussant au bord, est une petite cérémonie en soi."
+      ]
     },
   },
   {
@@ -1176,6 +1349,7 @@ export const CULTURE_TOPICS: CultureTopic[] = [
       zh: '米马尔·锡南是谁？',
       tr: 'Mimar Sinan kimdi?',
       ru: "Кто такой Мимар Синан?",
+      "fr": "Qui était Mimar Sinan ?"
     },
     teaser: {
       en: "Three sultans, fifty years, 300 buildings: one man drew Istanbul's skyline.",
@@ -1183,6 +1357,7 @@ export const CULTURE_TOPICS: CultureTopic[] = [
       zh: '三位苏丹，五十年，三百多座建筑。伊斯坦布尔的天际线，是一个人画出来的。',
       tr: "Üç padişah, elli yıl, 300 yapı: İstanbul'un silüetini tek adam çizdi.",
       ru: "Три султана, пятьдесят лет, 300 зданий, один человек нарисовал линию горизонта Стамбула.",
+      "fr": "Trois sultans, cinquante ans, 300 bâtiments : un seul homme a dessiné la silhouette d'Istanbul."
     },
     seoTitle: {
       en: 'Mimar Sinan: The Grand Architect of the Ottomans | Discover Istanbul',
@@ -1190,6 +1365,7 @@ export const CULTURE_TOPICS: CultureTopic[] = [
       zh: '米马尔·锡南：奥斯曼的大建筑师 | 探索伊斯坦布尔',
       tr: "Mimar Sinan: Osmanlı'nın Büyük Mimarı | İstanbul'u Keşfedin",
       ru: "Мимар Синан: великий архитектор османов | Открыть Стамбул",
+      "fr": "Mimar Sinan : le grand architecte des Ottomans | Découvrir Istanbul"
     },
     seoDesc: {
       en: 'Mimar Sinan explained: the Grand Architect who served three sultans for fifty years, built the Süleymaniye and the Selimiye, and trained the man who raised the Blue Mosque.',
@@ -1197,6 +1373,7 @@ export const CULTURE_TOPICS: CultureTopic[] = [
       zh: '米马尔·锡南详解：这位大建筑师为三位苏丹效力五十年，建起苏莱曼尼耶与塞利米耶，并培养了蓝色清真寺的建造者。',
       tr: 'Mimar Sinan: üç padişaha elli yıl hizmet eden, Süleymaniye ile Selimiye’yi inşa eden ve Sultanahmet’in mimarını yetiştiren büyük mimar.',
       ru: "Мимар Синан: великий архитектор, который пятьдесят лет служил трём султанам, построил Сулеймание и Селимие и выучил человека, который потом построил Голубую мечеть.",
+      "fr": "Mimar Sinan expliqué : le grand architecte qui a servi trois sultans pendant cinquante ans, construit la Süleymaniye et la Selimiye, et formé l'homme qui a élevé la Mosquée bleue."
     },
     body: {
       en: [
@@ -1229,6 +1406,12 @@ export const CULTURE_TOPICS: CultureTopic[] = [
        "Путь у него был невероятный. Синан родился около 1488 года в Агырнасе, маленьком городе близ Кайсери, в христианской семье, греческой или армянской: записи расходятся. Крестили его как Иосифа. Он начал с ремёсел отца, каменщика и плотника, а в 1512 году его отправили в Константинополь учиться на офицера в янычарском корпусе. Он принял ислам, и солдатская служба стала его инженерной школой: походы научили его укреплениям, дорогам, мостам и акведукам, а дослужился он до командира янычар.",
        "Пост он получил примерно в пятьдесят и сохранял его почти пятьдесят лет, до самой смерти в 1588 году. Главная работа пришла поздно: мечеть Селимие в Эдирне (1568–1575). Сам Синан считал её своим шедевром, и века с тех пор с ним не спорили."
       ],
+      "fr": [
+       "Tenez-vous n'importe où sur la Corne d'Or et la silhouette répond par un seul nom : Mimar Sinan. Pendant un demi-siècle, il fut l'architecte en chef de l'empire, au service de Soliman le Magnifique, de Sélim II et de Mourad III, et la postérité le connaît simplement comme le Grand Sinan. Sous sa direction se sont élevés plus de 300 ouvrages : mosquées, palais, écoles, bains et tombeaux.",
+       "Son œuvre la plus célèbre à Istanbul est la Süleymaniye (1550–1557), le grand complexe à coupole au-dessus de la Corne d'Or. Son influence lui a survécu dans ses élèves : il dirigeait le bureau impérial des bâtiments comme une école, et son apprenti Sedefkâr Mehmed Agha a ensuite élevé Sultanahmet, la Mosquée bleue face à Sainte-Sophie.",
+       "Le chemin jusque-là était improbable. Sinan est né vers 1488 à Ağırnas, une petite ville près de Kayseri, de parents chrétiens, grecs ou arméniens ; le document n'est pas certain, et il fut baptisé Joseph. Il commença dans les métiers de son père, la taille de pierre et la charpente, avant d'être envoyé à Constantinople en 1512 pour se former comme officier dans le corps des janissaires. Il se convertit à l'islam, et le métier de soldat devint son école d'ingénieur : les campagnes lui apprirent les fortifications, les routes, les ponts et les aqueducs, et il s'éleva jusqu'à commander les janissaires.",
+       "À environ cinquante ans, il fut nommé au poste, et il le garda près de cinquante ans, jusqu'à sa mort en 1588. L'œuvre couronnante vint tard : la mosquée Selimiye à Edirne (1568–1575), que Sinan lui-même considérait comme son chef-d'œuvre, et que les siècles depuis n'ont pas contredite."
+      ]
     },
   },
   {
@@ -1255,6 +1438,7 @@ export const CULTURE_TOPICS: CultureTopic[] = [
           zh: '黄昏时分的圣索菲亚大教堂，伊斯坦布尔',
           tr: 'Akşam alacakaranlığında Ayasofya, İstanbul',
           ru: "Айя-София в сумерках, Стамбул",
+          "fr": "Sainte-Sophie au crépuscule, Istanbul"
         },
       },
       4: {
@@ -1272,6 +1456,7 @@ export const CULTURE_TOPICS: CultureTopic[] = [
           zh: '吕斯泰姆帕夏清真寺内部：穹顶之下的伊兹尼克瓷砖',
           tr: "Rüstem Paşa Camii'nin içi: kubbenin altında İznik çinileri",
           ru: "Внутри мечети Рустема Паши: изникская плитка под куполом",
+          "fr": "À l'intérieur de la mosquée Rüstem Pacha : carreaux d'İznik sous la coupole"
         },
       },
       7: {
@@ -1289,6 +1474,7 @@ export const CULTURE_TOPICS: CultureTopic[] = [
           zh: '埃米诺努水岸边的新清真寺（耶尼清真寺）',
           tr: "Eminönü kıyısında Yeni Cami",
           ru: "Новая мечеть (Йени Джами) на набережной Эминёню",
+          "fr": "La Mosquée neuve (Yeni Cami) sur le front de mer d'Eminönü"
         },
       },
       10: {
@@ -1306,6 +1492,7 @@ export const CULTURE_TOPICS: CultureTopic[] = [
           zh: '博斯普鲁斯岸边的奥塔科伊清真寺，身后是大桥',
           tr: "Boğaz kıyısında Ortaköy Camii, arkasında köprü",
           ru: "Мечеть Ортакёй на Босфоре, с мостом позади",
+          "fr": "La mosquée d'Ortaköy sur le Bosphore, avec le pont derrière"
         },
       },
     },
@@ -1315,6 +1502,7 @@ export const CULTURE_TOPICS: CultureTopic[] = [
       zh: '伊斯坦布尔的伟大清真寺',
       tr: "İstanbul'un büyük camileri",
       ru: "Великие мечети Стамбула",
+      "fr": "Les grandes mosquées d'Istanbul"
     },
     teaser: {
       en: 'Hagia Sophia, Rüstem Pasha, the New Mosque and Ortaköy, four masterpieces, four centuries of faith in stone.',
@@ -1322,6 +1510,7 @@ export const CULTURE_TOPICS: CultureTopic[] = [
       zh: '圣索菲亚、吕斯泰姆帕夏、新清真寺和奥塔科伊：四座清真寺，四个世纪。',
       tr: 'Ayasofya, Rüstem Paşa, Yeni Cami ve Ortaköy: dört şaheser, taşta dört yüzyıllık inanç.',
       ru: "Айя-София, Рустем Паша, Новая мечеть и Ортакёй: четыре шедевра и четыре века веры в камне.",
+      "fr": "Sainte-Sophie, Rüstem Pacha, la Mosquée neuve et Ortaköy, quatre chefs-d'œuvre, quatre siècles de foi dans la pierre."
     },
     seoTitle: {
       en: "Istanbul's Great Mosques: Hagia Sophia to Ortaköy | Discover Istanbul",
@@ -1329,6 +1518,7 @@ export const CULTURE_TOPICS: CultureTopic[] = [
       zh: '伊斯坦布尔的伟大清真寺：从圣索菲亚到奥塔科伊 | 探索伊斯坦布尔',
       tr: "İstanbul'un Büyük Camileri: Ayasofya'dan Ortaköy'e | İstanbul'u Keşfedin",
       ru: "Великие мечети Стамбула: от Айя-Софии до Ортакёй | Открыть Стамбул",
+      "fr": "Les grandes mosquées d'Istanbul : de Sainte-Sophie à Ortaköy | Découvrir Istanbul"
     },
     seoDesc: {
       en: 'Four great mosques of Istanbul in one guide: Hagia Sophia, the tile-covered Rüstem Pasha, the New Mosque of two queen mothers, and Ortaköy on the Bosphorus, plus how to visit them.',
@@ -1336,6 +1526,7 @@ export const CULTURE_TOPICS: CultureTopic[] = [
       zh: '一篇文章看懂伊斯坦布尔四座重要清真寺：圣索菲亚、满墙瓷砖的吕斯泰姆帕夏清真寺、两位皇太后建的新清真寺，还有博斯普鲁斯岸边的奥塔科伊清真寺。附参观须知。',
       tr: "İstanbul'un dört büyük camisi tek yazıda: Ayasofya, çinileriyle ünlü Rüstem Paşa, iki valide sultanın Yeni Camisi ve Boğaz kıyısındaki Ortaköy, ziyaret adabıyla birlikte.",
       ru: "Четыре великие мечети Стамбула в одном гиде: Айя-София, облицованная плиткой мечеть Рустема Паши, Новая мечеть двух матерей султанов и Ортакёй на Босфоре. Плюс как их посетить.",
+      "fr": "Quatre grandes mosquées d'Istanbul en un seul guide : Sainte-Sophie, la Rüstem Pacha couverte de carreaux, la Mosquée neuve de deux reines mères, et Ortaköy sur le Bosphore, plus comment les visiter."
     },
     body: {
       en: [
@@ -1418,6 +1609,22 @@ export const CULTURE_TOPICS: CultureTopic[] = [
        "Один купол и два стройных минарета, по размеру не больше районной мечети. И всё же мало видов в Стамбуле фотографируют чаще: белый камень на фоне синей воды, а позади поднимается первый мост через Босфор. Приходите на закате, когда фасад становится золотым.",
        "К посещению любой из них стоит отнестись внимательно. Вход бесплатный, и все открыты для посетителей вне времени пяти ежедневных молитв. Полуденная молитва в пятницу: самый загруженный час, его лучше избегать. Одевайтесь скромно, закрывайте плечи и колени, женщин просят покрывать волосы: платки часто можно взять у двери. Обувь снимают у входа, говорят тихо, а фотографировать молящихся не следует. Небольшое пожертвование у двери примут с благодарностью."
       ],
+      "fr": [
+       "Istanbul compte plus de 3 000 mosquées, et ses plus grandes n'ont jamais été de simples salles de prière. La mosquée d'un sultan ancrait tout un külliye, un complexe avec une école, un hôpital, une soupe populaire et un marché autour, la charité bâtie en pierre. Deux des plus grandes, la Mosquée bleue et la Süleymaniye, ont leurs propres entrées parmi les lieux ci-dessus ; cet article en parcourt quatre autres qui complètent le tableau.",
+       "Sainte-Sophie, la plus ancienne de toutes, a commencé comme une église. L'empereur Justinien Ier l'a commandée en 532, et les géomètres grecs Anthémius de Tralles et Isidore de Milet l'ont élevée en moins de six ans, posant une vaste coupole sur des pendentifs pour la première fois à cette échelle. Elle se tenait sur la première des sept collines de la ville, à la pointe de la péninsule, entourée d'eau sur trois côtés.",
+       "En 1453, Mehmed le Conquérant en fit sa mosquée impériale, et les siècles l'ont stratifiée : quatre minarets, un mihrab et un minbar, des fontaines d'ablutions, une bibliothèque et une soupe populaire, tandis que Sinan, appelé sous Mourad III, renforçait les coupoles et les murs que les tremblements de terre fissuraient sans cesse. Les tombeaux de cinq sultans reposent dans son enceinte.",
+       "Elle a servi de musée de 1935 à 2020, quand elle est revenue au culte ; aujourd'hui, ses deux vies sont visibles en même temps, des mosaïques byzantines dans les galeries, de grands médaillons calligraphiques dans la nef. Donnez-lui du temps : aucun bâtiment à Istanbul ne porte plus d'histoire par mètre carré.",
+       "La mosquée Rüstem Pacha se cache à la vue de tous à Eminönü, à quelques pas du Marché aux épices, élevée au-dessus d'une rangée de boutiques. Son commanditaire était Rüstem Pacha, grand vizir et gendre de Soliman le Magnifique, l'un des hommes d'État les plus riches et les plus capables de l'empire.",
+       "Sinan l'a dessinée, et elle s'est élevée en 1561–1563, achevée après la mort du pacha avec la bénédiction du sultan. De l'extérieur, elle est compacte et presque modeste ; la surprise attend à l'intérieur.",
+       "À l'intérieur, les carreaux d'İznik couvrent presque chaque surface, parmi les plus beaux ensembles de cet art qui soient : des bleus profonds, du turquoise et un célèbre rouge en relief, dans des motifs floraux qui grimpent le long des murs comme un jardin. Longtemps fermée pour restauration, la mosquée a rouvert aux fidèles en 2021, ses couleurs fraîches à nouveau.",
+       "La Mosquée neuve (Yeni Cami) ferme la Corne d'Or à Eminönü, et son histoire commence par une femme. Safiye Sultan, épouse de Mourad III et mère de Mehmed III, l'a commandée en 1597, la première mosquée impériale commandée par une valide sultan, et Davut Ağa, un élève de Sinan, en a dessiné les plans.",
+       "La politique a arrêté les travaux en 1603 ; la coquille s'est dégradée, puis a brûlé dans le Grand Incendie de 1660. Une seconde reine mère, Turhan Hatice, a repris le projet la même année, achevé la mosquée en 1663, et construit le Marché aux épices à côté pour financer son entretien, faisant du bazar une partie du külliye de la mosquée elle-même.",
+       "Comptez sa silhouette : 66 coupoles et demi-coupoles empilées comme une pyramide, deux minarets, et un intérieur sur quatre grands piliers, carrelé de faïence d'İznik bleue, verte et blanche autour d'un mihrab doré. Les tombeaux royaux derrière renferment Turhan, son fils Mehmed IV et cinq sultans ultérieurs.",
+       "La mosquée d'Ortaköy, formellement la Büyük Mecidiye, appartient à une tout autre époque. Elle se tient sur la place du quai d'Ortaköy, juste au bord du Bosphore, là où le quartier vient boire le thé et regarder l'eau.",
+       "Le sultan Abdülmecid Ier l'a commandée dans les années 1850, et la famille Balyan, Garabet et son fils Nikoğos, les architectes arméniens du palais de Dolmabahçe, l'ont achevée vers 1854–1856. Là où les mosquées de Sinan sont une logique de pierre, celle-ci est le goût européen en habit ottoman : courbes néo-baroques, relief de pierre sculptée et de hautes fenêtres en deux rangées qui déversent la lumière à l'intérieur.",
+       "Une seule coupole et deux minarets élancés, pas plus grande qu'une mosquée de quartier, et pourtant peu de vues à Istanbul sont photographiées davantage : la pierre blanche contre l'eau bleue, avec le premier pont du Bosphore s'élevant derrière elle. Venez au coucher du soleil, quand la façade devient dorée.",
+       "Visiter l'une d'elles demande un peu de soin. L'entrée est gratuite, et toutes sont ouvertes aux visiteurs en dehors des cinq prières quotidiennes ; le vendredi à midi est l'heure la plus chargée à éviter. Habillez-vous modestement, couvrez épaules et genoux, et les femmes sont priées de se couvrir les cheveux ; des foulards sont souvent disponibles à la porte. Les chaussures s'enlèvent à l'entrée, les voix restent basses, et les photographies ne doivent jamais saisir des personnes en prière. Un petit don à la porte est reçu avec plaisir."
+      ]
     },
   },
 ];

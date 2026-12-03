@@ -85,6 +85,27 @@ const TEASER: Record<
     ]
    ]
   },
+  "fr": {
+   "caption": "Ergin Karakoyun · Sultanahmet",
+   "cta": "Rencontrez Ergin et voyez ses titres",
+   "headline": "Trente-deux ans derrière les portes de Constantinople.",
+   "kicker": "Votre guide agréé · Depuis 1995",
+   "pitch": "Ergin Karakoyun est un délégué fondateur de la Chambre des guides de Turquie qui mène des visites privées personnellement en anglais, allemand et chinois, soutenu par une équipe agréée de 9 langues.",
+   "stats": [
+    [
+     "32 ans",
+     "Sultanahmet"
+    ],
+    [
+     "EN · DE · 中文",
+     "9 langues avec l'équipe"
+    ],
+    [
+     "TÜRSAB 14998",
+     "Licence officielle"
+    ]
+   ]
+  }
 };
 
 export default function GuideTeaser({ locale }: { locale: Locale }) {

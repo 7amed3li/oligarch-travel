@@ -19,6 +19,7 @@ const HOME_LABEL: Record<Locale, string> = {
   zh: '首页',
   tr: 'Ana Sayfa',
   ru: "Главная",
+  "fr": "Accueil"
 };
 
 const FAQ_TITLE: Record<Locale, string> = {
@@ -27,6 +28,7 @@ const FAQ_TITLE: Record<Locale, string> = {
   zh: '常见问题',
   tr: 'Sık sorulan sorular',
   ru: "Часто задаваемые вопросы",
+  "fr": "Questions fréquentes"
 };
 
 const TABLE_LABELS: Record<
@@ -78,6 +80,15 @@ const TABLE_LABELS: Record<
    "price": "Цена за группу",
    "tour": "Тур"
   },
+  "fr": {
+   "duration": "Durée",
+   "each2": "Chacun dans un groupe de 2",
+   "each4": "Chacun dans un groupe de 4",
+   "each8": "Chacun dans un groupe de 8",
+   "fee": "Frais de guide (par groupe)",
+   "price": "Prix par groupe",
+   "tour": "Visite"
+  }
 };
 
 /** All set tours with durations and per-group prices, from the data. */
@@ -199,6 +210,14 @@ const COMPARE_LABELS: Record<
     luxury: 'люкс',
     note: '*Иллюстративный расчёт: сколько бронирование на платформе должно стоить вашей группе в общей сложности, чтобы гид получил ту же сумму, если платформа удерживает 25–30% платежа. Фактические цены на платформах зависят от предложения и даты.',
   },
+  "fr": {
+   "direct": "En direct sur BYZIST (par groupe)",
+   "each4": "En direct : chacun dans un groupe de 4",
+   "luxury": "luxe",
+   "note": "*Illustration : ce qu'une réservation via une plateforme devrait facturer à votre groupe au total pour que le guide reçoive les mêmes frais, si la plateforme garde 25 à 30 % du paiement. Les prix réels des plateformes varient selon l'annonce et la date.",
+   "platform": "Sur une plateforme : total pour 4*",
+   "tour": "Visite"
+  }
 };
 
 export function DirectVsPlatformTable({ locale }: { locale: Locale }) {
@@ -295,6 +314,11 @@ const CROSS_LINK: Record<
       link: 'сравните прямое бронирование и бронирование через платформу',
       after: ': тот же тур, а чеки очень разные.',
     },
+    "fr": {
+     "after": " : la même visite, deux reçus très différents.",
+     "link": "comparez la réservation directe et celle via une plateforme",
+     "text": "Vous réservez ce guide ? Avant de payer, "
+    }
   },
   'is-a-private-tour-guide-in-istanbul-worth-it': {
     en: {
@@ -322,6 +346,11 @@ const CROSS_LINK: Record<
       link: 'Вот честная математика',
       after: ' за что вы платите и когда от этого можно спокойно отказаться.',
     },
+    "fr": {
+     "after": " sur ce que les frais achètent, et quand s'en passer.",
+     "link": "Voici les chiffres honnêtes",
+     "text": "Vous n'êtes pas sûr qu'un guide privé vaille le coup, au départ ? "
+    }
   },
 };
 
@@ -349,6 +378,11 @@ const BOOKING_LINK_LABELS: Record<Locale, { lead: string; book: string; tours: s
   zh: { lead: '随时可以开始：', book: '在预订页直接预订', tours: '或直接前往某条行程' },
   tr: { lead: 'Hazır olduğunuzda:', book: 'Rezervasyon sayfasından doğrudan rezerve edin', tours: 'veya doğrudan bir tura gidin' },
   ru: { lead: 'Когда будете готовы:', book: 'Бронируйте напрямую на странице бронирования', tours: 'или перейдите сразу к туру' },
+  "fr": {
+   "book": "Réservez en direct sur la page de réservation",
+   "lead": "Quand vous êtes prêt :",
+   "tours": "ou allez directement à une visite"
+  }
 };
 
 export function BookingLinks({ locale }: { locale: Locale }) {

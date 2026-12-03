@@ -124,6 +124,20 @@ const PAGE_COPY: Record<
    "priceLabel": "Цена",
    "ticketAvailable": "Билеты без очереди: по желанию"
   },
+  "fr": {
+   "allTours": "Toutes les visites",
+   "directLine": "Privé · En direct avec Ergin",
+   "experienceKicker": "L'expérience",
+   "guideKicker": "Votre guide agréé",
+   "guideLink": "Rencontrez Ergin",
+   "guideMeta": "32 ans à Sultanahmet · Délégué fondateur · TÜRSAB 14998",
+   "home": "Accueil",
+   "moreKicker": "Continuez d'explorer",
+   "moreTitle": "Associez à une autre expérience d'Istanbul",
+   "openMaps": "Ouvrir dans Google Maps",
+   "priceLabel": "Prix",
+   "ticketAvailable": "Billets coupe-file en option"
+  }
 };
 
 export async function generateMetadata({

@@ -90,6 +90,12 @@ export const ATTRACTIONS: BuilderAttraction[] = [
        "name": "Дворец Топкапы с гаремом",
        "short": "Резиденция османских султанов и её знаменитые коллекции."
       },
+      "fr": {
+       "discover": "Le palais de Topkapi a été la demeure des sultans ottomans pendant près de 400 ans. Derrière ses portes se trouvent de grandes cours, un trésor rempli de joyaux, et le Harem, où vivait la famille du sultan. Depuis ses terrasses, vous pouvez voir en même temps le Bosphore et la Corne d'Or.",
+       "full": "Pendant près de 400 ans, ce fut la demeure des sultans ottomans et le siège de leur empire. Avec votre guide, vous parcourez les grandes cours, le Trésor impérial avec sa célèbre dague et son diamant, et le Harem, une petite ville de pièces carrelées au-dessus du Bosphore.",
+       "name": "Palais de Topkapi avec le Harem",
+       "short": "Découvrez la résidence impériale des sultans ottomans et ses collections remarquables."
+      }
     },
   },
   {
@@ -132,6 +138,12 @@ export const ATTRACTIONS: BuilderAttraction[] = [
        "name": "Айя-София",
        "short": "Главный памятник Стамбула, где встретились византийский и османский миры."
       },
+      "fr": {
+       "discover": "Sainte-Sophie a été construite en l'an 537 et a été la plus grande cathédrale du monde pendant presque 1 000 ans. Son immense coupole semble flotter au-dessus de la salle. À l'intérieur, vous pouvez voir à la fois des mosaïques chrétiennes et de la calligraphie ottomane, deux mondes dans un seul bâtiment.",
+       "full": "Construite en 537, Sainte-Sophie a été la plus grande cathédrale du monde pendant près de mille ans avant de devenir une mosquée impériale. Votre guide vous explique l'immense coupole, les mosaïques dorées de la galerie supérieure et la Déisis, et pourquoi ce bâtiment a changé l'architecture pour toujours.",
+       "name": "Sainte-Sophie",
+       "short": "Découvrez le monument emblématique qui relie les mondes byzantin et ottoman."
+      }
     },
   },
   {
@@ -174,6 +186,12 @@ export const ATTRACTIONS: BuilderAttraction[] = [
        "name": "Цистерна Базилика",
        "short": "Загадочное подземное водохранилище византийских времён."
       },
+      "fr": {
+       "discover": "La Citerne Basilique est un gigantesque réservoir d'eau souterrain de l'époque byzantine, construit il y a plus de 1 400 ans. Des centaines de colonnes de marbre se dressent dans l'eau sous une lumière douce. Cherchez les deux célèbres têtes de pierre de Méduse, tout au fond.",
+       "full": "Sous les rues de la vieille ville s'étend une forêt de 336 colonnes de marbre surgissant d'une eau sombre. Construite au VIe siècle pour stocker l'eau du Grand Palais, la citerne est célèbre pour ses deux têtes de Méduse, et pour son atmosphère fraîche et calme lors d'une journée chaude.",
+       "name": "Citerne Basilique",
+       "short": "Explorez le mystérieux réservoir d'eau souterrain byzantin."
+      }
     },
   },
   {
@@ -256,6 +274,20 @@ export const ATTRACTIONS: BuilderAttraction[] = [
        "pin": "Ипподром",
        "short": "Памятники под открытым небом в самом сердце древнего Константинополя."
       },
+      "fr": {
+       "discover": "La place de Sultanahmet était autrefois l'Hippodrome, où Constantinople regardait les courses de chars. Des monuments très anciens se dressent encore ici en plein air : un obélisque égyptien vieux de plus de 3 000 ans, la colonne serpentine et la fontaine allemande, le tout entre Sainte-Sophie et la Mosquée bleue.",
+       "expChoose": "Choisissez les expériences que vous aimeriez découvrir pendant votre visite.",
+       "expClosing": "Votre visite soutient les familles qui font vivre ces traditions.",
+       "expHeading": "Découvrez l'artisanat et la culture traditionnels turcs",
+       "expIntro": "Rencontrez des artisans locaux, découvrez leurs métiers traditionnels et profitez d'un thé ou d'un café turc offert, tout en écoutant leurs histoires et leur hospitalité.",
+       "expNote": "Votre visite et votre intérêt sont déjà un soutien précieux. Aucun achat n'est attendu.",
+       "expSubtitle": "SOUTENEZ LES ARTISANS LOCAUX",
+       "expTitle": "EXPÉRIENCES EN OPTION",
+       "full": "Cette place était l'Hippodrome, le centre sportif et social de Constantinople pendant mille ans. En la parcourant avec votre guide, vous passez devant l'obélisque égyptien, la colonne serpentine et la fontaine allemande, avec Sainte-Sophie et la Mosquée bleue de chaque côté.",
+       "name": "Place de Sultanahmet et Hippodrome",
+       "pin": "Hippodrome",
+       "short": "Découvrez les monuments en plein air au cœur de l'antique Constantinople."
+      }
     },
   },
   {
@@ -333,6 +365,19 @@ export const ATTRACTIONS: BuilderAttraction[] = [
        "name": "Гранд-базар, традиционные турецкие ремёсла и культура",
        "short": "Красочные переулки одного из самых известных исторических рынков мира."
       },
+      "fr": {
+       "discover": "Le Grand Bazar est l'un des plus anciens marchés couverts du monde, avec des milliers de boutiques dans 61 rues. On y commerce depuis plus de 550 ans : tapis, bijoux, céramiques, cuir et épices. C'est comme une petite ville du shopping.",
+       "expChoose": "Choisissez les expériences que vous aimeriez découvrir pendant votre visite.",
+       "expClosing": "Votre visite soutient les familles qui font vivre ces traditions.",
+       "expHeading": "Grand Bazar avec l'artisanat et la culture traditionnels turcs",
+       "expIntro": "Rencontrez des artisans locaux, découvrez leurs métiers traditionnels et profitez d'un thé ou d'un café turc offert, tout en écoutant leurs histoires et leur hospitalité.",
+       "expNote": "Votre visite et votre intérêt sont déjà un soutien précieux. Aucun achat n'est attendu.",
+       "expSubtitle": "SOUTENEZ LES ARTISANS LOCAUX",
+       "expTitle": "EXPÉRIENCES EN OPTION",
+       "full": "L'un des marchés couverts les plus anciens et les plus grands du monde : 61 rues et des milliers de boutiques sous des voûtes peintes. Votre guide vous mène au-delà des rangées touristiques, vers les vieux hans, la rue des bijoutiers et les ateliers où Istanbul fabrique encore à la main.",
+       "name": "Grand Bazar avec artisanat et culture traditionnels turcs",
+       "short": "Explorez les ruelles colorées de l'un des marchés historiques les plus célèbres du monde."
+      }
     },
   },
   {
@@ -410,6 +455,19 @@ export const ATTRACTIONS: BuilderAttraction[] = [
        "name": "Египетский базар",
        "short": "Цвета, ароматы и вкусы Египетского базара."
       },
+      "fr": {
+       "discover": "Le Marché aux épices, aussi appelé Bazar égyptien, est plein de couleurs et d'odeurs : des piles d'épices, de thés, de noix et de loukoums. Il a été construit en 1664 à côté de la Mosquée neuve, au bord de la Corne d'Or. Une courte visite ici est une fête pour les sens.",
+       "expChoose": "Choisissez les expériences que vous aimeriez découvrir pendant votre visite.",
+       "expClosing": "Votre visite soutient les familles qui font vivre ces traditions.",
+       "expHeading": "Découvrez l'artisanat et la culture traditionnels turcs",
+       "expIntro": "Rencontrez des artisans locaux, découvrez leurs métiers traditionnels et profitez d'un thé ou d'un café turc offert, tout en écoutant leurs histoires et leur hospitalité.",
+       "expNote": "Votre visite et votre intérêt sont déjà un soutien précieux. Aucun achat n'est attendu.",
+       "expSubtitle": "SOUTENEZ LES ARTISANS LOCAUX",
+       "expTitle": "EXPÉRIENCES EN OPTION",
+       "full": "Construit en 1664, le Bazar égyptien emplit l'air du parfum des épices, des thés et des loukoums. Votre guide vous montre les étals que les habitants utilisent, pour le safran, les fruits secs, les noix et les meilleurs loukoums de la ville, juste à côté de la Corne d'Or et du pont de Galata.",
+       "name": "Marché aux épices",
+       "short": "Vivez les couleurs, les parfums et les saveurs du Bazar égyptien d'Istanbul."
+      }
     },
   },
   {
@@ -452,6 +510,12 @@ export const ATTRACTIONS: BuilderAttraction[] = [
        "name": "Скрытая византийская цистерна",
        "short": "Скрытая византийская цистерна V–VI веков под магазином ковров в Султанахмете."
       },
+      "fr": {
+       "discover": "",
+       "full": "Une petite citerne byzantine des Ve et VIe siècles, cachée sous un magasin de tapis : 18 colonnes de marbre, des arcs de brique, et un air calme et silencieux. On y entre par le magasin de tapis de la rue Nakilbent ; votre guide vous présente la citerne et son histoire. L'accès dépend des horaires du magasin ; l'espace est petit et calme, alors nous parlons à voix basse.",
+       "name": "Citerne byzantine cachée",
+       "short": "Une citerne byzantine cachée des Ve–VIe siècles, sous un magasin de tapis à Sultanahmet."
+      }
     },
   },
   {
@@ -495,6 +559,12 @@ export const ATTRACTIONS: BuilderAttraction[] = [
        "name": "Презентация ковров и дорожек",
        "short": "Искусство турецких ковров: наверху, в магазине ковров."
       },
+      "fr": {
+       "discover": "",
+       "full": "À l'étage du magasin de tapis, voyez comment les tapis turcs sont tissés à la main, et écoutez les histoires derrière leurs couleurs et leurs motifs. Thé et café offerts pendant que vous regardez.",
+       "name": "Présentation de tapis",
+       "short": "L'art des tapis turcs, à l'étage du magasin de tapis."
+      }
     },
   },
   {
@@ -544,6 +614,12 @@ export const ATTRACTIONS: BuilderAttraction[] = [
        "name": "Скрытая византийская цистерна и презентация ковров",
        "short": "Скрытая византийская цистерна V–VI веков под магазином ковров в Султанахмете. А наверху: турецкие ковры ручной работы, яркие цвета, узоры и истории, которые за ними стоят. Чай и кофе бесплатно."
       },
+      "fr": {
+       "discover": "",
+       "full": "Une citerne byzantine cachée des Ve–VIe siècles, sous un magasin de tapis à Sultanahmet. À l'étage, des tapis turcs tissés à la main, leurs couleurs et leurs motifs expliqués, avec thé et café offerts.",
+       "name": "Citerne byzantine cachée et présentation de tapis",
+       "short": "Une citerne byzantine cachée des Ve–VIe siècles, sous un magasin de tapis à Sultanahmet. À l'étage, des tapis turcs tissés à la main, leurs couleurs et leurs motifs expliqués, avec thé et café offerts."
+      }
     },
   },
   {
@@ -587,6 +663,12 @@ export const ATTRACTIONS: BuilderAttraction[] = [
        "name": "Традиционная презентация ковров",
        "short": "Искусство турецкого ковроткачества: традиционные узоры и истории, которые стоят за коврами ручной работы."
       },
+      "fr": {
+       "discover": "",
+       "full": "Découvrez l'art du tissage des tapis turcs, les motifs traditionnels et les histoires derrière les tapis faits main.",
+       "name": "Présentation de tapis traditionnels",
+       "short": "Découvrez l'art du tissage des tapis turcs, les motifs traditionnels et les histoires derrière les tapis faits main."
+      }
     },
   },
   {
@@ -630,6 +712,12 @@ export const ATTRACTIONS: BuilderAttraction[] = [
        "name": "Турецкая плитка и керамическое искусство",
        "short": "Яркие цвета, узоры и вековые техники традиционной турецкой керамики."
       },
+      "fr": {
+       "discover": "",
+       "full": "Les couleurs et les motifs de la céramique turque traditionnelle, et les techniques séculaires qui les portent.",
+       "name": "Art de la faïence et de la céramique turques",
+       "short": "Les couleurs et les motifs de la céramique turque traditionnelle, et les techniques séculaires qui les portent."
+      }
     },
   },
   {
@@ -673,6 +761,12 @@ export const ATTRACTIONS: BuilderAttraction[] = [
        "name": "Традиционные ювелирные изделия и серебряная филигрань",
        "short": "Тонкая работа турецких ювелиров и искусство серебряной филиграни (телькари) вблизи."
       },
+      "fr": {
+       "discover": "",
+       "full": "Des bijoux turcs faits main, dont le filigrane d'argent (Telkari).",
+       "name": "Bijoux traditionnels et filigrane d'argent",
+       "short": "Des bijoux turcs faits main, dont le filigrane d'argent (Telkari)."
+      }
     },
   },
   {
@@ -716,6 +810,12 @@ export const ATTRACTIONS: BuilderAttraction[] = [
        "name": "Дегустация лукума и специй",
        "short": "Настоящий лукум и насыщенные ароматы традиционных турецких специй."
       },
+      "fr": {
+       "discover": "",
+       "full": "Goûtez les loukoums et essayez les épices traditionnelles.",
+       "name": "Dégustation de loukoums et d'épices",
+       "short": "Goûtez les loukoums et essayez les épices traditionnelles."
+      }
     },
   },
   {
@@ -758,6 +858,12 @@ export const ATTRACTIONS: BuilderAttraction[] = [
        "name": "Египетский базар: лукум и чай",
        "short": "Дегустация лукума и чай на Египетском базаре."
       },
+      "fr": {
+       "discover": "",
+       "full": "Goûtez des loukoums et profitez d'un thé offert au Marché aux épices, avec votre guide.",
+       "name": "Marché aux épices : loukoums et thé",
+       "short": "Dégustation de loukoums et thé au Marché aux épices."
+      }
     },
   },
   {
@@ -799,6 +905,12 @@ export const ATTRACTIONS: BuilderAttraction[] = [
        "name": "Ночная экскурсия во дворец Топкапы",
        "short": "Дворец после темноты: тихие дворы, подсвеченные купола и никаких толп."
       },
+      "fr": {
+       "discover": "Le samedi soir en saison, le palais de Topkapi ouvre après la tombée de la nuit. Les cours sont silencieuses, les bâtiments sont éclairés, et la ville scintille en contrebas. C'est le même palais, mais il semble complètement différent la nuit.",
+       "full": "En saison, de juin à octobre, le palais ouvre ses portes le samedi soir pour un petit nombre de visiteurs. Les cours et les salles du trésor sont magnifiquement éclairées, l'air est frais, et le palais semble entièrement différent. C'est un programme saisonnier en soirée : ajoutez-le à votre demande et nous fixerons la date avec vous ; la réservation à l'avance est indispensable.",
+       "name": "Visite nocturne du palais de Topkapi",
+       "short": "Voyez le palais après la tombée de la nuit : cours silencieuses, coupoles éclairées et aucune foule."
+      }
     },
   },
   {
@@ -841,6 +953,12 @@ export const ATTRACTIONS: BuilderAttraction[] = [
        "name": "Частный тур на яхте по Босфору",
        "short": "Поездка между двумя континентами на собственной частной яхте."
       },
+      "fr": {
+       "discover": "Le Bosphore est la voie d'eau entre l'Europe et l'Asie. Sur un yacht privé, vous passez devant des palais, de vieilles maisons en bois et deux grands ponts, avec la vieille ville derrière vous. Deux heures sur l'eau vous montrent un Istanbul complètement différent.",
+       "full": "Deux heures sur un yacht privé, pour votre groupe uniquement : palais, forteresses et demeures en bois au bord de l'eau défilent sur les rives européenne et asiatique. La façon classique de voir Istanbul depuis l'eau, et la fin parfaite d'une journée dans la vieille ville.",
+       "name": "Croisière privée en yacht sur le Bosphore",
+       "short": "Naviguez entre deux continents sur votre propre yacht privé."
+      }
     },
   },
   {
@@ -883,6 +1001,12 @@ export const ATTRACTIONS: BuilderAttraction[] = [
        "name": "VIP-тур на яхте по Босфору",
        "short": "Яхта класса люкс: два часа на воде, напитки включены."
       },
+      "fr": {
+       "discover": "Le yacht VIP est la façon luxueuse de naviguer sur le Bosphore : deux heures entre l'Europe et l'Asie, boissons à bord, en passant devant des palais, de vieilles maisons en bois et deux grands ponts, avec la vieille ville derrière vous.",
+       "full": "Deux heures sur un yacht privé de luxe, pour votre groupe uniquement, boissons incluses : palais, forteresses et demeures en bois au bord de l'eau défilent sur les rives européenne et asiatique. Une façon confortable de voir Istanbul depuis l'eau, et une fin facile d'une journée dans la vieille ville.",
+       "name": "Croisière VIP en yacht sur le Bosphore",
+       "short": "Le yacht de luxe : deux heures sur l'eau, boissons incluses."
+      }
     },
   },
 ];
@@ -923,7 +1047,7 @@ export const BUILDER_UI: Record<Locale, any> = {
     date_label: 'SELECT YOUR TOUR DATE',
     date_hint: 'Select a date',
     start_label: 'SELECT YOUR TOUR TIME',
-    start_only6: '(6 hours only)',
+    start_only6: 'Available for 6 hours tours only',
     guests_label: 'HOW MANY GUESTS?',
     guests_count: '{n} GUESTS',
     guests_note: 'Private tour · Maximum 8 guests',
@@ -931,8 +1055,8 @@ export const BUILDER_UI: Record<Locale, any> = {
     lang_note: 'Your private tour will be conducted in your selected language.',
     lang_guides_note: 'In Russian and French, your tour is led by a guide personally chosen by Ergin Karakoyun.',
     lang_label: 'SELECT YOUR TOUR GUIDE LANGUAGE',
-    closed_guard_tue: '{name} is closed on Tuesdays, and your date is a Tuesday. I kept it in your list so you can move the day, or drop it here.',
-    closed_guard_sun: '{name} is closed on Sundays, and your date is a Sunday. I kept it in your list so you can move the day, or drop it here.',
+    closed_guard_tue: 'Your selected date is a Tuesday, but {name} is closed on Tuesdays. Please change the date or remove it from your itinerary.',
+    closed_guard_sun: 'Your selected date is a Sunday, but {name} is closed on Sundays. Please change the date or remove it from your itinerary.',
     need_time: 'Please choose your tour time.',
     s2: 'WHERE WOULD YOU LIKE TO MEET YOUR GUIDE?',
     meet_guide_title: 'HISTORICAL PENINSULA',
@@ -1078,8 +1202,8 @@ export const BUILDER_UI: Record<Locale, any> = {
     lang_note: 'Ihre private Tour findet in der Sprache statt, die Sie wählen.',
     lang_guides_note: 'Auf Russisch und Französisch wird Ihre Tour von einem Guide geführt, den Ergin Karakoyun persönlich ausgewählt hat.',
     lang_label: 'WÄHLEN SIE IHRE FÜHRUNGSSPRACHE',
-    closed_guard_tue: '{name} ist dienstags geschlossen, und Ihr Datum fällt auf einen Dienstag. Ich habe es in Ihrer Liste gelassen, damit Sie den Tag verschieben oder es hier entfernen können.',
-    closed_guard_sun: '{name} ist sonntags geschlossen, und Ihr Datum fällt auf einen Sonntag. Ich habe es in Ihrer Liste gelassen, damit Sie den Tag verschieben oder es hier entfernen können.',
+    closed_guard_tue: 'Ihr ausgewähltes Datum ist ein Dienstag, aber {name} ist dienstags geschlossen. Bitte ändern Sie das Datum oder entfernen Sie es aus Ihrem Programm.',
+    closed_guard_sun: 'Ihr ausgewähltes Datum ist ein Sonntag, aber {name} ist sonntags geschlossen. Bitte ändern Sie das Datum oder entfernen Sie es aus Ihrem Programm.',
     need_time: 'Bitte wählen Sie Ihre Startzeit.',
     s2: 'WO MÖCHTEN SIE IHREN GUIDE TREFFEN?',
     meet_guide_title: 'HISTORISCHE HALBINSEL',
@@ -1225,8 +1349,8 @@ export const BUILDER_UI: Record<Locale, any> = {
     lang_note: '导游会用您选的语言带团。',
     lang_guides_note: '俄语和法语团将由 Ergin Karakoyun 亲自挑选的导游带领。',
     lang_label: '选择您的导游语言',
-    closed_guard_tue: '{name}每周二关闭，而您选择的日期正是周二。我把它保留在您的清单中，您可以改期，或者在这里将其移除。',
-    closed_guard_sun: '{name}每周日关闭，而您选择的日期正是周日。我把它保留在您的清单中，您可以改期，或者在这里将其移除。',
+    closed_guard_tue: '您选择的日期是周二，但{name}每周二关闭。请更改日期，或将其从您的行程中移除。',
+    closed_guard_sun: '您选择的日期是周日，但{name}每周日关闭。请更改日期，或将其从您的行程中移除。',
     need_time: '请选择您的出行时间。',
     s2: '您想在哪里和导游会合？',
     meet_guide_title: '历史半岛',
@@ -1372,8 +1496,8 @@ export const BUILDER_UI: Record<Locale, any> = {
     lang_note: 'Özel turunuz seçtiğiniz dilde yapılacaktır.',
     lang_guides_note: 'Rusça ve Fransızca turlarda, turu Ergin Karakoyun\'un seçtiği rehberler yapacaktır.',
     lang_label: 'REHBERLİK DİLİNİZİ SEÇİN',
-    closed_guard_tue: '{name} salı günleri kapalıdır ve seçtiğiniz tarih bir salı gününe denk geliyor. Onu listenizde bıraktım; günü değiştirebilir ya da buradan çıkarabilirsiniz.',
-    closed_guard_sun: '{name} pazar günleri kapalıdır ve seçtiğiniz tarih bir pazar gününe denk geliyor. Onu listenizde bıraktım; günü değiştirebilir ya da buradan çıkarabilirsiniz.',
+    closed_guard_tue: 'Seçtiğiniz tarih bir salı günü, ancak {name} salı günleri kapalıdır. Lütfen tarihi değiştirin ya da programınızdan çıkarın.',
+    closed_guard_sun: 'Seçtiğiniz tarih bir pazar günü, ancak {name} pazar günleri kapalıdır. Lütfen tarihi değiştirin ya da programınızdan çıkarın.',
     need_time: 'Lütfen tur saatinizi seçin.',
     s2: 'REHBERİNİZLE NEREDE BULUŞMAK İSTERSİNİZ?',
     meet_guide_title: 'TARİHİ YARIMADA',
@@ -1556,8 +1680,8 @@ export const BUILDER_UI: Record<Locale, any> = {
    "lang_note": "Частный тур пройдёт на выбранном вами языке.",
    "lang_guides_note": "На русском и французском языках ваш тур проведёт гид, лично выбранный Эргином Каракоюном.",
    "lang_label": "ВЫБЕРИТЕ ЯЗЫК ГИДА",
-   "closed_guard_tue": "{name} закрыт по вторникам, а выбранная вами дата приходится на вторник. Я оставил его в вашем списке, чтобы вы могли перенести день или убрать его здесь.",
-   "closed_guard_sun": "{name} закрыт по воскресеньям, а выбранная вами дата приходится на воскресенье. Я оставил его в вашем списке, чтобы вы могли перенести день или убрать его здесь.",
+   "closed_guard_tue": "Выбранная вами дата приходится на вторник, но {name} закрыт по вторникам. Пожалуйста, измените дату или уберите его из вашего маршрута.",
+   "closed_guard_sun": "Выбранная вами дата приходится на воскресенье, но {name} закрыт по воскресеньям. Пожалуйста, измените дату или уберите его из вашего маршрута.",
    "need_time": "Пожалуйста, выберите время начала тура.",
    "map_empty": "Добавьте места выше, и они появятся здесь пронумерованными остановками.",
    "map_fact": "Все места находятся в Султанахмете, не дальше 15 минут ходьбы друг от друга.",
@@ -1626,4 +1750,151 @@ export const BUILDER_UI: Record<Locale, any> = {
    "your_attractions": "ВАШИ ДОСТОПРИМЕЧАТЕЛЬНОСТИ",
    "min_s": "мин"
   },
+  "fr": {
+   "add_btn": "AJOUTER À MA VISITE",
+   "add_fee_line": "Frais de billets supplémentaires - à partir de {price} / personne",
+   "added_btn": "AJOUTÉ À MA VISITE",
+   "added_count": "{n} AJOUTÉ(S)",
+   "approx": "Environ",
+   "basket_empty": "Votre itinéraire est vide. Ajoutez des lieux ci-dessus pour construire votre propre visite.",
+   "basket_suggest6": "Suggestion : la visite de 6 heures, tous les incontournables en une journée sans se presser. Touchez pour la choisir.",
+   "brand_sub": "DE BYZANCE À ISTANBUL",
+   "choose_ticket": "Veuillez choisir un type de billet pour ajouter ce lieu.",
+   "choose_ticket_title": "CHOISISSEZ VOTRE BILLET",
+   "close_btn": "Fermer",
+   "closed_guard_sun": "La date que vous avez choisie est un dimanche, mais {name} est fermé le dimanche. Veuillez changer de date ou le retirer de votre itinéraire.",
+   "closed_guard_tue": "La date que vous avez choisie est un mardi, mais {name} est fermé le mardi. Veuillez changer de date ou le retirer de votre itinéraire.",
+   "closed_sun": "FERMÉ LE DIMANCHE",
+   "closed_tue": "FERMÉ LE MARDI",
+   "date_hint": "Choisissez une date",
+   "date_label": "CHOISISSEZ LA DATE DE VOTRE VISITE",
+   "discover_cta": "AJOUTER À MA VISITE",
+   "discover_sub": "De courtes introductions simples aux lieux historiques. Apprenez à les connaître avant de les visiter, et ajoutez ceux que vous aimez à votre visite.",
+   "discover_title": "DÉCOUVRIR ISTANBUL",
+   "dur3_desc": "Une découverte plus courte de la vieille ville",
+   "dur3_tag": "VISITE D'UNE DEMI-JOURNÉE",
+   "dur6_desc": "Découvrez plus d'Istanbul, à votre rythme",
+   "dur6_tag": "VISITE D'UNE JOURNÉE COMPLÈTE",
+   "dur_fee_note": "Frais de guide privé · Prix total pour votre groupe",
+   "dur_own": "VOTRE PROPRE EXPÉRIENCE PRIVÉE",
+   "dur_private": "VISITE PRIVÉE",
+   "dur_upto": "Jusqu'à 8 personnes",
+   "error_msg": "Désolé, l'envoi a échoué. Veuillez réessayer, ou écrivez-nous sur WhatsApp.",
+   "f_email": "ADRESSE E-MAIL",
+   "f_email_ph": "vous@exemple.com",
+   "f_name": "NOM COMPLET",
+   "f_name_ph": "Votre nom complet",
+   "f_requests": "DEMANDES SPÉCIALES",
+   "f_requests_ph": "Parlez-nous de vos demandes spéciales…",
+   "f_whatsapp": "NUMÉRO WHATSAPP",
+   "f_whatsapp_ph": "555 123 45 67",
+   "fast_note": "Les billets coupe-file peuvent réduire le temps de file, mais ne garantissent jamais une attente nulle.",
+   "fee_disclaimer": "Uniquement les frais de guide privé pour votre groupe. Les billets, le transport et les transferts ainsi que les autres dépenses ne sont pas inclus.",
+   "free_badge": "GRATUIT",
+   "free_word": "GRATUIT",
+   "from_word": "À partir de",
+   "ft_lines": [
+    "Files d'attente ordinaires : 30 à 60 minutes et plus pendant les périodes chargées.",
+    "Le coupe-file réduit le temps d'attente pour une meilleure visite.",
+    "Note : le temps d'attente du billet normal (30 à 45 min) ne peut pas être ajouté à la durée de votre visite, car votre guide peut avoir une autre visite prévue ensuite.",
+    "Des contrôles de sécurité s'appliquent.",
+    "Le coupe-file ne garantit pas une entrée immédiate malgré les contrôles de sécurité et de billets."
+   ],
+   "ft_title": "POURQUOI CHOISIR LE COUPE-FILE ?",
+   "group_note": "Un yacht privé pour votre groupe uniquement : 2 heures sur le Bosphore.",
+   "guest_many": "personnes",
+   "guest_one": "personne",
+   "guests_count": "{n} PARTICIPANTS",
+   "guests_label": "COMBIEN DE PARTICIPANTS ?",
+   "guests_note": "Visite privée · 8 participants maximum",
+   "guide_line": "FRAIS DE GUIDE PRIVÉ · {h} heures",
+   "hero_sub": "",
+   "hero_title": "Créez votre propre expérience privée d'Istanbul en quelques étapes simples",
+   "hotel_addr_label": "ADRESSE DE L'HÔTEL",
+   "hotel_addr_ph": "Adresse vérifiée ou saisie manuelle",
+   "hotel_cost_line": "Les €25 couvrent uniquement les frais de déplacement de votre guide jusqu'à votre hôtel.",
+   "hotel_fee_line": "Les €25 s'appliquent par groupe, et non par personne",
+   "hotel_line": "Rendez-vous à l'hôtel",
+   "hotel_line1": "Votre guide viendra vous retrouver à votre hôtel",
+   "hotel_line2": "Le transfert en véhicule *N'EST PAS* inclus",
+   "hotel_name_label": "RECHERCHEZ VOTRE HÔTEL",
+   "hotel_name_ph": "Commencez à taper le nom de votre hôtel",
+   "hotel_pinned": "Hôtel épinglé : touchez pour ajuster",
+   "hotel_transport_line": "Le transport de votre hôtel vers la péninsule historique et les autres sites n'est pas inclus et doit être payé séparément par les participants.",
+   "hour_s": "heure",
+   "hours_s": "heures",
+   "hours_word": "HEURES",
+   "lang_guides_note": "En russe et en français, votre visite est menée par un guide choisi personnellement par Ergin Karakoyun.",
+   "lang_heading": "CHOISISSEZ LA LANGUE DE VOTRE GUIDE",
+   "lang_label": "CHOISISSEZ LA LANGUE DE VOTRE GUIDE",
+   "lang_note": "Votre visite privée se déroulera dans la langue choisie.",
+   "map_empty": "Ajoutez des lieux ci-dessus et ils apparaîtront ici comme étapes numérotées.",
+   "map_fact": "Tous les sites se trouvent à 15 minutes à pied les uns des autres à Sultanahmet.",
+   "map_onfoot": "à pied",
+   "map_start_fs": "Hôtel Four Seasons : votre point de rendez-vous",
+   "map_start_hotel": "Votre hôtel : votre point de rendez-vous",
+   "map_stop_1": "1 étape sur votre itinéraire",
+   "map_stops_n": "{n} étapes sur votre itinéraire",
+   "max_word": "MAX",
+   "meet_guide_desc": "Retrouvez votre guide devant l'hôtel Four Seasons Istanbul, à Sultanahmet.",
+   "meet_guide_line2": "Les participants organisent eux-mêmes leur transport jusqu'au point de rendez-vous.",
+   "meet_guide_title": "PÉNINSULE HISTORIQUE",
+   "meet_hotel_title": "À VOTRE HÔTEL",
+   "min_s": "min",
+   "min_word": "Min.",
+   "need_contact": "Veuillez écrire votre nom et une adresse e-mail ou un numéro WhatsApp.",
+   "need_time": "Veuillez choisir l'heure de votre visite.",
+   "night_badge": "SAISONNIER · SOIRÉES DE JUIN À OCTOBRE",
+   "night_note": "Un programme en soirée, réservation à l'avance obligatoire. Prix sur demande, pas de prix de billet.",
+   "night_res_note": "Les réservations ouvrent en mai 2027",
+   "optional_add": "À AJOUTER EN OPTION À MA VISITE",
+   "per_group": "/ groupe",
+   "per_person": "/ personne",
+   "pin_on_map": "Emplacement épinglé sur la carte",
+   "pin_tap_hint": "Touchez maintenant la carte pour placer l'épingle sur votre hôtel",
+   "places_word": "lieux",
+   "remove_btn": "RETIRER",
+   "request_note": "Ceci est une demande de réservation à confirmer, et non une réservation confirmée instantanément ni un paiement.",
+   "request_word": "Prix sur demande",
+   "review_btn": "VOIR MA VISITE",
+   "s1": "LES DÉTAILS DE VOTRE VISITE",
+   "s2": "OÙ SOUHAITEZ-VOUS RETROUVER VOTRE GUIDE ?",
+   "s3": "AJOUTEZ LES LIEUX QUE VOUS VOULEZ VISITER",
+   "s3_sub": "Choisissez les destinations que vous souhaitez inclure dans votre visite. Chaque lieu a sa propre histoire, une durée de visite conseillée et des options de billets.",
+   "s4": "LA CARTE DE VOTRE VISITE",
+   "s4_sub": "Tous les sites sont épinglés dès le départ ; touchez une épingle pour ouvrir sa fiche, et votre itinéraire à pied se dessine au fur et à mesure que vous ajoutez des étapes.",
+   "s5": "MON PANIER DE VISITE",
+   "s6": "DEMANDE DE RÉSERVATION",
+   "s6_sub": "Envoyez-nous l'itinéraire que vous préférez. Nous l'examinerons et confirmerons la disponibilité.",
+   "selected": "SÉLECTIONNÉ",
+   "send_btn": "ENVOYER LA DEMANDE DE RÉSERVATION",
+   "sending": "ENVOI…",
+   "sent_msg": "Merci, votre demande de réservation a été envoyée. Nous l'examinerons et confirmerons la disponibilité.",
+   "set_hotel_map": "Placer mon hôtel sur la carte",
+   "start_label": "CHOISISSEZ L'HEURE DE DÉBUT DE VOTRE VISITE",
+   "start_only6": "Disponible uniquement pour les visites de 6 heures",
+   "tap_hint": "Touchez un lieu pour afficher ses détails. Les petites photos et les informations essentielles restent visibles avant l'ouverture.",
+   "ticket_fast": "Billet coupe-file",
+   "ticket_line": "Billet {type} × {n} personnes",
+   "ticket_normal": "Billet normal",
+   "tickets_total_label": "TOTAL DES FRAIS DE BILLETS",
+   "time_q": "COMBIEN DE TEMPS AVEZ-VOUS ?",
+   "time_sub": "Choisissez une visite privée qui s'adapte à votre emploi du temps, et avancez à votre propre rythme.",
+   "total_added": "TOTAL DES LIEUX AJOUTÉS",
+   "total_label": "TOTAL ESTIMÉ",
+   "total_time_label": "DURÉE TOTALE (VISITES + MARCHE)",
+   "trt_btn": "REGARDER L'ÉPISODE 7",
+   "trt_heading": "À L'HONNEUR SUR TRT TABII",
+   "visit_bullets": [
+    "Les durées de visite sont les durées conseillées à l'intérieur de chaque lieu.",
+    "Le temps de marche vient de l'itinéraire piéton en direct.",
+    "Les files d'attente et les contrôles de sécurité s'ajoutent et peuvent prolonger votre visite."
+   ],
+   "visit_label": "DURÉE TOTALE DES VISITES",
+   "visit_note": "Les durées de visite sont les durées conseillées à l'intérieur de chaque lieu ; le temps de marche vient de l'itinéraire piéton en direct. Les files d'attente et les contrôles de sécurité s'ajoutent et peuvent prolonger votre visite.",
+   "walk_label": "TEMPS DE MARCHE",
+   "warn_over": "Votre programme demande environ {time} au total, plus que votre visite de {h} heures. Retirez une étape ou choisissez la visite la plus longue.",
+   "wish_add_nakilbent": "Ajouter la citerne Nakilbent à ma visite",
+   "your_attractions": "VOS LIEUX"
+  }
 };

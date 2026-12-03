@@ -9,9 +9,11 @@ import { LOCALES, type Locale } from '@/data/tours';
 import { DISP_CURS } from '@/lib/cart';
 
 const LANG_LABEL: Record<Locale, string> = { en: 'EN', de: 'DE', zh: '中文', tr: 'TR',
-ru: "RU" };
+ru: "RU",
+"fr": "FR" };
 const LANG_NAME: Record<Locale, string> = { en: 'English', de: 'Deutsch', zh: '中文', tr: 'Türkçe',
-ru: "Русский" };
+ru: "Русский",
+"fr": "Français" };
 
 export default function Header({
   locale,

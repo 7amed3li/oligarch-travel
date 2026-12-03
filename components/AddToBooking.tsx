@@ -59,6 +59,12 @@ const COPY: Record<
    "incGuests": "Увеличить число гостей",
    "trustNote": "Карта онлайн не нужна · Подтверждение лично в WhatsApp"
   },
+  "fr": {
+   "decGuests": "Diminuer les invités",
+   "estimatedTotal": "Total estimé",
+   "incGuests": "Augmenter les invités",
+   "trustNote": "Aucune carte en ligne requise · Confirmé personnellement sur WhatsApp"
+  }
 };
 
 export default function AddToBooking({

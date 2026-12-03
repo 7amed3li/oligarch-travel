@@ -183,7 +183,7 @@ export function articleJsonLd(args: {
 
 /**
  * WebSite node (item 15): on the locale homepages, completing the
- * Organization ↔ WebSite ↔ Person graph. inLanguage lists the five
+ * Organization ↔ WebSite ↔ Person graph. inLanguage lists the six
  * locales the site actually publishes (data/tours.ts LOCALES).
  */
 export function websiteNode() {
@@ -193,7 +193,7 @@ export function websiteNode() {
     url: `${SITE_URL}/`,
     name: 'BYZIST',
     publisher: { '@id': AGENCY_ID },
-    inLanguage: ['en', 'de', 'zh', 'tr', 'ru'],
+    inLanguage: ['en', 'de', 'zh', 'tr', 'ru', 'fr'],
   };
 }
 

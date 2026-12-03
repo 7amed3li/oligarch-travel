@@ -269,6 +269,46 @@ const COPY: Record<Locale, FactsCopy> = {
       `${season}. Эргин Каракоюн работал гидом в самую первую ночь, ${first}, и с тех пор проводит этот тур каждый сезон.`,
     qBook: 'Как забронировать ночной тур?',
   },
+  fr: {
+    priceTitle: 'Combien coûte cette visite ?',
+    nightTitle: 'La visite nocturne en un coup d’œil',
+    worthTitle: 'Est-ce que ça vaut le coup ?',
+    knowTitle: 'Bon à savoir',
+    faqTitle: 'Questions fréquentes',
+    guideFee: 'Guide privé (par groupe)',
+    yachtStd: 'Yacht standard (par groupe)',
+    yachtLux: 'Yacht de luxe, boissons incluses (par groupe)',
+    ticketNormal: 'Billet d’entrée (par personne)',
+    ticketPremium: 'Supplément coupe-file (par billet)',
+    ticketFast: 'Billet coupe-file, total (par personne)',
+    meetingLabel: 'Point de rendez-vous',
+    deposit: (pct) => `La réservation est confirmée par un acompte de ${pct} %.`,
+    credentials:
+      'Votre guide est Ergin Karakoyun, guide touristique professionnel agréé, 32 ans à Sultanahmet, délégué fondateur de la Chambre des guides de Turquie, et le guide dans l’épisode 7 de « Like a Dream: Istanbul » sur TRT tabii.',
+    closedTopkapi: 'Le palais de Topkapi est fermé le mardi.',
+    closedBazaar: 'Le Grand Bazar est fermé le dimanche.',
+    mathLine: (max, pp) => `Pour un groupe complet de ${max}, cela fait ${pp} par personne pour le guide.`,
+    worthPriced: (max, pp) =>
+      `Ça vaut le coup quand vous voulez que le lieu vous soit expliqué plutôt que simplement vu : les frais couvrent tout votre groupe privé, jusqu’à ${max} invités avec un guide spécialiste agréé, Ergin Karakoyun (32 ans à Sultanahmet, délégué fondateur de la Chambre des guides de Turquie). Divisés en ${max}, les frais de guide font ${pp} par personne.`,
+    worthYacht: (max, pp, duration) =>
+      `Ça vaut le coup quand le bateau lui-même est l’expérience : le prix couvre tout le yacht privé pour ${duration}, jusqu’à ${max} invités, capitaine et équipage inclus, et aucun inconnu à bord. Divisés en ${max}, le yacht standard fait ${pp} par personne.`,
+    worthFree: (duration) =>
+      `Il n’y a pas de prix à peser : la présentation est gratuite, dure ${duration}, et le café ou le thé turc est offert par la maison. Des entreprises familiales avec 50 ans d’héritage et plus vous montrent comment les tapis sont tissés et comment les carreaux d’İznik sont fabriqués.`,
+    qCost: (name) => `Combien coûte ${name} ?`,
+    aCostPlain: (price, max) =>
+      `Les frais de guide privé sont de ${price}, un seul prix pour tout votre groupe de ${max} invités maximum, et non par personne.`,
+    aCostTicketEur: (normal, fast) =>
+      `Les billets d’entrée sont séparés : ${normal} par personne, ou ${fast} par personne avec le supplément coupe-file inclus.`,
+    aCostTicketTry: (normal, premium) =>
+      `Les billets d’entrée sont séparés : ${normal} par personne, plus un supplément coupe-file de ${premium} par billet si vous voulez une entrée rapide.`,
+    aCostFree: 'C’est gratuit : pas de frais de guide, pas de billet, rien à payer.',
+    qMeet: 'Où nous retrouvons-nous ?',
+    qIncl: 'Qu’est-ce qui est inclus ?',
+    qWhen: 'Quand a lieu la visite nocturne ?',
+    aWhen: (season, first) =>
+      `${season}. Ergin Karakoyun a guidé lors de la toute première nuit, le ${first}, et mène cette visite chaque saison depuis.`,
+    qBook: 'Comment réserver la visite nocturne ?',
+  },
 };
 
 // Which tour pages carry which closed-day fact (builder-sourced):
