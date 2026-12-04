@@ -1849,6 +1849,11 @@ footer.site a.gp-chan-btn{color:#fff}
 .tb-sec-title{display:flex;align-items:baseline;gap:12px;font-size:clamp(25px,5vw,36px);font-weight:900;letter-spacing:.04em;color:var(--tb-navy);margin:0 0 16px;text-transform:uppercase}
 .tb-sec-num{color:var(--tb-gold-deep);font-size:clamp(29px,5.6vw,42px);font-weight:900}
 .tb-sec-sub{color:#5D6B82;font-size:15.5px;margin:-6px 0 16px;max-width:680px}
+/* Conversational voice layer (2026-12-04): Ergin's voice in the
+   builder. One text colour, italic, gold rule on the left. The intro
+   sits on the dark header, so it takes the light variant. */
+.tb-voice{color:#3E4A5E;font-style:italic;font-size:15px;line-height:1.55;margin:0 0 16px;padding-left:12px;border-left:3px solid var(--tb-gold-deep,#A07D2C);max-width:680px}
+.tb-voice-intro{color:rgba(255,255,255,.92);margin:16px auto 0;text-align:left}
 .tb-sub-title{font-family:var(--font-display),Georgia,serif;font-size:clamp(21px,4.4vw,29px);font-weight:600;letter-spacing:.02em;color:var(--tb-navy);margin:30px 0 16px;text-transform:uppercase}
 .tb-grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .tb-field{margin:0 0 18px}

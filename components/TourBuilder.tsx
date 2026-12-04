@@ -289,6 +289,16 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
     return r ? `${h} ${hw} ${r} ${u.min_s}` : `${h} ${hw}`;
   };
 
+  // Plural for the basket read-back (2026-12-04): Intl.PluralRules
+  // picks the form; Russian needs one/few/many, the other locales
+  // use the one/many pair from the data.
+  const placeWord = (n: number) => {
+    const form = new Intl.PluralRules(locale).select(n);
+    if (form === 'one') return u.place_one;
+    if (locale === 'ru' && form === 'few') return u.place_few;
+    return u.place_many;
+  };
+
   const selEntry = (id: string) => sel.find((s) => s.id === id);
   // Delight layer (2026-11-30): sections and cards fade up as they
   // scroll into view; the mobile cart bar pops when the basket
@@ -735,6 +745,17 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
                 {u.basket_suggest6}
               </button>
             )}
+            {/* Conversational voice layer (2026-12-04): the read-back
+                summary, in Ergin's voice, built from the live basket
+                state. Shown only once places are in with visit time. */}
+            {sel.length > 0 && visitMinutes > 0 && (
+              <p className="tb-voice">
+                {u.voice_basket
+                  .replace('{places}', `${sel.length} ${placeWord(sel.length)}`)
+                  .replace('{time}', fmtTime(visitMinutes))
+                  .replace('{h}', String(duration))}
+              </p>
+            )}
             <div className="tb-line">
               <span>{u.guide_line.replace('{h}', String(duration))}</span>
               <span className="tb-line-amt">{fmtMoney('EUR', GUIDE_FEES[duration])}</span>
@@ -860,6 +881,10 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
         <div className="wrap">
           <h2 className="tb-hero-title">{u.hero_title}</h2>
           {u.hero_sub && <p className="tb-hero-sub">{u.hero_sub}</p>}
+          {/* Conversational voice layer (2026-12-04): Ergin speaks
+              first, framing how the builder works. Standing text
+              only, no chat widget, no fake presence. */}
+          {u.voice_intro && <p className="tb-voice tb-voice-intro">{u.voice_intro}</p>}
         </div>
       </div>
 
@@ -870,6 +895,7 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
             <span className="tb-sec-num">01</span> {u.time_q}
           </h3>
           <p className="tb-sec-sub">{u.time_sub}</p>
+          <p className="tb-voice">{u.voice_time}</p>
           <div className="tb-panel">
             <div className="tb-duration-grid">
               {([3, 6] as const).map((h) => (
@@ -902,6 +928,7 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
           <h3 className="tb-sec-title">
             <span className="tb-sec-num">02</span> {u.guests_label}
           </h3>
+          <p className="tb-voice">{u.voice_guests}</p>
           <div className="tb-panel">
             <div className="tb-stepper">
               <button
@@ -932,6 +959,7 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
           <h3 className="tb-sec-title">
             <span className="tb-sec-num">03</span> {u.s2}
           </h3>
+          <p className="tb-voice">{u.voice_meet}</p>
           <div className="tb-grid2">
             <button
               type="button"
@@ -1053,6 +1081,7 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
             <span className="tb-sec-num">04</span> {u.s3}
           </h3>
           <p className="tb-sec-sub">{u.s3_sub}</p>
+          <p className="tb-voice">{u.voice_places}</p>
           <p className="tb-note">{u.tap_hint}</p>
           <div className="tb-cards">
             {visibleAttractions.map((a) => {
@@ -1208,14 +1237,26 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
                         </p>
                       )}
                       {!infoOnly && (added ? (
-                        <div className="tb-added-row">
-                          <span className="tb-added-btn">
-                            <CheckIcon /> {u.added_btn}
-                          </span>
-                          <button type="button" className="tb-remove-btn" onClick={() => remove(a.id)}>
-                            {u.remove_btn}
-                          </button>
-                        </div>
+                        <>
+                          <div className="tb-added-row">
+                            <span className="tb-added-btn">
+                              <CheckIcon /> {u.added_btn}
+                            </span>
+                            <button type="button" className="tb-remove-btn" onClick={() => remove(a.id)}>
+                              {u.remove_btn}
+                            </button>
+                          </div>
+                          {/* Conversational voice layer (2026-12-04):
+                              acknowledge the choice just made, with the
+                              place's own suggested visit time. */}
+                          {a.minutes > 0 && (
+                            <p className="tb-voice">
+                              {u.voice_added
+                                .replace('{name}', c.name)
+                                .replace('{time}', fmtTime(a.minutes))}
+                            </p>
+                          )}
+                        </>
                       ) : (
                         <button type="button" className="tb-add-btn" disabled={closed} onClick={() => add(a.id)}>
                           {u.add_btn}
@@ -1252,6 +1293,7 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
             <span className="tb-sec-num">06</span> {u.s6}
           </h3>
           <p className="tb-sec-sub">{u.s6_sub}</p>
+          <p className="tb-voice">{u.voice_book}</p>
           <div className="tb-form">
             <div className="tb-field">
               <label htmlFor="tb-date">{u.date_label}</label>
