@@ -244,7 +244,26 @@ export function tourJsonLd(args: {
 }) {
   const { locale, slug, tour, content, price, seasonal, breadcrumb, faq } = args;
   const url = `${SITE_URL}/${locale}/tours/${slug}`;
-  const offer = seasonal ? null : offerFor(price, url);
+  // Food tour (Ergin, 2026-12-05): the tour is a 3-hour block of the
+  // guide's hours and has NO offer of its own. The only offer is the
+  // optional tasting package, attached to the trip; no Product node
+  // is published for it, so nothing implies the tour itself costs €49.
+  const pkgOnly =
+    !seasonal && !!price.tastingPackage && price.perGroup === 0 && price.perPerson === 0;
+  const offer = seasonal
+    ? null
+    : pkgOnly
+      ? {
+          '@type': 'Offer',
+          name: 'Tasting package (optional)',
+          description:
+            'Optional add-on: round-trip ferry and all tastings on the route. The food tour itself is a 3-hour block of the guide hours and carries no price of its own.',
+          price: price.tastingPackage!.amount,
+          priceCurrency: price.tastingPackage!.currency,
+          availability: 'https://schema.org/InStock',
+          url,
+        }
+      : offerFor(price, url);
 
   const trip: Record<string, unknown> = {
     '@type': 'TouristTrip',
@@ -267,7 +286,7 @@ export function tourJsonLd(args: {
   if (offer) trip.offers = offer;
 
   const graph: unknown[] = [travelAgencyNode()];
-  if (offer) {
+  if (offer && !pkgOnly) {
     graph.push({
       '@type': 'Product',
       '@id': `${url}#product`,

@@ -44,13 +44,32 @@ function money(price: TourPrice, n: number): string {
 /** "€75 per group" / "€500–€700 per group" / "Free" — from the price object. */
 export function priceText(loc: Locale, price: TourPrice): string {
   const w = PRICE_WORDS[loc];
-  if (price.perGroup === 0 && price.perPerson === 0) return w.free;
+  if (price.perGroup === 0 && price.perPerson === 0) {
+    // Food tour (Ergin, 2026-12-05): priceless block of the guide's
+    // hours; the only figure is the optional tasting package.
+    if (price.tastingPackage) {
+      const pkg = `${price.tastingPackage.currency === 'EUR' ? '€' : price.tastingPackage.currency + ' '}${price.tastingPackage.amount}`;
+      return FOOD_PRICE_TEXT[loc](pkg);
+    }
+    return w.free;
+  }
   if (price.luxuryGroup) {
     return `${money(price, price.perGroup)}–${money(price, price.luxuryGroup)} ${w.perGroup}`;
   }
   if (price.perGroup > 0) return `${money(price, price.perGroup)} ${w.perGroup}`;
   return `${money(price, price.perPerson)} ${w.perPerson}`;
 }
+
+// Food tour price line for metadata/facts (Ergin, 2026-12-05): the
+// block carries no price; the optional package is the only figure.
+const FOOD_PRICE_TEXT: Record<Locale, (pkg: string) => string> = {
+  en: (pkg) => `3-hour block of your private tour · optional tasting package ${pkg} per person`,
+  de: (pkg) => `3-Stunden-Block Ihrer privaten Tour · optionales Verkostungspaket ${pkg} pro Person`,
+  zh: (pkg) => `私人行程中的 3 小时整段 · 可选品尝套餐每人 ${pkg}`,
+  tr: (pkg) => `Özel turunuzda 3 saatlik blok · isteğe bağlı tadım paketi kişi başı ${pkg}`,
+  ru: (pkg) => `Блок на 3 часа в вашем частном туре · необязательный дегустационный пакет ${pkg} с человека`,
+  fr: (pkg) => `Bloc de 3 heures dans votre visite privée · forfait dégustation optionnel ${pkg} par personne`,
+};
 
 /** A tour is private when its own (EN) group copy says so — data-driven. */
 function isPrivateTour(slug: string): boolean {

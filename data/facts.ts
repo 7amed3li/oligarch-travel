@@ -60,6 +60,13 @@ interface FactsCopy {
   aCostTicketEur: (normal: string, fast: string) => string;
   aCostTicketTry: (normal: string, premium: string) => string;
   aCostFree: string;
+  // Food tour (Ergin, 2026-12-05): a priceless 3-hour block of the
+  // guide's hours plus the optional per-person tasting package.
+  foodBlockLabel: string;
+  foodBlockValue: string;
+  foodPkgLabel: string;
+  foodWorth: string;
+  foodCostA: (pkg: string) => string;
   qMeet: string;
   qIncl: string;
   qWhen: string;
@@ -102,6 +109,13 @@ const COPY: Record<Locale, FactsCopy> = {
     aCostTicketTry: (normal, premium) =>
       `Entrance tickets are separate: ${normal} per person, plus a ${premium} skip-the-line premium per ticket if you want fast entry.`,
     aCostFree: 'It’s free: no guide fee, no ticket, nothing to pay.',
+    foodBlockLabel: 'Your guide time',
+    foodBlockValue: 'A 3-hour block of your 3 or 6 hours with Ergin',
+    foodPkgLabel: 'Tasting package (optional, per person)',
+    foodWorth:
+      'Worth it when you want the eating organised for you: one payment covers the ferry both ways and every tasting on the route, and Ergin picks the stops he trusts after 32 years around these markets. Just as happy browsing and paying as you go? The guiding is the same, and the route does not change.',
+    foodCostA: (pkg) =>
+      `My guiding comes out of your 3 or 6 hours, so the food tour itself adds nothing. The tasting package is optional at ${pkg} per person and covers the ferry both ways and all the tastings. Without it, you buy what you like at each stop and pay there.`,
     qMeet: 'Where do we meet?',
     qIncl: 'What is included?',
     qWhen: 'When does the night tour run?',
@@ -144,6 +158,13 @@ const COPY: Record<Locale, FactsCopy> = {
     aCostTicketTry: (normal, premium) =>
       `Dazu kommen die Eintrittstickets: ${normal} pro Person, plus ${premium} Aufschlag pro Ticket, wenn Sie ohne Anstehen hineinkommen möchten.`,
     aCostFree: 'Sie ist kostenlos: keine Guide-Gebühr, kein Ticket, nichts zu zahlen.',
+    foodBlockLabel: 'Ihre Zeit mit dem Guide',
+    foodBlockValue: 'Ein 3-Stunden-Block aus Ihren 3 oder 6 Stunden mit Ergin',
+    foodPkgLabel: 'Verkostungspaket (optional, pro Person)',
+    foodWorth:
+      'Es lohnt sich, wenn Sie das Essen gern organisiert haben: Eine Zahlung deckt die Fähre hin und zurück und jede Verkostung auf der Route, und Ergin wählt die Stationen, denen er nach 32 Jahren an diesen Märkten vertraut. Sie stöbern lieber selbst und zahlen unterwegs? Die Führung bleibt dieselbe, und die Route ändert sich nicht.',
+    foodCostA: (pkg) =>
+      `Meine Führung geht von Ihren 3 oder 6 Stunden ab, die Food-Tour selbst kostet also nichts extra. Das Verkostungspaket ist optional für ${pkg} pro Person und deckt die Fähre hin und zurück und alle Verkostungen. Ohne Paket kaufen Sie an jeder Station, was Ihnen gefällt, und zahlen vor Ort.`,
     qMeet: 'Wo treffen wir uns?',
     qIncl: 'Was ist enthalten?',
     qWhen: 'Wann findet die Nachttour statt?',
@@ -185,6 +206,13 @@ const COPY: Record<Locale, FactsCopy> = {
     aCostTicketTry: (normal, premium) =>
       `门票另算：每人 ${normal}；想快速入场，每张票另加 ${premium} 免排队附加费。`,
     aCostFree: '免费。没有导游费，也不用买门票，什么都不用付。',
+    foodBlockLabel: '您的导游时间',
+    foodBlockValue: '从您和 Ergin 的 3 小时或 6 小时中划出 3 小时整段',
+    foodPkgLabel: '品尝套餐（可选，每人）',
+    foodWorth:
+      '如果您想把吃这件事交给我安排，它就值：一次付款包含往返渡轮和沿途的每一次品尝，站点都是 Ergin 在这些市场跑了 32 年信得过的店。喜欢自己边逛边买、边走边付也完全可以，导览一样，路线不变。',
+    foodCostA: (pkg) =>
+      `我的导游服务从您的 3 小时或 6 小时里出，所以美食之旅本身不另收费。品尝套餐是可选的，每人 ${pkg}，包含往返渡轮和全部品尝。不加套餐，就在每一站买自己喜欢的，当场付款。`,
     qMeet: '在哪里集合？',
     qIncl: '包含什么？',
     qWhen: '夜游什么时候举行？',
@@ -226,6 +254,13 @@ const COPY: Record<Locale, FactsCopy> = {
     aCostTicketTry: (normal, premium) =>
       `Giriş biletleri ayrıdır: kişi başı ${normal}; hızlı giriş isterseniz bilet başına ${premium} fark eklenir.`,
     aCostFree: 'Ücretsizdir: rehber ücreti yok, bilet yok, ödenecek bir şey yok.',
+    foodBlockLabel: 'Rehberinizle süreniz',
+    foodBlockValue: "Ergin'le 3 ya da 6 saatinizden 3 saatlik bir blok",
+    foodPkgLabel: 'Tadım paketi (isteğe bağlı, kişi başı)',
+    foodWorth:
+      'Yeme içme işi organize olsun isterseniz değer: tek ödeme gidiş dönüş vapuru ve rota üzerindeki bütün tadımları kapsar; durakları da Ergin bu çarşılarda geçirdiği 32 yılın güveniyle seçer. Kendiniz gezip yedikçe ödemeyi mi seversiniz? Rehberlik aynı, rota değişmez.',
+    foodCostA: (pkg) =>
+      `Rehberliğim 3 ya da 6 saatinizin içinden gider, yani yemek turunun kendisi ek bir ücret getirmez. Tadım paketi isteğe bağlıdır, kişi başı ${pkg}; gidiş dönüş vapuru ve bütün tadımları kapsar. Paketsiz, her durakta beğendiğinizi kendiniz alır, orada ödersiniz.`,
     qMeet: 'Nerede buluşuyoruz?',
     qIncl: 'Neler dahil?',
     qWhen: 'Gece turu ne zaman yapılır?',
@@ -267,6 +302,13 @@ const COPY: Record<Locale, FactsCopy> = {
     aCostTicketTry: (normal, premium) =>
       `Входные билеты оплачиваются отдельно: ${normal} с человека. Если хотите пройти без очереди, добавьте ${premium} за билет.`,
     aCostFree: 'Это бесплатно: ни платы за гида, ни билета, платить не нужно ничего.',
+    foodBlockLabel: 'Ваше время с гидом',
+    foodBlockValue: 'Блок на 3 часа из ваших 3 или 6 часов с Эргином',
+    foodPkgLabel: 'Дегустационный пакет (по желанию, с человека)',
+    foodWorth:
+      'Имеет смысл, если вы хотите, чтобы еда была организована за вас: один платёж покрывает паром туда и обратно и все дегустации по маршруту, а остановки Эргин выбирает те, которым доверяет после 32 лет на этих рынках. Любите смотреть сами и платить по ходу? Экскурсия та же, и маршрут не меняется.',
+    foodCostA: (pkg) =>
+      `Мои услуги гида идут из ваших 3 или 6 часов, поэтому сам гастрономический тур ничего не добавляет. Дегустационный пакет необязателен, ${pkg} с человека, и покрывает паром туда и обратно и все дегустации. Без него вы покупаете то, что нравится, на каждой остановке и платите на месте.`,
     qMeet: 'Где мы встречаемся?',
     qIncl: 'Что включено?',
     qWhen: 'Когда проходит ночной тур?',
@@ -308,6 +350,13 @@ const COPY: Record<Locale, FactsCopy> = {
     aCostTicketTry: (normal, premium) =>
       `Les billets d’entrée sont séparés : ${normal} par personne, plus un supplément coupe-file de ${premium} par billet si vous voulez une entrée rapide.`,
     aCostFree: 'C’est gratuit : pas de frais de guide, pas de billet, rien à payer.',
+    foodBlockLabel: 'Votre temps avec le guide',
+    foodBlockValue: 'Un bloc de 3 heures sur vos 3 ou 6 heures avec Ergin',
+    foodPkgLabel: 'Forfait dégustation (optionnel, par personne)',
+    foodWorth:
+      'Il vaut le coup si vous voulez que les dégustations soient organisées pour vous : un seul paiement couvre le ferry aller-retour et chaque dégustation du parcours, et Ergin choisit les arrêts auxquels il fait confiance après 32 ans dans ces marchés. Vous préférez flâner et payer au fur et à mesure ? La visite guidée est la même, et le parcours ne change pas.',
+    foodCostA: (pkg) =>
+      `Mes services de guide sortent de vos 3 ou 6 heures, la visite gastronomique elle-même n'ajoute donc rien. Le forfait dégustation est optionnel, à ${pkg} par personne, et couvre le ferry aller-retour et toutes les dégustations. Sans lui, vous achetez ce qui vous plaît à chaque arrêt et vous payez sur place.`,
     qMeet: 'Où nous retrouvons-nous ?',
     qIncl: 'Qu’est-ce qui est inclus ?',
     qWhen: 'Quand a lieu la visite nocturne ?',
@@ -342,7 +391,13 @@ export function tourFacts(args: {
   const requestOnly = args.requestOnly ?? false;
   const copy = COPY[loc];
   const max = tp.maxGuests;
-  const isFree = tp.perGroup === 0 && tp.perPerson === 0 && !seasonal && !requestOnly;
+  // Food tour (Ergin, 2026-12-05): a priceless 3-hour block of the
+  // guide's hours with an optional tasting package. It is NOT a free
+  // tour: the free-tour copy would promise "nothing to pay", which is
+  // wrong while the package exists and the hours are paid.
+  const isFood =
+    !!tp.tastingPackage && tp.perGroup === 0 && tp.perPerson === 0 && !seasonal && !requestOnly;
+  const isFree = tp.perGroup === 0 && tp.perPerson === 0 && !seasonal && !requestOnly && !isFood;
   const perPersonShare = tp.perGroup > 0 ? fmtMoney(tp.currency, tp.perGroup / max) : '';
 
   // ---- price table rows ----
@@ -354,6 +409,14 @@ export function tourFacts(args: {
   } else if (slug === 'bosphorus-yacht' && tp.luxuryGroup) {
     rows.push({ label: copy.yachtStd, value: `${fmtMoney(tp.currency, tp.perGroup)}` });
     rows.push({ label: copy.yachtLux, value: `${fmtMoney(tp.currency, tp.luxuryGroup)}` });
+  } else if (isFood) {
+    // The guide price table row for the food tour (Ergin, 2026-12-05):
+    // the 3-hour block and the optional package, never a tour price.
+    rows.push({ label: copy.foodBlockLabel, value: copy.foodBlockValue });
+    rows.push({
+      label: copy.foodPkgLabel,
+      value: fmtMoney(tp.tastingPackage!.currency, tp.tastingPackage!.amount),
+    });
   } else {
     rows.push({ label: copy.guideFee, value: priceText(loc, tp) });
   }
@@ -368,7 +431,7 @@ export function tourFacts(args: {
 
   // ---- good to know ----
   const knowItems: string[] = [`${copy.meetingLabel}: ${meeting}`];
-  if (!seasonal && !requestOnly && !isFree) knowItems.push(copy.deposit(depositPercent));
+  if (!seasonal && !requestOnly && !isFree && !isFood) knowItems.push(copy.deposit(depositPercent));
   const closed = CLOSED_DAY[slug];
   if (closed === 'topkapi') knowItems.push(copy.closedTopkapi);
   if (closed === 'bazaar') knowItems.push(copy.closedBazaar);
@@ -385,7 +448,11 @@ export function tourFacts(args: {
     faq.push({ q: copy.qWhen, a: copy.aWhen(season, first) });
     faq.push({ q: copy.qBook, a: c.note });
   } else {
-    let a = isFree ? copy.aCostFree : copy.aCostPlain(priceText(loc, tp), max);
+    let a = isFood
+      ? copy.foodCostA(fmtMoney(tp.tastingPackage!.currency, tp.tastingPackage!.amount))
+      : isFree
+        ? copy.aCostFree
+        : copy.aCostPlain(priceText(loc, tp), max);
     if (tp.ticket) {
       const t = tp.ticket;
       a +=
@@ -406,11 +473,13 @@ export function tourFacts(args: {
     worthTitle: seasonal || requestOnly ? undefined : copy.worthTitle,
     worthText: seasonal || requestOnly
       ? undefined
-      : isFree
-        ? copy.worthFree(c.duration)
-        : slug === 'bosphorus-yacht'
-          ? copy.worthYacht(max, perPersonShare, c.duration)
-          : copy.worthPriced(max, perPersonShare),
+      : isFood
+        ? copy.foodWorth
+        : isFree
+          ? copy.worthFree(c.duration)
+          : slug === 'bosphorus-yacht'
+            ? copy.worthYacht(max, perPersonShare, c.duration)
+            : copy.worthPriced(max, perPersonShare),
     knowTitle: copy.knowTitle,
     knowItems,
     faqTitle: copy.faqTitle,

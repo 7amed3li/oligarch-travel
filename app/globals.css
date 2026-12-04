@@ -1999,6 +1999,22 @@ footer.site a.gp-chan-btn{color:#fff}
 .tb-closed-guard .tb-remove-btn{flex:none;padding:9px 14px}
 .tb-review-btn{width:100%;margin-top:18px;padding:15px;background:var(--tb-gold);color:var(--tb-navy2);border:0;border-radius:13px;font-size:16px;font-weight:900;letter-spacing:.12em;cursor:pointer;font-family:inherit}
 .tb-review-btn:disabled{opacity:.45;cursor:default}
+a.tb-review-btn{display:block;text-align:center;text-decoration:none;box-sizing:border-box}
+/* Unified basket additions (2026-12-05): the final-review summary
+   header with its correction links, the food package toggle on a
+   basket line, the fixed-tour items listed inside the builder
+   basket, and the day-plan rows on the booking page. */
+.tb-sum-head{margin:0 0 14px;padding-bottom:12px;border-bottom:1px solid var(--tb-line)}
+.tb-sum-head-line{margin:0;font-size:16px;font-weight:800;color:var(--tb-navy);line-height:1.45}
+.tb-sum-head-links{margin:8px 0 0;display:flex;flex-wrap:wrap;gap:8px 18px}
+.tb-change-link{background:none;border:0;padding:0;font:inherit;font-size:13.5px;font-weight:700;color:var(--tb-gold-deep);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.tb-line-pkg{display:flex;align-items:center;gap:7px;margin-top:6px;font-weight:700;color:var(--tb-navy);cursor:pointer}
+.tb-line-pkg input{width:17px;height:17px;accent-color:var(--tb-navy);flex:none}
+.tb-cart-also{margin-top:16px;border-top:1px solid var(--tb-line);padding-top:12px}
+.bk-plan-line{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:7px 0;border-bottom:1px solid #F1F5F9;font-size:15px}
+.bk-plan-line>span:last-child{white-space:nowrap;font-weight:700}
+.bk-plan-line .remove{margin-left:12px}
+.bk-plan-detail{display:block;font-size:13px;color:#5D6B82;font-weight:600;margin-top:2px}
 .tb-form{border:1.5px solid var(--tb-line);border-radius:18px;padding:22px 20px;background:#FBFCFE}
 /* Booking summary card: desktop only (see the min-width:1024px
    block below); step 05 already recaps the same state on mobile. */

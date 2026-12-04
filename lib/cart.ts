@@ -12,7 +12,38 @@ export interface CartItem {
   ticket?: boolean; // entrance tickets added for everyone in the group
   skip?: boolean; // skip-the-line upgrade on the tickets (+€2.50 pp), separate checkbox (Ergin, 2026-11-20)
   tier?: 'standard' | 'luxury'; // yacht only
+  foodPkg?: boolean; // food tour only: the €49 pp tasting package (Ergin, 2026-12-05)
 }
+
+// One basket (Ergin, 2026-12-05): the tour builder's day plan lives in
+// the SAME basket as the fixed-tour cart items above. The plan is the
+// builder's selection: a block of Ergin's hours (3 or 6), the places
+// inside it (each consuming visit time, tickets per person), the
+// booking-step extras, and the food tour's tasting package flag.
+export interface PlanSel {
+  id: string; // builder attraction id (data/builder.ts ATTRACTIONS)
+  ticket?: 'normal' | 'fast';
+}
+export interface BuilderPlan {
+  duration: 3 | 6;
+  startTime: string;
+  lang: string; // guide language code, '' until the builder sets it
+  sel: PlanSel[];
+  extras: Record<string, boolean>;
+  hotelName: string;
+  hotelAddr: string;
+  foodPkg: boolean; // tasting package on the food-tour block in `sel`
+}
+export const EMPTY_PLAN: BuilderPlan = {
+  duration: 3,
+  startTime: '9.00',
+  lang: '',
+  sel: [],
+  extras: {},
+  hotelName: '',
+  hotelAddr: '',
+  foodPkg: false,
+};
 
 export const PREMIUM_CURRENCY = 'EUR';
 
@@ -29,6 +60,12 @@ export function lineComponents(tp: TourPrice, it: CartItem): Record<string, numb
   if (it.ticket && tp.ticket) {
     add(tp.ticket.currency, tp.ticket.amount * it.people);
     if (it.skip) add(PREMIUM_CURRENCY, tp.ticket.premium * it.people);
+  }
+  // Food tour: the block itself is priceless (it is part of the
+  // guide's hours); only the optional tasting package is charged,
+  // per person.
+  if (it.foodPkg && tp.tastingPackage) {
+    add(tp.tastingPackage.currency, tp.tastingPackage.amount * it.people);
   }
   return out;
 }
@@ -163,6 +200,13 @@ export function skipGroupTotalDisplay(tp: TourPrice, people: number): string {
 export function priceDisplay(tp: TourPrice, ui: any, target?: DispCur): string {
   const T: DispCur = target || CUR;
   if (tp.perGroup === 0 && tp.perPerson === 0) {
+    // Food tour (Ergin, 2026-12-05): no price for the block itself —
+    // the line states the 3-hour block and the optional package price.
+    if (tp.tastingPackage && ui.food_block_line) {
+      return String(ui.food_block_line)
+        .replace('{price}', fmtMoneyIn(tp.tastingPackage.currency, tp.tastingPackage.amount, T))
+        .replace('{pp}', ui.per_person || '/ person');
+    }
     return ui.free_word || ui.free || 'Free';
   }
   let base: string;

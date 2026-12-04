@@ -2,9 +2,16 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useCart } from './CartProvider';
-import { cartTotals, displayTotals, fmtComponentsDisp, fmtMoney, fmtMoneyD, lineComponents, ticketPerPersonDisplay } from '@/lib/cart';
+import { cartTotals, convertTo, displayTotals, fmtComponentsDisp, fmtMoney, fmtMoneyD, lineComponents, ticketPerPersonDisplay } from '@/lib/cart';
 import type { PriceConfig } from '@/lib/prices';
 import { TOURS, type Locale } from '@/data/tours';
+import {
+  BUILDER_UI,
+  FOOD_PACKAGE_EUR,
+  GUIDE_FEES,
+  TOUR_EXTRAS,
+  builderTotals,
+} from '@/data/builder';
 
 // Guest country dial codes — most guests are outside Turkey (Hamed, 2026-11-21).
 const DIAL_CODES: { name: string; dial: string }[] = [
@@ -54,9 +61,11 @@ export default function BookingClient({
   prices: PriceConfig;
   byId: Record<string, import('@/lib/prices').TourPrice>;
 }) {
-  const { items: rawItems, remove, update, clear, meta } = useCart();
+  const { items: rawItems, remove, update, clear, meta, plan, setPlan, clearPlan } = useCart();
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
+  const [email, setEmail] = useState('');
+  const [mailState, setMailState] = useState<'idle' | 'sending' | 'sent' | 'error' | 'need'>('idle');
   const [country, setCountry] = useState(DIAL_CODES[0]);
   const [ccOpen, setCcOpen] = useState(false);
   const [ccQuery, setCcQuery] = useState('');
@@ -78,14 +87,47 @@ export default function BookingClient({
   );
   const currencies = Object.keys(totals);
 
+  // One basket (Ergin, 2026-12-05): the builder day plan rides in
+  // the same basket. It is priced by the shared builder helpers in
+  // EUR and shown as its own card above the fixed-tour items; both
+  // send actions below carry the ENTIRE basket.
+  const bu = BUILDER_UI[locale];
+  const planActive = plan.sel.length > 0;
+  const planGuests = Math.min(8, Math.max(1, meta.people));
+  const pt = useMemo(
+    () => builderTotals(plan.sel, plan.duration, plan.extras, plan.foodPkg, planGuests),
+    [plan, planGuests],
+  );
+  const planHotel = TOUR_EXTRAS.find((e) => e.id === 'hotel-pickup');
+  const planHotelOn = !!plan.extras['hotel-pickup'];
+  const planRemaining = plan.duration * 60 - pt.visitMinutes;
+  const fmtPlanTime = (min: number) => {
+    if (min < 60) return `${min} ${bu.min_s}`;
+    const h = Math.floor(min / 60);
+    const r = min % 60;
+    const hw = h === 1 ? bu.hour_s : bu.hours_s;
+    return r ? `${h} ${hw} ${r} ${bu.min_s}` : `${h} ${hw}`;
+  };
+  const removePlanSel = (id: string) =>
+    setPlan({ sel: plan.sel.filter((s) => s.id !== id) });
+
   function lineText(tp: import('@/lib/prices').TourPrice, it: (typeof items)[number]): string {
     const comp = lineComponents(tp, it);
     const curs = Object.keys(comp);
-    if (curs.length === 0) return u.free_word || 'Free';
+    // Food tour without the package: no money on the line, and it is
+    // not "Free" either — it is a block of the guest's tour hours.
+    if (curs.length === 0) {
+      return tp.tastingPackage
+        ? u.food_block_short || '3-hour block of your tour time'
+        : u.free_word || 'Free';
+    }
     return curs.map((c) => fmtMoney(c, comp[c])).join(' + ');
   }
 
-  function confirm() {
+  // The full basket as one message (Ergin, 2026-12-05): fixed-tour
+  // items AND the builder day plan, used verbatim by both send
+  // actions (WhatsApp and email), so the two can never diverge.
+  function buildMessage(): string {
     const L: string[] = ['New booking: BYZIST website', ''];
     items.forEach((it, i) => {
       const tp = byId[it.tourId];
@@ -100,10 +142,48 @@ export default function BookingClient({
             (it.skip ? ` + skip-the-line ${fmtMoney('EUR', tp.ticket.premium)} / person` : ''),
         );
       }
+      if (tp.tastingPackage) {
+        L.push(
+          it.foodPkg
+            ? `   Tasting package: YES, ${fmtMoney(tp.tastingPackage.currency, tp.tastingPackage.amount)} / person × ${it.people} (ferry and all tastings included)`
+            : '   Tasting package: no, guests buy their own tastings at the stops',
+        );
+      }
       L.push(`   Price: ${lineText(tp, it)}`);
     });
+    if (planActive) {
+      L.push('', `Day plan: ${plan.duration} hours with Ergin (private guide ${fmtMoney('EUR', GUIDE_FEES[plan.duration])} / group)`);
+      L.push(`   Date: ${meta.date || '-'} · Start: ${plan.startTime} · Guests: ${planGuests}`);
+      pt.lines.forEach((l, i) => {
+        const en = l.a.content.en;
+        if (l.a.kind === 'ticket' && l.sel.ticket) {
+          L.push(
+            `   ${i + 1}. ${en.name}, ${l.sel.ticket === 'fast' ? 'Fast-Track' : 'Normal'} ticket × ${planGuests} guests, ${fmtMoney('EUR', l.amount)}`,
+          );
+        } else if (l.a.kind === 'group') {
+          L.push(`   ${i + 1}. ${en.name}, ${fmtMoney('EUR', l.amount)} / group`);
+        } else if (l.a.kind === 'block') {
+          L.push(`   ${i + 1}. ${en.name}, 3-hour block of the tour (no extra charge)`);
+          L.push(
+            plan.foodPkg
+              ? `      Tasting package: YES, ${fmtMoney('EUR', FOOD_PACKAGE_EUR)} / person × ${planGuests} guests, ${fmtMoney('EUR', FOOD_PACKAGE_EUR * planGuests)} (ferry and all tastings included)`
+              : '      Tasting package: no, guests buy their own tastings at the stops',
+          );
+        } else if (l.a.kind === 'request') {
+          L.push(`   ${i + 1}. ${en.name}, PRICE ON REQUEST (seasonal evening programme)`);
+        } else {
+          L.push(`   ${i + 1}. ${en.name}, Free`);
+        }
+      });
+      if (planHotelOn && planHotel) {
+        L.push(`   Tour extra: hotel meeting (+${fmtMoney('EUR', planHotel.price)} / group)`);
+        if (plan.hotelName) L.push(`   Hotel: ${plan.hotelName}`);
+        if (plan.hotelAddr) L.push(`   Hotel address: ${plan.hotelAddr}`);
+      }
+      L.push(`   Day plan total: ${fmtMoney('EUR', pt.total)}`);
+    }
     const LANG_EN: Record<string, string> = { en: 'English', de: 'German', zh: 'Chinese', tr: 'Turkish', ru: 'Russian', fr: 'French' };
-    L.push('', `Tour language: ${LANG_EN[meta.lang] || 'English'}`);
+    L.push('', `Tour language: ${LANG_EN[plan.lang || meta.lang] || 'English'}`);
     currencies.forEach((cur) => {
       const t = totals[cur];
       L.push('');
@@ -111,6 +191,13 @@ export default function BookingClient({
       L.push(`Deposit to confirm (${prices.depositPercent}%): ${fmtMoney(cur, t.deposit)}`);
       L.push(`Remainder on the day: ${fmtMoney(cur, t.remainder)}`);
     });
+    if (planActive) {
+      const cartEUR = currencies.reduce(
+        (s, cur) => s + convertTo(cur, totals[cur].subtotal, 'EUR'),
+        0,
+      );
+      L.push('', `Combined total: ${fmtMoney('EUR', cartEUR + pt.total)}`);
+    }
     if (name) L.push('', `Name: ${name}`);
     const rawPhone = phone.trim();
     if (rawPhone) {
@@ -119,13 +206,51 @@ export default function BookingClient({
         : `${country.dial} ${rawPhone.replace(/^0+/, '')}`;
       L.push(`Phone: ${fullPhone}`);
     }
+    if (email.trim()) L.push(`Email: ${email.trim()}`);
+    return L.join('\n');
+  }
+
+  function confirm() {
     window.open(
-      `https://wa.me/${prices.whatsapp}?text=${encodeURIComponent(L.join('\n'))}`,
+      `https://wa.me/${prices.whatsapp}?text=${encodeURIComponent(buildMessage())}`,
       '_blank',
     );
   }
 
-  if (items.length === 0) {
+  // Second send mechanic on the same basket (Ergin, 2026-12-05):
+  // the email request the builder has always used, now carrying the
+  // entire unified basket. The guest picks at this final step.
+  async function sendEmail() {
+    if (mailState === 'sending') return;
+    const rawPhone = phone.trim();
+    const fullPhone = rawPhone
+      ? rawPhone.startsWith('+')
+        ? rawPhone
+        : `${country.dial} ${rawPhone.replace(/^0+/, '')}`
+      : '';
+    if (!name.trim() || (!email.trim() && !fullPhone)) {
+      setMailState('need');
+      return;
+    }
+    setMailState('sending');
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: name.trim(),
+          reach: email.trim() || fullPhone,
+          message: buildMessage(),
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      setMailState(res.ok && data?.ok ? 'sent' : 'error');
+    } catch {
+      setMailState('error');
+    }
+  }
+
+  if (items.length === 0 && !planActive) {
     return (
       <div>
         <p>{u.empty_cart}</p>
@@ -149,6 +274,102 @@ export default function BookingClient({
   return (
     <div className="grid2">
       <div>
+        {planActive && (
+          <div className="cart-item">
+            <div className="cart-item-head">
+              <div className="cart-item-title-col">
+                <h3>
+                  {bu.summary_tour} · {planGuests} {u.guests}
+                  {meta.date ? ` · ${meta.date}` : ''} · {plan.startTime}
+                </h3>
+                <div className="line-total">{fmtMoney('EUR', pt.total)}</div>
+              </div>
+            </div>
+            <p className="small">
+              <Link href={`/${locale}#tb-duration`} className="cart-add-more">
+                {plan.duration} {bu.hours_word} · {bu.change_btn}
+              </Link>{' '}
+              ·{' '}
+              <Link href={`/${locale}#tb-guests`} className="cart-add-more">
+                {planGuests} {u.guests} · {bu.change_btn}
+              </Link>
+            </p>
+            <div className="cart-item-controls">
+              <div className="bk-plan-line">
+                <span>
+                  {bu.guide_line.replace('{h}', String(plan.duration))}
+                </span>
+                <span>{fmtMoney('EUR', pt.guideFee)}</span>
+              </div>
+              {pt.lines.map((l) => (
+                <div className="bk-plan-line" key={l.a.id}>
+                  <span>
+                    {l.a.content[locale].name}
+                    <span className="bk-plan-detail">
+                      {l.a.kind === 'ticket' && l.sel.ticket
+                        ? `${l.sel.ticket === 'fast' ? bu.ticket_fast : bu.ticket_normal} · ${planGuests} ${u.guests} · ${bu.approx} ${fmtPlanTime(l.a.minutes)}`
+                        : l.a.kind === 'group'
+                          ? `${fmtMoney('EUR', l.a.groupPrice ?? 0)} ${bu.per_group} · ${bu.approx} ${fmtPlanTime(l.a.minutes)}`
+                          : l.a.kind === 'block'
+                            ? `${bu.approx} ${fmtPlanTime(l.a.minutes)}`
+                            : `${bu.approx} ${fmtPlanTime(l.a.minutes)}`}
+                    </span>
+                    {l.a.kind === 'block' && (
+                      <label className="cart-check cart-ticket-check">
+                        <input
+                          type="checkbox"
+                          checked={plan.foodPkg}
+                          onChange={(e) => setPlan({ foodPkg: e.target.checked })}
+                        />
+                        <span>
+                          {u.food_pkg_title}: {fmtMoney('EUR', FOOD_PACKAGE_EUR)} {u.per_person}
+                        </span>
+                      </label>
+                    )}
+                    {l.a.kind === 'block' && !plan.foodPkg && (
+                      <span className="bk-plan-detail">{u.food_own_line}</span>
+                    )}
+                  </span>
+                  <span>
+                    {l.a.kind === 'block' && !plan.foodPkg
+                      ? bu.food_nocharge
+                      : fmtMoney('EUR', l.amount)}
+                    <button
+                      type="button"
+                      className="remove"
+                      onClick={() => removePlanSel(l.a.id)}
+                    >
+                      {u.remove}
+                    </button>
+                  </span>
+                </div>
+              ))}
+              {pt.ticketsFee > 0 && (
+                <div className="bk-plan-line">
+                  <span>{bu.tickets_total_label}</span>
+                  <span>{fmtMoney('EUR', pt.ticketsFee)}</span>
+                </div>
+              )}
+              {planHotelOn && planHotel && (
+                <div className="bk-plan-line">
+                  <span>
+                    {bu.hotel_line}
+                    {plan.hotelName ? `: ${plan.hotelName}` : ''}
+                  </span>
+                  <span>{fmtMoney('EUR', planHotel.price)}</span>
+                </div>
+              )}
+              <div className="bk-plan-line">
+                <span>{bu.visit_label}</span>
+                <span>{fmtPlanTime(pt.visitMinutes)}</span>
+              </div>
+              <div className="bk-plan-line">
+                <span>{bu.time_left}</span>
+                <span>{fmtPlanTime(Math.max(0, planRemaining))}</span>
+              </div>
+            </div>
+          </div>
+        )}
         {items.map((it, idx) => {
           const tp = byId[it.tourId];
           const tourDef = TOURS[it.tourId];
@@ -167,7 +388,10 @@ export default function BookingClient({
                 />
                 <div className="cart-item-title-col">
                   <h3>{c.name}</h3>
-                  <div className="line-total">{fmtComponentsDisp(lineComponents(tp, it))}</div>
+                  <div className="line-total">
+                    {fmtComponentsDisp(lineComponents(tp, it)) ||
+                      (tp.tastingPackage ? u.food_block_short : '')}
+                  </div>
                 </div>
               </div>
               <div className="cart-item-controls">
@@ -251,6 +475,22 @@ export default function BookingClient({
                         {u.per_person}
                       </span>
                     </label>
+                  </>
+                )}
+                {tp.tastingPackage && (
+                  <>
+                    <label className="cart-check cart-ticket-check">
+                      <input
+                        type="checkbox"
+                        checked={!!it.foodPkg}
+                        onChange={(e) => update(idx, { foodPkg: e.target.checked })}
+                      />
+                      <span>
+                        {u.food_pkg_title}: {fmtMoneyD(tp.tastingPackage.currency, tp.tastingPackage.amount)}{' '}
+                        {u.per_person}
+                      </span>
+                    </label>
+                    <p className="small">{it.foodPkg ? u.food_pkg_line : u.food_own_line}</p>
                   </>
                 )}
                 <div className="cart-item-foot">
@@ -337,6 +577,16 @@ export default function BookingClient({
             />
           </div>
         </div>
+        <div className="field">
+          <label htmlFor="bk-email">{u.your_email || 'Your email'}</label>
+          <input
+            id="bk-email"
+            type="email"
+            autoComplete="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+          />
+        </div>
       </div>
       <aside className="totals">
         {(() => {
@@ -357,14 +607,57 @@ export default function BookingClient({
                 <span>{u.remainder}</span>
                 <span>{fmtMoneyD('EUR', dt.remainder)}</span>
               </div>
+              {planActive && (
+                <>
+                  <div className="trow">
+                    <span>
+                      {bu.summary_tour} ({plan.duration} {bu.hours_word})
+                    </span>
+                    <span>{fmtMoneyD('EUR', pt.total)}</span>
+                  </div>
+                  <div className="trow">
+                    <span>{bu.combined_label}</span>
+                    <span>{fmtMoneyD('EUR', dt.subtotal + pt.total)}</span>
+                  </div>
+                </>
+              )}
             </div>
           );
         })()}
         <button className="confirm-btn" onClick={confirm} style={{ marginTop: 16 }}>
           {u.confirm}
         </button>
+        <button
+          className="confirm-btn"
+          onClick={sendEmail}
+          disabled={mailState === 'sending'}
+          style={{ marginTop: 10 }}
+        >
+          {mailState === 'sending' ? bu.sending : bu.send_btn}
+        </button>
+        {mailState === 'sent' && (
+          <p className="small" role="status">
+            {bu.sent_msg}
+          </p>
+        )}
+        {mailState === 'error' && (
+          <p className="small" role="alert">
+            {bu.error_msg}
+          </p>
+        )}
+        {mailState === 'need' && (
+          <p className="small" role="alert">
+            {bu.need_contact}
+          </p>
+        )}
         <p className="small">{u.booking_note}</p>
-        <button className="remove" onClick={clear}>
+        <button
+          className="remove"
+          onClick={() => {
+            clear();
+            clearPlan();
+          }}
+        >
           {u.remove} · all
         </button>
       </aside>

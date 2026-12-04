@@ -30,7 +30,6 @@ function ExternalIcon() {
 
 export default function HomePage({ locale, prices }: { locale: Locale; prices: PriceConfig }) {
   const u = UI[locale];
-  void prices;
   return (
     <>
       <link rel="preload" as="image" href="/img/hero.webp" type="image/webp" fetchPriority="high" />
@@ -89,7 +88,7 @@ export default function HomePage({ locale, prices }: { locale: Locale; prices: P
           2026-11-29): build-your-own-itinerary with live basket + map.
           The Discover Istanbul introductions live inside the builder
           cards' expanded view (owner rule: no repeated blocks). */}
-      <TourBuilder locale={locale} />
+      <TourBuilder locale={locale} prices={prices} />
 
       {/* Discover Istanbul (Ergin, 2026-11-30): browsing section in
           place of the retired meeting-point block: four Old City

@@ -80,7 +80,11 @@
    "perPerson": 0,
    "perGroup": 0,
    "minGuests": 1,
-   "maxGuests": 8
+   "maxGuests": 8,
+   "tastingPackage": {
+    "amount": 49,
+    "currency": "EUR"
+   }
   },
   {
    "id": "bosphorus-yacht",

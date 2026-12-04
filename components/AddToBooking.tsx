@@ -84,10 +84,15 @@ export default function AddToBooking({
   const router = useRouter();
   const t = COPY[locale] ?? COPY.en;
   const isYacht = tourId === 'bosphorus-yacht';
+  // Food tour (Ergin, 2026-12-05): no base price; the tour is a
+  // 3-hour block of the guide's hours. The only charge is the
+  // optional per-person tasting package.
+  const isFood = !!price.tastingPackage;
 
   const [tier, setTier] = useState<'standard' | 'luxury'>('standard');
   const [ticket, setTicket] = useState(false);
   const [skip, setSkip] = useState(false);
+  const [foodPkg, setFoodPkg] = useState(false);
   const [date, setDate] = useState(meta.date || '');
   const [people, setPeople] = useState(
     Math.min(price.maxGuests, Math.max(price.minGuests, meta.people || Math.max(2, price.minGuests))),
@@ -111,6 +116,7 @@ export default function AddToBooking({
     ticket: price.ticket ? ticket : undefined,
     skip: price.ticket && ticket ? skip : undefined,
     tier: isYacht ? tier : undefined,
+    foodPkg: price.tastingPackage ? foodPkg : undefined,
   });
 
   const doAdd = () => {
@@ -132,6 +138,7 @@ export default function AddToBooking({
     ticket: price.ticket ? ticket : undefined,
     skip: price.ticket && ticket ? skip : undefined,
     tier: isYacht ? tier : undefined,
+    foodPkg: price.tastingPackage ? foodPkg : undefined,
   });
   if (addOther && other) {
     mergeComponents(
@@ -148,7 +155,9 @@ export default function AddToBooking({
   const curKeys = Object.keys(comp);
   const totalSummary =
     curKeys.length === 0
-      ? u.free_word || u.free || 'Free'
+      ? isFood
+        ? u.food_block_short || '3-hour block of your tour time'
+        : u.free_word || u.free || 'Free'
       : fmtComponentsDisp(comp);
 
   const selectStyle = {
@@ -240,6 +249,30 @@ export default function AddToBooking({
               </span>
             </label>
             <p className="tb-note">{u.skip_note}</p>
+          </div>
+        </>
+      )}
+
+      {price.tastingPackage && (
+        <>
+          <p className="tb-note">{u.food_block_short}</p>
+          <div className={foodPkg ? 'ticketbox is-checked' : 'ticketbox'}>
+            <label className="tb-row">
+              <input
+                type="checkbox"
+                checked={foodPkg}
+                onChange={(e) => setFoodPkg(e.target.checked)}
+              />
+              <span>
+                {u.food_pkg_title || 'Tasting package'} +{' '}
+                <strong>
+                  {fmtMoneyD(price.tastingPackage.currency, price.tastingPackage.amount)} ×{' '}
+                  {clamp(people, price)} {u.guests}
+                </strong>
+              </span>
+            </label>
+            <p className="tb-note">{u.food_pkg_line}</p>
+            {!foodPkg && <p className="tb-note">{u.food_own_line}</p>}
           </div>
         </>
       )}

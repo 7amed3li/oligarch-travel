@@ -9,6 +9,16 @@ import type { Locale } from './tours';
 export const GUIDE_FEES: Record<number, number> = { 3: 180, 6: 235 };
 export const HOTEL_FEE = 25;
 
+// Food tour (Ergin, 2026-12-05): a 3-HOUR BLOCK of the guide's
+// hours, not a priced product. It fills a 3-hour service on its own
+// or takes 3 hours inside a 6-hour service. Guiding is paid through
+// the service hours, so the block has no price of its own; the only
+// charge is the optional tasting package, per person. Mirrors
+// tastingPackage on the food-tour entry in data/prices.json.
+export const FOOD_TOUR_ID = 'food-tour';
+export const FOOD_BLOCK_MINUTES = 180;
+export const FOOD_PACKAGE_EUR = 49;
+
 // Tour extras (Ergin, 2026-12-04): optional paid add-ons offered as
 // checkboxes at the bottom of the booking step, in the manner of
 // Context Travel's "Tour Services". The meeting point itself is
@@ -23,6 +33,10 @@ export interface TourExtra {
   price: number; // EUR per group
   titleKey: string; // BUILDER_UI key: the checkbox row's name
   descKeys: string[]; // BUILDER_UI keys: the short lines under the row
+  // Availability switch (Ergin, 2026-12-05): an entry with
+  // available === false is NOT rendered anywhere; it exists in the
+  // data so the extra can be switched on later without new code.
+  available?: boolean;
 }
 
 export const TOUR_EXTRAS: TourExtra[] = [
@@ -31,13 +45,24 @@ export const TOUR_EXTRAS: TourExtra[] = [
     price: HOTEL_FEE,
     titleKey: 'meet_hotel_title',
     descKeys: ['hotel_line1', 'hotel_cost_line', 'hotel_transport_line', 'hotel_fee_line'],
+    available: true,
+  },
+  {
+    // Vehicle transfer (Ergin, 2026-12-05): does NOT exist for now.
+    // The structure is ready; flip `available` to true (and set a
+    // real price) when Ergin offers it. Never rendered while false.
+    id: 'vehicle-transfer',
+    price: 0,
+    titleKey: 'transfer_title',
+    descKeys: [],
+    available: false,
   },
 ];
 // Four Seasons Hotel Istanbul at Sultanahmet — the standard start point.
 export const START_POINT = { lat: 41.0065, lng: 28.9802 };
 
 export type TicketKind = 'normal' | 'fast';
-export type AttractionKind = 'ticket' | 'free' | 'group' | 'request';
+export type AttractionKind = 'ticket' | 'free' | 'group' | 'request' | 'block';
 
 export interface AttractionContent {
   name: string;
@@ -493,6 +518,58 @@ export const ATTRACTIONS: BuilderAttraction[] = [
        "name": "Marché aux épices",
        "short": "Vivez les couleurs, les parfums et les saveurs du Bazar égyptien d'Istanbul."
       }
+    },
+  },
+  {
+    // Food tour block (Ergin, 2026-12-05): not a priced product. It
+    // takes 3 hours out of the chosen service (a full 3-hour service
+    // on its own, or half of a 6-hour day). The optional tasting
+    // package is handled by the builder's basket, not by this entry:
+    // the block itself never shows a price.
+    id: 'food-tour',
+    img: 'spice-bazaar-arcade.webp',
+    minutes: 180,
+    countsToTime: true,
+    kind: 'block',
+    lat: 41.0165,
+    lng: 28.9706,
+    content: {
+      en: {
+        name: 'Istanbul Food Tour: Spice Bazaar to Kadıköy',
+        short: 'Three hours of tasting your way from the Spice Bazaar, across the Bosphorus by ferry, to Kadıköy Market.',
+        full: 'We start inside the Spice Bazaar, tasting as we go: herbs and spices, dried fruits and nuts, Turkish delight. Then the ferry across to Kadıköy, and the market streets on the Asian side: local cheeses, cured meats, preserved fish, pickles, seasonal fruit, and a Turkish coffee to finish. The block takes 3 hours of your tour time. Add the tasting package below and the ferry and every tasting are covered; without it, you buy what you like at each stop and pay there.',
+        discover: '',
+      },
+      de: {
+        name: 'Istanbul Food Tour: Gewürzbasar bis Kadıköy',
+        short: 'Drei Stunden Verkosten: vom Gewürzbasar mit der Fähre über den Bosporus zum Markt von Kadıköy.',
+        full: 'Wir starten im Gewürzbasar und kosten uns durch: Kräuter und Gewürze, Trockenfrüchte und Nüsse, türkischer Honig. Dann geht es mit der Fähre nach Kadıköy und durch die Marktgassen auf der asiatischen Seite: einheimische Käse, Pökelwaren, eingelegter Fisch, Essiggemüse, Obst der Saison und zum Abschluss ein türkischer Kaffee. Der Block nimmt 3 Stunden Ihrer Tourzeit. Mit dem Verkostungspaket unten sind Fähre und alle Verkostungen abgedeckt; ohne Paket kaufen Sie an jeder Station selbst und zahlen vor Ort.',
+        discover: '',
+      },
+      zh: {
+        name: '伊斯坦布尔美食之旅：香料巴扎到卡德柯伊',
+        short: '三个小时边走边尝：从香料巴扎出发，乘渡轮横渡博斯普鲁斯，到卡德柯伊市场。',
+        full: '我们从香料巴扎开始，一路走一路尝：香草香料、干果坚果、土耳其软糖。然后乘渡轮到卡德柯伊，逛亚洲一侧的市场街道：本地奶酪、腌肉、腌鱼、泡菜、时令水果，最后一杯土耳其咖啡收尾。这一段占您行程中的 3 小时。加上方的品尝套餐，渡轮和沿途所有品尝都包含在内；不加套餐，就在每一站买自己喜欢的，当场付款。',
+        discover: '',
+      },
+      tr: {
+        name: "İstanbul Yemek Turu: Mısır Çarşısı'ndan Kadıköy'e",
+        short: 'Üç saat boyunca tadarak: Mısır Çarşısı’ndan vapurla Boğaz’ı geçip Kadıköy Çarşısı’na.',
+        full: 'Mısır Çarşısı’nda başlıyoruz, gezerken tadıyoruz: baharatlar ve otlar, kuru meyveler ve kuruyemişler, lokum. Sonra vapurla Kadıköy’e, Asya yakasının çarşı sokaklarına: yerli peynirler, şarküteri etleri, turşu balıkları, turşular, mevsim meyveleri ve kapanışta bir Türk kahvesi. Bu blok tur saatinizden 3 saat alır. Aşağıdaki tadım paketini eklerseniz vapur ve bütün tadımlar kapsanır; eklemezseniz her durakta beğendiğinizi kendiniz alır, orada ödersiniz.',
+        discover: '',
+      },
+      ru: {
+        name: 'Гастрономический тур по Стамбулу: от Египетского базара до Кадыкёя',
+        short: 'Три часа дегустаций: от Египетского базара на пароме через Босфор к рынку Кадыкёя.',
+        full: 'Начинаем на Египетском базаре и пробуем по пути: травы и специи, сухофрукты и орехи, рахат-лукум. Затем паром до Кадыкёя и рыночные улочки азиатской стороны: местные сыры, вяленое мясо, маринованная рыба, соленья, сезонные фрукты и турецкий кофе в завершение. Блок занимает 3 часа времени вашего тура. С дегустационным пакетом ниже паром и все дегустации включены; без него вы покупаете то, что нравится, на каждой остановке и платите на месте.',
+        discover: '',
+      },
+      fr: {
+        name: "Visite gastronomique d'Istanbul : du Bazar aux épices à Kadıköy",
+        short: 'Trois heures à goûter : du Bazar aux épices, le ferry sur le Bosphore, puis le marché de Kadıköy.',
+        full: 'Nous commençons dans le Bazar aux épices, en goûtant au fil des étals : herbes et épices, fruits secs et noix, loukoums. Puis le ferry jusqu’à Kadıköy et les rues du marché, côté asiatique : fromages du pays, charcuteries, poissons marinés, pickles, fruits de saison, et un café turc pour finir. Ce bloc prend 3 heures du temps de votre visite. Avec le forfait dégustation ci-dessous, le ferry et toutes les dégustations sont couverts ; sans lui, vous achetez ce qui vous plaît à chaque arrêt et vous payez sur place.',
+        discover: '',
+      },
     },
   },
   {
@@ -1038,6 +1115,87 @@ export const ATTRACTIONS: BuilderAttraction[] = [
 
 export const attractionById = (id: string) => ATTRACTIONS.find((a) => a.id === id);
 
+// ---- Shared builder basket math (Ergin, 2026-12-05) ----
+// One basket: the builder UI, the /booking review and the mobile
+// cart bar all price the day plan through these helpers, so the
+// numbers can never drift apart. All amounts are EUR. Places cost
+// TIME (visitMinutes), never money, except their own per-person
+// tickets; the yachts are per-group products; the food block is
+// priceless except for its optional per-person tasting package.
+export interface BuilderSelLike {
+  id: string;
+  ticket?: TicketKind;
+}
+export interface BuilderLine {
+  sel: BuilderSelLike;
+  a: BuilderAttraction;
+  amount: number; // EUR
+}
+export function builderLines(
+  sel: BuilderSelLike[],
+  guests: number,
+  foodPkg: boolean,
+): BuilderLine[] {
+  const out: BuilderLine[] = [];
+  for (const s of sel) {
+    const a = attractionById(s.id);
+    if (!a) continue;
+    let amount = 0;
+    if (a.kind === 'ticket' && a.ticket) {
+      amount = a.ticket[s.ticket === 'fast' ? 'fast' : 'normal'] * guests;
+    } else if (a.kind === 'group') {
+      amount = a.groupPrice ?? 0;
+    } else if (a.kind === 'block') {
+      amount = foodPkg ? FOOD_PACKAGE_EUR * guests : 0;
+    }
+    out.push({ sel: s, a, amount });
+  }
+  return out;
+}
+export interface BuilderTotals {
+  lines: BuilderLine[];
+  guideFee: number;
+  ticketsFee: number; // ticket-kind lines only
+  packageTotal: number; // food tasting package (0 when off or absent)
+  linesTotal: number; // tickets + group lines + package
+  extrasTotal: number;
+  total: number;
+  visitMinutes: number;
+}
+export function builderTotals(
+  sel: BuilderSelLike[],
+  duration: number,
+  extras: Record<string, boolean>,
+  foodPkg: boolean,
+  guests: number,
+): BuilderTotals {
+  const lines = builderLines(sel, guests, foodPkg);
+  const guideFee = GUIDE_FEES[duration] ?? 0;
+  const ticketsFee = lines
+    .filter((l) => l.a.kind === 'ticket')
+    .reduce((s, l) => s + l.amount, 0);
+  const hasBlock = lines.some((l) => l.a.kind === 'block');
+  const packageTotal = foodPkg && hasBlock ? FOOD_PACKAGE_EUR * guests : 0;
+  const linesTotal = lines.reduce((s, l) => s + l.amount, 0);
+  const extrasTotal = TOUR_EXTRAS.filter(
+    (x) => x.available !== false && extras[x.id],
+  ).reduce((s, x) => s + x.price, 0);
+  const visitMinutes = lines.reduce(
+    (s, l) => s + (l.a.countsToTime ? l.a.minutes : 0),
+    0,
+  );
+  return {
+    lines,
+    guideFee,
+    ticketsFee,
+    packageTotal,
+    linesTotal,
+    extrasTotal,
+    total: guideFee + linesTotal + extrasTotal,
+    visitMinutes,
+  };
+}
+
 // ---- Builder UI strings (all four locales) ----
 export const BUILDER_UI: Record<Locale, any> = {
   en: {
@@ -1193,6 +1351,19 @@ export const BUILDER_UI: Record<Locale, any> = {
     need_contact: 'Please write your name and an email address or WhatsApp number.',
     need_hotel: 'Please write your hotel name, so your guide knows where to meet you.',
     extras_title: 'TOUR EXTRAS',
+    time_full: 'That one does not fit in your {h} hours anymore. Take a place out, or make it a 6-hour day and I will fit everything in.',
+    time_left: 'TIME LEFT',
+    time_left_cart: '{t} left',
+    summary_tour: 'Your private tour',
+    change_btn: 'Change',
+    food_block_tag: '3-HOUR BLOCK',
+    food_pkg_title: 'TASTING PACKAGE',
+    food_pkg_line: 'The ferry both ways and every tasting on the route: herbs and spices, dried fruits and nuts, Turkish delight, local cheeses, cured meats, preserved fish, pickles, seasonal fruit, and a Turkish coffee to finish.',
+    food_own_line: 'Without the package, you buy your own tastings at the stops and pay there.',
+    food_nocharge: 'Part of your hours',
+    also_in_basket: 'ALSO IN YOUR BASKET',
+    combined_label: 'COMBINED ESTIMATE',
+    transfer_title: 'Vehicle transfer',
     request_note: 'This is a booking request for confirmation, not an instant confirmed reservation or payment.',
     hour_s: 'hour',
     hours_s: 'hours',
@@ -1356,6 +1527,19 @@ export const BUILDER_UI: Record<Locale, any> = {
     need_contact: 'Bitte geben Sie Ihren Namen und eine E-Mail-Adresse oder WhatsApp-Nummer an.',
     need_hotel: 'Bitte schreiben Sie den Namen Ihres Hotels, damit Ihr Guide weiß, wo er Sie trifft.',
     extras_title: 'EXTRAS ZU IHRER TOUR',
+    time_full: 'Dafür reicht die Zeit in Ihren {h} Stunden nicht mehr. Nehmen Sie einen Ort heraus, oder machen Sie einen 6-Stunden-Tag daraus, dann passt alles hinein.',
+    time_left: 'ZEIT ÜBRIG',
+    time_left_cart: 'noch {t}',
+    summary_tour: 'Ihre private Tour',
+    change_btn: 'Ändern',
+    food_block_tag: '3-STUNDEN-BLOCK',
+    food_pkg_title: 'VERKOSTUNGSPAKET',
+    food_pkg_line: 'Die Fähre hin und zurück und jede Verkostung auf der Route: Kräuter und Gewürze, Trockenfrüchte und Nüsse, türkischer Honig, einheimische Käse, Pökelwaren, eingelegter Fisch, Essiggemüse, Obst der Saison und zum Abschluss ein türkischer Kaffee.',
+    food_own_line: 'Ohne das Paket kaufen Sie Ihre Verkostungen an den Stationen selbst und zahlen vor Ort.',
+    food_nocharge: 'Teil Ihrer Stunden',
+    also_in_basket: 'AUCH IN IHREM KORB',
+    combined_label: 'GESAMTSCHÄTZUNG',
+    transfer_title: 'Fahrzeugtransfer',
     request_note: 'Dies ist eine Buchungsanfrage zur Bestätigung, keine sofort bestätigte Reservierung oder Zahlung.',
     hour_s: 'Stunde',
     hours_s: 'Stunden',
@@ -1519,6 +1703,19 @@ export const BUILDER_UI: Record<Locale, any> = {
     need_contact: '请填写您的姓名和电子邮箱或 WhatsApp 号码。',
     need_hotel: '请填写您的酒店名称，导游好知道去哪里和您会合。',
     extras_title: '行程附加服务',
+    time_full: '您的 {h} 小时已经装不下这一站了。去掉一站，或者换成 6 小时的一天，我就能把全部安排进去。',
+    time_left: '剩余时间',
+    time_left_cart: '剩 {t}',
+    summary_tour: '您的私人行程',
+    change_btn: '更改',
+    food_block_tag: '3 小时整段',
+    food_pkg_title: '品尝套餐',
+    food_pkg_line: '往返渡轮和沿途的每一次品尝：香草香料、干果坚果、土耳其软糖、本地奶酪、腌肉、腌鱼、泡菜、时令水果，最后一杯土耳其咖啡。',
+    food_own_line: '不加套餐的话，品尝的东西在每一站自己买、当场付款。',
+    food_nocharge: '算在您的时长内',
+    also_in_basket: '购物车里还有',
+    combined_label: '合计预估',
+    transfer_title: '车辆接送',
     request_note: '这是用于确认的预订请求，不是即时确认的预订或付款。',
     hour_s: '小时',
     hours_s: '小时',
@@ -1682,6 +1879,19 @@ export const BUILDER_UI: Record<Locale, any> = {
     need_contact: 'Lütfen adınızı ve bir e-posta adresi ya da WhatsApp numarası yazın.',
     need_hotel: 'Rehberinizin sizinle nerede buluşacağını bilmesi için lütfen otelinizin adını yazın.',
     extras_title: 'TUR EKSTRALARI',
+    time_full: 'Bu yer artık {h} saatinize sığmıyor. Bir yeri çıkarın, ya da günü 6 saate çıkarın, hepsini sığdırayım.',
+    time_left: 'KALAN SÜRE',
+    time_left_cart: '{t} kaldı',
+    summary_tour: 'Özel turunuz',
+    change_btn: 'Değiştir',
+    food_block_tag: '3 SAATLİK BLOK',
+    food_pkg_title: 'TADIM PAKETİ',
+    food_pkg_line: 'Gidiş dönüş vapur ve rota üzerindeki bütün tadımlar: baharatlar ve otlar, kuru meyveler ve kuruyemişler, lokum, yerli peynirler, şarküteri etleri, turşu balıkları, turşular, mevsim meyveleri ve kapanışta bir Türk kahvesi.',
+    food_own_line: 'Paket olmazsa tadımlıkları her durakta kendiniz alır, orada ödersiniz.',
+    food_nocharge: 'Saatlerinizin içinde',
+    also_in_basket: 'SEPETİNİZDE AYRICA',
+    combined_label: 'TOPLAM TAHMİNİ',
+    transfer_title: 'Araç transferi',
     request_note: 'Bu bir rezervasyon talebidir; anında onay ya da ödeme anlamına gelmez.',
     hour_s: 'saat',
     hours_s: 'saat',
@@ -1788,6 +1998,19 @@ export const BUILDER_UI: Record<Locale, any> = {
    "need_contact": "Пожалуйста, укажите ваше имя и email или номер WhatsApp.",
    "need_hotel": "Пожалуйста, укажите название вашего отеля, чтобы гид знал, где вас встретить.",
    "extras_title": "ДОПОЛНИТЕЛЬНО К ТУРУ",
+   "time_full": "На это место в ваши {h} часа времени уже не хватит. Уберите одно место или возьмите день на 6 часов, и я всё умещу.",
+   "time_left": "ОСТАЛОСЬ ВРЕМЕНИ",
+   "time_left_cart": "осталось {t}",
+   "summary_tour": "Ваш частный тур",
+   "change_btn": "Изменить",
+   "food_block_tag": "БЛОК НА 3 ЧАСА",
+   "food_pkg_title": "ДЕГУСТАЦИОННЫЙ ПАКЕТ",
+   "food_pkg_line": "Паром туда и обратно и все дегустации по маршруту: травы и специи, сухофрукты и орехи, рахат-лукум, местные сыры, вяленое мясо, маринованная рыба, соленья, сезонные фрукты и турецкий кофе в завершение.",
+   "food_own_line": "Без пакета дегустации вы покупаете сами на каждой остановке и платите на месте.",
+   "food_nocharge": "Входит в ваши часы",
+   "also_in_basket": "ТАКЖЕ В ВАШЕЙ КОРЗИНЕ",
+   "combined_label": "ОБЩАЯ ОЦЕНКА",
+   "transfer_title": "Трансфер на автомобиле",
    "night_badge": "СЕЗОННО · ВЕЧЕРА ИЮН–ОКТ",
    "night_note": "Вечерняя программа, требуется предварительное бронирование. Цена по запросу, без цены билета.",
    "night_res_note": "Бронирование открывается в мае 2027 года",
@@ -1948,6 +2171,19 @@ export const BUILDER_UI: Record<Locale, any> = {
    "need_contact": "Veuillez écrire votre nom et une adresse e-mail ou un numéro WhatsApp.",
    "need_hotel": "Merci d'écrire le nom de votre hôtel, pour que votre guide sache où venir vous retrouver.",
    "extras_title": "SUPPLÉMENTS DU CIRCUIT",
+   "time_full": "Il n'y a plus la place pour cet arrêt dans vos {h} heures. Retirez un lieu, ou passez à la journée de 6 heures et je ferai tout entrer.",
+   "time_left": "TEMPS RESTANT",
+   "time_left_cart": "reste {t}",
+   "summary_tour": "Votre visite privée",
+   "change_btn": "Modifier",
+   "food_block_tag": "BLOC DE 3 HEURES",
+   "food_pkg_title": "FORFAIT DÉGUSTATION",
+   "food_pkg_line": "Le ferry aller-retour et toutes les dégustations du parcours : herbes et épices, fruits secs et noix, loukoums, fromages du pays, charcuteries, poissons marinés, pickles, fruits de saison, et un café turc pour finir.",
+   "food_own_line": "Sans le forfait, vous achetez vos dégustations à chaque arrêt et vous payez sur place.",
+   "food_nocharge": "Compris dans vos heures",
+   "also_in_basket": "AUSSI DANS VOTRE PANIER",
+   "combined_label": "ESTIMATION TOTALE",
+   "transfer_title": "Transfert en véhicule",
    "need_time": "Veuillez choisir l'heure de votre visite.",
    "night_badge": "SAISONNIER · SOIRÉES DE JUIN À OCTOBRE",
    "night_note": "Un programme en soirée, réservation à l'avance obligatoire. Prix sur demande, pas de prix de billet.",

@@ -18,6 +18,12 @@ export interface TourPrice {
   maxGuests: number;
   ticket?: TicketPrice; // optional per-person entrance ticket add-on
   luxuryGroup?: number; // yacht only: luxury tier group price (same currency)
+  // Food tour only (Ergin, 2026-12-05): the tour itself is a 3-hour
+  // block of the guide's hours and carries NO base price; the only
+  // priced part is this optional per-person tasting package (ferry
+  // both ways + all tastings). Mirrored as FOOD_PACKAGE_EUR in
+  // data/builder.ts for the tour builder, which prices separately.
+  tastingPackage?: { amount: number; currency: string };
 }
 export interface PriceConfig {
   depositPercent: number;

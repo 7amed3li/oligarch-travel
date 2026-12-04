@@ -1,6 +1,12 @@
 'use client';
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
-import { setDisplayCurrency, type CartItem, type DispCur } from '@/lib/cart';
+import {
+  setDisplayCurrency,
+  EMPTY_PLAN,
+  type BuilderPlan,
+  type CartItem,
+  type DispCur,
+} from '@/lib/cart';
 
 // Booking meta chosen FIRST, before any tour is added (Ergin, 2026-11-20):
 // the guest sets the tour date and the number of people at the top, then
@@ -17,9 +23,12 @@ interface CartCtx {
   count: number;
   meta: BookingMeta;
   setMeta: (patch: Partial<BookingMeta>) => void;
+  plan: BuilderPlan;
+  setPlan: (patch: Partial<BuilderPlan>) => void;
+  clearPlan: () => void;
   currency: DispCur;
   setCurrency: (c: DispCur) => void;
-  add: (tourId: string, date: string, people: number, opts?: { ticket?: boolean; skip?: boolean; tier?: 'standard' | 'luxury' }) => void;
+  add: (tourId: string, date: string, people: number, opts?: { ticket?: boolean; skip?: boolean; tier?: 'standard' | 'luxury'; foodPkg?: boolean }) => void;
   remove: (idx: number) => void;
   update: (idx: number, patch: Partial<CartItem>) => void;
   clear: () => void;
@@ -29,6 +38,9 @@ const Ctx = createContext<CartCtx>({
   count: 0,
   meta: { date: '', people: 2, lang: 'en' },
   setMeta: () => {},
+  plan: EMPTY_PLAN,
+  setPlan: () => {},
+  clearPlan: () => {},
   currency: 'EUR',
   setCurrency: () => {},
   add: () => {},
@@ -40,11 +52,13 @@ export const useCart = () => useContext(Ctx);
 
 const KEY = 'oligarch_cart_v2';
 const META_KEY = 'oligarch_meta_v1';
+const PLAN_KEY = 'oligarch_plan_v1';
 const CUR_KEY = 'oligarch_cur_v1';
 const DISP_CURS_LIST: DispCur[] = ['EUR', 'USD', 'TRY', 'CNY'];
 
 export default function CartProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<CartItem[]>([]);
+  const [plan, setPlanState] = useState<BuilderPlan>(EMPTY_PLAN);
   const [meta, setMetaState] = useState<BookingMeta>({ date: '', people: 2, lang: 'en' });
   const [currency, setCurrencyState] = useState<DispCur>('EUR');
   const [loaded, setLoaded] = useState(false);
@@ -69,6 +83,25 @@ export default function CartProvider({ children }: { children: ReactNode }) {
           });
         }
       }
+      const p = localStorage.getItem(PLAN_KEY);
+      if (p) {
+        const parsed = JSON.parse(p);
+        if (parsed && Array.isArray(parsed.sel)) {
+          setPlanState({
+            duration: parsed.duration === 6 ? 6 : 3,
+            startTime: typeof parsed.startTime === 'string' ? parsed.startTime : EMPTY_PLAN.startTime,
+            lang: typeof parsed.lang === 'string' ? parsed.lang : '',
+            sel: parsed.sel.filter(
+              (s: any) => s && typeof s.id === 'string',
+            ),
+            extras:
+              parsed.extras && typeof parsed.extras === 'object' ? parsed.extras : {},
+            hotelName: typeof parsed.hotelName === 'string' ? parsed.hotelName : '',
+            hotelAddr: typeof parsed.hotelAddr === 'string' ? parsed.hotelAddr : '',
+            foodPkg: !!parsed.foodPkg,
+          });
+        }
+      }
     } catch {}
     setLoaded(true);
   }, []);
@@ -89,6 +122,18 @@ export default function CartProvider({ children }: { children: ReactNode }) {
     }
   }, [meta, loaded]);
 
+  useEffect(() => {
+    if (loaded) {
+      try {
+        localStorage.setItem(PLAN_KEY, JSON.stringify(plan));
+      } catch {}
+    }
+  }, [plan, loaded]);
+
+  const setPlan = (patch: Partial<BuilderPlan>) =>
+    setPlanState((prev) => ({ ...prev, ...patch }));
+  const clearPlan = () => setPlanState(EMPTY_PLAN);
+
   const setMeta = (patch: Partial<BookingMeta>) =>
     setMetaState((prev) => ({
       date: patch.date !== undefined ? patch.date : prev.date,
@@ -99,10 +144,10 @@ export default function CartProvider({ children }: { children: ReactNode }) {
       lang: patch.lang !== undefined ? patch.lang : prev.lang,
     }));
 
-  const add = (tourId: string, date: string, people: number, opts?: { ticket?: boolean; skip?: boolean; tier?: 'standard' | 'luxury' }) =>
+  const add = (tourId: string, date: string, people: number, opts?: { ticket?: boolean; skip?: boolean; tier?: 'standard' | 'luxury'; foodPkg?: boolean }) =>
     setItems((prev) => [
       ...prev,
-      { tourId, date, people, ticket: opts?.ticket, skip: opts?.skip, tier: opts?.tier },
+      { tourId, date, people, ticket: opts?.ticket, skip: opts?.skip, tier: opts?.tier, foodPkg: opts?.foodPkg },
     ]);
   const remove = (idx: number) => setItems((prev) => prev.filter((_, i) => i !== idx));
   const update = (idx: number, patch: Partial<CartItem>) =>
@@ -118,8 +163,13 @@ export default function CartProvider({ children }: { children: ReactNode }) {
     } catch {}
   };
 
+  // One basket, one count (Ergin, 2026-12-05): the fixed-tour items
+  // plus the builder day plan, which counts as one basket entry once
+  // it holds any place.
+  const count = items.length + (plan.sel.length > 0 ? 1 : 0);
+
   return (
-    <Ctx.Provider value={{ items, count: items.length, meta, setMeta, currency, setCurrency, add, remove, update, clear }}>
+    <Ctx.Provider value={{ items, count, meta, setMeta, plan, setPlan, clearPlan, currency, setCurrency, add, remove, update, clear }}>
       {children}
     </Ctx.Provider>
   );

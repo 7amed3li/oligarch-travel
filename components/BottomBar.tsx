@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useCart } from './CartProvider';
 import { MEETING_DEFAULT, type Locale } from '@/data/tours';
 import { displayTotals, fmtMoneyD } from '@/lib/cart';
+import { builderTotals } from '@/data/builder';
 import type { TourPrice } from '@/lib/prices';
 
 // Fixed bottom bar, Lucky Sushi style (Ergin, 2026-11-20: "Menü cart
@@ -17,7 +18,7 @@ import type { TourPrice } from '@/lib/prices';
 // card is functional and untouched. Mobile only — on desktop the
 // header already carries the same entries.
 export default function BottomBar({ locale, u }: { locale: Locale; u: any }) {
-  const { items, count, currency } = useCart();
+  const { items, count, currency, plan, meta } = useCart();
   void currency; // re-render on currency change; amounts format via fmtMoneyD
   const pathname = usePathname() || '';
   const activeBooking = pathname === `/${locale}/booking`;
@@ -55,10 +56,18 @@ export default function BottomBar({ locale, u }: { locale: Locale; u: any }) {
     };
   }, []);
 
-  const total =
-    priceMap && items.length > 0
-      ? displayTotals(items, priceMap.byId, priceMap.dep).subtotal
+  // One basket (Ergin, 2026-12-05): the Booking figure is the whole
+  // basket, the fixed-tour items (EUR-based subtotal) plus the
+  // builder day plan's EUR total when it holds any place.
+  const planGuests = Math.min(8, Math.max(1, meta.people));
+  const planTotal =
+    plan.sel.length > 0
+      ? builderTotals(plan.sel, plan.duration, plan.extras, plan.foodPkg, planGuests).total
       : 0;
+  const total =
+    (priceMap && items.length > 0
+      ? displayTotals(items, priceMap.byId, priceMap.dep).subtotal
+      : 0) + planTotal;
 
   // Rev 9f: last-resort guarantee. On the owner's phone the bar stayed
   // hidden through stylesheet rules AND an inline <style> block, so the
