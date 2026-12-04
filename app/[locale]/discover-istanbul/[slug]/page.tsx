@@ -18,6 +18,29 @@ function findTopic(slug: string) {
   return CULTURE_TOPICS.find((t) => t.id === slug);
 }
 
+// Related reading at the foot of each culture article: three sibling
+// topics chosen by subject (bazaar crafts, food and drink, architecture
+// and seasons), rendered with the Discover index's own card pattern.
+// Every topic appears in at least two other articles' lists, so each
+// article carries contextual links from its neighbours, not only the
+// index and the footer.
+const CULTURE_RELATED: Record<string, string[]> = {
+  'turkish-carpets': ['iznik-tiles', 'bazaar-gold', 'bazaar-spices'],
+  'iznik-tiles': ['turkish-carpets', 'mimar-sinan', 'mosques-of-istanbul'],
+  'bazaar-gold': ['bazaar-spices', 'saffron', 'turkish-carpets'],
+  saffron: ['bazaar-spices', 'bazaar-gold', 'turkish-delight'],
+  'bazaar-spices': ['saffron', 'bazaar-gold', 'turkish-coffee'],
+  'turkish-baklava': ['turkish-delight', 'turkish-coffee', 'turkish-tea'],
+  'turkish-coffee': ['turkish-tea', 'turkish-baklava', 'bazaar-spices'],
+  'turkish-delight': ['turkish-baklava', 'turkish-coffee', 'saffron'],
+  'turkish-tea': ['turkish-coffee', 'ayran', 'iskender-and-doner'],
+  'iskender-and-doner': ['ayran', 'turkish-tea', 'turkish-baklava'],
+  ayran: ['iskender-and-doner', 'turkish-tea', 'turkish-baklava'],
+  'mimar-sinan': ['mosques-of-istanbul', 'iznik-tiles', 'istanbul-in-winter'],
+  'mosques-of-istanbul': ['mimar-sinan', 'iznik-tiles', 'istanbul-in-winter'],
+  'istanbul-in-winter': ['mosques-of-istanbul', 'mimar-sinan', 'turkish-coffee'],
+};
+
 export async function generateMetadata({
   params,
 }: {
@@ -52,6 +75,9 @@ export default async function CultureArticlePage({
   const loc = locale as Locale;
   const ui = DISCOVER_UI[loc];
   const copy = DISCOVER_PAGE[loc];
+  const related = (CULTURE_RELATED[slug] ?? [])
+    .map((id) => findTopic(id))
+    .filter((t): t is NonNullable<typeof t> => Boolean(t));
 
   return (
     <>
@@ -153,6 +179,46 @@ export default async function CultureArticlePage({
               ) : null}
             </Fragment>
           ))}
+
+          {related.length ? (
+            <div className="di-related">
+              <h2 className="di-related-title">{copy.cultureTitle}</h2>
+              <div className="di-topics di-related-grid">
+                {related.map((t) => (
+                  <Link
+                    className="di-topic"
+                    key={t.id}
+                    href={`/${loc}/discover-istanbul/${t.id}`}
+                  >
+                    {t.img ? (
+                      <img src={t.img} alt={t.title[loc]} loading="lazy" />
+                    ) : null}
+                    <div className="di-topic-body">
+                      <h3>{t.title[loc]}</h3>
+                      <p>{t.teaser[loc]}</p>
+                      <span className="di-card-cue">
+                        <span>{ui.cardCta}</span>
+                        <svg
+                          width="14"
+                          height="14"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2.4"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          aria-hidden="true"
+                        >
+                          <path d="M5 12h14" />
+                          <path d="M13 6l6 6-6 6" />
+                        </svg>
+                      </span>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          ) : null}
 
           <div className="di-article-foot">
             <Link

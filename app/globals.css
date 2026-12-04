@@ -1358,6 +1358,11 @@ html.splash-done .ss-root{display:none!important}
 .di-topic-body p{color:var(--ink-soft);font-size:14.5px;line-height:1.55;margin:6px 0 0}
 @media(min-width:720px){.di-topics{grid-template-columns:1fr 1fr}}
 @media(min-width:1100px){.di-topics{grid-template-columns:repeat(4,1fr)}}
+.di-related{margin-top:42px}
+.di-related-title{font-size:22px;line-height:1.3;margin:0 0 14px;color:var(--ink)}
+@media(min-width:720px){.di-topics.di-related-grid{grid-template-columns:repeat(3,1fr)}}
+.di-related .di-topic-body h3{font-size:16px}
+.di-related .di-topic-body p{font-size:13.5px}
 .di-cta-sec{background:var(--paper);padding:52px 0 64px}
 .di-cta{text-align:center}
 .di-cta p{font-family:var(--font-display),Georgia,serif;font-size:clamp(19px,2.6vw,24px);font-weight:600;color:var(--ink);max-width:560px;margin:0 auto 20px;line-height:1.4}
