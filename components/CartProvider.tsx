@@ -66,7 +66,16 @@ export default function CartProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     try {
       const raw = localStorage.getItem(KEY);
-      if (raw) setItems(JSON.parse(raw));
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        // The food tour is a builder plan block, never a fixed-cart
+        // item (Ergin, 2026-12-05): drop any stale fixed-cart entry
+        // for it left by the old tour-page bypass, so it can never
+        // be double-added next to the plan block.
+        if (Array.isArray(parsed)) {
+          setItems(parsed.filter((it) => it && it.tourId !== 'food-tour'));
+        }
+      }
       const savedCur = localStorage.getItem(CUR_KEY) as DispCur | null;
       if (savedCur && DISP_CURS_LIST.includes(savedCur)) {
         setCurrencyState(savedCur);

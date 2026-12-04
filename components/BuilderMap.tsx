@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import 'leaflet/dist/leaflet.css';
+import { fetchWalkingRoute } from '@/lib/route';
 
 export interface MapStop {
   id: string;
@@ -250,22 +251,18 @@ export default function BuilderMap({
     const routeLayer = routeRef.current;
     if (!L || !map || !routeLayer) return;
     try {
-      const coords = pts.map(([lat, lng]) => `${lng},${lat}`).join(';');
-      const res = await fetch(
-        `https://routing.openstreetmap.de/routed-foot/route/v1/driving/${coords}?overview=full&geometries=geojson&steps=false`,
-      );
-      if (!res.ok) throw new Error(`osrm ${res.status}`);
-      const data = await res.json();
-      const route = data?.routes?.[0];
-      const geom: [number, number][] | undefined = route?.geometry?.coordinates;
-      if (!route || !geom || geom.length < 2) throw new Error('osrm empty');
+      // The route numbers come from the shared helper (lib/route),
+      // so the map, the builder totals and the /booking review can
+      // never disagree on walking time or distance.
+      const r = await fetchWalkingRoute(pts);
+      if (!r) throw new Error('osrm empty');
       if (seq !== seqRef.current) return; // a newer selection superseded this
-      const latlngs: [number, number][] = geom.map(([lng, lat]) => [lat, lng]);
+      const latlngs = r.latlngs;
       routeLayer.clearLayers();
       L.polyline(latlngs, { color: '#A07D2C', weight: 4 }).addTo(routeLayer);
       map.fitBounds(L.latLngBounds(latlngs).pad(0.12));
-      const totalMinutes = Math.max(1, Math.round(route.duration / 60));
-      routeCbRef.current?.({ minutes: totalMinutes, meters: route.distance });
+      const totalMinutes = r.minutes;
+      routeCbRef.current?.({ minutes: totalMinutes, meters: r.meters });
       // Hotel-start rule (2026-11-30): when the route starts at the
       // guest's hotel, the first leg is a taxi ride, not a walk.
       // Walking legs of 15 min or less stay walking (the hotel is
@@ -273,16 +270,14 @@ export default function BuilderMap({
       // time calibrated x2.5 for Istanbul traffic, clamped to 15-45
       // min and rounded up to the nearest 5; any car-lookup failure
       // falls back to a flat 30 min. Cached per (hotel, first stop).
-      const walkLegSec = route.legs?.[0]?.duration;
-      const walkLeg =
-        typeof walkLegSec === 'number' ? Math.round(walkLegSec / 60) : null;
+      const walkLeg = r.firstLegMinutes;
       if (!hotelStartRef.current || walkLeg === null || walkLeg <= 15 || pts.length < 2) return;
       const key = `${pts[0][0]},${pts[0][1]}|${pts[1][0]},${pts[1][1]}`;
       const applyLeg = (leg: number) => {
         if (seq !== seqRef.current) return;
         routeCbRef.current?.({
           minutes: totalMinutes - walkLeg + leg,
-          meters: route.distance,
+          meters: r.meters,
         });
       };
       const cached = carLegCache.get(key);

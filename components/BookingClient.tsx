@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useCart } from './CartProvider';
 import { cartTotals, convertTo, displayTotals, fmtComponentsDisp, fmtMoney, fmtMoneyD, lineComponents, ticketPerPersonDisplay } from '@/lib/cart';
@@ -8,10 +8,17 @@ import { TOURS, type Locale } from '@/data/tours';
 import {
   BUILDER_UI,
   FOOD_PACKAGE_EUR,
+  FOOD_TOUR_ID,
   GUIDE_FEES,
   TOUR_EXTRAS,
   builderTotals,
 } from '@/data/builder';
+import {
+  fetchWalkingRoute,
+  fmtDistance,
+  planRemainingMinutes,
+  planRoutePoints,
+} from '@/lib/route';
 
 // Guest country dial codes — most guests are outside Turkey (Hamed, 2026-11-21).
 const DIAL_CODES: { name: string; dial: string }[] = [
@@ -78,8 +85,13 @@ export default function BookingClient({
     return () => document.removeEventListener('mousedown', onDoc);
   }, []);
 
-  // Drop lines whose tour no longer exists (stale carts from older versions).
-  const items = rawItems.filter((it) => byId[it.tourId] && TOURS[it.tourId]);
+  // Drop lines whose tour no longer exists (stale carts from older
+  // versions). The food tour is never a fixed-cart line (Ergin,
+  // 2026-12-05): it lives in the plan as a block, so a stale line
+  // for it is dropped here too and can never double up.
+  const items = rawItems.filter(
+    (it) => it.tourId !== FOOD_TOUR_ID && byId[it.tourId] && TOURS[it.tourId],
+  );
 
   const totals = useMemo(
     () => cartTotals(items, byId, prices.depositPercent),
@@ -100,7 +112,39 @@ export default function BookingClient({
   );
   const planHotel = TOUR_EXTRAS.find((e) => e.id === 'hotel-pickup');
   const planHotelOn = !!plan.extras['hotel-pickup'];
-  const planRemaining = plan.duration * 60 - pt.visitMinutes;
+  // Walking time and distance for the plan come from the SAME
+  // shared route helper the builder uses (Ergin, 2026-12-05), so
+  // the remaining time shown here always equals the builder's for
+  // the same plan. Before, this page subtracted the visits only
+  // and the two surfaces could disagree.
+  const [planRoute, setPlanRoute] = useState<{ minutes: number; meters: number } | null>(null);
+  const planSelKey = plan.sel.map((s) => s.id).join(',');
+  useEffect(() => {
+    let live = true;
+    const pts = planRoutePoints(plan.sel);
+    if (pts.length < 2) {
+      setPlanRoute(null);
+      return;
+    }
+    fetchWalkingRoute(pts)
+      .then((r) => {
+        if (live) setPlanRoute(r ? { minutes: r.minutes, meters: r.meters } : null);
+      })
+      .catch(() => {
+        if (live) setPlanRoute(null);
+      });
+    return () => {
+      live = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [planSelKey]);
+  const planRemaining = planRemainingMinutes(
+    plan.duration,
+    pt.visitMinutes,
+    planRoute?.minutes ?? null,
+  );
+  const [hotelError, setHotelError] = useState(false);
+  const [editing, setEditing] = useState<Record<number, boolean>>({});
   const fmtPlanTime = (min: number) => {
     if (min < 60) return `${min} ${bu.min_s}`;
     const h = Math.floor(min / 60);
@@ -210,7 +254,23 @@ export default function BookingClient({
     return L.join('\n');
   }
 
+  // The hotel meeting extra is bookable from this review too
+  // (Ergin, 2026-12-05): same plan slice, same rule as the builder,
+  // no hotel name means neither send path fires.
+  function planHotelInvalid(): boolean {
+    if (planActive && planHotelOn && !plan.hotelName.trim()) {
+      setHotelError(true);
+      document
+        .getElementById('bk-extras')
+        ?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return true;
+    }
+    setHotelError(false);
+    return false;
+  }
+
   function confirm() {
+    if (planHotelInvalid()) return;
     window.open(
       `https://wa.me/${prices.whatsapp}?text=${encodeURIComponent(buildMessage())}`,
       '_blank',
@@ -222,6 +282,7 @@ export default function BookingClient({
   // entire unified basket. The guest picks at this final step.
   async function sendEmail() {
     if (mailState === 'sending') return;
+    if (planHotelInvalid()) return;
     const rawPhone = phone.trim();
     const fullPhone = rawPhone
       ? rawPhone.startsWith('+')
@@ -292,6 +353,19 @@ export default function BookingClient({
               ·{' '}
               <Link href={`/${locale}#tb-guests`} className="cart-add-more">
                 {planGuests} {u.guests} · {bu.change_btn}
+              </Link>{' '}
+              ·{' '}
+              <Link href={`/${locale}#tb-date`} className="cart-add-more">
+                {meta.date || bu.sum_date} · {bu.change_btn}
+              </Link>{' '}
+              ·{' '}
+              <Link href={`/${locale}#tb-start`} className="cart-add-more">
+                {plan.startTime || bu.sum_time} · {bu.change_btn}
+              </Link>{' '}
+              ·{' '}
+              <Link href={`/${locale}#itinerary`} className="cart-add-more">
+                {plan.sel.length}{' '}
+                {plan.sel.length === 1 ? bu.place_one : bu.places_word} · {bu.change_btn}
               </Link>
             </p>
             <div className="cart-item-controls">
@@ -302,12 +376,13 @@ export default function BookingClient({
                 <span>{fmtMoney('EUR', pt.guideFee)}</span>
               </div>
               {pt.lines.map((l) => (
-                <div className="bk-plan-line" key={l.a.id}>
+                <Fragment key={l.a.id}>
+                <div className="bk-plan-line">
                   <span>
                     {l.a.content[locale].name}
                     <span className="bk-plan-detail">
                       {l.a.kind === 'ticket' && l.sel.ticket
-                        ? `${l.sel.ticket === 'fast' ? bu.ticket_fast : bu.ticket_normal} · ${planGuests} ${u.guests} · ${bu.approx} ${fmtPlanTime(l.a.minutes)}`
+                        ? `${l.sel.ticket === 'fast' ? bu.ticket_fast : bu.ticket_normal} · ${planGuests} ${u.guests} · ${bu.approx} ${fmtPlanTime(l.a.minutes)} · ${bu.entrance_line.replace('{price}', fmtMoney('EUR', l.a.ticket![l.sel.ticket === 'fast' ? 'fast' : 'normal']))}`
                         : l.a.kind === 'group'
                           ? `${fmtMoney('EUR', l.a.groupPrice ?? 0)} ${bu.per_group} · ${bu.approx} ${fmtPlanTime(l.a.minutes)}`
                           : l.a.kind === 'block'
@@ -331,9 +406,11 @@ export default function BookingClient({
                     )}
                   </span>
                   <span>
-                    {l.a.kind === 'block' && !plan.foodPkg
-                      ? bu.food_nocharge
-                      : fmtMoney('EUR', l.amount)}
+                    {l.a.kind === 'free'
+                      ? bu.free_word
+                      : l.a.kind === 'block'
+                        ? bu.food_nocharge
+                        : fmtMoney('EUR', l.amount)}
                     <button
                       type="button"
                       className="remove"
@@ -343,6 +420,21 @@ export default function BookingClient({
                     </button>
                   </span>
                 </div>
+                {l.a.kind === 'block' && plan.foodPkg && (
+                  <>
+                    <div className="bk-plan-line">
+                      <span>
+                        {bu.food_pkg_title}
+                        <span className="bk-plan-detail">
+                          {fmtMoney('EUR', FOOD_PACKAGE_EUR)} × {planGuests} {u.guests}
+                        </span>
+                      </span>
+                      <span>{fmtMoney('EUR', FOOD_PACKAGE_EUR * planGuests)}</span>
+                    </div>
+                    <p className="small bk-pkg-list">{bu.food_pkg_line}</p>
+                  </>
+                )}
+                </Fragment>
               ))}
               {pt.ticketsFee > 0 && (
                 <div className="bk-plan-line">
@@ -363,9 +455,83 @@ export default function BookingClient({
                 <span>{bu.visit_label}</span>
                 <span>{fmtPlanTime(pt.visitMinutes)}</span>
               </div>
+              {planRoute && (
+                <div className="bk-plan-line">
+                  <span>{bu.walk_label}</span>
+                  <span>{fmtPlanTime(planRoute.minutes)}</span>
+                </div>
+              )}
+              {planRoute && (
+                <div className="bk-plan-line">
+                  <span>{bu.dist_label}</span>
+                  <span>{fmtDistance(planRoute.meters, locale)}</span>
+                </div>
+              )}
               <div className="bk-plan-line">
                 <span>{bu.time_left}</span>
                 <span>{fmtPlanTime(Math.max(0, planRemaining))}</span>
+              </div>
+              {/* Tour extras on the review too (Ergin, 2026-12-05):
+                  the same TOUR_EXTRAS data and the same plan slice
+                  as the builder, so the hotel meeting can be added
+                  or changed here and every total follows. The
+                  vehicle transfer stays available:false and is
+                  never rendered. */}
+              <div className="bk-extras" id="bk-extras">
+                <span className="bk-extras-title">{bu.extras_title}</span>
+                {TOUR_EXTRAS.filter((ex) => ex.available !== false).map((ex) => {
+                  const on = !!plan.extras[ex.id];
+                  return (
+                    <div key={ex.id}>
+                      <label className="cart-check cart-ticket-check">
+                        <input
+                          type="checkbox"
+                          checked={on}
+                          onChange={() =>
+                            setPlan({
+                              extras: { ...plan.extras, [ex.id]: !on },
+                            })
+                          }
+                        />
+                        <span>
+                          {bu[ex.titleKey]}: +{fmtMoney('EUR', ex.price)} {bu.per_group}
+                        </span>
+                      </label>
+                      {ex.descKeys.map((k) => (
+                        <p className="small" key={k}>
+                          {bu[k]}
+                        </p>
+                      ))}
+                      {ex.id === 'hotel-pickup' && on && (
+                        <div className="cart-inputs-grid">
+                          <label className="cart-field">
+                            <span>{bu.hotel_name_label}</span>
+                            <input
+                              id="bk-hotel-name"
+                              value={plan.hotelName}
+                              onChange={(e) => setPlan({ hotelName: e.target.value })}
+                              placeholder={bu.hotel_name_ph}
+                              autoComplete="off"
+                            />
+                          </label>
+                          <label className="cart-field">
+                            <span>{bu.hotel_addr_label}</span>
+                            <input
+                              value={plan.hotelAddr}
+                              onChange={(e) => setPlan({ hotelAddr: e.target.value })}
+                              placeholder={bu.hotel_addr_ph}
+                            />
+                          </label>
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+                {hotelError && (
+                  <p className="small" role="alert">
+                    {bu.need_hotel}
+                  </p>
+                )}
               </div>
             </div>
           </div>
@@ -375,6 +541,17 @@ export default function BookingClient({
           const tourDef = TOURS[it.tourId];
           if (!tp || !tourDef) return null;
           const c = tourDef.content[locale];
+          // Values chosen on the tour page arrive prefilled and are
+          // shown as one compact summary line (Ergin, 2026-12-05);
+          // the full controls open only behind the Edit toggle.
+          const summaryParts = [`${it.date || '-'} · ${it.people} ${u.guests}`];
+          if (tp.luxuryGroup)
+            summaryParts.push(it.tier === 'luxury' ? u.tier_luxury : u.tier_standard);
+          if (tp.ticket && it.ticket) summaryParts.push(u.add_ticket);
+          if (tp.ticket && it.skip) summaryParts.push(u.skip_add || 'Skip-the-line');
+          if (tp.tastingPackage)
+            summaryParts.push(it.foodPkg ? u.food_pkg_title : u.food_own_line);
+          const itemSummary = summaryParts.join(' · ');
           return (
             <div className="cart-item" key={idx}>
               <div className="cart-item-head">
@@ -394,6 +571,21 @@ export default function BookingClient({
                   </div>
                 </div>
               </div>
+              {!editing[idx] ? (
+                <div className="bk-item-summary">
+                  <span>{itemSummary}</span>
+                  <button
+                    type="button"
+                    className="bk-edit-toggle"
+                    onClick={() => setEditing((p) => ({ ...p, [idx]: true }))}
+                  >
+                    {bu.change_btn}
+                  </button>
+                  <button type="button" className="remove" onClick={() => remove(idx)}>
+                    {u.remove}
+                  </button>
+                </div>
+              ) : (
               <div className="cart-item-controls">
                 <div className="cart-inputs-grid">
                   <label className="cart-field">
@@ -497,8 +689,16 @@ export default function BookingClient({
                   <button type="button" className="remove" onClick={() => remove(idx)}>
                     {u.remove}
                   </button>
+                  <button
+                    type="button"
+                    className="bk-edit-toggle"
+                    onClick={() => setEditing((p) => ({ ...p, [idx]: false }))}
+                  >
+                    {bu.edit_done}
+                  </button>
                 </div>
               </div>
+              )}
             </div>
           );
         })}
@@ -593,9 +793,12 @@ export default function BookingClient({
           const dt = displayTotals(items, byId, prices.depositPercent);
           return (
             <div>
+              {/* One headline total for the whole basket (Ergin,
+                  2026-12-05): fixed items plus the day plan, never
+                  fixed-only with the plan appended below. */}
               <div className="trow">
                 <span>{u.total}</span>
-                <span>{fmtMoneyD('EUR', dt.subtotal)}</span>
+                <span>{fmtMoneyD('EUR', dt.subtotal + (planActive ? pt.total : 0))}</span>
               </div>
               <div className="trow dep">
                 <span>
@@ -608,18 +811,12 @@ export default function BookingClient({
                 <span>{fmtMoneyD('EUR', dt.remainder)}</span>
               </div>
               {planActive && (
-                <>
-                  <div className="trow">
-                    <span>
-                      {bu.summary_tour} ({plan.duration} {bu.hours_word})
-                    </span>
-                    <span>{fmtMoneyD('EUR', pt.total)}</span>
-                  </div>
-                  <div className="trow">
-                    <span>{bu.combined_label}</span>
-                    <span>{fmtMoneyD('EUR', dt.subtotal + pt.total)}</span>
-                  </div>
-                </>
+                <div className="trow">
+                  <span>
+                    {bu.summary_tour} ({plan.duration} {bu.hours_word})
+                  </span>
+                  <span>{fmtMoneyD('EUR', pt.total)}</span>
+                </div>
               )}
             </div>
           );

@@ -470,7 +470,7 @@ h2.sec{font-size:29px;margin-bottom:6px}
 .td-mobile-cta{display:none}
 .td-mc-price small{display:block;font-size:11px;font-weight:700;color:var(--ink-soft)}
 .td-mc-price strong{font-size:17px;font-weight:900;color:var(--ink)}
-.td-mc-btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:10px 18px;border-radius:9px;background:var(--accent-deep);color:#fff;font-size:14px;font-weight:800;text-decoration:none;white-space:nowrap}
+.td-mc-btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:10px 18px;border-radius:999px;background:#111;color:#fff;font-size:14px;font-weight:800;text-decoration:none;white-space:nowrap}
 .td-main{display:grid;grid-template-columns:minmax(0,1fr) 365px;gap:38px;align-items:start}
 .td-story{display:flex;flex-direction:column;gap:22px;min-width:0}
 .td-story-card{background:#fff;border:1px solid #E3E8EF;border-left:3.5px solid #C6A15B;border-radius:14px;padding:24px 26px;box-shadow:0 4px 16px -8px rgba(26,43,73,.08)}
@@ -522,8 +522,8 @@ h2.sec{font-size:29px;margin-bottom:6px}
 .field label{display:block;font-size:13px;font-weight:700;margin-bottom:5px}
 .field input,.field select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff;min-height:44px}
 .field input:focus,.field select:focus{outline:2px solid var(--accent-deep);outline-offset:0;border-color:transparent}
-.confirm-btn{width:100%;background:var(--accent-deep);color:#fff;border:none;border-radius:9px;padding:14px;font:inherit;font-weight:800;font-size:16px;cursor:pointer}
-.confirm-btn:hover{background:var(--accent-deep-hover)}
+.confirm-btn{width:100%;background:#111;color:#fff;border:none;border-radius:999px;padding:14px;font:inherit;font-weight:800;font-size:16px;cursor:pointer}
+.confirm-btn:hover{background:#000}
 .bk-tier-grid{display:grid;grid-template-columns:1fr;gap:8px}
 .bk-tier-btn{display:flex;align-items:center;width:100%;text-align:left;padding:11px 13px;min-height:44px;border-radius:10px;border:1.5px solid #CBD5E1;background:#fff;color:var(--ink);font:inherit;font-size:13.5px;font-weight:600;line-height:1.35;cursor:pointer;transition:border-color .16s ease,background .16s ease}
 .bk-tier-btn.is-selected{border-color:#1A2B49;background:#F0F4FA;font-weight:700}
@@ -535,9 +535,9 @@ h2.sec{font-size:29px;margin-bottom:6px}
 .bk-live-total{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:12px 14px;margin-bottom:14px;border-radius:10px;background:var(--mist);border:1px solid var(--line)}
 .bk-live-total span{font-size:12.5px;font-weight:700;color:var(--ink-soft)}
 .bk-live-total strong{font-size:16.5px;font-weight:900;color:var(--ink);font-variant-numeric:tabular-nums;text-align:right}
-.bk-primary-btn{width:100%;min-height:48px;background:var(--accent-deep);color:#fff;border:none;border-radius:10px;padding:13px 16px;font:inherit;font-weight:800;font-size:15.5px;cursor:pointer;transition:background .15s ease}
-.bk-primary-btn:hover{background:var(--accent-deep-hover)}
-.bk-add-btn{width:100%;min-height:46px;margin-top:8px;background:#fff;color:var(--ink);border:1.5px solid #CBD5E1;border-radius:10px;padding:11px 14px;font:inherit;font-weight:700;font-size:14.5px;cursor:pointer;transition:background .15s ease,border-color .15s ease}
+.bk-primary-btn{width:100%;min-height:48px;background:#111;color:#fff;border:none;border-radius:999px;padding:13px 16px;font:inherit;font-weight:800;font-size:15.5px;cursor:pointer;transition:background .15s ease}
+.bk-primary-btn:hover{background:#000}
+.bk-add-btn{width:100%;min-height:46px;margin-top:8px;background:#fff;color:var(--ink);border:1.5px solid #CBD5E1;border-radius:999px;padding:11px 14px;font:inherit;font-weight:700;font-size:14.5px;cursor:pointer;transition:background .15s ease,border-color .15s ease}
 .bk-add-btn:hover{background:var(--mist);border-color:#94A3B8}
 .bk-add-btn.is-added{background:#1A2B49;border-color:#1A2B49;color:#fff}
 .bk-trust-note{margin:0 0 12px;font-size:12px;line-height:1.45;text-align:center;color:var(--ink-soft)}
@@ -1938,8 +1938,8 @@ footer.site a.gp-chan-btn{color:#fff}
   .tb-ticket-price{flex:1 1 100%;margin-left:28px;font-size:13.5px;white-space:nowrap}
 }
 .tb-hint{color:#B3261E;font-weight:700;font-size:14px;margin:0 0 12px}
-.tb-add-btn{width:100%;padding:16px;background:var(--tb-navy);color:#fff;border:0;border-radius:13px;font-size:16.5px;font-weight:900;letter-spacing:.12em;cursor:pointer;font-family:inherit;transition:background .15s ease}
-.tb-add-btn:hover{background:#1B3A56}
+.tb-add-btn{width:100%;padding:16px;background:#111;color:#fff;border:0;border-radius:999px;font-size:16.5px;font-weight:900;letter-spacing:.12em;cursor:pointer;font-family:inherit;transition:background .15s ease}
+.tb-add-btn:hover{background:#000}
 .tb-added-row{display:flex;gap:10px;align-items:stretch}
 .tb-added-btn{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:15px;background:var(--tb-gold);color:var(--tb-navy2);border-radius:13px;font-size:15.5px;font-weight:900;letter-spacing:.1em}
 .tb-remove-btn{padding:0 20px;background:#fff;border:2px solid #D97757;color:#B3261E;border-radius:13px;font-weight:800;font-size:14px;letter-spacing:.08em;cursor:pointer;font-family:inherit}
@@ -1997,7 +1997,7 @@ footer.site a.gp-chan-btn{color:#fff}
 .tb-closed-guard{background:#FDF0EC;border:1.5px solid #D97757;color:#8C2D12;border-radius:12px;padding:13px 15px;margin:0 0 18px;display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
 .tb-closed-guard p{margin:0;font-size:14.5px;font-weight:700;line-height:1.5}
 .tb-closed-guard .tb-remove-btn{flex:none;padding:9px 14px}
-.tb-review-btn{width:100%;margin-top:18px;padding:15px;background:var(--tb-gold);color:var(--tb-navy2);border:0;border-radius:13px;font-size:16px;font-weight:900;letter-spacing:.12em;cursor:pointer;font-family:inherit}
+.tb-review-btn{width:100%;margin-top:18px;padding:15px;background:#111;color:#fff;border:0;border-radius:999px;font-size:16px;font-weight:900;letter-spacing:.12em;cursor:pointer;font-family:inherit}
 .tb-review-btn:disabled{opacity:.45;cursor:default}
 a.tb-review-btn{display:block;text-align:center;text-decoration:none;box-sizing:border-box}
 /* Unified basket additions (2026-12-05): the final-review summary
@@ -2022,8 +2022,22 @@ a.tb-review-btn{display:block;text-align:center;text-decoration:none;box-sizing:
 .tb-phone-row{display:flex;gap:10px}
 .tb-phone-row select{flex:0 0 168px;width:168px}
 .tb-phone-row input{flex:1}
-.tb-send-btn{width:100%;padding:16px;background:var(--tb-navy);color:#fff;border:0;border-radius:13px;font-size:16.5px;font-weight:900;letter-spacing:.12em;cursor:pointer;font-family:inherit}
+.tb-send-btn{width:100%;padding:16px;background:#111;color:#fff;border:0;border-radius:999px;font-size:16.5px;font-weight:900;letter-spacing:.12em;cursor:pointer;font-family:inherit}
 .tb-send-btn:disabled{opacity:.55;cursor:default}
+.tb-send-wa{margin-top:10px}
+/* Completion pass (Ergin, 2026-12-05): one-tap add on free-place
+   card heads, the tasting package's included list under its own
+   line, and the booking review's compact item summary, extras
+   block and remove link. */
+.tb-quick-add{margin-left:auto;flex:none;background:#111;color:#fff;border:0;border-radius:999px;padding:7px 14px;font-family:inherit;font-size:13px;font-weight:800;cursor:pointer}
+.tb-quick-add.on{background:var(--tb-gold);color:var(--tb-navy2)}
+.tb-pkg-list{margin:2px 0 8px;font-size:13px;line-height:1.5;color:#5D6B82}
+.bk-pkg-list{margin:2px 0 6px}
+.bk-item-summary{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:14.5px;color:var(--ink)}
+.bk-edit-toggle{background:none;border:0;padding:0;font-family:inherit;font-size:14px;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.bk-extras{margin-top:14px;border-top:1px solid var(--tb-line);padding-top:12px}
+.bk-extras-title{display:block;font-size:12px;font-weight:800;letter-spacing:.12em;color:#5D6B82;margin-bottom:8px}
+.bk-remove-link{display:block;margin:10px auto 0;background:none;border:0;font-family:inherit;font-size:13.5px;font-weight:700;color:#8A2F23;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .tb-form-ok{color:#14632F;font-weight:700;font-size:15px;margin:14px 0 0}
 .tb-form-err{color:#B3261E;font-weight:700;font-size:15px;margin:14px 0 0}
 /* TRT tabii feature */
@@ -2128,12 +2142,25 @@ a.tb-review-btn{display:block;text-align:center;text-decoration:none;box-sizing:
      it on the homepage, so the padding read as a tall dead ivory
      gap between the booking form and Discover. End-of-page
      clearance lives on the footer, as on every other page. */
-  .tb-cartbar{display:flex;align-items:center;justify-content:space-between;gap:12px;position:fixed;left:10px;right:10px;bottom:78px;z-index:90;background:#10283E;color:#fff;border-radius:14px;padding:10px 12px 10px 16px;box-shadow:0 12px 30px rgba(16,40,62,.35);transform:translateY(160%);opacity:0;pointer-events:none;transition:transform .45s cubic-bezier(.22,.9,.3,1),opacity .35s ease}
+  .tb-cartbar{display:flex;align-items:center;justify-content:space-between;gap:12px;position:fixed;left:10px;right:10px;bottom:78px;z-index:90;background:#fff;color:var(--ink);border:1px solid var(--tb-line);border-radius:16px;padding:10px 12px 10px 16px;box-shadow:0 12px 30px rgba(16,40,62,.22);transform:translateY(160%);opacity:0;pointer-events:none;transition:transform .45s cubic-bezier(.22,.9,.3,1),opacity .35s ease}
   .tb-cartbar.show{transform:none;opacity:1;pointer-events:auto}
   .tb-cartbar-info{display:flex;flex-direction:column;line-height:1.25;min-width:0}
   .tb-cartbar-info b{font-size:17px}
-  .tb-cartbar-info span{font-size:12px;color:#C9D4E4}
-  .tb-cartbar-btn{background:#C6A15B;color:#10283E;border:none;font-family:inherit;font-weight:800;font-size:13.5px;padding:10px 14px;border-radius:10px;cursor:pointer;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center}
+  .tb-cartbar-info span{font-size:12px;color:#5D6B82}
+  .tb-cartbar-btn{background:#111;color:#fff;border:none;font-family:inherit;font-weight:800;font-size:13.5px;padding:10px 16px;border-radius:999px;cursor:pointer;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center}
+}
+@media (min-width:1024px){
+  /* Desktop sticky action bar (Ergin, 2026-12-05): the same bar
+     the phone shows, floating over the builder's final steps, with
+     the combined total and the one review action. */
+  .tb-cartbar{display:flex;align-items:center;justify-content:space-between;gap:14px;position:fixed;left:50%;bottom:24px;width:min(760px,calc(100% - 48px));z-index:90;background:#fff;color:var(--ink);border:1px solid var(--tb-line);border-radius:16px;padding:12px 14px 12px 20px;box-shadow:0 14px 34px rgba(16,40,62,.22);transform:translate(-50%,180%);opacity:0;pointer-events:none;transition:transform .45s cubic-bezier(.22,.9,.3,1),opacity .35s ease}
+  .tb-cartbar.show{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+  .tb-cartbar.show.hide-end{transform:translate(-50%,180%);opacity:0;pointer-events:none}
+  .tb-cartbar-info{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+  .tb-cartbar-info b{font-size:18px}
+  .tb-cartbar-info span{font-size:12.5px;color:#5D6B82}
+  .tb-cartbar-btn{background:#111;color:#fff;border:none;font-family:inherit;font-weight:800;font-size:14px;padding:11px 18px;border-radius:999px;cursor:pointer;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center}
+  .tb-cartbar-icon{color:#C6A15B;flex:none}
 }
 @media (min-width:1024px){
   /* Builder flow (2026-12-03): the steps now run in one numbered

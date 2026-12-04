@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { cookies } from 'next/headers';
 import AddToBooking from '@/components/AddToBooking';
+import FoodPlanBox from '@/components/FoodPlanBox';
 import TourFacts from '@/components/TourFacts';
 import { tourFacts } from '@/data/facts';
 import NatGeoFilm from '@/components/NatGeoFilm';
@@ -190,9 +191,16 @@ export default async function TourPage({
   const seasonal = SEASONAL_TOURS.includes(slug);
   const requestOnly = REQUEST_ONLY_TOURS.includes(slug);
   const noPrice = seasonal || requestOnly;
-  // Seasonal and request-only tours are never addable as a second tour.
+  // Seasonal and request-only tours are never addable as a second
+  // tour. The food tour is not either (Ergin, 2026-12-05): it is a
+  // builder plan block, never a fixed-cart item, so it stays out of
+  // every fixed-cart path, this list included.
   const others = TOUR_ORDER.filter(
-    (id) => id !== slug && !SEASONAL_TOURS.includes(id) && !REQUEST_ONLY_TOURS.includes(id),
+    (id) =>
+      id !== slug &&
+      id !== 'food-tour' &&
+      !SEASONAL_TOURS.includes(id) &&
+      !REQUEST_ONLY_TOURS.includes(id),
   ).map((id) => ({
     id,
     name: TOURS[id].content[loc].name,
@@ -527,7 +535,11 @@ export default async function TourPage({
                       <div className="td-bb-ticket-hint">{copy.ticketAvailable}</div>
                     ) : null}
                   </div>
-                  <AddToBooking locale={loc} u={u} tourId={slug} price={tp} others={others} />
+                  {slug === 'food-tour' ? (
+                    <FoodPlanBox locale={loc} u={u} price={tp} />
+                  ) : (
+                    <AddToBooking locale={loc} u={u} tourId={slug} price={tp} others={others} />
+                  )}
                 </>
               )}
             </aside>
