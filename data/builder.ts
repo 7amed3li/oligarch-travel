@@ -1852,7 +1852,7 @@ export const BUILDER_UI: Record<Locale, any> = {
    "f_whatsapp": "NUMÉRO WHATSAPP",
    "f_whatsapp_ph": "555 123 45 67",
    "fast_note": "Les billets coupe-file peuvent réduire le temps de file, mais ne garantissent jamais une attente nulle.",
-   "fee_disclaimer": "Uniquement les frais de guide privé pour votre groupe. Les billets, le transport et les transferts ainsi que les autres dépenses ne sont pas inclus.",
+   "fee_disclaimer": "Le tarif du guide est par groupe, pas par personne : 3 heures €180, 6 heures €235 pour tout votre groupe, jusqu'à 8 personnes. Sur les plateformes, le tarif est souvent par personne ; ici, il ne change pas avec le nombre de participants. Les billets, le transport et les transferts ainsi que les autres dépenses ne sont pas inclus.",
    "free_badge": "GRATUIT",
    "free_word": "GRATUIT",
    "from_word": "À partir de",

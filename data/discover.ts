@@ -1627,4 +1627,93 @@ export const CULTURE_TOPICS: CultureTopic[] = [
       ]
     },
   },
+  {
+    // Winter guide for French visitors (2026-12-04, cycle 7): FR is the
+    // full article; the other locales carry the same verified facts in
+    // shorter form. Facts: Feb 2025 French visitors 51,160
+    // (atourguideinconstantinople.org, from Ministry of Culture and
+    // Tourism data); Dec 2025 total 1,494,276 foreign entries, Jan 2025
+    // 1,268,660, up 8.8% YoY; winter weather from the Turkish State
+    // Meteorological Service via alystours (Dec 11.8/6.5, Jan 9.6/4.2,
+    // Feb 10.2/4.2, sunset about 17:30); BYZIST guide fee per group
+    // 3h EUR 180, 6h EUR 235, max 8 people, Four Seasons meeting point,
+    // 25% deposit; Topkapi closed Tuesdays, Grand Bazaar closed Sundays.
+    // No Dec/Jan French figure exists publicly, so none is quoted.
+    id: 'istanbul-in-winter',
+    img: '/img/di-mosque-hagia-sophia.webp',
+    img2: '/img/di-grand-bazaar.webp',
+    title: {
+      en: 'Istanbul in winter: the city without the crowds',
+      de: 'Istanbul im Winter: die Stadt ohne die Massen',
+      zh: '冬天的伊斯坦布尔：没有人群的城市',
+      tr: 'Kışın İstanbul: kalabalıksız şehir',
+      ru: 'Стамбул зимой: город без толп',
+      "fr": "Istanbul en hiver : la ville sans la foule"
+    },
+    teaser: {
+      en: '51,160 French visitors in February, shorter queues and covered bazaars: winter is Istanbul’s quiet season.',
+      de: '51.160 französische Besucher im Februar, kürzere Schlangen und überdachte Basare: Der Winter ist Istanbuls ruhige Jahreszeit.',
+      zh: '二月有 51,160 名法国游客，队伍更短，巴扎有顶：冬天是伊斯坦布尔最安静的季节。',
+      tr: 'Şubatta 51.160 Fransız ziyaretçi, daha kısa kuyruklar ve kapalı çarşılar: kış, İstanbul’un sakin mevsimidir.',
+      ru: '51 160 французских гостей в феврале, очереди короче, а базары под крышей: зима, спокойный сезон Стамбула.',
+      "fr": "51 160 visiteurs français en février, des files plus courtes et des bazars couverts : l'hiver est la saison calme d'Istanbul."
+    },
+    seoTitle: {
+      en: 'Istanbul in Winter: Weather, Queues and Visits | Discover Istanbul',
+      de: 'Istanbul im Winter: Wetter, Wartezeiten und Besuche | Istanbul entdecken',
+      zh: '冬天的伊斯坦布尔：天气、排队与参观 | 探索伊斯坦布尔',
+      tr: "Kışın İstanbul: Hava, Kuyruklar ve Ziyaretler | İstanbul'u Keşfedin",
+      ru: 'Стамбул зимой: погода, очереди и визиты | Открыть Стамбул',
+      "fr": "Istanbul en hiver : météo, files d'attente et visites | Découvrir Istanbul"
+    },
+    seoDesc: {
+      en: 'Istanbul in winter explained: February brought 51,160 French visitors in 2025, the queues are shorter, the bazaars are covered, and a private guide costs per group, not per person.',
+      de: 'Istanbul im Winter erklärt: Im Februar 2025 kamen 51.160 französische Besucher, die Schlangen sind kürzer, die Basare überdacht, und ein privater Guide kostet pro Gruppe, nicht pro Person.',
+      zh: '冬天游伊斯坦布尔详解：2025 年 2 月有 51,160 名法国游客，队伍更短，巴扎有顶，私人导游按团收费，不是按人收费。',
+      tr: 'Kışın İstanbul: Şubat 2025’te 51.160 Fransız ziyaretçi geldi, kuyruklar daha kısa, çarşılar kapalı ve özel rehber kişi başı değil grup başı ücretlendirilir.',
+      ru: 'Стамбул зимой: в феврале 2025 года приехали 51 160 французских гостей, очереди короче, базары под крышей, а частный гид оплачивается за группу, а не с человека.',
+      "fr": "Istanbul en hiver expliqué : en février 2025, 51 160 visiteurs français sont venus, les files sont plus courtes, les bazars sont couverts, et un guide privé se paie par groupe, pas par personne."
+    },
+    body: {
+      en: [
+        'Winter is Istanbul’s quiet season. February 2025 brought 51,160 French visitors to the city, according to Ministry of Tourism data, and December 2025 saw 1,494,276 foreign entries in total. January 2025, with 1,268,660 entries, was the fastest-growing month of the year, up 8.8%. The city never stops in winter, it just moves more slowly.',
+        'The weather stays mild for a winter. December averages 11.8 degrees by day and 6.5 at night; January 9.6 and 4.2; February 10.2 and 4.2. December is the wettest of the three, January the coldest, February the driest. The sun sets around 17:30, so plan your visits for the morning and keep the covered bazaars for the afternoon. Rain falls on about 15 to 16 days in December, 16 in January and 14 in February.',
+        'Queues are shorter than in high season at Hagia Sophia, Topkapi and the Basilica Cistern, and the interiors are warm. Start inside: Hagia Sophia, Topkapi Palace, closed on Tuesdays, the Basilica Cistern underground, the Archaeology Museum, Suleymaniye and Galata Tower, then walk under the vaults of the Grand Bazaar, closed on Sundays, and the Spice Bazaar.',
+        'A private guide costs per group, not per person: 3 hours €180, 6 hours €235, for your whole group of up to 8 people. The meeting point is in front of the Four Seasons Hotel in Sultanahmet, and you book by WhatsApp with a 25% deposit. The Topkapi night programme is a summer visit, not a winter one, so do not count on it in winter. If you like visiting without the crush, winter is your season, and a guide who knows the Old City by heart will save you the hours the sun does not give you.',
+      ],
+      de: [
+        'Der Winter ist Istanbuls ruhige Jahreszeit. Im Februar 2025 kamen 51.160 französische Besucher in die Stadt, nach den Daten des Tourismusministeriums, und der Dezember 2025 zählte insgesamt 1.494.276 ausländische Einreisen. Der Januar 2025 war mit 1.268.660 Einreisen der am schnellsten wachsende Monat des Jahres, ein Plus von 8,8 %. Die Stadt steht im Winter nie still, sie bewegt sich nur langsamer.',
+        'Das Wetter bleibt mild für einen Winter. Im Dezember liegt die mittlere Temperatur bei 11,8 Grad am Tag und 6,5 in der Nacht, im Januar bei 9,6 und 4,2, im Februar bei 10,2 und 4,2. Der Dezember ist der feuchteste der drei Monate, der Januar der kälteste, der Februar der trockenste. Die Sonne geht gegen 17:30 Uhr unter, also planen Sie Ihre Besuche für den Vormittag und die überdachten Basare für den Nachmittag. Regen fällt an etwa 15 bis 16 Tagen im Dezember, 16 im Januar und 14 im Februar.',
+        'Die Schlangen sind kürzer als in der Hochsaison, an der Hagia Sophia, im Topkapi und in der Basilika-Zisterne, und drinnen ist es warm. Beginnen Sie innen: Hagia Sophia, Topkapi-Palast, dienstags geschlossen, die Basilika-Zisterne unter der Erde, das Archäologische Museum, Süleymaniye und der Galata-Turm, dann unter den Gewölben des Großen Basars, sonntags geschlossen, und des Gewürzbasars.',
+        'Ein privater Guide kostet pro Gruppe, nicht pro Person: 3 Stunden 180 €, 6 Stunden 235 €, für Ihre ganze Gruppe bis zu 8 Personen. Treffpunkt ist vor dem Four Seasons Hotel in Sultanahmet, und Sie buchen per WhatsApp mit 25 % Anzahlung. Das Topkapi-Nachtprogramm ist eine Sommerveranstaltung, keine für den Winter, also rechnen Sie im Winter nicht damit. Wenn Sie gern ohne Gedränge besuchen, ist der Winter Ihre Jahreszeit, und ein Guide, der die Altstadt auswendig kennt, spart Ihnen die Stunden, die die Sonne Ihnen nicht gibt.',
+      ],
+      zh: [
+        '冬天是伊斯坦布尔最安静的季节。根据土耳其旅游部的数据，2025 年 2 月有 51,160 名法国游客来到这座城市；2025 年 12 月外国入境总数为 1,494,276 人次。2025 年 1 月入境 1,268,660 人次，是全年增长最快的月份，同比增长 8.8%。这座城市冬天从不停摆，只是节奏慢了下来。',
+        '冬天的天气还算温和。12 月白天平均 11.8 度，夜间 6.5 度；1 月 9.6 度和 4.2 度；2 月 10.2 度和 4.2 度。12 月是三个月里最潮湿的，1 月最冷，2 月最干燥。日落大约在 17:30，请把参观安排在上午，下午留给有顶的巴扎。12 月约有 15 到 16 个雨天，1 月 16 个，2 月 14 个。',
+        '圣索菲亚、托普卡帕宫和地下水宫的队伍比旺季短，室内也暖和。先看室内：圣索菲亚、托普卡帕宫（周二闭馆）、地下水宫、考古博物馆、苏莱曼尼耶清真寺和加拉塔石塔，再去大巴扎（周日闭馆）和香料巴扎的拱顶下走走。',
+        '私人导游按团收费，不是按人收费：3 小时 180 欧元，6 小时 235 欧元，整个团最多 8 人。集合点在苏丹艾哈迈德的四季酒店门前，用 WhatsApp 预订，付 25% 定金。托普卡帕夜游是夏天的项目，不是冬天的，冬天不要指望它。如果您喜欢不拥挤地参观，冬天就是您的季节；一位熟知老城的导游，会帮您省下太阳不给您的那几个小时。',
+      ],
+      tr: [
+        'Kış, İstanbul’un sakin mevsimidir. Turizm Bakanlığı verilerine göre Şubat 2025’te şehre 51.160 Fransız ziyaretçi geldi; Aralık 2025’te toplam yabancı giriş 1.494.276 oldu. 1.268.660 girişle Ocak 2025, yılın en hızlı büyüyen ayıydı, yüzde 8,8 artışla. Şehir kışın hiç durmaz, yalnızca daha yavaş akar.',
+        'Hava, kış için ılıman kalır. Aralıkta gündüz ortalama 11,8, gece 6,5 derece; ocakta 9,6 ve 4,2; şubatta 10,2 ve 4,2. Aralık üçün en yağışlısı, ocak en soğuğu, şubat en kurusudur. Güneş 17:30 dolaylarında batar; ziyaretleri sabaha, kapalı çarşıları öğleden sonraya bırakın. Yağmur, aralıkta 15-16 gün, ocakta 16 gün, şubatta 14 gün yağar.',
+        'Ayasofya’da, Topkapı’da ve Yerebatan Sarnıcı’nda kuyruklar yüksek sezondan kısadır, içerisi sıcaktır. İçeriden başlayın: Ayasofya, salı günleri kapalı Topkapı Sarayı, yeraltındaki Yerebatan Sarnıcı, Arkeoloji Müzesi, Süleymaniye ve Galata Kulesi; sonra pazar günleri kapalı Kapalıçarşı ile Mısır Çarşısı’nın kubbeleri altında yürüyün.',
+        'Özel rehber kişi başı değil, grup başı ücretlendirilir: 3 saat 180 €, 6 saat 235 €, 8 kişiye kadar tüm grubunuz için. Buluşma noktası Sultanahmet’teki Four Seasons Oteli önü; rezervasyon WhatsApp ile, yüzde 25 kapora ile yapılır. Topkapı gece programı bir yaz etkinliğidir, kışın değil; kışın ona güvenmeyin. Kalabalıksız gezmeyi seviyorsanız kış sizin mevsiminizdir; eski şehri avucunun içi gibi bilen bir rehber, güneşin size vermediği saatleri kazandırır.',
+      ],
+      ru: [
+        'Зима, спокойный сезон Стамбула. В феврале 2025 года в город приехали 51 160 французских гостей, по данным Министерства туризма, а в декабре 2025 года общее число иностранных въездов составило 1 494 276. Январь 2025 года, 1 268 660 въездов, стал самым быстрорастущим месяцем года, плюс 8,8 %. Зимой город не останавливается, он просто движется медленнее.',
+        'Погода для зимы остаётся мягкой. В декабре в среднем 11,8 днём и 6,5 ночью, в январе 9,6 и 4,2, в феврале 10,2 и 4,2. Декабрь, самый влажный из трёх месяцев, январь, самый холодный, февраль, самый сухой. Солнце садится около 17:30, поэтому планируйте осмотры на утро, а крытые базары оставьте на вторую половину дня. Дождь идёт примерно 15–16 дней в декабре, 16 в январе и 14 в феврале.',
+        'Очереди короче, чем в высокий сезон: в Айя-Софии, в Топкапы и в Цистерне Базилика, а внутри тепло. Начните с интерьеров: Айя-София, дворец Топкапы, закрыт по вторникам, подземная Цистерна Базилика, Археологический музей, Сулеймание и Галатская башня, а потом пройдитесь под сводами Гранд-базара, закрыт по воскресеньям, и Египетского базара.',
+        'Частный гид оплачивается за группу, а не с человека: 3 часа, 180 евро, 6 часов, 235 евро, для всей вашей группы до 8 человек. Место встречи, перед отелем Four Seasons в Султанахмете, а бронируют через WhatsApp с предоплатой 25 %. Ночная программа Топкапы, это летняя программа, а не зимняя, так что зимой на неё не рассчитывайте. Если вам нравится осматривать город без толпы, зима, ваш сезон, а гид, который знает Старый город как свои пять пальцев, сбережёт вам часы, которых не даёт солнце.',
+      ],
+      "fr": [
+       "L'hiver est la saison calme d'Istanbul. En février 2025, 51 160 visiteurs français sont entrés dans la ville, selon les données du ministère du Tourisme, et décembre 2025 a accueilli 1 494 276 visiteurs étrangers au total. Janvier 2025, avec 1 268 660 entrées, a été le mois qui a le plus progressé dans l'année, en hausse de 8,8 %. La ville ne s'arrête jamais en hiver, elle respire simplement plus lentement.",
+       "Le temps reste doux pour un hiver. En décembre, la moyenne est de 11,8 degrés le jour et 6,5 la nuit ; en janvier, 9,6 et 4,2 ; en février, 10,2 et 4,2. Décembre est le plus humide des trois, janvier le plus froid, février le plus sec. Le soleil se couche vers 17h30, alors prévoyez vos visites le matin et gardez les bazars couverts pour l'après-midi.",
+       "C'est aussi la saison des files courtes. À Sainte-Sophie, à Topkapi et à la Citerne Basilique, l'attente est plus courte qu'en haute saison, et l'intérieur des monuments se visite au chaud. Les jours de pluie, 15 à 16 en décembre, 16 en janvier et 14 en février, sont faits pour les lieux couverts.",
+       "Commencez par les intérieurs : Sainte-Sophie, le palais de Topkapi, fermé le mardi, la Citerne Basilique sous terre, le musée archéologique, Süleymaniye et la tour de Galata. Puis passez sous les voûtes du Grand Bazar, fermé le dimanche, et du Marché aux épices, où les lampes, les tapis et les épices se regardent à l'abri de la pluie.",
+       "Avec un guide privé, le prix est par groupe, pas par personne : 3 heures €180, 6 heures €235, pour tout votre groupe jusqu'à 8 personnes. Le rendez-vous est devant l'hôtel Four Seasons, à Sultanahmet, et la demande se fait par WhatsApp avec 25 % d'acompte. Aucun paiement ne passe par le site, juste le plan.",
+       "Le soir tombe tôt, vers 17h30, et c'est le moment de ralentir : un thé chaud dans un café de Sultanahmet, puis la vieille ville sous les lumières. Le programme nocturne de Topkapi, lui, est une visite d'été, il ne faut pas compter dessus en hiver.",
+       "Si vous aimez visiter sans bousculade, l'hiver est votre saison, et un guide qui connaît la vieille ville par cœur vous fera gagner les heures que le soleil ne vous donne pas."
+      ]
+    },
+  },
 ];

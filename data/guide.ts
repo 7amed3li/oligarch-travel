@@ -102,7 +102,7 @@ export const GUIDE_COPY: Record<Locale, GuideCopy> = {
       rows: [
         ['Agency', 'Oligarch Tour · TÜRSAB No. 14998'],
         ['Chamber', 'Founding Delegate, Chamber of Turkey Guides'],
-        ['Languages', 'EN · DE · 中文 (+6 licensed team)'],
+        ['Languages', 'EN · DE · TR · 中文 (+5 licensed team)'],
         ['Daily Desk', 'Hagia Sophia Ticket Office, 09:00–17:00'],
       ],
     },
@@ -152,7 +152,7 @@ export const GUIDE_COPY: Record<Locale, GuideCopy> = {
       rows: [
         ['Agentur', 'Oligarch Tour · TÜRSAB Nr. 14998'],
         ['Kammer', 'Gründungsdelegierter der Guides-Kammer'],
-        ['Sprachen', 'EN · DE · 中文 (+6 im Team)'],
+        ['Sprachen', 'EN · DE · TR · 中文 (+5 im Team)'],
         ['Täglicher Treffpunkt', 'Kasse der Hagia Sophia, 09:00–17:00'],
       ],
     },
@@ -202,7 +202,7 @@ export const GUIDE_COPY: Record<Locale, GuideCopy> = {
       rows: [
         ['机构', 'Oligarch Tour · TÜRSAB 牌照 14998'],
         ['协会', '土耳其导游协会创始代表'],
-        ['语言', 'EN · DE · 中文（团队共 9 语）'],
+        ['语言', 'EN · DE · TR · 中文（团队共 9 语）'],
         ['每日接待点', '圣索菲亚大教堂售票处 09:00–17:00'],
       ],
     },
@@ -252,7 +252,7 @@ export const GUIDE_COPY: Record<Locale, GuideCopy> = {
       rows: [
         ['Acenta', 'Oligarch Tour · TÜRSAB No: 14998'],
         ['Oda', 'Türkiye Rehberler Odası Kurucu Delegesi'],
-        ['Diller', 'EN · DE · 中文 (+6 ekip dili)'],
+        ['Diller', 'EN · DE · TR · 中文 (+5 ekip dili)'],
         ['Günlük Buluşma', 'Ayasofya Gişesi, 09:00–17:00'],
       ],
     },
@@ -292,7 +292,7 @@ export const GUIDE_COPY: Record<Locale, GuideCopy> = {
      ],
      [
       "Языки",
-      "EN · DE · 中文 (+6 в команде)"
+      "EN · DE · TR · 中文 (+5 в команде)"
      ],
      [
       "Каждый день на месте",
@@ -354,7 +354,7 @@ export const GUIDE_COPY: Record<Locale, GuideCopy> = {
      ],
      [
       "Langues",
-      "EN · DE · 中文 (+6 avec l'équipe agréée)"
+      "EN · DE · TR · 中文 (+5 avec l'équipe agréée)"
      ],
      [
       "Bureau quotidien",

@@ -299,6 +299,14 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
     return u.place_many;
   };
 
+  // Cart bar plural (2026-12-04): exactly 1 place uses the singular
+  // form, reusing the same place_one/place_many data as the voice
+  // read-back above. TR and ZH keep places_word: their one/many
+  // forms are identical, so the current "1 mekân" / "1 个景点" is
+  // already correct. Zero keeps the plural ("0 places", "0 lieux").
+  const cartPlaceWord = (n: number) =>
+    n === 1 && u.place_one !== u.place_many ? placeWord(1) : u.places_word;
+
   const selEntry = (id: string) => sel.find((s) => s.id === id);
   // Delight layer (2026-11-30): sections and cards fade up as they
   // scroll into view; the mobile cart bar pops when the basket
@@ -1496,7 +1504,7 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
         <div className="tb-cartbar-info">
           <b key={total} className="tb-total-pop">{fmtMoney('EUR', total)}</b>
           <span>
-            {sel.length} {u.places_word} · {fmtTime(totalMinutes)}
+            {sel.length} {cartPlaceWord(sel.length)} · {fmtTime(totalMinutes)}
           </span>
         </div>
         <button

@@ -20,7 +20,7 @@ const TEASER: Record<
     caption: 'Ergin Karakoyun · Sultanahmet',
     stats: [
       ['32 yrs', 'Sultanahmet'],
-      ['EN · DE · 中文', '9 team langs'],
+      ['EN · DE · TR · 中文', '9 team langs'],
       ['TÜRSAB 14998', 'Official licence'],
     ],
     cta: 'Meet Ergin & view credentials',
@@ -33,7 +33,7 @@ const TEASER: Record<
     caption: 'Ergin Karakoyun · Sultanahmet',
     stats: [
       ['32 Jahre', 'Sultanahmet'],
-      ['DE · EN · 中文', '9 Team-Sprachen'],
+      ['DE · EN · TR · 中文', '9 Team-Sprachen'],
       ['TÜRSAB 14998', 'Offizielle Lizenz'],
     ],
     cta: 'Ergin kennenlernen & Lizenz ansehen',
@@ -46,7 +46,7 @@ const TEASER: Record<
     caption: 'Ergin Karakoyun · 苏丹艾哈迈德',
     stats: [
       ['32 年', '深耕老城区'],
-      ['中文 · EN · DE', '团队 9 语种'],
+      ['中文 · EN · DE · TR', '团队 9 语种'],
       ['TÜRSAB 14998', '官方牌照'],
     ],
     cta: '认识 Ergin 并查看官方资质',
@@ -59,7 +59,7 @@ const TEASER: Record<
     caption: 'Ergin Karakoyun · Sultanahmet',
     stats: [
       ['32 Yıl', 'Sultanahmet'],
-      ['EN · DE · 中文', 'Ekipte 9 Dil'],
+      ['EN · DE · TR · 中文', 'Ekipte 9 Dil'],
       ['TÜRSAB 14998', 'Resmi Belge'],
     ],
     cta: 'Ergin’i tanıyın & belgeleri görün',
@@ -76,7 +76,7 @@ const TEASER: Record<
      "Султанахмет"
     ],
     [
-     "EN · DE · 中文",
+     "EN · DE · TR · 中文",
      "9 языков команды"
     ],
     [
@@ -97,7 +97,7 @@ const TEASER: Record<
      "Sultanahmet"
     ],
     [
-     "EN · DE · 中文",
+     "EN · DE · TR · 中文",
      "9 langues avec l'équipe"
     ],
     [

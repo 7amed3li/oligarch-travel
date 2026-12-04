@@ -1251,7 +1251,7 @@ export const UI: Record<Locale, any> = {
   "about_facts": [
    "32 years guiding",
    "Licensed professional guide",
-   "Guides in English · Deutsch · 中文",
+   "Guides in English · Deutsch · Türkçe · 中文",
    "Founding delegate, Chamber of Turkey Guides"
   ],
   "reviews_title": "What guests say",
@@ -1407,7 +1407,7 @@ export const UI: Record<Locale, any> = {
   "about_facts": [
    "Über 32 Jahre Erfahrung",
    "Lizenzierter professioneller Guide",
-   "Führungen auf Englisch · Deutsch · 中文",
+   "Führungen auf Englisch · Deutsch · Türkisch · 中文",
    "Gründungsdelegierter der Guides-Kammer"
   ],
   "reviews_title": "Was Gäste sagen",
@@ -1563,7 +1563,7 @@ export const UI: Record<Locale, any> = {
   "about_facts": [
    "32 年导览经验",
    "持证专业导游",
-   "以英语 · 德语 · 中文导览",
+   "以英语 · 德语 · 土耳其语 · 中文导览",
    "导游协会创始代表"
   ],
   "reviews_title": "游客怎么说",
@@ -1719,7 +1719,7 @@ export const UI: Record<Locale, any> = {
    "about_facts": [
      "32 yıllık rehberlik deneyimi",
      "Lisanslı profesyonel rehber",
-     "İngilizce · Almanca · Çince rehberlik",
+     "İngilizce · Almanca · Türkçe · Çince rehberlik",
      "Rehberler Odası Kurucu Delegesi"
    ],
    "reviews_title": "Misafirlerimiz Ne Diyor?",
@@ -1806,7 +1806,7 @@ export const UI: Record<Locale, any> = {
   "about_facts": [
    "32 года работы гидом",
    "Лицензированный профессиональный гид",
-   "Экскурсии на английском · Deutsch · 中文",
+   "Экскурсии на английском · немецком · турецком · 中文",
    "Делегат-основатель Палаты гидов Турции"
   ],
   "about_paras": [
@@ -1968,7 +1968,7 @@ export const UI: Record<Locale, any> = {
   "about_facts": [
    "32 ans de guidage",
    "Guide professionnel agréé",
-   "Guide en English · Deutsch · 中文",
+   "Guide en English · Deutsch · Türkçe · 中文",
    "Délégué fondateur, Chambre des guides de Turquie"
   ],
   "about_paras": [

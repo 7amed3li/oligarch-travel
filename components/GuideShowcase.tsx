@@ -255,7 +255,10 @@ export default function GuideShowcase({
               </div>
               <div className="gs-metric">
                 <div className="gs-metric-num">
-                  <span data-count="3">3</span>
+                  {/* 2026-12-04: 4 personal languages (EN/DE/TR/ZH), 9 team
+                      languages in total. The "3" was stale from before
+                      Turkish was added to Ergin's personal languages. */}
+                  <span data-count="4">4</span>
                   <span className="gs-metric-sep">/</span>
                   <span data-count="9">9</span>
                 </div>
