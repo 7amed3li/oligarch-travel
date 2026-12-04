@@ -811,7 +811,7 @@ footer.site .wrap{padding-top:60px;padding-bottom:28px}
 footer.site a{color:var(--ink)}
 footer .logo{color:var(--ink)}
 footer .logo-text small{color:var(--ink-soft)}
-.ft-grid{display:grid;grid-template-columns:1.05fr .5fr .95fr 1.15fr;gap:30px;align-items:start}
+.ft-grid{display:grid;grid-template-columns:1.05fr .55fr .85fr 1.1fr;gap:30px;align-items:start}
 .ft-brand p{margin:16px 0 0;max-width:300px;font-size:14.5px;line-height:1.65;color:var(--ink-soft)}
 .ft-col{display:flex;flex-direction:column;gap:12px;min-width:0}
 .ft-col h4{margin:0;font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
@@ -861,6 +861,7 @@ footer.site a.ft-btn-maps:active,.ft-btn-copy:active{transform:scale(.98)}
   .ft-brand p{margin-top:12px;font-size:14px}
   .ft-nav-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px;margin-top:0;border-top:1px solid var(--line)}
   .ft-nav-links a{width:100%;min-height:44px;display:flex;align-items:center;border-bottom:1px solid var(--line);background:none}
+  .ft-nav-links a.ft-disc-more{grid-column:1 / -1;margin-top:0}
   a.ft-row{min-height:56px;padding:13px 0}
   .ft-row-text b{font-size:15px}
   .ft-map-frame{height:190px}
@@ -2200,10 +2201,11 @@ h3{font-family:var(--font-display),Georgia,'Times New Roman',serif;font-weight:6
 .hero-topline,.tb-time-q,.tb-ticket-title,.tb-attractions-head,.tb-meet-title,.tb-duration-big,.tb-exp-title,.tb-exp-subtitle{font-family:var(--font-brand),Georgia,serif}
 .tb-exp-heading{font-family:var(--font-display),Georgia,serif}
 
-/* Footer Discover block: data-driven article links (CULTURE_TOPICS) */
-.ft-disc-list{display:grid;grid-template-columns:1fr 1fr;gap:3px 16px;margin-top:10px}
-.ft-disc-list a{font-size:13px;line-height:1.45;color:var(--ink-soft);text-decoration:none}
-.ft-disc-list a:hover{color:var(--gold-deep,#8a6d2f)}
+/* Footer Discover closing row: the view-all link to the Discover
+   index, set a step stronger than the article links above it. */
+.ft-nav-links a.ft-disc-more{display:inline-flex;align-items:center;gap:7px;font-weight:700;margin-top:4px}
+.ft-nav-links a.ft-disc-more svg{flex:none;transition:transform .2s ease}
+.ft-nav-links a.ft-disc-more:hover svg{transform:translateX(3px)}
 /* Builder option lead question (generic; Grand Bazaar uses the .tb-exp block since 2026-12-01) */
 .tb-options-lead{font-size:14.5px;line-height:1.55;color:var(--ink);margin:0 0 8px;font-style:italic}
 /* Top utility strip: Istanbul date / ticking time / temperature */

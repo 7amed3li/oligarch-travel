@@ -80,15 +80,22 @@ export default function Footer({ locale, u }: { locale: Locale; u: any }) {
 
           <div className="ft-col ft-discover">
             <h4>{DISCOVER_UI[locale].title}</h4>
+            {/* Footer lists stay short (five featured topics, in the
+                data file's own order); the full set of articles lives
+                on the Discover index, linked by the closing row. */}
             <div className="ft-nav-links">
-              <Link href={`${base}/discover-istanbul`}>{DISCOVER_UI[locale].pageLink}</Link>
-            </div>
-            <div className="ft-disc-list">
-              {CULTURE_TOPICS.map((t) => (
+              {CULTURE_TOPICS.slice(0, 5).map((t) => (
                 <Link key={t.id} href={`${base}/discover-istanbul/${t.id}`}>
                   {t.title[locale]}
                 </Link>
               ))}
+              <Link className="ft-disc-more" href={`${base}/discover-istanbul`}>
+                <span>{DISCOVER_UI[locale].pageLink}</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M4 12h15" />
+                  <path d="M13 6l6 6-6 6" />
+                </svg>
+              </Link>
             </div>
           </div>
 
