@@ -8,6 +8,31 @@ import type { Locale } from './tours';
 
 export const GUIDE_FEES: Record<number, number> = { 3: 180, 6: 235 };
 export const HOTEL_FEE = 25;
+
+// Tour extras (Ergin, 2026-12-04): optional paid add-ons offered as
+// checkboxes at the bottom of the booking step, in the manner of
+// Context Travel's "Tour Services". The meeting point itself is
+// fixed (Sultanahmet, in front of the Four Seasons); meeting the
+// guest at their hotel moved here as an extra. Data-driven on
+// purpose: a future extra (Ergin mentioned a transfer) is a new
+// entry in this list plus its strings, not new builder code.
+// Prices are EUR per GROUP. titleKey/descKeys point at BUILDER_UI
+// strings, so every locale renders from its own texts.
+export interface TourExtra {
+  id: string;
+  price: number; // EUR per group
+  titleKey: string; // BUILDER_UI key: the checkbox row's name
+  descKeys: string[]; // BUILDER_UI keys: the short lines under the row
+}
+
+export const TOUR_EXTRAS: TourExtra[] = [
+  {
+    id: 'hotel-pickup',
+    price: HOTEL_FEE,
+    titleKey: 'meet_hotel_title',
+    descKeys: ['hotel_line1', 'hotel_cost_line', 'hotel_transport_line', 'hotel_fee_line'],
+  },
+];
 // Four Seasons Hotel Istanbul at Sultanahmet — the standard start point.
 export const START_POINT = { lat: 41.0065, lng: 28.9802 };
 
@@ -1072,6 +1097,7 @@ export const BUILDER_UI: Record<Locale, any> = {
     closed_guard_sun: 'Your selected date is a Sunday, but {name} is closed on Sundays. Please change the date or remove it from your itinerary.',
     need_time: 'Please choose your tour time.',
     s2: 'WHERE WOULD YOU LIKE TO MEET YOUR GUIDE?',
+    s2_fixed: 'YOUR MEETING POINT',
     meet_guide_title: 'HISTORICAL PENINSULA',
     free_badge: 'FREE',
     meet_guide_desc: 'Meet your guide in front of Four Seasons Hotel Istanbul at Sultanahmet.',
@@ -1165,6 +1191,8 @@ export const BUILDER_UI: Record<Locale, any> = {
     sent_msg: 'Thank you, your booking request has been sent. We’ll review it and confirm availability.',
     error_msg: 'Sorry, sending failed. Please try again, or message us on WhatsApp.',
     need_contact: 'Please write your name and an email address or WhatsApp number.',
+    need_hotel: 'Please write your hotel name, so your guide knows where to meet you.',
+    extras_title: 'TOUR EXTRAS',
     request_note: 'This is a booking request for confirmation, not an instant confirmed reservation or payment.',
     hour_s: 'hour',
     hours_s: 'hours',
@@ -1232,6 +1260,7 @@ export const BUILDER_UI: Record<Locale, any> = {
     closed_guard_sun: 'Ihr ausgewähltes Datum ist ein Sonntag, aber {name} ist sonntags geschlossen. Bitte ändern Sie das Datum oder entfernen Sie es aus Ihrem Programm.',
     need_time: 'Bitte wählen Sie Ihre Startzeit.',
     s2: 'WO MÖCHTEN SIE IHREN GUIDE TREFFEN?',
+    s2_fixed: 'IHR TREFFPUNKT',
     meet_guide_title: 'HISTORISCHE HALBINSEL',
     free_badge: 'KOSTENLOS',
     meet_guide_desc: 'Vor dem Four Seasons Hotel Istanbul in Sultanahmet',
@@ -1325,6 +1354,8 @@ export const BUILDER_UI: Record<Locale, any> = {
     sent_msg: 'Danke, Ihre Buchungsanfrage ist raus. Wir prüfen sie und bestätigen die Verfügbarkeit.',
     error_msg: 'Das Senden hat leider nicht geklappt. Bitte versuchen Sie es noch einmal, oder schreiben Sie uns auf WhatsApp.',
     need_contact: 'Bitte geben Sie Ihren Namen und eine E-Mail-Adresse oder WhatsApp-Nummer an.',
+    need_hotel: 'Bitte schreiben Sie den Namen Ihres Hotels, damit Ihr Guide weiß, wo er Sie trifft.',
+    extras_title: 'EXTRAS ZU IHRER TOUR',
     request_note: 'Dies ist eine Buchungsanfrage zur Bestätigung, keine sofort bestätigte Reservierung oder Zahlung.',
     hour_s: 'Stunde',
     hours_s: 'Stunden',
@@ -1392,6 +1423,7 @@ export const BUILDER_UI: Record<Locale, any> = {
     closed_guard_sun: '您选择的日期是周日，但{name}每周日关闭。请更改日期，或将其从您的行程中移除。',
     need_time: '请选择您的出行时间。',
     s2: '您想在哪里和导游会合？',
+    s2_fixed: '您的会合地点',
     meet_guide_title: '历史半岛',
     free_badge: '免费',
     meet_guide_desc: '在苏丹艾哈迈德的伊斯坦布尔四季酒店门前',
@@ -1485,6 +1517,8 @@ export const BUILDER_UI: Record<Locale, any> = {
     sent_msg: '谢谢，预订请求已发送。我们看完后会确认有没有位。',
     error_msg: '抱歉，发送失败。请重试，或者在 WhatsApp 上联系我们。',
     need_contact: '请填写您的姓名和电子邮箱或 WhatsApp 号码。',
+    need_hotel: '请填写您的酒店名称，导游好知道去哪里和您会合。',
+    extras_title: '行程附加服务',
     request_note: '这是用于确认的预订请求，不是即时确认的预订或付款。',
     hour_s: '小时',
     hours_s: '小时',
@@ -1552,6 +1586,7 @@ export const BUILDER_UI: Record<Locale, any> = {
     closed_guard_sun: 'Seçtiğiniz tarih bir pazar günü, ancak {name} pazar günleri kapalıdır. Lütfen tarihi değiştirin ya da programınızdan çıkarın.',
     need_time: 'Lütfen tur saatinizi seçin.',
     s2: 'REHBERİNİZLE NEREDE BULUŞMAK İSTERSİNİZ?',
+    s2_fixed: 'BULUŞMA NOKTANIZ',
     meet_guide_title: 'TARİHİ YARIMADA',
     free_badge: 'ÜCRETSİZ',
     meet_guide_desc: 'Sultanahmet’teki Four Seasons Hotel Istanbul’un önünde',
@@ -1645,6 +1680,8 @@ export const BUILDER_UI: Record<Locale, any> = {
     sent_msg: 'Teşekkürler, rezervasyon talebiniz gönderildi. İnceleyip müsaitliği teyit edeceğiz.',
     error_msg: 'Üzgünüz, gönderim başarısız oldu. Lütfen tekrar deneyin ya da bize WhatsApp’tan yazın.',
     need_contact: 'Lütfen adınızı ve bir e-posta adresi ya da WhatsApp numarası yazın.',
+    need_hotel: 'Rehberinizin sizinle nerede buluşacağını bilmesi için lütfen otelinizin adını yazın.',
+    extras_title: 'TUR EKSTRALARI',
     request_note: 'Bu bir rezervasyon talebidir; anında onay ya da ödeme anlamına gelmez.',
     hour_s: 'saat',
     hours_s: 'saat',
@@ -1749,6 +1786,8 @@ export const BUILDER_UI: Record<Locale, any> = {
    "meet_hotel_title": "У ВАШЕГО ОТЕЛЯ",
    "min_word": "Мин.",
    "need_contact": "Пожалуйста, укажите ваше имя и email или номер WhatsApp.",
+   "need_hotel": "Пожалуйста, укажите название вашего отеля, чтобы гид знал, где вас встретить.",
+   "extras_title": "ДОПОЛНИТЕЛЬНО К ТУРУ",
    "night_badge": "СЕЗОННО · ВЕЧЕРА ИЮН–ОКТ",
    "night_note": "Вечерняя программа, требуется предварительное бронирование. Цена по запросу, без цены билета.",
    "night_res_note": "Бронирование открывается в мае 2027 года",
@@ -1769,6 +1808,7 @@ export const BUILDER_UI: Record<Locale, any> = {
    "close_btn": "Закрыть",
    "s1": "ДЕТАЛИ ВАШЕГО ТУРА",
    "s2": "ГДЕ ВЫ ХОТИТЕ ВСТРЕТИТЬСЯ С ГИДОМ?",
+   "s2_fixed": "МЕСТО ВСТРЕЧИ",
    "s3": "ДОБАВЬТЕ МЕСТА, КОТОРЫЕ ХОТИТЕ ПОСЕТИТЬ",
    "s3_sub": "Выберите места, которые хотите увидеть. У каждого своя история, рекомендуемое время посещения и варианты билетов.",
    "s4": "КАРТА ВАШЕГО ТУРА",
@@ -1906,6 +1946,8 @@ export const BUILDER_UI: Record<Locale, any> = {
    "min_s": "min",
    "min_word": "Min.",
    "need_contact": "Veuillez écrire votre nom et une adresse e-mail ou un numéro WhatsApp.",
+   "need_hotel": "Merci d'écrire le nom de votre hôtel, pour que votre guide sache où venir vous retrouver.",
+   "extras_title": "SUPPLÉMENTS DU CIRCUIT",
    "need_time": "Veuillez choisir l'heure de votre visite.",
    "night_badge": "SAISONNIER · SOIRÉES DE JUIN À OCTOBRE",
    "night_note": "Un programme en soirée, réservation à l'avance obligatoire. Prix sur demande, pas de prix de billet.",
@@ -1924,6 +1966,7 @@ export const BUILDER_UI: Record<Locale, any> = {
    "review_btn": "VOIR MA VISITE",
    "s1": "LES DÉTAILS DE VOTRE VISITE",
    "s2": "OÙ SOUHAITEZ-VOUS RETROUVER VOTRE GUIDE ?",
+   "s2_fixed": "VOTRE POINT DE RENDEZ-VOUS",
    "s3": "AJOUTEZ LES LIEUX QUE VOUS VOULEZ VISITER",
    "s3_sub": "Choisissez les destinations que vous souhaitez inclure dans votre visite. Chaque lieu a sa propre histoire, une durée de visite conseillée et des options de billets.",
    "s4": "LA CARTE DE VOTRE VISITE",

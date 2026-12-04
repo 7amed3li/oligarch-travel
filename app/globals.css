@@ -1886,6 +1886,10 @@ footer.site a.gp-chan-btn{color:#fff}
 .tb-date-text.set{color:var(--tb-navy);font-weight:600}
 .tb-meet-card{position:relative;text-align:left;background:#fff;border:2.5px solid var(--tb-line);border-radius:15px;padding:20px 18px;cursor:pointer;display:flex;flex-direction:column;gap:6px;font-family:inherit;color:var(--tb-navy);transition:border-color .15s ease}
 .tb-meet-card.on{border-color:var(--tb-gold);background:#FBF6EA}
+.tb-meet-info{position:relative;text-align:left;background:#fff;border:2.5px solid var(--tb-line);border-radius:15px;padding:20px 18px;display:flex;flex-direction:column;gap:6px;color:var(--tb-navy)}
+.tb-extras{margin:2px 0 16px}
+.tb-extras .tb-ticket-opts{margin:0}
+.tb-extras .tb-hotel-fields{margin-top:12px}
 .tb-meet-badge{align-self:flex-start;background:var(--tb-navy);color:#fff;font-size:11px;font-weight:900;letter-spacing:.14em;padding:5px 10px;border-radius:999px}
 .tb-meet-badge.gold{background:var(--tb-gold);color:var(--tb-navy2)}
 .tb-meet-title{font-size:17.5px;font-weight:900;letter-spacing:.03em}

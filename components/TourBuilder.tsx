@@ -7,8 +7,8 @@ import {
   ATTRACTIONS,
   BUILDER_UI,
   GUIDE_FEES,
-  HOTEL_FEE,
   START_POINT,
+  TOUR_EXTRAS,
   attractionById,
   type TicketKind,
 } from '@/data/builder';
@@ -86,13 +86,6 @@ interface Sel {
   ticket?: TicketKind;
 }
 
-interface HotelSuggestion {
-  name: string;
-  address: string;
-  lat: number;
-  lng: number;
-}
-
 function ClockIcon() {
   return (
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
@@ -143,21 +136,13 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
   const [startTime, setStartTime] = useState('9.00');
   const [guests, setGuests] = useState(2);
   const [lang, setLang] = useState<GuideLang>(locale);
-  const [meeting, setMeeting] = useState<'guide' | 'hotel'>('guide');
+  // Tour extras (Ergin, 2026-12-04): the meeting point is fixed at
+  // Sultanahmet; meeting at the guest's hotel is an optional extra
+  // ticked in the booking step (see TOUR_EXTRAS in data/builder.ts).
+  const [extras, setExtras] = useState<Record<string, boolean>>({});
   const [hotelName, setHotelName] = useState('');
   const [hotelAddr, setHotelAddr] = useState('');
-  const [hotelCoords, setHotelCoords] = useState<{ lat: number; lng: number } | null>(null);
-  // The guest can also pin the hotel directly on either map; the pin
-  // wins over the geocoded address as the route's start point.
-  const [hotelPin, setHotelPin] = useState<{ lat: number; lng: number } | null>(null);
-  const [picking, setPicking] = useState(false);
   const [basketOpen, setBasketOpen] = useState(false);
-  const [suggestions, setSuggestions] = useState<HotelSuggestion[]>([]);
-  const [sugOpen, setSugOpen] = useState(false);
-  const sugTimer = useRef<number | null>(null);
-  // Sequence guard for the pin's reverse-geocode lookup: typing, picking
-  // a suggestion, or dropping a newer pin invalidates an in-flight one.
-  const pinSeq = useRef(0);
   const [routeInfo, setRouteInfo] = useState<{ minutes: number; meters: number } | null>(null);
   const [openId, setOpenId] = useState<string | null>(null);
   const [pending, setPending] = useState<Record<string, TicketKind>>({});
@@ -168,7 +153,7 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
   const [requests, setRequests] = useState('');
-  const [sendState, setSendState] = useState<'idle' | 'sending' | 'sent' | 'error' | 'need' | 'needtime'>('idle');
+  const [sendState, setSendState] = useState<'idle' | 'sending' | 'sent' | 'error' | 'need' | 'needtime' | 'needhotel'>('idle');
 
   // The native date input renders inconsistently on mobile (it can show as
   // a blank box), so the field's visible text is rendered by an overlay:
@@ -184,102 +169,6 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
       year: 'numeric',
     }).format(new Date(y, m - 1, d));
   })();
-
-  // Hotel autocomplete via the free Photon geocoder (photon.komoot.io,
-  // tested live): hotels only (osm_tag=tourism:hotel), biased to an
-  // Istanbul bounding box, debounced. Picking a suggestion fills the
-  // address and stores the coordinates, so the map starts at the hotel.
-  // Any failure simply leaves manual text entry — nothing breaks.
-  function onHotelNameChange(v: string) {
-    pinSeq.current++;
-    setHotelName(v);
-    setHotelCoords(null);
-    if (sugTimer.current) window.clearTimeout(sugTimer.current);
-    const q = v.trim();
-    if (q.length < 3) {
-      setSuggestions([]);
-      setSugOpen(false);
-      return;
-    }
-    sugTimer.current = window.setTimeout(async () => {
-      try {
-        const res = await fetch(
-          `https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&osm_tag=tourism:hotel&bbox=28.70,40.90,29.40,41.30&limit=6`,
-        );
-        if (!res.ok) throw new Error(`photon ${res.status}`);
-        const data = await res.json();
-        const list: HotelSuggestion[] = (data.features || [])
-          .map((f: any) => {
-            const p = f.properties || {};
-            const streetLine = [p.street, p.housenumber].filter(Boolean).join(' ');
-            const cityLine = [p.postcode, p.city].filter(Boolean).join(' ');
-            const address = [streetLine, p.district, cityLine].filter(Boolean).join(', ');
-            const coords = f.geometry?.coordinates;
-            return {
-              name: p.name || '',
-              address,
-              lat: coords ? coords[1] : NaN,
-              lng: coords ? coords[0] : NaN,
-            };
-          })
-          .filter(
-            (s: HotelSuggestion) => s.name && Number.isFinite(s.lat) && Number.isFinite(s.lng),
-          );
-        setSuggestions(list);
-        setSugOpen(list.length > 0);
-      } catch {
-        setSuggestions([]);
-        setSugOpen(false);
-      }
-    }, 300);
-  }
-
-  function pickSuggestion(s: HotelSuggestion) {
-    pinSeq.current++;
-    setHotelName(s.name);
-    if (s.address) setHotelAddr(s.address);
-    setHotelCoords({ lat: s.lat, lng: s.lng });
-    setHotelPin(null);
-    setSugOpen(false);
-  }
-
-  // Dropping the hotel pin on a map (Ergin, 2026-11-30): the fields
-  // above must reflect the pin at once — before this fix they kept
-  // showing the placeholder, so the guest saw a pin but an unchanged
-  // form. The pin state is written immediately (pinned label + the
-  // pin's Maps link as the address), then a Photon reverse lookup
-  // upgrades both fields with the real place/street name and address
-  // when it answers. Any failure leaves the pinned state in place.
-  function applyPin(p: { lat: number; lng: number }) {
-    setHotelPin(p);
-    setPicking(false);
-    const seq = ++pinSeq.current;
-    const mapsLink = `https://maps.google.com/?q=${p.lat.toFixed(6)},${p.lng.toFixed(6)}`;
-    setHotelName(u.pin_on_map);
-    setHotelAddr(mapsLink);
-    (async () => {
-      try {
-        const res = await fetch(
-          `https://photon.komoot.io/reverse?lat=${p.lat}&lon=${p.lng}`,
-        );
-        if (!res.ok) throw new Error(`photon ${res.status}`);
-        const data = await res.json();
-        if (pinSeq.current !== seq) return; // superseded by newer input
-        const f = (data.features || [])[0];
-        if (!f) return;
-        const pr = f.properties || {};
-        const streetLine = [pr.street, pr.housenumber].filter(Boolean).join(' ');
-        const cityLine = [pr.postcode, pr.city].filter(Boolean).join(' ');
-        const address = [streetLine, pr.district, cityLine]
-          .filter(Boolean)
-          .join(', ');
-        if (address) setHotelAddr(address);
-        if (pr.name || streetLine) setHotelName(pr.name || streetLine);
-      } catch {
-        // The fields already show the pinned state — nothing breaks.
-      }
-    })();
-  }
 
   const fmtTime = (min: number) => {
     if (min < 60) return `${min} ${u.min_s}`;
@@ -370,7 +259,7 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
     setPulse(true);
     const t = setTimeout(() => setPulse(false), 520);
     return () => clearTimeout(t);
-  }, [sel, duration, meeting]);
+  }, [sel, duration, extras]);
 
   useEffect(() => {
     const els = Array.from(document.querySelectorAll('.tb-sec, .tb-card'));
@@ -498,7 +387,15 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
     (sum, l) => sum + (l.a.kind === 'ticket' ? l.amount ?? 0 : 0),
     0,
   );
-  const hotelFee = meeting === 'hotel' ? HOTEL_FEE : 0;
+  // Extras are priced per group and simply add to the total when
+  // ticked. The hotel extra is the only one today; its fields and
+  // its basket line key off its id, not off a meeting choice.
+  const hotelExtra = TOUR_EXTRAS.find((e) => e.id === 'hotel-pickup');
+  const hotelOn = !!extras['hotel-pickup'];
+  const hotelFee = TOUR_EXTRAS.reduce(
+    (sum, e) => sum + (extras[e.id] ? e.price : 0),
+    0,
+  );
   const total = GUIDE_FEES[duration] + hotelFee + ticketsTotal;
   const visitMinutes = lines.reduce(
     (sum, l) => sum + (l.a.countsToTime ? l.a.minutes : 0),
@@ -591,9 +488,10 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [locale, tourDay],
   );
-  const effHotel = hotelPin ?? hotelCoords;
-  const mapStart =
-    meeting === 'hotel' && effHotel ? effHotel : START_POINT;
+  // The route always starts at the fixed meeting point: the hotel
+  // extra changes where Ergin meets the guest, not where the
+  // walking route is drawn from.
+  const mapStart = START_POINT;
 
   // One-line live summary under the map: the Sultanahmet walking fact
   // before any selection, then the stop count, plus the OSRM walking
@@ -626,12 +524,7 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
         boatStops={boatStops}
         allStops={mapAllStops}
         start={mapStart}
-        startLabel={
-          meeting === 'hotel'
-            ? hotelName || u.map_start_hotel
-            : u.map_start_fs
-        }
-        hotelStart={meeting === 'hotel' && !!effHotel}
+        startLabel={u.map_start_fs}
         onRoute={setRouteInfo}
         onFocus={focusAttraction}
       />
@@ -668,6 +561,13 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
       setSendState('needtime');
       return;
     }
+    if (hotelOn && !hotelName.trim()) {
+      setSendState('needhotel');
+      document
+        .getElementById('tb-extras')
+        ?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
     const fullPhone = phone.trim()
       ? `${dial} ${phone.trim().replace(/^0+/, '')}`
       : '';
@@ -682,16 +582,11 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
     L.push(`Start time: ${startTime}`);
     L.push(`Guests: ${guests}`);
     L.push(`Guide language: ${LANGS.find((l) => l.code === lang)?.en || 'English'}`);
-    if (meeting === 'hotel') {
-      L.push(`Meeting point: guest's hotel (+${fmtMoney('EUR', HOTEL_FEE)} / group)`);
-      L.push(`Hotel: ${hotelName || '-'}`);
-      L.push(`Hotel address: ${hotelAddr || '-'}`);
-      if (hotelPin)
-        L.push(
-          `Hotel pin: https://maps.google.com/?q=${hotelPin.lat.toFixed(6)},${hotelPin.lng.toFixed(6)}`,
-        );
-    } else {
-      L.push('Meeting point: In front of Four Seasons Hotel Istanbul at Sultanahmet (free)');
+    L.push('Meeting point: In front of Four Seasons Hotel Istanbul at Sultanahmet (free)');
+    if (hotelOn && hotelExtra) {
+      L.push(`Tour extra: hotel meeting (+${fmtMoney('EUR', hotelExtra.price)} / group)`);
+      L.push(`Hotel: ${hotelName.trim()}`);
+      L.push(`Hotel address: ${hotelAddr.trim() || '-'}`);
     }
     L.push('', 'Itinerary:');
     if (lines.length === 0) L.push('(no attractions selected)');
@@ -829,10 +724,10 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
               <span>{u.tickets_total_label}</span>
               <span className="tb-line-amt">{fmtMoney('EUR', ticketsFeeTotal)}</span>
             </div>
-            {meeting === 'hotel' && (
+            {hotelOn && hotelExtra && (
               <div className="tb-line">
                 <span>{u.hotel_line}</span>
-                <span className="tb-line-amt">{fmtMoney('EUR', HOTEL_FEE)}</span>
+                <span className="tb-line-amt">{fmtMoney('EUR', hotelExtra.price)}</span>
               </div>
             )}
             <div className="tb-total-row">
@@ -909,11 +804,14 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
         </span>
       </div>
       <div className="tb-sum-fact">
-        <span className="tb-sum-label">{u.s2}</span>
+        <span className="tb-sum-label">{u.s2_fixed}</span>
         <span className="tb-sum-val">
-          {meeting === 'hotel' ? u.meet_hotel_title : u.meet_guide_title}
-          {meeting === 'hotel' && hotelName && (
-            <span className="tb-line-detail">{hotelName}</span>
+          {u.meet_guide_title}
+          {hotelOn && (
+            <span className="tb-line-detail">
+              {u.meet_hotel_title}
+              {hotelName ? `: ${hotelName}` : ''}
+            </span>
           )}
         </span>
       </div>
@@ -973,10 +871,10 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
         <span>{u.tickets_total_label}</span>
         <span className="tb-line-amt">{fmtMoney('EUR', ticketsFeeTotal)}</span>
       </div>
-      {meeting === 'hotel' && (
+      {hotelOn && hotelExtra && (
         <div className="tb-line">
           <span>{u.hotel_line}</span>
-          <span className="tb-line-amt">{fmtMoney('EUR', HOTEL_FEE)}</span>
+          <span className="tb-line-amt">{fmtMoney('EUR', hotelExtra.price)}</span>
         </div>
       )}
       <div className="tb-total-row">
@@ -1083,126 +981,42 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
           </div>
         </section>
 
-        {/* ---------- 03 Step 3: Meeting point (location map only:
-            the itinerary route map lives in the basket, step 05) ---------- */}
-        <section className="tb-sec" id="tb-meeting" aria-label={u.s2}>
+        {/* ---------- 03 Step 3: Meeting point. Fixed since
+            2026-12-04 (Ergin): always Sultanahmet, in front of the
+            Four Seasons. Information only, no choice; meeting at the
+            guest's hotel is a paid extra in the booking step (06).
+            The location map here only shows the meeting point; the
+            itinerary route map lives in the basket, step 05. ---------- */}
+        <section className="tb-sec" id="tb-meeting" aria-label={u.s2_fixed}>
           <h3 className="tb-sec-title">
-            <span className="tb-sec-num">03</span> {u.s2}
+            <span className="tb-sec-num">03</span> {u.s2_fixed}
           </h3>
           <p className="tb-voice">{u.voice_meet}</p>
-          <div className="tb-grid2">
-            <button
-              type="button"
-              className={`tb-meet-card${meeting === 'guide' ? ' on' : ''}`}
-              onClick={() => setMeeting('guide')}
-              aria-pressed={meeting === 'guide'}
-            >
-              <span className="tb-meet-badge">{u.free_badge}</span>
-              <span className="tb-meet-title">{u.meet_guide_title}</span>
-              <span className="tb-meet-desc">
-                <span className="tb-meet-line">{u.meet_guide_desc}</span>
-                <span className="tb-meet-line">{u.meet_guide_line2}</span>
-              </span>
-            </button>
-            <button
-              type="button"
-              className={`tb-meet-card${meeting === 'hotel' ? ' on' : ''}`}
-              onClick={() => setMeeting('hotel')}
-              aria-pressed={meeting === 'hotel'}
-            >
-              <span className="tb-meet-badge gold">+{fmtMoney('EUR', HOTEL_FEE)}</span>
-              <span className="tb-meet-title">{u.meet_hotel_title}</span>
-              <span className="tb-meet-desc">
-                <span className="tb-meet-line">{u.hotel_line1}</span>
-                <span className="tb-meet-line">{u.hotel_cost_line}</span>
-                <span className="tb-meet-line">{u.hotel_transport_line}</span>
-                <span className="tb-meet-line tb-meet-fee">{u.hotel_fee_line}</span>
-              </span>
-            </button>
+          <div className="tb-meet-info">
+            <span className="tb-meet-badge">{u.free_badge}</span>
+            <span className="tb-meet-title">{u.meet_guide_title}</span>
+            <span className="tb-meet-desc">
+              <span className="tb-meet-line">{u.meet_guide_desc}</span>
+              <span className="tb-meet-line">{u.meet_guide_line2}</span>
+            </span>
           </div>
-          {meeting === 'hotel' && (
-            <div className="tb-grid2 tb-hotel-fields">
-              <div className="tb-field">
-                <label htmlFor="tb-hotel-name">{u.hotel_name_label}</label>
-                <div className="tb-hotel-search">
-                  <input
-                    id="tb-hotel-name"
-                    value={hotelName}
-                    onChange={(e) => onHotelNameChange(e.target.value)}
-                    onFocus={() => suggestions.length > 0 && setSugOpen(true)}
-                    onBlur={() => window.setTimeout(() => setSugOpen(false), 150)}
-                    placeholder={u.hotel_name_ph}
-                    autoComplete="off"
-                    role="combobox"
-                    aria-expanded={sugOpen}
-                    aria-controls="tb-hotel-sug"
-                  />
-                  {sugOpen && suggestions.length > 0 && (
-                    <ul className="tb-sug" id="tb-hotel-sug" role="listbox">
-                      {suggestions.map((s, i) => (
-                        <li key={`${s.name}-${i}`} role="option" aria-selected="false">
-                          <button
-                            type="button"
-                            onMouseDown={(e) => {
-                              e.preventDefault();
-                              pickSuggestion(s);
-                            }}
-                          >
-                            <span className="tb-sug-name">{s.name}</span>
-                            {s.address && <span className="tb-sug-addr">{s.address}</span>}
-                          </button>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
-              </div>
-              <div className="tb-field">
-                <label htmlFor="tb-hotel-addr">{u.hotel_addr_label}</label>
-                <input
-                  id="tb-hotel-addr"
-                  value={hotelAddr}
-                  onChange={(e) => setHotelAddr(e.target.value)}
-                  placeholder={u.hotel_addr_ph}
-                />
-              </div>
-            </div>
-          )}
           <div className="tb-hotel-map">
             <BuilderMap
               stops={NO_STOPS}
               boatStops={NO_STOPS}
               allStops={NO_STOPS}
-              start={mapStart}
-              startLabel={
-                meeting === 'hotel'
-                  ? hotelName || u.map_start_hotel
-                  : u.map_start_fs
-              }
-              hotelStart={meeting === 'hotel' && !!effHotel}
-              picking={picking && meeting === 'hotel'}
-              onPick={applyPin}
+              start={START_POINT}
+              startLabel={u.map_start_fs}
             />
           </div>
-          {meeting === 'hotel' && (
-            <button
-              type="button"
-              className={`tb-pick-btn${picking ? ' on' : ''}`}
-              onClick={() => setPicking((v) => !v)}
-            >
-              {picking ? u.pin_tap_hint : hotelPin ? u.hotel_pinned : u.set_hotel_map}
-            </button>
-          )}
-          {meeting === 'guide' && (
-            <div className="tb-meeting-card">
-              <FooterMeetingCard
-                locale={locale}
-                address={MEETING_DEFAULT[locale]}
-                meetingNote={TOURS_UI[locale].meeting}
-                label={TOURS_UI[locale].meeting_label}
-              />
-            </div>
-          )}
+          <div className="tb-meeting-card">
+            <FooterMeetingCard
+              locale={locale}
+              address={MEETING_DEFAULT[locale]}
+              meetingNote={TOURS_UI[locale].meeting}
+              label={TOURS_UI[locale].meeting_label}
+            />
+          </div>
         </section>
 
         {/* ---------- 04 Step 4: Add places you want to visit ---------- */}
@@ -1564,6 +1378,65 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
                 placeholder={u.f_requests_ph}
               />
             </div>
+            {/* Tour extras (Ergin, 2026-12-04): optional paid add-ons
+                as checkbox rows at the bottom of the booking step,
+                modelled on Context Travel's "Tour Services". The
+                list is data (TOUR_EXTRAS); ticking the hotel extra
+                reveals the hotel fields under its row and adds its
+                price to every total. */}
+            <div className="tb-extras" id="tb-extras">
+              <span className="tb-field-label">{u.extras_title}</span>
+              <div className="tb-ticket-opts">
+                {TOUR_EXTRAS.map((ex) => {
+                  const on = !!extras[ex.id];
+                  return (
+                    <div key={ex.id}>
+                      <label className={`tb-ticket-opt${on ? ' on' : ''}`}>
+                        <input
+                          type="checkbox"
+                          checked={on}
+                          onChange={() =>
+                            setExtras((p) => ({ ...p, [ex.id]: !p[ex.id] }))
+                          }
+                        />
+                        <span className="tb-ticket-name">{u[ex.titleKey]}</span>
+                        <span className="tb-ticket-price">
+                          +{fmtMoney('EUR', ex.price)} {u.per_group}
+                        </span>
+                      </label>
+                      {ex.descKeys.map((k) => (
+                        <p className="tb-opt-desc" key={k}>
+                          {u[k]}
+                        </p>
+                      ))}
+                      {ex.id === 'hotel-pickup' && on && (
+                        <div className="tb-grid2 tb-hotel-fields">
+                          <div className="tb-field">
+                            <label htmlFor="tb-hotel-name">{u.hotel_name_label}</label>
+                            <input
+                              id="tb-hotel-name"
+                              value={hotelName}
+                              onChange={(e) => setHotelName(e.target.value)}
+                              placeholder={u.hotel_name_ph}
+                              autoComplete="off"
+                            />
+                          </div>
+                          <div className="tb-field">
+                            <label htmlFor="tb-hotel-addr">{u.hotel_addr_label}</label>
+                            <input
+                              id="tb-hotel-addr"
+                              value={hotelAddr}
+                              onChange={(e) => setHotelAddr(e.target.value)}
+                              placeholder={u.hotel_addr_ph}
+                            />
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
             <button
               type="button"
               className="tb-send-btn"
@@ -1590,6 +1463,11 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
             {sendState === 'needtime' && (
               <p className="tb-form-err" role="alert">
                 {u.need_time}
+              </p>
+            )}
+            {sendState === 'needhotel' && (
+              <p className="tb-form-err" role="alert">
+                {u.need_hotel}
               </p>
             )}
             <p className="tb-note">{u.request_note}</p>
