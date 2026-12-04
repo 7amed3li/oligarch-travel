@@ -81,6 +81,11 @@ const STOPS: Record<string, { name: string; type: 'TouristAttraction' | 'Place' 
     { name: 'Grand Bazaar', type: 'TouristAttraction' },
     { name: 'Spice Bazaar (Egyptian Bazaar)', type: 'TouristAttraction' },
   ],
+  'food-tour': [
+    { name: 'Spice Bazaar (Egyptian Bazaar)', type: 'TouristAttraction' },
+    { name: 'Bosphorus', type: 'Place' },
+    { name: 'Kadıköy Market', type: 'TouristAttraction' },
+  ],
   'bosphorus-yacht': [{ name: 'Bosphorus', type: 'Place' }],
   'topkapi-night': [
     { name: 'Hippodrome of Constantinople', type: 'TouristAttraction' },

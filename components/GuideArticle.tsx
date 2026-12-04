@@ -7,7 +7,7 @@ import Link from 'next/link';
 import { PROFILE_LINKS } from '@/data/links';
 import { DISCOVER_PAGE } from '@/data/discover';
 import type { GuidePageDef } from '@/data/guides';
-import { TOUR_ORDER, TOURS, TRUST, UI, type Locale } from '@/data/tours';
+import { REQUEST_ONLY_TOURS, TOUR_ORDER, TOURS, TRUST, UI, type Locale } from '@/data/tours';
 import { fmtMoney } from '@/lib/cart';
 import { priceText } from '@/lib/seo';
 import { getPrices, priceOf } from '@/lib/prices';
@@ -111,13 +111,14 @@ export function TourPriceTable({ locale }: { locale: Locale }) {
           const c = TOURS[id].content[loc];
           const tp = priceOf(prices, id);
           const seasonal = id === 'topkapi-night';
+          const requestOnly = REQUEST_ONLY_TOURS.includes(id);
           return (
             <tr key={id}>
               <th scope="row">
                 <Link href={`/${loc}/tours/${id}`}>{c.name}</Link>
               </th>
               <td className="ga-td-plain">{c.duration}</td>
-              <td>{seasonal ? u.night_badge : priceText(loc, tp)}</td>
+              <td>{seasonal ? u.night_badge : requestOnly ? u.request_badge : priceText(loc, tp)}</td>
             </tr>
           );
         })}

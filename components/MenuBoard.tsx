@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useCart } from './CartProvider';
-import { NIGHT_STORY, RATINGS, SEASONAL_TOURS, TOUR_GALLERY, TOUR_GROUPS, TOURS, meetingPoint, type Locale } from '@/data/tours';
+import { NIGHT_STORY, RATINGS, REQUEST_ONLY_TOURS, SEASONAL_TOURS, TOUR_GALLERY, TOUR_GROUPS, TOURS, meetingPoint, type Locale } from '@/data/tours';
 import { DISCOVER_UI } from '@/data/discover';
 import { GUIDE_COPY } from '@/data/guide';
 import NightFilm from './NightFilm';
@@ -167,6 +167,8 @@ export default function MenuBoard({
           const covered = isCovered(tid);
           const count = inCart(tid);
           const seasonal = SEASONAL_TOURS.includes(tid);
+          const requestOnly = REQUEST_ONLY_TOURS.includes(tid);
+          const noPrice = seasonal || requestOnly;
           return (
             <article
               key={tid}
@@ -198,8 +200,8 @@ export default function MenuBoard({
                 ) : null}
               </div>
               <div className="mrow-side">
-                {seasonal ? (
-                  <span className="mrow-badge">{u.night_badge}</span>
+                {noPrice ? (
+                  <span className="mrow-badge">{seasonal ? u.night_badge : u.request_badge}</span>
                 ) : (
                   <>
                     <span className="mrow-price">
@@ -310,6 +312,8 @@ function TourModal({
   const c = t.content[locale];
   const r = RATINGS[tid];
   const seasonal = SEASONAL_TOURS.includes(tid);
+          const requestOnly = REQUEST_ONLY_TOURS.includes(tid);
+          const noPrice = seasonal || requestOnly;
   const isYacht = tid === 'bosphorus-yacht';
   const [tier, setTier] = useState<'standard' | 'luxury'>('standard');
   const [ticket, setTicket] = useState(false);
@@ -482,13 +486,13 @@ function TourModal({
               </div>
             </div>
             {c.note ? <p className="small">{c.note}</p> : null}
-            {seasonal ? (
+            {noPrice ? (
               <p className="tm-badge-row">
-                <span className="tm-badge">{u.night_badge}</span>
+                <span className="tm-badge">{seasonal ? u.night_badge : u.request_badge}</span>
               </p>
             ) : null}
 
-            {seasonal ? null : (
+            {noPrice ? null : (
             <div className="tmodal-book">
               <div className="tmodal-price">
                 <span>
@@ -590,7 +594,7 @@ function TourModal({
           </div>
         </div>
 
-        {seasonal ? null : (
+        {noPrice ? null : (
         <div className="tmodal-foot">
           <div className="tmfoot-price">
             <small>

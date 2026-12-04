@@ -65,6 +65,7 @@ interface FactsCopy {
   qWhen: string;
   aWhen: (season: string, first: string) => string;
   qBook: string;
+  qBookTour: string;
 }
 
 const COPY: Record<Locale, FactsCopy> = {
@@ -107,6 +108,7 @@ const COPY: Record<Locale, FactsCopy> = {
     aWhen: (season, first) =>
       `On ${season} each season. Ergin Karakoyun guided on the very first night, ${first}, and has run this tour every season since.`,
     qBook: 'How do I book the night tour?',
+    qBookTour: 'How do I book this tour?',
   },
   de: {
     priceTitle: 'Was kostet diese Tour?',
@@ -148,6 +150,7 @@ const COPY: Record<Locale, FactsCopy> = {
     aWhen: (season, first) =>
       `Die Tour findet ${season} statt, in jeder Saison. Ergin Karakoyun war in der allerersten Nacht am ${first} als Guide dabei und leitet diese Tour seitdem in jeder Saison.`,
     qBook: 'Wie buche ich die Nachttour?',
+    qBookTour: 'Wie buche ich diese Tour?',
   },
   zh: {
     priceTitle: '这趟行程多少钱？',
@@ -188,6 +191,7 @@ const COPY: Record<Locale, FactsCopy> = {
     aWhen: (season, first) =>
       `每季都在${season}举行。Ergin Karakoyun 在首夜（${first}）带队，此后每季都带这条夜游路线。`,
     qBook: '夜游如何预订？',
+    qBookTour: '这个行程如何预订？',
   },
   tr: {
     priceTitle: 'Bu tur ne kadar?',
@@ -228,6 +232,7 @@ const COPY: Record<Locale, FactsCopy> = {
     aWhen: (season, first) =>
       `Her sezon ${season}. İlk gece ${first} idi; Ergin Karakoyun o gece rehberlik yaptı, o günden beri de her sezon bu turu yapıyor.`,
     qBook: 'Gece turuna nasıl rezervasyon yapılır?',
+    qBookTour: 'Bu tura nasıl rezervasyon yapılır?',
   },
   ru: {
     priceTitle: 'Сколько стоит этот тур?',
@@ -268,6 +273,7 @@ const COPY: Record<Locale, FactsCopy> = {
     aWhen: (season, first) =>
       `${season}. Эргин Каракоюн работал гидом в самую первую ночь, ${first}, и с тех пор проводит этот тур каждый сезон.`,
     qBook: 'Как забронировать ночной тур?',
+    qBookTour: 'Как забронировать этот тур?',
   },
   fr: {
     priceTitle: 'Combien coûte cette visite ?',
@@ -308,6 +314,7 @@ const COPY: Record<Locale, FactsCopy> = {
     aWhen: (season, first) =>
       `${season}. Ergin Karakoyun a guidé lors de la toute première nuit, le ${first}, et mène cette visite chaque saison depuis.`,
     qBook: 'Comment réserver la visite nocturne ?',
+    qBookTour: 'Comment réserver cette visite ?',
   },
 };
 
@@ -327,25 +334,30 @@ export function tourFacts(args: {
   price: TourPrice;
   meeting: string;
   seasonal: boolean;
+  requestOnly?: boolean;
+  requestBadge?: string;
   depositPercent: number;
 }): TourFacts {
   const { locale: loc, slug, content: c, price: tp, meeting, seasonal, depositPercent } = args;
+  const requestOnly = args.requestOnly ?? false;
   const copy = COPY[loc];
   const max = tp.maxGuests;
-  const isFree = tp.perGroup === 0 && tp.perPerson === 0 && !seasonal;
+  const isFree = tp.perGroup === 0 && tp.perPerson === 0 && !seasonal && !requestOnly;
   const perPersonShare = tp.perGroup > 0 ? fmtMoney(tp.currency, tp.perGroup / max) : '';
 
   // ---- price table rows ----
   const rows: FactRow[] = [];
   if (seasonal) {
     for (const f of NIGHT_STORY[loc].facts) rows.push({ label: f.k, value: f.v });
+  } else if (requestOnly) {
+    rows.push({ label: copy.guideFee, value: args.requestBadge ?? '' });
   } else if (slug === 'bosphorus-yacht' && tp.luxuryGroup) {
     rows.push({ label: copy.yachtStd, value: `${fmtMoney(tp.currency, tp.perGroup)}` });
     rows.push({ label: copy.yachtLux, value: `${fmtMoney(tp.currency, tp.luxuryGroup)}` });
   } else {
     rows.push({ label: copy.guideFee, value: priceText(loc, tp) });
   }
-  if (!seasonal && tp.ticket) {
+  if (!seasonal && !requestOnly && tp.ticket) {
     const t = tp.ticket;
     rows.push({ label: copy.ticketNormal, value: fmtMoney(t.currency, t.amount) });
     rows.push({ label: copy.ticketPremium, value: fmtMoney('EUR', t.premium) });
@@ -356,7 +368,7 @@ export function tourFacts(args: {
 
   // ---- good to know ----
   const knowItems: string[] = [`${copy.meetingLabel}: ${meeting}`];
-  if (!seasonal && !isFree) knowItems.push(copy.deposit(depositPercent));
+  if (!seasonal && !requestOnly && !isFree) knowItems.push(copy.deposit(depositPercent));
   const closed = CLOSED_DAY[slug];
   if (closed === 'topkapi') knowItems.push(copy.closedTopkapi);
   if (closed === 'bazaar') knowItems.push(copy.closedBazaar);
@@ -364,7 +376,9 @@ export function tourFacts(args: {
 
   // ---- FAQ (visible; mirrored verbatim into FAQPage schema) ----
   const faq: FaqItem[] = [];
-  if (seasonal) {
+  if (requestOnly) {
+    faq.push({ q: copy.qBookTour, a: c.note });
+  } else if (seasonal) {
     const facts = NIGHT_STORY[loc].facts;
     const season = facts.find((f) => ['Season', 'Saison', '季节', 'Sezon', 'Сезон'].includes(f.k))?.v ?? '';
     const first = facts[0]?.v ?? '';
@@ -389,8 +403,8 @@ export function tourFacts(args: {
     priceTitle: seasonal ? copy.nightTitle : copy.priceTitle,
     rows,
     mathLine: !seasonal && tp.perGroup > 0 ? copy.mathLine(max, perPersonShare) : undefined,
-    worthTitle: seasonal ? undefined : copy.worthTitle,
-    worthText: seasonal
+    worthTitle: seasonal || requestOnly ? undefined : copy.worthTitle,
+    worthText: seasonal || requestOnly
       ? undefined
       : isFree
         ? copy.worthFree(c.duration)

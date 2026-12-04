@@ -13,6 +13,7 @@ import {
   LOCALES,
   NIGHT_STORY,
   RATINGS,
+  REQUEST_ONLY_TOURS,
   SEASONAL_TOURS,
   TOUR_ORDER,
   TOURS,
@@ -155,8 +156,9 @@ export async function generateMetadata({
   const prices = getPrices();
   const tp = priceOf(prices, slug);
   const seasonal = SEASONAL_TOURS.includes(slug);
+  const noPrice = seasonal || REQUEST_ONLY_TOURS.includes(slug);
   const title = tourTitle(loc, slug, c);
-  const description = tourDescription(loc, slug, c, tp, meetingPoint(loc, slug), seasonal);
+  const description = tourDescription(loc, slug, c, tp, meetingPoint(loc, slug), noPrice);
   return {
     title,
     description,
@@ -186,16 +188,22 @@ export default async function TourPage({
   const dispCur = (['EUR', 'USD', 'TRY', 'CNY'].includes(curRaw || '') ? curRaw : 'EUR') as DispCur;
 
   const seasonal = SEASONAL_TOURS.includes(slug);
-  // Seasonal tours are never addable as a second tour.
-  const others = TOUR_ORDER.filter((id) => id !== slug && !SEASONAL_TOURS.includes(id)).map((id) => ({
+  const requestOnly = REQUEST_ONLY_TOURS.includes(slug);
+  const noPrice = seasonal || requestOnly;
+  // Seasonal and request-only tours are never addable as a second tour.
+  const others = TOUR_ORDER.filter(
+    (id) => id !== slug && !SEASONAL_TOURS.includes(id) && !REQUEST_ONLY_TOURS.includes(id),
+  ).map((id) => ({
     id,
     name: TOURS[id].content[loc].name,
     price: priceOf(prices, id),
   }));
 
-  // Companion cards only ever point at bookable tours (a seasonal tour has
-  // no price to show in the card footer).
-  const bookableOrder = TOUR_ORDER.filter((id) => !SEASONAL_TOURS.includes(id));
+  // Companion cards only ever point at bookable tours (a seasonal or
+  // request-only tour has no price to show in the card footer).
+  const bookableOrder = TOUR_ORDER.filter(
+    (id) => !SEASONAL_TOURS.includes(id) && !REQUEST_ONLY_TOURS.includes(id),
+  );
   const currentIdx = bookableOrder.indexOf(slug);
   const rotated = [
     ...bookableOrder.slice(currentIdx + 1),
@@ -235,6 +243,8 @@ export default async function TourPage({
     price: tp,
     meeting: meetAddr,
     seasonal,
+    requestOnly,
+    requestBadge: u.request_badge,
     depositPercent: prices.depositPercent,
   });
   const jsonLd = tourJsonLd({
@@ -243,12 +253,12 @@ export default async function TourPage({
     tour: t,
     content: c,
     price: tp,
-    seasonal,
+    seasonal: noPrice,
     breadcrumb,
     faq: facts.faq,
   });
   // Item 28: answer capsule rendered under the H1 in the hero.
-  const factLine = tourFactLine(loc, slug, c, tp, meetAddr, seasonal);
+  const factLine = tourFactLine(loc, slug, c, tp, meetAddr, noPrice);
 
   return (
     <>
@@ -328,13 +338,15 @@ export default async function TourPage({
                 </svg>
               </span>
               <div className="td-spec-text">
-                <span className="lbl">{seasonal || isFree ? copy.priceLabel : u.price_from}</span>
-                <strong>{seasonal ? u.night_badge : priceDisplay(tp, u, dispCur)}</strong>
+                <span className="lbl">{noPrice || isFree ? copy.priceLabel : u.price_from}</span>
+                <strong>
+                  {seasonal ? u.night_badge : requestOnly ? u.request_badge : priceDisplay(tp, u, dispCur)}
+                </strong>
               </div>
             </div>
           </div>
 
-          {seasonal ? null : (
+          {noPrice ? null : (
             <div className="td-mobile-cta">
               <div className="td-mc-price">
                 <small>{copy.directLine}</small>
@@ -498,11 +510,11 @@ export default async function TourPage({
             </div>
 
             <aside id="tour-bookbox" className="bookbox td-bookbox">
-              {seasonal ? (
+              {seasonal || requestOnly ? (
                 <>
                   <div className="td-bb-head">
                     <span className="td-bb-kicker">{copy.directLine}</span>
-                    <div className="td-seasonal-badge">{u.night_badge}</div>
+                    <div className="td-seasonal-badge">{seasonal ? u.night_badge : u.request_badge}</div>
                   </div>
                   <p className="td-seasonal-note">{c.note}</p>
                 </>

@@ -5,11 +5,16 @@ export const LOCALES: Locale[] = ['en', 'de', 'zh', 'tr', 'ru', 'fr'];
 export const VIDEO_URL = '/img/hero-video.webm';
 export interface TourContent { name: string; tagline: string; intro: string; duration: string; group: string; desc: string; included: string[]; not_included: string[]; note: string; }
 export interface TourDef { img: string; meeting?: Record<Locale, string>; content: Record<Locale, TourContent>; }
-export const TOUR_ORDER: string[] = ["full-day-istanbul", "half-day-istanbul", "hagia-sophia", "topkapi-palace", "basilica-cistern", "sultanahmet-hippodrome", "bazaars-tour", "bosphorus-yacht", "topkapi-night", "traditional-handicrafts"];
+export const TOUR_ORDER: string[] = ["full-day-istanbul", "half-day-istanbul", "hagia-sophia", "topkapi-palace", "basilica-cistern", "sultanahmet-hippodrome", "bazaars-tour", "food-tour", "bosphorus-yacht", "topkapi-night", "traditional-handicrafts"];
 // Seasonal tours: shown in the menu and on their own page, but NOT bookable
 // and shown without a price (badge + note instead). Never offered in the
 // hero SearchBar options or as a second tour in AddToBooking.
 export const SEASONAL_TOURS: string[] = ['topkapi-night'];
+// Request-only tours: shown in the menu and on their own page, with no
+// published price (a "price on request" badge + note instead), and never
+// offered in the hero SearchBar options or as a second tour in
+// AddToBooking. The price is set by Ergin per request.
+export const REQUEST_ONLY_TOURS: string[] = ['food-tour'];
 export const TOURS: Record<string, TourDef> = {
  "hagia-sophia": {
   "img": "tour-hs-guided.webp",
@@ -830,6 +835,133 @@ export const TOURS: Record<string, TourDef> = {
    }
   }
  },
+ "food-tour": {
+  "img": "spice-bazaar-arcade.webp",
+  "meeting": {
+   "en": "In front of the Spice Bazaar, Eminönü",
+   "de": "Vor dem Gewürzbasar, Eminönü",
+   "zh": "香料巴扎门前，埃米诺努",
+   "tr": "Mısır Çarşısı önü, Eminönü",
+   "ru": "Перед Рынком специй, Эминёню",
+   "fr": "Devant le Marché aux épices, Eminönü"
+  },
+  "content": {
+   "en": {
+    "name": "Istanbul Food Tour: Spice Bazaar and Kadıköy Market",
+    "tagline": "Two markets, two continents, and a table's worth of tastings in between.",
+    "intro": "The Spice Bazaar in Eminönü has sold saffron, dried fruit and Turkish delight since the 1660s, and Istanbul still does its real food shopping across the water in Kadıköy. This tour joins the two: you taste your way through the first market, cross the Bosphorus by ferry, and finish among the market streets where the city's own cooks buy their ingredients.",
+    "duration": "Daytime",
+    "group": "Private group, up to 8 guests",
+    "desc": "We start at the Spice Bazaar, among the spice pyramids, dried fruits, nuts and lokum, and your guide explains what goes into a Turkish kitchen and how to judge quality before you buy. Then the ferry from Eminönü carries us to Kadıköy on the Asian side: fishmongers, pickle shops, delicatessens, bakeries and sweet shops, street after street of them. Along the way you taste Turkish delight, dried fruits and nuts, cheeses, cured meats, preserved fish, pickled vegetables, seasonal fruit, spices and a Turkish coffee; taken together, the tastings take the place of a meal. The tour ends in Kadıköy, and your guide will point you to the right ferry back, or onward to your next stop.",
+    "included": [
+     "Private licensed guide for your party only",
+     "Both sides of the city in one route: the Spice Bazaar, the ferry crossing and Kadıköy Market"
+    ],
+    "not_included": [
+     "Tastings and food: how they are arranged is confirmed with your booking request",
+     "Ferry fare",
+     "Personal shopping",
+     "Hotel pickup and drop-off"
+    ],
+    "note": "This is a new tour and the price is set on request. Send your date and group size on WhatsApp, and Ergin will confirm the price and how the tastings are arranged before you decide anything. If anyone in your group has dietary restrictions, write them in your request so the tastings can be planned around them."
+   },
+   "de": {
+    "name": "Istanbul Food-Tour: Gewürzbasar und Kadıköy-Markt",
+    "tagline": "Zwei Märkte, zwei Kontinente und dazwischen ein Tisch voller Kostproben.",
+    "intro": "Der Gewürzbasar in Eminönü verkauft seit den 1660er Jahren Safran, Trockenfrüchte und Lokum, und seinen echten Lebensmitteleinkauf erledigt Istanbul bis heute drüben in Kadıköy. Diese Tour verbindet beides: Sie kosten sich durch den ersten Markt, setzen mit der Fähre über den Bosporus und enden in den Marktgassen, in denen die Köche der Stadt ihre Zutaten kaufen.",
+    "duration": "Tagsüber",
+    "group": "Private Gruppe, bis 8 Gäste",
+    "desc": "Wir beginnen im Gewürzbasar, zwischen Gewürzpyramiden, Trockenfrüchten, Nüssen und Lokum, und Ihr Guide erklärt, was in eine türkische Küche gehört und woran Sie Qualität erkennen, bevor Sie kaufen. Dann bringt uns die Fähre von Eminönü nach Kadıköy auf die asiatische Seite: Fischhändler, Läden für Eingelegtes, Delikatessen, Bäckereien und Süßwaren, Gasse für Gasse. Unterwegs kosten Sie Lokum, Trockenfrüchte und Nüsse, Käse, getrocknetes Fleisch, eingelegten Fisch, eingelegtes Gemüse, Obst der Saison, Gewürze und einen türkischen Kaffee; zusammengenommen ersetzen die Kostproben eine Mahlzeit. Die Tour endet in Kadıköy, und Ihr Guide zeigt Ihnen die passende Fähre zurück oder den Weg zu Ihrem nächsten Ziel.",
+    "included": [
+     "Privater lizenzierter Guide nur für Ihre Gruppe",
+     "Beide Seiten der Stadt auf einer Route: Gewürzbasar, Überfahrt mit der Fähre und Kadıköy-Markt"
+    ],
+    "not_included": [
+     "Kostproben und Essen: wie sie organisiert sind, wird mit Ihrer Anfrage bestätigt",
+     "Fährticket",
+     "Persönliche Einkäufe",
+     "Hotelabholung und Rücktransfer"
+    ],
+    "note": "Diese Tour ist neu, der Preis wird auf Anfrage festgelegt. Schicken Sie Ihr Datum und Ihre Gruppengröße per WhatsApp, dann bestätigt Ergin den Preis und den Ablauf der Kostproben, bevor Sie sich entscheiden. Wenn jemand in Ihrer Gruppe bestimmte Dinge nicht essen darf, schreiben Sie es in Ihre Anfrage, damit die Kostproben danach geplant werden."
+   },
+   "zh": {
+    "name": "伊斯坦布尔美食之旅：香料巴扎与卡德柯伊市场",
+    "tagline": "两个市场，两个大洲，中间是一路吃过去的品尝。",
+    "intro": "埃米诺努的香料巴扎从 17 世纪 60 年代起就出售藏红花、干果和土耳其软糖，而伊斯坦布尔人真正买菜的地方，至今仍在海峡对岸的卡德柯伊。这条路线把两边连起来：您先在第一个市场一路品尝，再乘渡轮穿过博斯普鲁斯海峡，最后走进这座城市的厨师们买食材的市场街道。",
+    "duration": "白天",
+    "group": "私人团，最多 8 人",
+    "desc": "我们从香料巴扎开始，在香料堆、干果、坚果和软糖之间，导游会讲土耳其厨房里用什么、买之前怎么辨别品质。然后从埃米诺努乘渡轮到亚洲一侧的卡德柯伊：鱼店、腌菜店、熟食店、面包房和甜品店，一条街接着一条街。一路上您会品尝土耳其软糖、干果和坚果、奶酪、腌制肉类、腌鱼、腌菜、时令水果、香料和一杯土耳其咖啡；这些品尝加起来，可以顶一顿饭。行程在卡德柯伊结束，导游会告诉您回程渡轮怎么乘，或者怎么去下一个目的地。",
+    "included": [
+     "私人持证导游，只带您的团",
+     "一条路线走遍城市两岸：香料巴扎、博斯普鲁斯渡轮和卡德柯伊市场"
+    ],
+    "not_included": [
+     "品尝和食物：具体安排在您提交请求时确认",
+     "渡轮票",
+     "个人购物",
+     "酒店接送"
+    ],
+    "note": "这是一个新行程，价格需要询问。请通过 WhatsApp 发送日期和人数，Ergin 会在您做决定之前确认价格和品尝的安排。如果团里有人有饮食限制，请写在请求里，这样可以提前按限制安排品尝。"
+   },
+   "tr": {
+    "name": "İstanbul Yemek Turu: Mısır Çarşısı ve Kadıköy Pazarı",
+    "tagline": "İki çarşı, iki kıta, arada bir sofra dolusu tadım.",
+    "intro": "Eminönü'ndeki Mısır Çarşısı 1660'lardan beri safran, kuru meyve ve lokum satar; İstanbul asıl mutfak alışverişini hâlâ karşıda, Kadıköy'de yapar. Bu tur ikisini birbirine bağlar: ilk çarşıda tadarak ilerlersiniz, vapurla Boğaz'ı geçersiniz ve şehrin aşçılarının malzeme aldığı pazar sokaklarında bitirirsiniz.",
+    "duration": "Gündüz",
+    "group": "Özel grup, en fazla 8 kişi",
+    "desc": "Mısır Çarşısı'nda başlıyoruz: baharat yığınları, kuru meyveler, kuruyemişler ve lokumlar arasında rehberiniz Türk mutfağına neyin girdiğini ve almadan önce kalitenin nasıl anlaşılacağını anlatır. Sonra Eminönü'nden vapura binip Asya yakasındaki Kadıköy'e geçiyoruz: balıkçılar, turşucular, şarküteriler, fırınlar ve tatlıcılar, sokak sokak. Yol boyunca lokum, kuru meyve ve kuruyemiş, peynirler, kuru etler, salamura balık, turşular, mevsim meyveleri, baharatlar ve bir Türk kahvesi tadarsınız; tadımların toplamı bir öğünün yerini tutar. Tur Kadıköy'de biter, rehberiniz dönüş vapurunu ya da bir sonraki durağınıza gidişi gösterir.",
+    "included": [
+     "Lisanslı özel rehber, sadece sizin grubunuz için",
+     "Şehrin iki yakası tek rotada: Mısır Çarşısı, Boğaz vapuru ve Kadıköy Pazarı"
+    ],
+    "not_included": [
+     "Tadımlar ve yemekler: düzeni, talebinizle birlikte netleşir",
+     "Vapur ücreti",
+     "Kişisel alışveriş",
+     "Otelden alma ve bırakma"
+    ],
+    "note": "Bu tur yenidir, fiyatı sorularak belirlenir. Tarihinizi ve kişi sayısını WhatsApp'tan gönderin; Ergin, siz karar vermeden önce fiyatı ve tadımların düzenini netleştirir. Grubunuzda beslenme kısıtı olan varsa talebinize yazın, tadımlar ona göre planlansın."
+   },
+   "ru": {
+    "desc": "Начинаем на Рынке специй, среди пирамид пряностей, сухофруктов, орехов и лукума, и ваш гид расскажет, из чего складывается турецкая кухня и как понять качество до покупки. Потом паром из Эминёню везёт нас в Кадыкёй на азиатской стороне: рыбные ряды, лавки солений, деликатесы, пекарни и кондитерские, улица за улицей. По пути вы попробуете лукум, сухофрукты и орехи, сыры, вяленое мясо, маринованную рыбу, соленья, сезонные фрукты, специи и турецкий кофе; вместе эти дегустации заменяют полноценный обед. Тур заканчивается в Кадыкёе, и гид подскажет, каким паромом вернуться или как добраться до следующего места.",
+    "duration": "Днём",
+    "group": "Частная группа, до 8 гостей",
+    "included": [
+     "Частный лицензированный гид только для вашей группы",
+     "Оба берега города в одном маршруте: Рынок специй, переправа через Босфор на пароме и рынок Кадыкёй"
+    ],
+    "intro": "Рынок специй в Эминёню продаёт шафран, сухофрукты и лукум с 1660-х годов, а за настоящими продуктами Стамбул до сих пор ездит через пролив, в Кадыкёй. Этот тур соединяет оба берега: вы пробуете всё по пути через первый рынок, пересекаете Босфор на пароме и заканчиваете прогулку в рыночных улочках, где закупаются повара города.",
+    "name": "Гастрономический тур по Стамбулу: Рынок специй и рынок Кадыкёй",
+    "not_included": [
+     "Дегустации и еда: как они организованы, подтверждается при вашем запросе",
+     "Билет на паром",
+     "Личные покупки",
+     "Трансфер из отеля и обратно"
+    ],
+    "note": "Это новый тур, и цена устанавливается по запросу. Отправьте дату и число гостей в WhatsApp, и Эргин подтвердит цену и порядок дегустаций до того, как вы примете решение. Если у кого-то в вашей группе есть ограничения в еде, напишите о них в запросе, чтобы дегустации можно было спланировать с их учётом.",
+    "tagline": "Два рынка, два континента, а между ними целый стол дегустаций."
+   },
+   "fr": {
+    "desc": "Nous commençons au Marché aux épices, entre les pyramides d'épices, les fruits secs, les noix et les loukoums, et votre guide vous explique ce qui compose une cuisine turque et comment juger la qualité avant d'acheter. Puis le ferry d'Eminönü nous emmène à Kadıköy, sur la rive asiatique : poissonniers, boutiques de légumes marinés, charcuteries, boulangeries et pâtisseries, rue après rue. En chemin, vous goûtez loukoums, fruits secs et noix, fromages, viandes séchées, poisson mariné, légumes marinés, fruits de saison, épices et un café turc ; réunies, ces dégustations tiennent lieu de repas. La visite se termine à Kadıköy, et votre guide vous indiquera le ferry du retour ou la suite de votre route.",
+    "duration": "En journée",
+    "group": "Groupe privé, jusqu'à 8 personnes",
+    "included": [
+     "Guide agréé privé, pour votre groupe uniquement",
+     "Les deux rives de la ville en un seul parcours : Marché aux épices, traversée du Bosphore en ferry et marché de Kadıköy"
+    ],
+    "intro": "Le Marché aux épices, à Eminönü, vend safran, fruits secs et loukoums depuis les années 1660, et c'est encore à Kadıköy, de l'autre côté du Bosphore, qu'Istanbul fait ses vraies courses de cuisine. Cette visite relie les deux : vous goûtez au fil du premier marché, vous traversez le Bosphore en ferry, et vous terminez dans les rues du marché où les cuisiniers de la ville achètent leurs ingrédients.",
+    "name": "Visite gastronomique d'Istanbul : Marché aux épices et marché de Kadıköy",
+    "not_included": [
+     "Dégustations et repas : leur organisation est confirmée avec votre demande",
+     "Billet de ferry",
+     "Achats personnels",
+     "Prise en charge et retour à l'hôtel"
+    ],
+    "note": "Cette visite est nouvelle et son prix se fixe sur demande. Envoyez votre date et le nombre de personnes sur WhatsApp, et Ergin confirmera le prix et l'organisation des dégustations avant que vous ne décidiez. Si quelqu'un dans votre groupe a des restrictions alimentaires, écrivez-les dans votre demande pour que les dégustations soient prévues en conséquence.",
+    "tagline": "Deux marchés, deux continents, et une table de dégustations entre les deux."
+   }
+  }
+ },
  "bosphorus-yacht": {
   "img": "tour-bosphorus-yacht-v2.webp",
   "content": {
@@ -1294,6 +1426,7 @@ export const UI: Record<Locale, any> = {
   "guests": "Guests",
   "tour_lang": "Tour language",
   "night_badge": "June – September · Bookings not open yet: starts in June",
+  "request_badge": "Price on request",
   "who_is": "Who is Ergin Karakoyun?",
   "tabii_title": "As seen on TRT tabii",
   "tabii_text": "Ergin appears in TRT's tabii series 'Like a Dream: Istanbul': guests ask him about it all the time. Tap the picture to see more, right here.",
@@ -1450,6 +1583,7 @@ export const UI: Record<Locale, any> = {
   "guests": "Gäste",
   "tour_lang": "Tour-Sprache",
   "night_badge": "Juni – September · Buchung noch nicht möglich: Start im Juni",
+  "request_badge": "Preis auf Anfrage",
   "who_is": "Wer ist Ergin Karakoyun?",
   "tabii_title": "Bekannt aus TRT tabii",
   "tabii_text": "Ergin ist in der TRT-tabii-Serie 'Like a Dream: Istanbul' zu sehen, Gäste sprechen ihn ständig darauf an. Tippen Sie auf das Bild, dann erfahren Sie hier mehr.",
@@ -1606,6 +1740,7 @@ export const UI: Record<Locale, any> = {
   "guests": "人数",
   "tour_lang": "导览语言",
   "night_badge": "6 月 – 9 月 · 暂未开放预订： 6 月开始",
+  "request_badge": "价格面议",
   "who_is": "Ergin Karakoyun 是谁？",
   "tabii_title": "在 TRT tabii 平台亮相",
   "tabii_text": "Ergin 出演了 TRT 旗下 tabii 平台的剧集《Like a Dream: Istanbul》，客人常问起这件事。点图片可以看更多。",
@@ -1762,6 +1897,7 @@ export const UI: Record<Locale, any> = {
    "guests": "Kişi Sayısı",
    "tour_lang": "Tur Dili",
    "night_badge": "Haziran – Eylül · Rezervasyon henüz yapılamıyor: Haziran'da başlıyor",
+   "request_badge": "Fiyatı sorunuz",
    "who_is": "Ergin Karakoyun Kimdir?",
    "tabii_title": "TRT tabii'de yer aldı",
    "tabii_text": "Ergin, TRT'nin tabii dizisi 'Like a Dream: Istanbul'da da yer alıyor; misafirler en çok bunu soruyor. Ayrıntısı için resme dokunun.",
@@ -1894,6 +2030,7 @@ export const UI: Record<Locale, any> = {
   "nav_reviews": "Отзывы",
   "nav_tours": "Туры",
   "night_badge": "Июнь – сентябрь · Бронирование пока закрыто: начало в июне",
+  "request_badge": "Цена по запросу",
   "not_included": "Не включено",
   "per_group": "/ группа",
   "per_person": "/ человек",
@@ -2056,6 +2193,7 @@ export const UI: Record<Locale, any> = {
   "nav_reviews": "Avis",
   "nav_tours": "Visites",
   "night_badge": "Juin – septembre · Réservations pas encore ouvertes : ouverture en juin",
+  "request_badge": "Prix sur demande",
   "not_included": "Non inclus",
   "per_group": "/ groupe",
   "per_person": "/ personne",
@@ -2371,6 +2509,7 @@ export const TOUR_GALLERY: Record<string, string[]> = {
   'topkapi-palace': ['tour-topkapi-private.webp', 'gal-topkapi-gate.webp', 'tour-topkapi-night.webp'],
   'topkapi-night': ['night-gate-dusk.webp', 'night-tour-2.webp', 'night-tour-3.webp', 'night-tour-4.webp', 'night-tour-5.webp', 'night-tour-6.webp', 'night-harem-canopy.webp', 'night-kizlar-agasi.webp', 'night-kitchen.webp', 'night-model-gate.webp', 'night-treasury-pistols.webp', 'night-nadir-throne.webp', 'night-sacred-relics.webp', 'tour-topkapi-night.webp', 'tour-topkapi-private.webp'],
   'bazaars-tour': ['bazaar-rooftop-ergin.webp', 'tour-bazaars.webp', 'bazaar-rooftops-view.webp', 'grand-bazaar-gate.webp', 'bazaar-gold-window.webp', 'bazaar-gold-bangles.webp', 'gal-bazaar-gold.webp', 'bazaar-lokum-shop.webp', 'spice-bazaar-arcade.webp', 'spice-bazaar-haremsaray.webp', 'tour-carpet.webp'],
+  'food-tour': ['spice-bazaar-arcade.webp', 'di-spices.webp', 'bazaar-lokum-shop.webp', 'guide-bosphorus-ferry.webp', 'di-turkish-delight.webp', 'spice-bazaar-haremsaray.webp'],
   'bosphorus-yacht': ['tour-bosphorus-yacht-v2.webp', 'yacht-rumeli.webp', 'yacht-aerial.webp', 'yacht-kucuksu.webp', 'yacht-sunset.webp', 'yacht-upper-deck.webp', 'yacht-saloon.webp', 'yacht-dining.webp', 'yacht-night-dinner.webp', 'yacht-aft-deck.webp', 'yacht-flybridge.webp', 'gal-bosphorus-bridge.webp'],
   'traditional-handicrafts': ['tour-carpet.webp', 'gal-tiles.webp', 'gal-bazaar-gold.webp'],
   'full-day-istanbul': ['tour-istanbul-day.webp', 'tour-hs-private.webp', 'tour-topkapi-private.webp', 'tour-bluemosque.webp'],
@@ -2608,7 +2747,7 @@ export const TOUR_GROUPS: { key: string; ids: string[] }[] = [
   { key: 'grp_fullday', ids: ['full-day-istanbul', 'half-day-istanbul'] },
   { key: 'grp_byzantine', ids: ['hagia-sophia', 'basilica-cistern', 'sultanahmet-hippodrome'] },
   { key: 'grp_ottoman', ids: ['topkapi-palace', 'topkapi-night'] },
-  { key: 'grp_shopping', ids: ['bazaars-tour', 'traditional-handicrafts'] },
+  { key: 'grp_shopping', ids: ['bazaars-tour', 'food-tour', 'traditional-handicrafts'] },
   { key: 'grp_bosphorus', ids: ['bosphorus-yacht'] },
 ];
 export function meetingPoint(locale: Locale, tourId: string): string {
