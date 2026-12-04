@@ -1847,7 +1847,7 @@ footer.site a.gp-chan-btn{color:#fff}
 .tb-duration-desc{font-size:13.5px;color:#5D6B82}
 .tb-sec{padding:40px 0 6px}
 .tb-sec-title{display:flex;align-items:baseline;gap:12px;font-size:clamp(25px,5vw,36px);font-weight:900;letter-spacing:.04em;color:var(--tb-navy);margin:0 0 16px;text-transform:uppercase}
-.tb-sec-num{color:var(--tb-gold-deep);font-size:clamp(29px,5.6vw,42px);font-weight:900}
+.tb-sec-num{font-size:clamp(29px,5.6vw,42px);font-weight:900}
 .tb-sec-sub{color:#5D6B82;font-size:15.5px;margin:-6px 0 16px;max-width:680px}
 /* Conversational voice layer (2026-12-04): Ergin's voice in the
    builder. One text colour, italic, gold rule on the left. The intro
