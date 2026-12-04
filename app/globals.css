@@ -2008,6 +2008,17 @@ a.tb-review-btn{display:block;text-align:center;text-decoration:none;box-sizing:
 .tb-sum-head-line{margin:0;font-size:16px;font-weight:800;color:var(--tb-navy);line-height:1.45}
 .tb-sum-head-links{margin:8px 0 0;display:flex;flex-wrap:wrap;gap:8px 18px}
 .tb-change-link{background:none;border:0;padding:0;font:inherit;font-size:13.5px;font-weight:700;color:var(--tb-gold-deep);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+/* Basket-sheet inline editors (2026-12-05): compact duration
+   toggle and guest stepper inside the mobile basket sheet, built
+   on the section 01/02 controls (.tb-duration-card, .tb-stepper)
+   so the sheet reads as the same builder, only smaller. */
+.tb-sheet-edit{display:flex;flex-wrap:wrap;gap:14px 24px;margin:0 0 14px;padding-bottom:14px;border-bottom:1px solid var(--tb-line)}
+.tb-sheet-edit-label{display:block;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--tb-navy);margin:0 0 7px}
+.tb-sheet-dur{display:flex;gap:8px}
+.tb-duration-card-sm{padding:10px 16px;border-width:2px;border-radius:12px;gap:1px}
+.tb-duration-card-sm .tb-duration-big{font-size:17px}
+.tb-duration-card-sm .tb-duration-price{font-size:14px}
+.tb-sheet-edit .tb-hint{flex:1 1 100%;margin:0}
 .tb-line-pkg{display:flex;align-items:center;gap:7px;margin-top:6px;font-weight:700;color:var(--tb-navy);cursor:pointer}
 .tb-line-pkg input{width:17px;height:17px;accent-color:var(--tb-navy);flex:none}
 .tb-cart-also{margin-top:16px;border-top:1px solid var(--tb-line);padding-top:12px}

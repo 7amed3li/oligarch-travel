@@ -191,6 +191,10 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
   }, [prices]);
   const [basketOpen, setBasketOpen] = useState(false);
   const [timeNotice, setTimeNotice] = useState<string | null>(null);
+  // Basket-sheet shrink refusal (2026-12-05): the duration the
+  // guest tried to switch to inside the sheet when the current
+  // selection no longer fits it; drives the in-sheet notice.
+  const [sheetDurNotice, setSheetDurNotice] = useState<number | null>(null);
   const [routeInfo, setRouteInfo] = useState<{ minutes: number; meters: number } | null>(null);
   const [openId, setOpenId] = useState<string | null>(null);
   const [pending, setPending] = useState<Record<string, TicketKind>>({});
@@ -523,6 +527,12 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
     if (duration === 3 && startTime === '10.00') setStartTime('');
   }, [duration, startTime]);
 
+  // A sheet shrink refusal goes stale the moment the selection
+  // changes: with a place removed, the smaller day may fit again.
+  useEffect(() => {
+    setSheetDurNotice(null);
+  }, [sel]);
+
   const mapStops = useMemo(
     () =>
       lines.map((l) => ({
@@ -793,52 +803,71 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
   // land on section 04.
   const scrollToId = (id: string) =>
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  const summaryHeader = sel.length > 0 && (
-    <div className="tb-sum-head">
-      <p className="tb-sum-head-line">
-        {u.summary_tour} · {u.guests_count.replace('{n}', String(guests))}
-        {date ? ` · ${dateText}` : ''}
-        {startTime ? ` · ${startTime}` : ''}
-      </p>
-      <p className="tb-sum-head-links">
-        <button
-          type="button"
-          className="tb-change-link"
-          onClick={() => scrollToId('tb-duration')}
-        >
-          {duration} {u.hours_word} · {u.change_btn}
-        </button>
-        <button
-          type="button"
-          className="tb-change-link"
-          onClick={() => scrollToId('tb-guests')}
-        >
-          {guests} {guests === 1 ? u.guest_one : u.guest_many} · {u.change_btn}
-        </button>
-        <button
-          type="button"
-          className="tb-change-link"
-          onClick={() => scrollToId('tb-date')}
-        >
-          {date ? dateText : u.sum_date} · {u.change_btn}
-        </button>
-        <button
-          type="button"
-          className="tb-change-link"
-          onClick={() => scrollToId('tb-start')}
-        >
-          {startTime || u.sum_time} · {u.change_btn}
-        </button>
-        <button
-          type="button"
-          className="tb-change-link"
-          onClick={() => scrollToId('itinerary')}
-        >
-          {sel.length} {placeWord(sel.length)} · {u.change_btn}
-        </button>
-      </p>
-    </div>
-  );
+  // Close-then-jump (Hamed's phone test, 2026-12-05): inside the
+  // mobile basket sheet a correction link must close the sheet
+  // BEFORE it scrolls, or the fixed sheet stays open on top of the
+  // very section the guest was sent to change. The same pattern the
+  // sheet's review button already uses. Outside the sheet (the
+  // section 05 panel, the desktop summary card) nothing covers the
+  // target, so a plain scroll stays correct there.
+  const renderSummaryHeader = (inSheet: boolean) => {
+    const go = (id: string) => {
+      if (!inSheet) {
+        scrollToId(id);
+        return;
+      }
+      setBasketOpen(false);
+      window.setTimeout(() => scrollToId(id), 60);
+    };
+    return (
+      sel.length > 0 && (
+        <div className="tb-sum-head">
+          <p className="tb-sum-head-line">
+            {u.summary_tour} · {u.guests_count.replace('{n}', String(guests))}
+            {date ? ` · ${dateText}` : ''}
+            {startTime ? ` · ${startTime}` : ''}
+          </p>
+          <p className="tb-sum-head-links">
+            <button
+              type="button"
+              className="tb-change-link"
+              onClick={() => go('tb-duration')}
+            >
+              {duration} {u.hours_word} · {u.change_btn}
+            </button>
+            <button
+              type="button"
+              className="tb-change-link"
+              onClick={() => go('tb-guests')}
+            >
+              {guests} {guests === 1 ? u.guest_one : u.guest_many} · {u.change_btn}
+            </button>
+            <button
+              type="button"
+              className="tb-change-link"
+              onClick={() => go('tb-date')}
+            >
+              {date ? dateText : u.sum_date} · {u.change_btn}
+            </button>
+            <button
+              type="button"
+              className="tb-change-link"
+              onClick={() => go('tb-start')}
+            >
+              {startTime || u.sum_time} · {u.change_btn}
+            </button>
+            <button
+              type="button"
+              className="tb-change-link"
+              onClick={() => go('itinerary')}
+            >
+              {sel.length} {placeWord(sel.length)} · {u.change_btn}
+            </button>
+          </p>
+        </div>
+      )
+    );
+  };
 
   // Fixed-tour items in the same basket (Ergin, 2026-12-05): the
   // builder basket lists them too, with a combined estimate; the
@@ -873,13 +902,92 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
     </div>
   );
 
+  // Basket-sheet duration toggle (2026-12-05): same shared setter
+  // as the section 01 cards, plus the sheet-only shrink guard.
+  // Shrinking 6h to 3h while the selected places (visits + walking)
+  // run past 180 minutes is refused with Ergin's own time_full
+  // wording inside the sheet, and the duration stays where it was;
+  // the section 01 cards keep their unconditional behaviour.
+  const trySheetDuration = (h: 3 | 6) => {
+    if (h === duration) {
+      setSheetDurNotice(null);
+      return;
+    }
+    if (h === 3 && totalMinutes > 180) {
+      setSheetDurNotice(h);
+      return;
+    }
+    setSheetDurNotice(null);
+    setDuration(h);
+  };
+
   // Basket panel contents — one implementation, two homes: the
   // section panel (desktop sidebar / mobile flow) and the mobile
   // basket sheet that opens from the sticky bottom bar. Same state
   // and handlers, so both always show the same basket.
   const renderBasketInner = (inSheet: boolean, extras?: ReactNode) => (
     <>
-            {summaryHeader}
+            {renderSummaryHeader(inSheet)}
+            {/* Inline editors, sheet only (Hamed, 2026-12-05): the
+                two simple choices, duration and guests, change
+                right here in the basket instead of sending the
+                guest back up the page. Same shared state and
+                handlers as sections 01 and 02, so the header line,
+                the totals and the remaining time update in place.
+                Date, start time and places keep their correction
+                links above, which now close the sheet first. */}
+            {inSheet && sel.length > 0 && (
+              <div className="tb-sheet-edit">
+                <div className="tb-sheet-edit-col">
+                  <span className="tb-sheet-edit-label">{u.time_q}</span>
+                  <div className="tb-sheet-dur">
+                    {([3, 6] as const).map((h) => (
+                      <button
+                        key={h}
+                        type="button"
+                        className={`tb-duration-card tb-duration-card-sm${duration === h ? ' on' : ''}`}
+                        onClick={() => trySheetDuration(h)}
+                        aria-pressed={duration === h}
+                      >
+                        <span className="tb-duration-big">
+                          {h} {u.hours_word}
+                        </span>
+                        <span className="tb-duration-price">
+                          {fmtMoney('EUR', GUIDE_FEES[h])}
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                <div className="tb-sheet-edit-col">
+                  <span className="tb-sheet-edit-label">{u.guests_label}</span>
+                  <div className="tb-stepper">
+                    <button
+                      type="button"
+                      aria-label="−"
+                      onClick={() => setGuests((g) => Math.max(1, g - 1))}
+                      disabled={guests <= 1}
+                    >
+                      −
+                    </button>
+                    <span className="tb-stepper-val">{guests}</span>
+                    <button
+                      type="button"
+                      aria-label="+"
+                      onClick={() => setGuests((g) => Math.min(8, g + 1))}
+                      disabled={guests >= 8}
+                    >
+                      +
+                    </button>
+                  </div>
+                </div>
+                {sheetDurNotice !== null && (
+                  <p className="tb-hint" role="alert">
+                    {u.time_full.replace('{h}', String(sheetDurNotice))}
+                  </p>
+                )}
+              </div>
+            )}
             {sel.length === 0 && <p className="tb-basket-empty">{u.basket_empty}</p>}
             {sel.length === 0 && (
               <button
@@ -1090,7 +1198,7 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
   const bookingSummary = (
     <aside className="tb-summary" aria-label={u.s5}>
       <h4 className="tb-summary-title">{u.s5}</h4>
-      {summaryHeader}
+      {renderSummaryHeader(false)}
       {sel.length > 0 && visitMinutes > 0 && (
         <p className="tb-voice">
           {u.voice_basket
