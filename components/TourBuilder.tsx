@@ -882,6 +882,128 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
     </>
   );
 
+  // Booking summary card (2026-12-04): on desktop the booking form
+  // sat in a capped-width column and the right half of section 06
+  // was empty space. The form now shares the section with this
+  // recap card, the standard form-beside-summary checkout pattern.
+  // Every value comes from the same live builder state the step 05
+  // basket uses, and every label is an existing builder string.
+  // Read-only: no selects, no remove buttons, no submit behaviour
+  // here. Hidden below desktop width, where step 05 and the basket
+  // sheet already carry the same recap in the stacked flow.
+  const bookingSummary = (
+    <aside className="tb-summary" aria-label={u.s5}>
+      <h4 className="tb-summary-title">{u.s5}</h4>
+      {sel.length > 0 && visitMinutes > 0 && (
+        <p className="tb-voice">
+          {u.voice_basket
+            .replace('{places}', `${sel.length} ${placeWord(sel.length)}`)
+            .replace('{time}', fmtTime(visitMinutes))
+            .replace('{h}', String(duration))}
+        </p>
+      )}
+      <div className="tb-sum-fact">
+        <span className="tb-sum-label">{u.guests_label}</span>
+        <span className="tb-sum-val">
+          {u.guests_count.replace('{n}', String(guests))}
+        </span>
+      </div>
+      <div className="tb-sum-fact">
+        <span className="tb-sum-label">{u.s2}</span>
+        <span className="tb-sum-val">
+          {meeting === 'hotel' ? u.meet_hotel_title : u.meet_guide_title}
+          {meeting === 'hotel' && hotelName && (
+            <span className="tb-line-detail">{hotelName}</span>
+          )}
+        </span>
+      </div>
+      {date && (
+        <div className="tb-sum-fact">
+          <span className="tb-sum-label">{u.date_label}</span>
+          <span className="tb-sum-val">{dateText}</span>
+        </div>
+      )}
+      {startTime && (
+        <div className="tb-sum-fact">
+          <span className="tb-sum-label">{u.start_label}</span>
+          <span className="tb-sum-val">{startTime}</span>
+        </div>
+      )}
+      {sel.length === 0 && <p className="tb-basket-empty">{u.basket_empty}</p>}
+      <div className="tb-line">
+        <span>{u.guide_line.replace('{h}', String(duration))}</span>
+        <span className="tb-line-amt">{fmtMoney('EUR', GUIDE_FEES[duration])}</span>
+      </div>
+      {lines.map((l) => (
+        <div className="tb-line tb-line-attraction" key={l.a.id}>
+          <span className="tb-line-name">
+            {l.a.content[locale].name}
+            {l.a.kind === 'ticket' && l.sel.ticket && (
+              <span className="tb-line-detail">
+                {l.sel.ticket === 'fast' ? u.ticket_fast : u.ticket_normal}
+                {' · '}
+                {guests} {guests === 1 ? u.guest_one : u.guest_many}
+                {' · '}
+                {u.approx} {fmtTime(l.a.minutes)}
+              </span>
+            )}
+            {l.a.kind === 'group' && (
+              <span className="tb-line-detail">
+                {fmtMoney('EUR', l.a.groupPrice ?? 0)} {u.per_group}
+                {' · '}
+                {guests} {guests === 1 ? u.guest_one : u.guest_many}
+                {' · '}
+                {u.approx} {fmtTime(l.a.minutes)}
+              </span>
+            )}
+            {l.a.kind === 'free' && l.a.minutes > 0 && (
+              <span className="tb-line-detail">
+                {guests} {guests === 1 ? u.guest_one : u.guest_many}
+                {' · '}
+                {l.a.minTime ? u.min_word : u.approx} {fmtTime(l.a.minutes)}
+              </span>
+            )}
+          </span>
+          <span className="tb-line-amt">
+            {l.amount === null ? u.request_word : fmtMoney('EUR', l.amount)}
+          </span>
+        </div>
+      ))}
+      <div className="tb-line">
+        <span>{u.tickets_total_label}</span>
+        <span className="tb-line-amt">{fmtMoney('EUR', ticketsFeeTotal)}</span>
+      </div>
+      {meeting === 'hotel' && (
+        <div className="tb-line">
+          <span>{u.hotel_line}</span>
+          <span className="tb-line-amt">{fmtMoney('EUR', HOTEL_FEE)}</span>
+        </div>
+      )}
+      <div className="tb-total-row">
+        <span>{u.total_label}</span>
+        <span className="tb-total-amt tb-total-pop" key={total}>
+          {fmtMoney('EUR', total)}
+        </span>
+      </div>
+      <div className="tb-visit-row">
+        <span>{u.visit_label}</span>
+        <span className="tb-visit-amt">{fmtTime(visitMinutes)}</span>
+      </div>
+      {walkMinutes !== null && (
+        <>
+          <div className="tb-visit-row">
+            <span>{u.walk_label}</span>
+            <span className="tb-visit-amt">{fmtTime(walkMinutes)}</span>
+          </div>
+          <div className="tb-visit-row tb-visit-total">
+            <span>{u.total_time_label}</span>
+            <span className="tb-visit-amt">{fmtTime(totalMinutes)}</span>
+          </div>
+        </>
+      )}
+    </aside>
+  );
+
   return (
     <div className="tb" id="builder">
       {/* ---------- Builder header ---------- */}
@@ -1302,6 +1424,7 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
           </h3>
           <p className="tb-sec-sub">{u.s6_sub}</p>
           <p className="tb-voice">{u.voice_book}</p>
+          <div className="tb-book-grid">
           <div className="tb-form">
             <div className="tb-field">
               <label htmlFor="tb-date">{u.date_label}</label>
@@ -1470,6 +1593,8 @@ export default function TourBuilder({ locale }: { locale: Locale }) {
               </p>
             )}
             <p className="tb-note">{u.request_note}</p>
+          </div>
+          {bookingSummary}
           </div>
         </section>
       </div>
