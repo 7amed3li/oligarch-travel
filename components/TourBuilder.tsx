@@ -238,13 +238,20 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
     return u.place_many;
   };
 
-  // Cart bar plural (2026-12-04): exactly 1 place uses the singular
-  // form, reusing the same place_one/place_many data as the voice
-  // read-back above. TR and ZH keep places_word: their one/many
-  // forms are identical, so the current "1 mekân" / "1 个景点" is
-  // already correct. Zero keeps the plural ("0 places", "0 lieux").
+  // Cart bar plural (2026-12-04, RU few form fixed 2026-12-05):
+  // Russian needs the few form at 2/3/4 ("2 места"), so RU uses
+  // placeWord for every count. Other locales keep the old rule:
+  // exactly 1 place uses the singular form, reusing the same
+  // place_one/place_many data as the voice read-back above. TR and
+  // ZH keep places_word: their one/many forms are identical, so the
+  // current "1 mekân" / "1 个景点" is already correct. Zero keeps
+  // the plural ("0 places", "0 lieux").
   const cartPlaceWord = (n: number) =>
-    n === 1 && u.place_one !== u.place_many ? placeWord(1) : u.places_word;
+    locale === 'ru'
+      ? placeWord(n)
+      : n === 1 && u.place_one !== u.place_many
+        ? placeWord(1)
+        : u.places_word;
 
   const selEntry = (id: string) => sel.find((s) => s.id === id);
   // Delight layer (2026-11-30): sections and cards fade up as they

@@ -104,6 +104,18 @@ export default function BookingClient({
   // EUR and shown as its own card above the fixed-tour items; both
   // send actions below carry the ENTIRE basket.
   const bu = BUILDER_UI[locale];
+  // Plan summary plural (2026-12-05): Russian needs the few form
+  // at 2/3/4 ("2 места"); the same Intl.PluralRules logic as the
+  // builder's placeWord. Other locales keep the old one/many rule.
+  const planPlaceWord = (n: number) => {
+    if (locale === 'ru') {
+      const form = new Intl.PluralRules(locale).select(n);
+      if (form === 'one') return bu.place_one;
+      if (form === 'few') return bu.place_few;
+      return bu.place_many;
+    }
+    return n === 1 && bu.place_one !== bu.place_many ? bu.place_one : bu.places_word;
+  };
   const planActive = plan.sel.length > 0;
   const planGuests = Math.min(8, Math.max(1, meta.people));
   const pt = useMemo(
@@ -365,7 +377,7 @@ export default function BookingClient({
               ·{' '}
               <Link href={`/${locale}#itinerary`} className="cart-add-more">
                 {plan.sel.length}{' '}
-                {plan.sel.length === 1 ? bu.place_one : bu.places_word} · {bu.change_btn}
+                {planPlaceWord(plan.sel.length)} · {bu.change_btn}
               </Link>
             </p>
             <div className="cart-item-controls">
