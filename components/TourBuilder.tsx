@@ -2035,7 +2035,19 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
         <button
           type="button"
           className={`tb-cartbar-btn${sel.length > 0 ? ' glow' : ''}`}
-          onClick={() => setBasketOpen(true)}
+          onClick={() => {
+            // F16 (2026-12-06): on desktop the basket sheet is
+            // display:none (globals.css, min-width 1024px), so opening
+            // it does nothing visible. Desktop scrolls to the booking
+            // section instead, the same plain-scroll pattern the
+            // in-basket review button uses; mobile keeps opening
+            // the sheet.
+            if (window.matchMedia('(min-width: 1024px)').matches) {
+              document.getElementById('tb-booking')?.scrollIntoView({ behavior: 'smooth' });
+            } else {
+              setBasketOpen(true);
+            }
+          }}
         >
           {u.review_btn}
         </button>
