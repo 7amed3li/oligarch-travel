@@ -8,13 +8,17 @@ import { UI, type Locale } from '@/data/tours';
 // TRT tabii feature: the official TRT tabii logo on top, the FEATURED
 // heading, Ergin's real photo from the programme beside the intro
 // text, and the behind-the-scenes photos as a thumbnail strip.
-// NO episode link or watch button: Ergin ruled this out on
-// 2026-11-30 — tabii is a paid platform and putting the episode
-// there would cause trouble; the section stays as a credit only.
+// The WATCH EPISODE 7 button links to the official tabii series page
+// (found publicly 2026-12-06, no longer awaited from Ergin). Ergin
+// had ruled a watch button out on 2026-11-30 (tabii is a paid
+// platform); Hamed reversed that on 2026-12-06 and ordered the
+// button added with this link.
 // The logo is the OFFICIAL tabii wordmark (green star + white
 // lettering, transparent background) — the old tabii-badge.jpg was a
 // black-box JPG squeezed into a square, which is why it looked wrong.
 // ============================================================
+export const TABII_SERIES_URL =
+  'https://www.tabii.com/detail/182973/ruya-gibi-istanbul';
 // Ergin's photo from the programme (a still from Episode 7). Swap this
 // path if he sends a different programme photo.
 export const TABII_PROGRAM_PHOTO = '/img/tabii-scene-v2.jpg';
@@ -50,8 +54,10 @@ const INTRO: Record<Locale, { title: string; text: string }> = {
 
 /* The internal "Tabii page": tapping the programme photo opens this
    in-page window with the episode story — restored from the old
-   TabiiCard (removed in the 74d98e0 dedupe), WITHOUT its external
-   "Watch on tabii" button, which Ergin rejected (paid platform). */
+   TabiiCard (removed in the 74d98e0 dedupe). Its "Watch on tabii"
+   button was held back after Ergin's 2026-11-30 rejection and added
+   on 2026-12-06 on Hamed's order, once the official series link was
+   found publicly. */
 const MODAL_TEXT: Record<Locale, string> = {
   en: "Ergin appears in Episode 7 (Büyükada) of TRT's tabii series 'Like a Dream: Istanbul'.",
   de: "Ergin ist in Folge 7 (Büyükada) der tabii-Serie 'Like a Dream: Istanbul' von TRT zu sehen.",
@@ -111,6 +117,14 @@ export default function TabiiFeature({ locale }: { locale: Locale }) {
         <div className="tf-text">
           <h4>{intro.title}</h4>
           <p>{intro.text}</p>
+          <a
+            className="tf-watch-btn"
+            href={TABII_SERIES_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {u.trt_btn}
+          </a>
         </div>
       </div>
       {open && (
@@ -138,6 +152,14 @@ export default function TabiiFeature({ locale }: { locale: Locale }) {
             <div className="tabii-modal-body">
               <h3>Like a Dream: Istanbul</h3>
               <p>{MODAL_TEXT[locale]}</p>
+              <a
+                className="tabii-modal-btn"
+                href={TABII_SERIES_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {u.trt_btn}
+              </a>
             </div>
           </div>
         </div>
