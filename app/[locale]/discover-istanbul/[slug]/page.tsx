@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { CULTURE_TOPICS, DISCOVER_PAGE, DISCOVER_UI } from '@/data/discover';
 import { LOCALES, type Locale } from '@/data/tours';
-import { altFor } from '@/lib/seo';
+import { altFor, ogLocale } from '@/lib/seo';
 import { articleJsonLd, breadcrumbJsonLd, jsonLdString } from '@/lib/schema';
 import ZoomImg from '@/components/ZoomImg';
 
@@ -55,7 +55,7 @@ export async function generateMetadata({
     title: topic.seoTitle[loc],
     description: topic.seoDesc[loc],
     alternates: altFor(`/discover-istanbul/${slug}`, loc),
-    openGraph: {
+    openGraph: { ...ogLocale(loc),
       title: topic.seoTitle[loc],
       description: topic.seoDesc[loc],
       url: `/${loc}/discover-istanbul/${slug}`,

@@ -1,7 +1,9 @@
 import type { ReactNode } from 'react';
 import type { Viewport } from 'next';
+import { headers } from 'next/headers';
 import { Inter, Playfair_Display, Cinzel } from 'next/font/google';
 import './globals.css';
+import { LOCALES } from '@/data/tours';
 import CartProvider from '@/components/CartProvider';
 import FloatingWhatsApp from '@/components/FloatingWhatsApp';
 import SmartSplash from '@/components/SmartSplash';
@@ -56,10 +58,19 @@ export const metadata = {
   icons: { icon: '/icon.svg' },
 };
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+export default async function RootLayout({ children }: { children: ReactNode }) {
+  // Wave 4 (theme 4): <html lang> was hardcoded "en", so all 195 non-EN
+  // pages told browsers, screen readers and translators they were English.
+  // The locale is the first path segment (middleware exposes the pathname
+  // as x-pathname); non-locale routes (/admin, /design-board, the root
+  // redirect) fall back to "en". All indexable pages are already
+  // force-dynamic, so reading the header here costs no static rendering.
+  const h = await headers();
+  const seg = (h.get('x-pathname') || '').split('/')[1] || '';
+  const lang = (LOCALES as readonly string[]).includes(seg) ? seg : 'en';
   return (
     <html
-        lang="en"
+        lang={lang}
         className={`${inter.variable} ${playfair.variable} ${cinzel.variable}`}
         suppressHydrationWarning
       >

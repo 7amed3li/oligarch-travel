@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import HomePage from '@/components/HomePage';
 import { LOCALES, UI, type Locale } from '@/data/tours';
-import { altFor } from '@/lib/seo';
+import { altFor, ogLocale } from '@/lib/seo';
 import { getPrices } from '@/lib/prices';
 import { jsonLdString, travelAgencyNode, websiteNode } from '@/lib/schema';
 
@@ -43,7 +43,7 @@ export async function generateMetadata({
     title: `${UI[loc].hero_title}: BYZIST`,
     description,
     alternates: altFor('', loc),
-    openGraph: {
+    openGraph: { ...ogLocale(loc),
       title: `${UI[loc].hero_title}: BYZIST`,
       description,
       url: `/${loc}`,

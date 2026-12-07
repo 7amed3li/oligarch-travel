@@ -7,7 +7,7 @@ import GuideArticle, {
 } from '@/components/GuideArticle';
 import { BOOK_DIRECT_PAGE } from '@/data/guides';
 import { LOCALES, type Locale } from '@/data/tours';
-import { altFor } from '@/lib/seo';
+import { altFor, ogLocale } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
 
@@ -30,7 +30,7 @@ export async function generateMetadata({
     title: def.seoTitle[loc],
     description: def.seoDesc[loc],
     alternates: altFor(`/${def.slug}`, loc),
-    openGraph: {
+    openGraph: { ...ogLocale(loc),
       title: def.seoTitle[loc],
       description: def.seoDesc[loc],
       url: `/${loc}/${def.slug}`,

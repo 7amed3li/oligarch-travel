@@ -8,7 +8,7 @@ import {
   DISCOVER_UI,
 } from '@/data/discover';
 import { LOCALES, type Locale } from '@/data/tours';
-import { altFor } from '@/lib/seo';
+import { altFor, ogLocale } from '@/lib/seo';
 import { breadcrumbJsonLd, jsonLdString } from '@/lib/schema';
 
 export const dynamic = 'force-dynamic';
@@ -33,7 +33,7 @@ export async function generateMetadata({
     title: `${title} | BYZIST`,
     description,
     alternates: altFor('/discover-istanbul', loc),
-    openGraph: {
+    openGraph: { ...ogLocale(loc),
       title,
       description,
       url: `/${loc}/discover-istanbul`,

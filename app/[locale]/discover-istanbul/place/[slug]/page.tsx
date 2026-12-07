@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { DISCOVER_PAGE, DISCOVER_PLACES, DISCOVER_UI } from '@/data/discover';
 import { LOCALES, type Locale } from '@/data/tours';
-import { altFor } from '@/lib/seo';
+import { altFor, ogLocale } from '@/lib/seo';
 import { articleJsonLd, breadcrumbJsonLd, jsonLdString } from '@/lib/schema';
 import ZoomImg from '@/components/ZoomImg';
 
@@ -33,7 +33,7 @@ export async function generateMetadata({
     title: place.seoTitle[loc],
     description: place.seoDesc[loc],
     alternates: altFor(`/discover-istanbul/place/${slug}`, loc),
-    openGraph: {
+    openGraph: { ...ogLocale(loc),
       title: place.seoTitle[loc],
       description: place.seoDesc[loc],
       url: `/${loc}/discover-istanbul/place/${slug}`,

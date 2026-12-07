@@ -7,7 +7,7 @@ import ContactForm from '@/components/ContactForm';
 import { PROFILE_LINKS, WHATSAPP_CHANNEL_URL } from '@/data/links';
 import { GUIDE_BIO, GUIDE_FIELD_PHOTOS, GUIDE_FIELD_TITLE } from '@/data/guide';
 import { LOCALES, UI, type Locale } from '@/data/tours';
-import { altFor } from '@/lib/seo';
+import { altFor, ogLocale } from '@/lib/seo';
 import { AGENCY_ID, SITE_URL, breadcrumbJsonLd, jsonLdString } from '@/lib/schema';
 
 export const dynamic = 'force-dynamic';
@@ -127,7 +127,7 @@ export async function generateMetadata({
     title: `Ergin Karakoyun: ${u.nav_about} | BYZIST`,
     description: u.about_paras[0],
     alternates: altFor('/guide', loc),
-    openGraph: {
+    openGraph: { ...ogLocale(loc),
       title: u.about_title,
       description: u.about_paras[0],
       url: `/${loc}/guide`,

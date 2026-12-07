@@ -9,6 +9,27 @@ export function altFor(path: string, loc: Locale) {
   return { canonical: `/${loc}${path}`, languages };
 }
 
+// Open Graph locale codes (language_TERRITORY) for each site locale.
+// Wave 4 (theme 4): no page emitted og:locale at all, so a share of a DE
+// (or TR/RU/FR/ZH) page told Facebook/WhatsApp/Telegram the page was in
+// the default locale. The codes are standard OG values, not translated copy.
+const OG_LOCALE: Record<Locale, string> = {
+  en: 'en_US',
+  de: 'de_DE',
+  zh: 'zh_CN',
+  tr: 'tr_TR',
+  ru: 'ru_RU',
+  fr: 'fr_FR',
+};
+
+/** { locale, alternateLocale } to spread into a page's openGraph object. */
+export function ogLocale(loc: Locale) {
+  return {
+    locale: OG_LOCALE[loc],
+    alternateLocale: LOCALES.filter((l) => l !== loc).map((l) => OG_LOCALE[l]),
+  };
+}
+
 // ---- Tour title / description / capsule generators (items 19, 20, 28) ----
 // Every fact in the output comes from the same objects the page renders:
 // TourContent (name/duration/group), TourPrice (data/prices.json) and the

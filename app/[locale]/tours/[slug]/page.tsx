@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { altFor, tourDescription, tourFactLine, tourTitle } from '@/lib/seo';
+import { altFor, ogLocale, tourDescription, tourFactLine, tourTitle } from '@/lib/seo';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { cookies } from 'next/headers';
@@ -172,7 +172,7 @@ export async function generateMetadata({
     title,
     description,
     alternates: altFor(`/tours/${slug}`, loc),
-    openGraph: { title, description, url: `/${loc}/tours/${slug}`, siteName: 'BYZIST', type: 'website', images: [`/img/${TOURS[slug].img}`] },
+    openGraph: { ...ogLocale(loc), title, description, url: `/${loc}/tours/${slug}`, siteName: 'BYZIST', type: 'website', images: [`/img/${TOURS[slug].img}`] },
   };
 }
 
