@@ -1,31 +1,12 @@
-import type { Metadata } from 'next';
-import Header from '@/components/Header';
-import TopStrip from '@/components/TopStrip';
-import Footer from '@/components/Footer';
-import HomePage from '@/components/HomePage';
-import { UI } from '@/data/tours';
-import { getPrices } from '@/lib/prices';
+import { permanentRedirect } from 'next/navigation';
 
-export const dynamic = 'force-dynamic';
-
-export const metadata: Metadata = {
-  title: `${UI.en.hero_title}: BYZIST`,
-  description: UI.en.hero_sub,
-};
-
-// Root URL serves the default (English) site.
+// Root URL consolidates onto the canonical English homepage.
+// /en is the x-default, the sitemap homepage and the self-canonical
+// English home. This route previously re-rendered the full English
+// homepage with no canonical, no hreflang, no OG and no TravelAgency
+// schema, so the bare domain competed with /en as a duplicate
+// homepage and split the brand's signals (GEO item 20: the root
+// gateway stays out of the index; a 308 achieves that exactly).
 export default function RootPage() {
-  const prices = getPrices();
-  return (
-    <>
-      <div className="site-top">
-        <Header locale="en" u={UI.en} segment="" />
-        <TopStrip />
-      </div>
-      <main>
-        <HomePage locale="en" prices={prices} />
-      </main>
-      <Footer locale="en" u={UI.en} />
-    </>
-  );
+  permanentRedirect('/en');
 }
