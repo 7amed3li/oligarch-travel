@@ -10,8 +10,9 @@ import type { GuidePageDef } from '@/data/guides';
 import { REQUEST_ONLY_TOURS, TOUR_ORDER, TOURS, TRUST, UI, type Locale } from '@/data/tours';
 import { fmtMoney } from '@/lib/cart';
 import { priceText } from '@/lib/seo';
+import AuthorByline from '@/components/AuthorByline';
 import { getPrices, priceOf } from '@/lib/prices';
-import { AGENCY_ID, SITE_URL, breadcrumbJsonLd, faqJsonLd, jsonLdString } from '@/lib/schema';
+import { AGENCY_ID, PERSON_ID, SITE_URL, breadcrumbJsonLd, faqJsonLd, jsonLdString } from '@/lib/schema';
 
 const HOME_LABEL: Record<Locale, string> = {
   en: 'Home',
@@ -452,7 +453,11 @@ export default function GuideArticle({
     // Wave 5 (theme 5): Article is a CreativeWork — inLanguage pins
     // the page's locale on this locale's markup.
     inLanguage: loc,
+    // Wave 6 (theme 6): the author is a reference to the single Person
+    // @id declared on /guide, not an inline re-declaration — name + url
+    // stay per Google's Article documentation.
     author: {
+      '@id': PERSON_ID,
       '@type': 'Person',
       name: 'Ergin Karakoyun',
       url: `${SITE_URL}/${loc}/guide`,
@@ -495,6 +500,8 @@ export default function GuideArticle({
       <article className="di-article">
         <div className="wrap di-article-in">
           <h1>{def.h1[loc]}</h1>
+          {/* Wave 6 (theme 6): visible byline — Google's "Who". */}
+          <AuthorByline locale={loc} />
           <p className="ga-lead">{def.intro[loc]}</p>
 
           {def.photos ? (

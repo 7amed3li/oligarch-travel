@@ -15,11 +15,15 @@ const BASE = 'https://www.byzist.com';
 // fix), prices.json + facts.ts 2026-12-04, discover.ts 2026-12-04,
 // guide.ts 2026-12-04, guides.ts 2026-12-03, home page 2026-12-03
 // (home also renders the tour list + price board, so it follows tours).
+// Wave 6 (2026-12-08): discover + guidePages move to 2026-12-08 — the
+// visible author byline was added to every article, place and guide page.
+// /guide stays 2026-12-04: its change this wave is schema only (Person
+// enrichment + ProfilePage), no visible content — same rule as wave 4.
 const SECTION_LASTMOD: Record<string, string> = {
   home: '2026-12-08',
   guide: '2026-12-04',
-  guidePages: '2026-12-03',
-  discover: '2026-12-04',
+  guidePages: '2026-12-08',
+  discover: '2026-12-08',
   tours: '2026-12-08',
 };
 

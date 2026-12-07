@@ -6,6 +6,7 @@ import { CULTURE_TOPICS, DISCOVER_PAGE, DISCOVER_UI } from '@/data/discover';
 import { LOCALES, type Locale } from '@/data/tours';
 import { altFor, ogLocale } from '@/lib/seo';
 import { articleJsonLd, breadcrumbJsonLd, jsonLdString } from '@/lib/schema';
+import AuthorByline from '@/components/AuthorByline';
 import ZoomImg from '@/components/ZoomImg';
 
 export const dynamic = 'force-dynamic';
@@ -131,6 +132,9 @@ export default async function CultureArticlePage({
       <article className="di-article">
         <div className="wrap di-article-in">
           <h1>{topic.title[loc]}</h1>
+          {/* Wave 6 (theme 6): visible byline — Google's "Who": it must be
+              self-evident who authored the content. Links to /guide. */}
+          <AuthorByline locale={loc} />
           {topic.img ? (
             <ZoomImg
               className="di-article-img"

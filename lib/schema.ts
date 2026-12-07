@@ -36,6 +36,15 @@ import type { TourPrice } from '@/lib/prices';
 export const SITE_URL = 'https://www.byzist.com';
 export const AGENCY_ID = `${SITE_URL}/#travelagency`;
 
+// Wave 6 (theme 6, E-E-A-T and the guide/person entity): the ONE stable
+// @id for Ergin Karakoyun the person. Every source this wave names a
+// stable @id as layer 1 of an author entity: without it, author mentions
+// stay lexical strings with no semantic link. One person, one @id —
+// the EN guide page is the canonical author page (x-default), so all
+// six locale pages and every Article author reference point at this
+// same @id, never at six different locale URLs.
+export const PERSON_ID = `${SITE_URL}/en/guide#ergin-karakoyun`;
+
 /** Serialize a JSON-LD graph for a <script type="application/ld+json"> tag. */
 export function jsonLdString(data: unknown): string {
   return JSON.stringify(data).replace(/</g, '\\u003c');
@@ -202,6 +211,85 @@ export function breadcrumbJsonLd(items: CrumbItem[]) {
 }
 
 /**
+ * The guide's Person node (wave 6, theme 6: E-E-A-T, author entity).
+ * Lives on /[locale]/guide, the author's permanent bio page. Every field
+ * is the site's own visible copy or a checkable fact from Ergin's
+ * approved bio (data/guide.ts GUIDE_BIO, approved by him 2026-11-24):
+ * - description: the guide page's own first about paragraph, per locale
+ *   (also the page's meta description, so schema and visible copy agree).
+ * - knowsAbout: the subjects of the site's own tours and articles.
+ * - alumniOf: Marmara University, from the bio ("A graduate of Marmara
+ *   University").
+ * - hasCredential: "Licensed Professional Tourist Guide" — the bio's own
+ *   role/tagline ("Licensed Istanbul guide since 1995"). No recognizedBy:
+ *   the issuing body (Ministry vs TUREB vs chamber) is NOT stated on the
+ *   site, and a credential object must not name an unverified issuer
+ *   (deferred to Ergin, see sprint state).
+ * - memberOf: "Chamber of Turkey Guides" — the site's own jobTitle
+ *   wording ("Founding Delegate, Chamber of Turkey Guides").
+ * - sameAs: the four profile URLs the site itself publishes (footer +
+ *   guide page review links). No personal LinkedIn: no such URL is
+ *   published on the site (deferred to Ergin).
+ * The @id is the single canonical PERSON_ID on every locale page; url
+ * is that locale's own /guide page.
+ */
+export function guidePersonJsonLd(args: { locale: Locale; description: string }) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    '@id': PERSON_ID,
+    name: 'Ergin Karakoyun',
+    url: `${SITE_URL}/${args.locale}/guide`,
+    description: args.description,
+    jobTitle:
+      'Licensed Professional Tourist Guide & Founding Delegate, Chamber of Turkey Guides',
+    image: `${SITE_URL}/img/portrait-badge.webp`,
+    knowsAbout: [
+      'Byzantine history',
+      'Ottoman history',
+      'Hagia Sophia',
+      'Topkapi Palace',
+      'Istanbul',
+      'Turkish culture',
+    ],
+    knowsLanguage: ['en', 'de', 'zh', 'tr', 'ru', 'fr'],
+    alumniOf: { '@type': 'CollegeOrUniversity', name: 'Marmara University' },
+    hasCredential: {
+      '@type': 'EducationalOccupationalCredential',
+      credentialCategory: 'license',
+      name: 'Licensed Professional Tourist Guide',
+    },
+    memberOf: { '@type': 'Organization', name: 'Chamber of Turkey Guides' },
+    telephone: '+90 555 325 55 65',
+    // Wave 2: link the person to the ONE sitewide agency entity by its
+    // stable @id (same node the tour pages use as provider) instead of
+    // restating a differently-named worksFor, so the graph has a single
+    // BYZIST entity, not two.
+    worksFor: { '@id': AGENCY_ID },
+    sameAs: [
+      WHATSAPP_CHANNEL_URL,
+      PROFILE_LINKS.tripadvisor,
+      PROFILE_LINKS.viator,
+      PROFILE_LINKS.airbnb,
+    ].filter(Boolean),
+  };
+}
+
+/**
+ * ProfilePage node (wave 6, theme 6): Google's Article documentation
+ * suggests ProfilePage markup for internal author pages, so a reader of
+ * the guide page's markup can tell it is the author's profile page and
+ * resolve its main entity to the Person @id above.
+ */
+export function profilePageJsonLd() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    mainEntity: { '@id': PERSON_ID },
+  };
+}
+
+/**
  * Article node (item 15): Discover articles + place pages. Same shape
  * as the guide pages' Article (components/GuideArticle.tsx): headline
  * and description are the page's own seoTitle/seoDesc, image is the
@@ -229,7 +317,14 @@ export function articleJsonLd(args: {
     // locale is a valid inLanguage — it pins which language this
     // locale's markup describes.
     inLanguage: args.locale,
+    // Wave 6 (theme 6): the author is now a reference to the single
+    // Person @id, not an inline re-declaration — the connected-graph
+    // pattern every source this wave recommends (declare once on
+    // /guide, point at it from every Article). name + url stay, per
+    // Google's Article documentation, so the block still identifies
+    // the author on its own; url is this locale's author page.
     author: {
+      '@id': PERSON_ID,
       '@type': 'Person',
       name: 'Ergin Karakoyun',
       url: `${SITE_URL}/${args.locale}/guide`,

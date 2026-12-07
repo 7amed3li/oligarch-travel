@@ -4,11 +4,11 @@ import { notFound } from 'next/navigation';
 import GuideShowcase from '@/components/GuideShowcase';
 import TabiiFeature from '@/components/TabiiFeature';
 import ContactForm from '@/components/ContactForm';
-import { PROFILE_LINKS, WHATSAPP_CHANNEL_URL } from '@/data/links';
+import { PROFILE_LINKS } from '@/data/links';
 import { GUIDE_BIO, GUIDE_FIELD_PHOTOS, GUIDE_FIELD_TITLE } from '@/data/guide';
 import { LOCALES, UI, type Locale } from '@/data/tours';
 import { altFor, ogLocale } from '@/lib/seo';
-import { AGENCY_ID, SITE_URL, breadcrumbJsonLd, jsonLdString } from '@/lib/schema';
+import { breadcrumbJsonLd, guidePersonJsonLd, jsonLdString, profilePageJsonLd } from '@/lib/schema';
 
 export const dynamic = 'force-dynamic';
 
@@ -150,33 +150,22 @@ export default async function GuidePage({
   const copy = PAGE_COPY[loc] ?? PAGE_COPY.en;
   const bio = GUIDE_BIO[loc];
 
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'Person',
-    name: 'Ergin Karakoyun',
-    jobTitle:
-      'Licensed Professional Tourist Guide & Founding Delegate, Chamber of Turkey Guides',
-    image: `${SITE_URL}/img/portrait-badge.webp`,
-    knowsLanguage: ['en', 'de', 'zh', 'tr', 'ru', 'fr'],
-    telephone: '+90 555 325 55 65',
-    // Wave 2: link the person to the ONE sitewide agency entity by its
-    // stable @id (same node the tour pages use as provider) instead of
-    // restating a differently-named worksFor, so the graph has a single
-    // BYZIST entity, not two.
-    worksFor: { '@id': AGENCY_ID },
-    sameAs: [
-      WHATSAPP_CHANNEL_URL,
-      PROFILE_LINKS.tripadvisor,
-      PROFILE_LINKS.viator,
-      PROFILE_LINKS.airbnb,
-    ].filter(Boolean),
-  };
+  // Wave 6 (theme 6): the Person node now comes from lib/schema.ts
+  // (guidePersonJsonLd) — one stable @id, description from this page's
+  // own first about paragraph, knowsAbout/alumniOf/hasCredential/memberOf
+  // from Ergin's approved bio. The ProfilePage block marks this page as
+  // the author's profile page (Google's Article docs suggestion).
+  const jsonLd = guidePersonJsonLd({ locale: loc, description: u.about_paras[0] });
 
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: jsonLdString(jsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLdString(profilePageJsonLd()) }}
       />
       {/* Item 16: mirrors the visible breadcrumb row below. */}
       <script

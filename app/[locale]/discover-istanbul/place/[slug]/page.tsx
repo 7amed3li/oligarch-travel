@@ -5,6 +5,7 @@ import { DISCOVER_PAGE, DISCOVER_PLACES, DISCOVER_UI } from '@/data/discover';
 import { LOCALES, type Locale } from '@/data/tours';
 import { altFor, ogLocale } from '@/lib/seo';
 import { articleJsonLd, breadcrumbJsonLd, jsonLdString, touristAttractionJsonLd } from '@/lib/schema';
+import AuthorByline from '@/components/AuthorByline';
 import ZoomImg from '@/components/ZoomImg';
 
 export const dynamic = 'force-dynamic';
@@ -123,6 +124,9 @@ export default async function DiscoverPlacePage({
       <article className="di-article">
         <div className="wrap di-article-in">
           <h1>{place.name[loc]}</h1>
+          {/* Wave 6 (theme 6): visible byline — Google's "Who": it must be
+              self-evident who authored the content. Links to /guide. */}
+          <AuthorByline locale={loc} />
           <ZoomImg
             className="di-article-img"
             src={place.img}
