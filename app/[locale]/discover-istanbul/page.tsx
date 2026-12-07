@@ -9,7 +9,7 @@ import {
 } from '@/data/discover';
 import { LOCALES, type Locale } from '@/data/tours';
 import { altFor, ogLocale } from '@/lib/seo';
-import { breadcrumbJsonLd, jsonLdString } from '@/lib/schema';
+import { breadcrumbJsonLd, jsonLdString, touristDestinationJsonLd } from '@/lib/schema';
 
 export const dynamic = 'force-dynamic';
 
@@ -57,6 +57,25 @@ export default async function DiscoverIstanbulPage({
 
   return (
     <>
+      {/* Wave 5 (theme 5): TouristDestination — the hub introduces
+          Istanbul and visibly lists all eight places with links;
+          Tourism Tribe (2026): a destination links its attractions
+          with includesAttraction. */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: jsonLdString(
+            touristDestinationJsonLd({
+              locale: loc,
+              description: copy.intro,
+              places: DISCOVER_PLACES.map((p) => ({
+                name: p.name[loc],
+                url: `https://www.byzist.com/${loc}/discover-istanbul/place/${p.id}`,
+              })),
+            }),
+          ),
+        }}
+      />
       {/* Item 16: mirrors the visible breadcrumb in the hero below. */}
       <script
         type="application/ld+json"

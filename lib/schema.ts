@@ -225,12 +225,82 @@ export function articleJsonLd(args: {
     description: args.description,
     image: `${SITE_URL}${args.image}`,
     mainEntityOfPage: args.url,
+    // Wave 5 (theme 5): Article is a CreativeWork, so the page's
+    // locale is a valid inLanguage — it pins which language this
+    // locale's markup describes.
+    inLanguage: args.locale,
     author: {
       '@type': 'Person',
       name: 'Ergin Karakoyun',
       url: `${SITE_URL}/${args.locale}/guide`,
     },
     publisher: { '@id': AGENCY_ID },
+  };
+}
+
+/**
+ * TouristAttraction node (wave 5, theme 5): each Discover place page
+ * describes one fixed place, and Aether (2026) notes single
+ * attractions are better served by TouristAttraction than by an
+ * itinerary type. Every field is the page's own visible data:
+ * name/text/image from DISCOVER_PLACES, url the canonical place URL.
+ * No hours, ticket or access facts: the place pages publish none,
+ * and item 17 forbids marking up non-visible facts.
+ */
+export function touristAttractionJsonLd(args: {
+  name: string;
+  description: string;
+  image: string;
+  url: string;
+}) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'TouristAttraction',
+    name: args.name,
+    description: args.description,
+    image: `${SITE_URL}${args.image}`,
+    url: args.url,
+    mainEntityOfPage: args.url,
+  };
+}
+
+/** The city's name as the site itself writes it per locale (tour
+ *  titles and place copy attest each form: tr İstanbul, ru Стамбул,
+ *  zh 伊斯坦布尔, en/de/fr Istanbul). */
+const CITY_NAME: Record<Locale, string> = {
+  en: 'Istanbul',
+  de: 'Istanbul',
+  zh: '伊斯坦布尔',
+  tr: 'İstanbul',
+  ru: 'Стамбул',
+  fr: 'Istanbul',
+};
+
+/**
+ * TouristDestination node (wave 5, theme 5): the Discover hub page
+ * introduces Istanbul itself and visibly lists all eight places with
+ * links. Tourism Tribe (2026): a destination links its attractions
+ * with includesAttraction. Description is the hub's own per-locale
+ * intro; every included attraction is the place's own per-locale
+ * name + its canonical place URL.
+ */
+export function touristDestinationJsonLd(args: {
+  locale: Locale;
+  description: string;
+  places: { name: string; url: string }[];
+}) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'TouristDestination',
+    name: CITY_NAME[args.locale],
+    description: args.description,
+    url: `${SITE_URL}/${args.locale}/discover-istanbul`,
+    mainEntityOfPage: `${SITE_URL}/${args.locale}/discover-istanbul`,
+    includesAttraction: args.places.map((p) => ({
+      '@type': 'TouristAttraction',
+      name: p.name,
+      url: p.url,
+    })),
   };
 }
 
@@ -324,6 +394,13 @@ export function tourJsonLd(args: {
     '@id': `${url}#trip`,
     name: content.name,
     description: content.intro,
+    // Wave 5 (theme 5): SwiftSchema's recommended TouristTrip set
+    // includes image + url alongside name/description — the trip node
+    // carried neither, though both are visible facts (the tour hero
+    // image, the canonical page URL). Same image the Product node
+    // already uses.
+    image: `${SITE_URL}/img/${tour.img}`,
+    url,
     touristType: content.group,
     provider: { '@id': AGENCY_ID },
     // Same source the page renders its meeting point from.
@@ -347,6 +424,11 @@ export function tourJsonLd(args: {
       name: content.name,
       description: content.intro,
       image: `${SITE_URL}/img/${tour.img}`,
+      // Wave 5 (theme 5): brand is a recommended Product field
+      // (Patrick Stox, 2026) — its absence is a non-critical issue
+      // in the Merchant listings report. The brand name is visible
+      // on every page.
+      brand: { '@type': 'Brand', name: 'BYZIST' },
       provider: { '@id': AGENCY_ID },
       offers: offer,
     });

@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import { DISCOVER_PAGE, DISCOVER_PLACES, DISCOVER_UI } from '@/data/discover';
 import { LOCALES, type Locale } from '@/data/tours';
 import { altFor, ogLocale } from '@/lib/seo';
-import { articleJsonLd, breadcrumbJsonLd, jsonLdString } from '@/lib/schema';
+import { articleJsonLd, breadcrumbJsonLd, jsonLdString, touristAttractionJsonLd } from '@/lib/schema';
 import ZoomImg from '@/components/ZoomImg';
 
 export const dynamic = 'force-dynamic';
@@ -71,6 +71,23 @@ export default async function DiscoverPlacePage({
               image: place.img,
               url: `https://www.byzist.com/${loc}/discover-istanbul/place/${slug}`,
               locale: loc,
+            }),
+          ),
+        }}
+      />
+      {/* Wave 5 (theme 5): TouristAttraction — this page describes
+          one fixed place; Aether (2026) notes single attractions are
+          better served by TouristAttraction. Fields are the page's
+          own visible data (name/text/image from DISCOVER_PLACES). */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: jsonLdString(
+            touristAttractionJsonLd({
+              name: place.name[loc],
+              description: place.text[loc],
+              image: place.img,
+              url: `https://www.byzist.com/${loc}/discover-istanbul/place/${slug}`,
             }),
           ),
         }}

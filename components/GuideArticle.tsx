@@ -449,6 +449,9 @@ export default function GuideArticle({
     description: def.seoDesc[loc],
     image: `${SITE_URL}${def.img}`,
     mainEntityOfPage: url,
+    // Wave 5 (theme 5): Article is a CreativeWork — inLanguage pins
+    // the page's locale on this locale's markup.
+    inLanguage: loc,
     author: {
       '@type': 'Person',
       name: 'Ergin Karakoyun',
