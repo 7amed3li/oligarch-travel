@@ -4,16 +4,13 @@ import { notFound } from 'next/navigation';
 import GuideShowcase from '@/components/GuideShowcase';
 import TabiiFeature from '@/components/TabiiFeature';
 import ContactForm from '@/components/ContactForm';
-import { PROFILE_LINKS } from '@/data/links';
+import { PROFILE_LINKS, WHATSAPP_CHANNEL_URL } from '@/data/links';
 import { GUIDE_BIO, GUIDE_FIELD_PHOTOS, GUIDE_FIELD_TITLE } from '@/data/guide';
 import { LOCALES, UI, type Locale } from '@/data/tours';
 import { altFor } from '@/lib/seo';
-import { breadcrumbJsonLd, jsonLdString } from '@/lib/schema';
+import { AGENCY_ID, SITE_URL, breadcrumbJsonLd, jsonLdString } from '@/lib/schema';
 
 export const dynamic = 'force-dynamic';
-
-const WHATSAPP_CHANNEL_URL =
-  'https://whatsapp.com/channel/0029Vb8WypN0wajq3OxenC1U';
 
 const PAGE_COPY: Record<
   Locale,
@@ -159,14 +156,14 @@ export default async function GuidePage({
     name: 'Ergin Karakoyun',
     jobTitle:
       'Licensed Professional Tourist Guide & Founding Delegate, Chamber of Turkey Guides',
-    image: '/img/portrait-badge.webp',
+    image: `${SITE_URL}/img/portrait-badge.webp`,
     knowsLanguage: ['en', 'de', 'zh', 'tr', 'ru', 'fr'],
     telephone: '+90 555 325 55 65',
-    worksFor: {
-      '@type': 'TravelAgency',
-      name: 'Oligarch Tour',
-      identifier: 'TÜRSAB 14998',
-    },
+    // Wave 2: link the person to the ONE sitewide agency entity by its
+    // stable @id (same node the tour pages use as provider) instead of
+    // restating a differently-named worksFor, so the graph has a single
+    // BYZIST entity, not two.
+    worksFor: { '@id': AGENCY_ID },
     sameAs: [
       WHATSAPP_CHANNEL_URL,
       PROFILE_LINKS.tripadvisor,

@@ -43,6 +43,13 @@ function entries(): ImgEntry[] {
       src: `${BASE}/img/hero.webp`,
       title: u.hero_title,
     });
+    // Wave 2 (theme 2): the brand logo file, so the Organization `logo`
+    // URL is discoverable as an image too. Title is the brand name.
+    out.push({
+      page: `${BASE}/${loc}`,
+      src: `${BASE}/img/byzist-logo.png`,
+      title: 'BYZIST',
+    });
     out.push({
       page: `${BASE}/${loc}/guide`,
       src: `${BASE}/img/portrait-badge.webp`,

@@ -1,3 +1,9 @@
+// BYZIST's own WhatsApp channel (linked from the footer on every page
+// and from the guide page). Single source of truth: guide/page.tsx and
+// lib/schema.ts both import it from here.
+export const WHATSAPP_CHANNEL_URL =
+  'https://whatsapp.com/channel/0029Vb8WypN0wajq3OxenC1U';
+
 // External profile links shown on the review cards.
 // Paste the guide's real profile URLs here. A card links out only when its URL is filled in.
 export type PlatformKey = 'tripadvisor' | 'viator' | 'airbnb';

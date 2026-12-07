@@ -10,12 +10,16 @@
 // - Only facts visible on the site are marked up: no email (none is
 //   published), no address/geo/openingHours for the agency (none is
 //   published as such), and NO aggregateRating (item 56 is locked).
+//   The logo is the site's own header mark, exported as a file
+//   (public/img/byzist-logo.png, rendered from the Logo component's
+//   artwork); description/slogan/areaServed are the site's own visible
+//   copy (homepage meta description, hero slogan, Istanbul-only tours).
 // - Seasonal tours (no published price, bookings not open) get a
 //   TouristTrip with NO offers — an Offer would misrepresent them.
 // - Everything is rendered server-side into the initial HTML, and `<` is
 //   escaped as \u003c so copy can never break the script block.
 
-import { PROFILE_LINKS } from '@/data/links';
+import { PROFILE_LINKS, WHATSAPP_CHANNEL_URL } from '@/data/links';
 import { meetingPoint, type Locale, type TourDef, type TourContent } from '@/data/tours';
 import type { TourPrice } from '@/lib/prices';
 
@@ -35,6 +39,15 @@ export function travelAgencyNode() {
     name: 'BYZIST',
     legalName: 'Oligarch Tour',
     url: `${SITE_URL}/`,
+    // Wave 2 (theme 2, brand entity): Google's Organization doc says the
+    // logo property influences which logo Search shows for the brand, and
+    // the description/slogan/areaServed pin the entity down. All values
+    // are the site's own visible copy or its own logo file.
+    logo: `${SITE_URL}/img/byzist-logo.png`,
+    description:
+      'Private Istanbul tours with licensed guide Ergin Karakoyun, 32 years in Sultanahmet.',
+    slogan: '32 years of experience. One city. One guide.',
+    areaServed: 'Istanbul',
     telephone: '+90 555 325 55 65',
     identifier: {
       '@type': 'PropertyValue',
@@ -43,10 +56,14 @@ export function travelAgencyNode() {
       value: '14998',
     },
     // Real profile URLs only — the same links the site itself publishes
-    // on its review cards (data/links.ts).
-    sameAs: [PROFILE_LINKS.tripadvisor, PROFILE_LINKS.viator, PROFILE_LINKS.airbnb].filter(
-      Boolean,
-    ),
+    // on its review cards (data/links.ts) plus its own WhatsApp channel
+    // (linked from the footer on every page).
+    sameAs: [
+      PROFILE_LINKS.tripadvisor,
+      PROFILE_LINKS.viator,
+      PROFILE_LINKS.airbnb,
+      WHATSAPP_CHANNEL_URL,
+    ].filter(Boolean),
   };
 }
 
@@ -197,6 +214,12 @@ export function websiteNode() {
     '@id': `${SITE_URL}/#website`,
     url: `${SITE_URL}/`,
     name: 'BYZIST',
+    // Wave 2: Google's site-names doc lets the homepage state backup
+    // names in preference order. 'Oligarch Tour' is the genuine trade
+    // name (the TravelAgency legalName, visible in the footer and the
+    // TÜRSAB band on every homepage) — listed as the fallback, never
+    // the preferred name.
+    alternateName: ['Oligarch Tour'],
     publisher: { '@id': AGENCY_ID },
     inLanguage: ['en', 'de', 'zh', 'tr', 'ru', 'fr'],
   };
