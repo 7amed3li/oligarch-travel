@@ -1036,6 +1036,10 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
                         value={l.sel.ticket}
                         onChange={(e) => chooseTicket(l.a.id, e.target.value as TicketKind)}
                         aria-label={l.a.content[locale].name}
+                        // F19 (cycle 48): the expanded card radios are
+                        // disabled when this place is closed on the
+                        // selected date; the basket select must agree.
+                        disabled={isClosedDay(l.a)}
                       >
                         <option value="normal">{u.ticket_normal}</option>
                         <option value="fast">{u.ticket_fast}</option>
@@ -1765,6 +1769,20 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
                   lang={locale === 'en' ? 'en-GB' : locale}
                   value={date}
                   onChange={(e) => setDate(e.target.value)}
+                  // F20 (cycle 48): the native date input only opens
+                  // its calendar when the (invisible) picker indicator
+                  // is clicked; a click elsewhere on the field only
+                  // focuses it. Open the picker on any click.
+                  onClick={(e) => {
+                    const el = e.currentTarget as HTMLInputElement & {
+                      showPicker?: () => void;
+                    };
+                    try {
+                      el.showPicker?.();
+                    } catch {
+                      // Picker already open, or no picker: ignore.
+                    }
+                  }}
                 />
                 <span className={`tb-date-text${date ? ' set' : ''}`} aria-hidden="true">
                   {date ? dateText : u.date_hint}
