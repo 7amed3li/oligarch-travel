@@ -96,6 +96,38 @@ export function tourTitle(loc: Locale, slug: string, content: TourContent): stri
   if (loc === 'tr' && !/tur/i.test(core)) core += ' Turu';
   if (loc === 'ru' && !/экскурси|тур|прогулк|презентаци/i.test(core)) core += ': экскурсия';
   if (loc === 'fr' && !/visite|croisière|excursion/i.test(core)) core += ' : visite guidée';
+  // Wave 3 (theme 3, local SEO): every tour title names the city.
+  // "City + service in titles" is a top local-organic factor
+  // (Whitespark 2026 via this wave's sources), and BYZIST titles
+  // carried no city term at all — only Sultanahmet in the
+  // description's meeting point. Each locale uses its own natural
+  // form; a tour whose name already contains the city is left alone.
+  const CITY_WORD: Record<Locale, string> = {
+    en: 'Istanbul',
+    de: 'Istanbul',
+    zh: '伊斯坦布尔',
+    tr: 'İstanbul',
+    ru: 'Стамбул',
+    fr: 'Istanbul',
+  };
+  if (!core.includes(CITY_WORD[loc])) {
+    switch (loc) {
+      case 'tr':
+        core = `İstanbul'da ${core}`;
+        break;
+      case 'ru':
+        core = `${core} в Стамбуле`;
+        break;
+      case 'zh':
+        core = `伊斯坦布尔${core}`;
+        break;
+      case 'fr':
+        core = `${core} à Istanbul`;
+        break;
+      default:
+        core = `${core} in Istanbul`;
+    }
+  }
   return `${core} | BYZIST`;
 }
 

@@ -8,8 +8,14 @@
 //   (lib/prices.ts → data/prices.json, via priceOf). Nothing is re-typed
 //   here, so schema prices can never drift from visible prices.
 // - Only facts visible on the site are marked up: no email (none is
-//   published), no address/geo/openingHours for the agency (none is
-//   published as such), and NO aggregateRating (item 56 is locked).
+//   published), no address/geo for the agency. The meeting-point
+//   address (Four Seasons, Tevkifhane Sk. No:1) is NOT the agency's
+//   address and GBP shows a different one, so it stays out of the
+//   schema until Hamed/Ergin pick the one canonical address (wave 3
+//   deferred decision); coordinates are not published on the site
+//   either. What IS marked up: openingHours (the footer publishes
+//   "every day, 09:00–17:00" on every page) and hasMap (the footer's
+//   published Google Maps link to the meeting point).
 //   The logo is the site's own header mark, exported as a file
 //   (public/img/byzist-logo.png, rendered from the Logo component's
 //   artwork); description/slogan/areaServed are the site's own visible
@@ -19,7 +25,11 @@
 // - Everything is rendered server-side into the initial HTML, and `<` is
 //   escaped as \u003c so copy can never break the script block.
 
-import { PROFILE_LINKS, WHATSAPP_CHANNEL_URL } from '@/data/links';
+import {
+  MEETING_POINT_MAPS_URL,
+  PROFILE_LINKS,
+  WHATSAPP_CHANNEL_URL,
+} from '@/data/links';
 import { meetingPoint, type Locale, type TourDef, type TourContent } from '@/data/tours';
 import type { TourPrice } from '@/lib/prices';
 
@@ -49,6 +59,27 @@ export function travelAgencyNode() {
     slogan: '32 years of experience. One city. One guide.',
     areaServed: 'Istanbul',
     telephone: '+90 555 325 55 65',
+    // Wave 3 (theme 3, local SEO): the footer publishes "every day,
+    // 09:00–17:00" on every page (data/tours.ts meeting copy), so the
+    // hours are marked up verbatim; hasMap is the footer's own Google
+    // Maps link to the meeting point. Both mirror visible site facts.
+    openingHoursSpecification: [
+      {
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: [
+          'Monday',
+          'Tuesday',
+          'Wednesday',
+          'Thursday',
+          'Friday',
+          'Saturday',
+          'Sunday',
+        ],
+        opens: '09:00',
+        closes: '17:00',
+      },
+    ],
+    hasMap: MEETING_POINT_MAPS_URL,
     identifier: {
       '@type': 'PropertyValue',
       propertyID: 'TÜRSAB',

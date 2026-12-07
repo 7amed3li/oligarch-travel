@@ -19,6 +19,7 @@ import {
   ticketGroupTotalDisplay,
   ticketPerPersonDisplay,
 } from '@/lib/cart';
+import { MEETING_POINT_MAPS_URL } from '@/data/links';
 
 // Restaurant-menu booking board (Ergin, 2026-11-20): the guest FIRST sets
 // the date and the number of people at the top, then adds tours like
@@ -449,7 +450,7 @@ function TourModal({
             <p className="mrow-meta">
               {u.meeting_label}: {meetingPoint(locale, tid)}{' '}
               <a
-                href="https://maps.app.goo.gl/vTuGMLWqoP2tgWH59"
+                href={MEETING_POINT_MAPS_URL}
                 target="_blank"
                 rel="noopener"
               >

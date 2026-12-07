@@ -4,6 +4,13 @@
 export const WHATSAPP_CHANNEL_URL =
   'https://whatsapp.com/channel/0029Vb8WypN0wajq3OxenC1U';
 
+// The meeting point's Google Maps link, shown in the footer on every
+// page (FooterMeetingCard) and in the tour menu modal (MenuBoard), and
+// mirrored in the TravelAgency schema (lib/schema.ts hasMap).
+// Single source of truth: no other copy of this URL should exist.
+export const MEETING_POINT_MAPS_URL =
+  'https://maps.app.goo.gl/vTuGMLWqoP2tgWH59';
+
 // External profile links shown on the review cards.
 // Paste the guide's real profile URLs here. A card links out only when its URL is filled in.
 export type PlatformKey = 'tripadvisor' | 'viator' | 'airbnb';

@@ -1,11 +1,12 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { MEETING_POINT_MAPS_URL } from '@/data/links';
 import type { Locale } from '@/data/tours';
 
 const FULL_ADDRESS =
   'Four Seasons Hotel Istanbul At Sultanahmet, Tevkifhane Sk. No:1, Sultanahmet, Fatih, Istanbul';
-const MAPS_URL = 'https://maps.app.goo.gl/vTuGMLWqoP2tgWH59';
+const MAPS_URL = MEETING_POINT_MAPS_URL;
 
 const COPY: Record<
   Locale,
