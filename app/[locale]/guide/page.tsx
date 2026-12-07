@@ -133,6 +133,9 @@ export async function generateMetadata({
     openGraph: {
       title: u.about_title,
       description: u.about_paras[0],
+      url: `/${loc}/guide`,
+      siteName: 'BYZIST',
+      type: 'website',
       images: ['/img/portrait-badge.webp'],
     },
   };

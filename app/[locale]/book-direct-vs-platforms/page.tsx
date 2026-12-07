@@ -33,6 +33,9 @@ export async function generateMetadata({
     openGraph: {
       title: def.seoTitle[loc],
       description: def.seoDesc[loc],
+      url: `/${loc}/${def.slug}`,
+      siteName: 'BYZIST',
+      type: 'website',
       images: [def.img],
     },
   };

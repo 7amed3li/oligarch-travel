@@ -478,12 +478,12 @@ export const TOURS: Record<string, TourDef> = {
  "full-day-istanbul": {
   "img": "tour-istanbul-day.webp",
   "meeting": {
-   "en": "Arranged with your guide when you book",
-   "de": "Wird bei der Buchung mit Ihrem Guide vereinbart",
-   "zh": "预订时与导游商定",
-   "tr": "Rezervasyonda rehberinizle kararlaştırılır",
-   "ru": "Согласовывается с вашим гидом при бронировании",
-   "fr": "À convenir avec votre guide lors de la réservation"
+   "en": "In front of the Four Seasons Hotel, Sultanahmet",
+   "de": "Vor dem Four Seasons Hotel, Sultanahmet",
+   "zh": "苏丹艾哈迈德区四季酒店门前",
+   "tr": "Sultanahmet'teki Four Seasons Oteli önü",
+   "ru": "Перед отелем Four Seasons, Султанахмет",
+   "fr": "Devant l'hôtel Four Seasons, Sultanahmet"
   },
   "content": {
    "en": {
@@ -606,12 +606,12 @@ export const TOURS: Record<string, TourDef> = {
  "half-day-istanbul": {
   "img": "tour-hs-private.webp",
   "meeting": {
-   "en": "Arranged with your guide when you book",
-   "de": "Wird bei der Buchung mit Ihrem Guide vereinbart",
-   "zh": "预订时与导游商定",
-   "tr": "Rezervasyonda rehberinizle kararlaştırılır",
-   "ru": "Согласовывается с вашим гидом при бронировании",
-   "fr": "À convenir avec votre guide lors de la réservation"
+   "en": "In front of the Four Seasons Hotel, Sultanahmet",
+   "de": "Vor dem Four Seasons Hotel, Sultanahmet",
+   "zh": "苏丹艾哈迈德区四季酒店门前",
+   "tr": "Sultanahmet'teki Four Seasons Oteli önü",
+   "ru": "Перед отелем Four Seasons, Султанахмет",
+   "fr": "Devant l'hôtel Four Seasons, Sultanahmet"
   },
   "content": {
    "en": {

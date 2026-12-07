@@ -36,6 +36,9 @@ export async function generateMetadata({
     openGraph: {
       title,
       description,
+      url: `/${loc}/discover-istanbul`,
+      siteName: 'BYZIST',
+      type: 'website',
       images: ['/img/tour-hs-guided.webp'],
     },
   };

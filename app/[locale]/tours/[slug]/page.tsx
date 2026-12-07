@@ -164,7 +164,7 @@ export async function generateMetadata({
     title,
     description,
     alternates: altFor(`/tours/${slug}`, loc),
-    openGraph: { title, description, images: [`/img/${TOURS[slug].img}`] },
+    openGraph: { title, description, url: `/${loc}/tours/${slug}`, siteName: 'BYZIST', type: 'website', images: [`/img/${TOURS[slug].img}`] },
   };
 }
 
