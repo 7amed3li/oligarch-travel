@@ -579,6 +579,24 @@ export const DISCOVER_PLACES: DiscoverPlace[] = [
   },
 ];
 
+// Tour pages link to their place pages (wave 1, 2026-12-08): the place
+// pages are the site's stuck set in Google (Discovered but not crawled),
+// and every indexing study this wave agrees the fix is a contextual link
+// from an already-indexed page, not another sitemap entry. Only tours
+// with a real matching place page are listed; food-tour, bosphorus-yacht
+// and traditional-handicrafts have no place page, so they link none
+// rather than a wrong one. Full/half-day link the places they visit.
+export const TOUR_PLACES: Record<string, string[]> = {
+  'full-day-istanbul': ['hagia-sophia', 'topkapi', 'grand-bazaar'],
+  'half-day-istanbul': ['hagia-sophia', 'topkapi'],
+  'hagia-sophia': ['hagia-sophia'],
+  'topkapi-palace': ['topkapi'],
+  'topkapi-night': ['topkapi'],
+  'basilica-cistern': ['basilica-cistern'],
+  'sultanahmet-hippodrome': ['sultanahmet'],
+  'bazaars-tour': ['grand-bazaar'],
+};
+
 // Turkish Culture — the blog layer of Discover Istanbul (Ergin,
 // 2026-11-30): each topic is a real article page at
 // /[locale]/discover-istanbul/[id], written to be found on Google.

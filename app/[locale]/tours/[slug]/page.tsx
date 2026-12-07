@@ -25,6 +25,7 @@ import {
   TOUR_IMAGE_ALT,
 } from '@/data/tours';
 import { getPrices, priceOf, pricesById } from '@/lib/prices';
+import { DISCOVER_PLACES, TOUR_PLACES } from '@/data/discover';
 import { priceDisplay, type DispCur } from '@/lib/cart';
 import { jsonLdString, tourJsonLd } from '@/lib/schema';
 
@@ -53,6 +54,7 @@ const PAGE_COPY: Record<
     directLine: string;
     ticketAvailable: string;
     priceLabel: string;
+    placeMore: string;
     home: string;
   }
 > = {
@@ -68,6 +70,7 @@ const PAGE_COPY: Record<
     directLine: 'Private · Direct with Ergin',
     ticketAvailable: 'Skip-the-line tickets optional',
     priceLabel: 'Price',
+    placeMore: 'More about: ',
     home: 'Home',
   },
   de: {
@@ -82,6 +85,7 @@ const PAGE_COPY: Record<
     directLine: 'Privat · Direkt bei Ergin',
     ticketAvailable: 'Tickets ohne Anstehen optional',
     priceLabel: 'Preis',
+    placeMore: 'Mehr dazu: ',
     home: 'Startseite',
   },
   zh: {
@@ -96,6 +100,7 @@ const PAGE_COPY: Record<
     directLine: '私人团 · Ergin 直订',
     ticketAvailable: '可选免排队门票',
     priceLabel: '价格',
+    placeMore: '深入了解：',
     home: '首页',
   },
   tr: {
@@ -110,6 +115,7 @@ const PAGE_COPY: Record<
     directLine: 'Özel · Doğrudan Ergin ile',
     ticketAvailable: 'Hızlı giriş bileti opsiyonel',
     priceLabel: 'Fiyat',
+    placeMore: 'Daha fazlası: ',
     home: 'Ana Sayfa',
   },
   ru: {
@@ -124,6 +130,7 @@ const PAGE_COPY: Record<
    "moreTitle": "Дополните программу другой экскурсией по Стамбулу",
    "openMaps": "Открыть в Google Картах",
    "priceLabel": "Цена",
+   "placeMore": "Подробнее: ",
    "ticketAvailable": "Билеты без очереди: по желанию"
   },
   "fr": {
@@ -138,6 +145,7 @@ const PAGE_COPY: Record<
    "moreTitle": "Associez à une autre expérience d'Istanbul",
    "openMaps": "Ouvrir dans Google Maps",
    "priceLabel": "Prix",
+   "placeMore": "En savoir plus : ",
    "ticketAvailable": "Billets coupe-file en option"
   }
 };
@@ -222,6 +230,12 @@ export default async function TourPage({
   const isFree = tp.perGroup === 0 && tp.perPerson === 0;
   const ratingText = RATINGS[slug]?.[loc] as string | undefined;
   const meetAddr = meetingPoint(loc, slug);
+  // Wave 1: contextual links from this indexed tour page to its place
+  // pages, the site's stuck set in Google. Place names come from the
+  // place data itself, so every locale shows its own native name.
+  const linkedPlaces = (TOUR_PLACES[slug] ?? [])
+    .map((id) => DISCOVER_PLACES.find((p) => p.id === id))
+    .filter((p): p is (typeof DISCOVER_PLACES)[number] => Boolean(p));
   const mapsHref = "https://maps.app.goo.gl/vTuGMLWqoP2tgWH59";
   const gallery = TOUR_GALLERY[slug] ?? [t.img];
   // Batch E: per-image factual alt text for this locale, where defined.
@@ -372,6 +386,17 @@ export default async function TourPage({
                 <p className="td-kicker">{copy.experienceKicker}</p>
                 <p className="td-desc">{c.intro}</p>
                 <p className="td-desc">{c.desc}</p>
+                {linkedPlaces.length > 0 && (
+                  <p className="td-place-links">
+                    {copy.placeMore}
+                    {linkedPlaces.map((p, i) => (
+                      <span key={p.id}>
+                        {i > 0 && <span aria-hidden="true"> · </span>}
+                        <Link href={`/${loc}/discover-istanbul/place/${p.id}`}>{p.name[loc]}</Link>
+                      </span>
+                    ))}
+                  </p>
+                )}
               </div>
 
               {slug === 'topkapi-night' && (

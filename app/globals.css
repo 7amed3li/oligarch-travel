@@ -476,6 +476,8 @@ h2.sec{font-size:29px;margin-bottom:6px}
 .td-story-card{background:#fff;border:1px solid #E3E8EF;border-left:3.5px solid #C6A15B;border-radius:14px;padding:24px 26px;box-shadow:0 4px 16px -8px rgba(26,43,73,.08)}
 .td-kicker{margin:0 0 8px;font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
 .td-desc{margin:0;font-size:16.5px;line-height:1.72;color:var(--ink)}
+.td-place-links{margin:14px 0 0;font-size:14.5px;line-height:1.6;color:var(--ink-soft)}
+.td-place-links a{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .td-inc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .td-inc-card{border:1px solid #E3E8EF;border-radius:14px;padding:20px 22px;background:#fff}
 .td-inc-card.is-in{background:#FAFCFF;border-color:#D9E2EC}
