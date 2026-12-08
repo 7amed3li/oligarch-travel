@@ -12,3 +12,6 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 scratch/
+
+# IndexNow automation (wave 10): changed-URL queue, regenerated per deploy
+.indexnow-queue.json

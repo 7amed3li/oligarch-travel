@@ -50,6 +50,13 @@ function entries(): ImgEntry[] {
       src: `${BASE}/img/byzist-logo.png`,
       title: 'BYZIST',
     });
+    // Wave 10 (theme 10): the press page renders the same logo (download
+    // link + og:image), so it belongs in the image sitemap like the homepage.
+    out.push({
+      page: `${BASE}/${loc}/press`,
+      src: `${BASE}/img/byzist-logo.png`,
+      title: 'BYZIST',
+    });
     out.push({
       page: `${BASE}/${loc}/guide`,
       src: `${BASE}/img/portrait-badge.webp`,
