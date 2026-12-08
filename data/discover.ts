@@ -80,6 +80,14 @@ export interface DiscoverPageCopy {
   backToIndex: string;
   ctaLine: string;
   ctaLink: string;
+  // Wave 7 (theme 7, internal linking): leads for the contextual
+  // tour links in the place/article foot. seeOnTour introduces the
+  // tours that visit a place; seeTour introduces the tour that
+  // matches a culture article. The anchor itself is always the tour
+  // name from data/tours.ts, so the same destination keeps the same
+  // anchor text site-wide.
+  seeOnTour: string;
+  seeTour: string;
 }
 
 export const DISCOVER_PAGE: Record<Locale, DiscoverPageCopy> = {
@@ -110,6 +118,8 @@ export const DISCOVER_PAGE: Record<Locale, DiscoverPageCopy> = {
     backToIndex: 'Back to Discover Istanbul',
     ctaLine: 'Seen enough to start dreaming? Put these places into a day of your own.',
     ctaLink: 'Plan your day',
+    seeOnTour: 'See this place on a tour:',
+    seeTour: 'Experience it with a guide:',
   },
   de: {
     home: 'Startseite',
@@ -138,6 +148,8 @@ export const DISCOVER_PAGE: Record<Locale, DiscoverPageCopy> = {
     backToIndex: 'Zurück zu Istanbul entdecken',
     ctaLine: 'Genug gesehen? Stellen Sie sich aus diesen Orten Ihren eigenen Tag zusammen.',
     ctaLink: 'Ihren Tag planen',
+    seeOnTour: 'Diesen Ort auf einer Tour erleben:',
+    seeTour: 'Mit einem Guide erleben:',
   },
   zh: {
     home: '首页',
@@ -163,6 +175,8 @@ export const DISCOVER_PAGE: Record<Locale, DiscoverPageCopy> = {
     backToIndex: '返回探索伊斯坦布尔',
     ctaLine: '看得差不多了？把这些地方排进您自己的一天里。',
     ctaLink: '规划您的一天',
+    seeOnTour: '跟着行程来看看这里：',
+    seeTour: '跟着导游去体验：',
   },
   tr: {
     home: 'Ana Sayfa',
@@ -191,11 +205,15 @@ export const DISCOVER_PAGE: Record<Locale, DiscoverPageCopy> = {
     backToIndex: "İstanbul'u Keşfedin sayfasına dön",
     ctaLine: 'Hayal etmeye yetecek kadar gördünüz mü? Bu yerleri kendi gününüze yerleştirin.',
     ctaLink: 'Gününüzü planlayın',
+    seeOnTour: 'Bu yeri bir turla görün:',
+    seeTour: 'Rehberle yaşayın:',
   },
   ru: {
    "backToIndex": "Назад к «Открыть Стамбул»",
    "ctaLine": "Уже присмотрели места? Соберите из них собственный день в Стамбуле.",
    "ctaLink": "Спланировать ваш день",
+   "seeOnTour": "Увидеть это место в туре:",
+   "seeTour": "Посмотреть с гидом:",
    "cultureSub": "Короткие заметки о вкусах и ремёслах, которые встретятся вам на базарах: от пахлавы до айрана.",
    "cultureTitle": "Турецкая культура: понемногу",
    "facts": [
@@ -239,6 +257,8 @@ export const DISCOVER_PAGE: Record<Locale, DiscoverPageCopy> = {
    "backToIndex": "Retour à Découvrir Istanbul",
    "ctaLine": "Vous en avez assez vu pour commencer à rêver ? Mettez ces lieux dans une journée à vous.",
    "ctaLink": "Planifiez votre journée",
+   "seeOnTour": "Voir ce lieu en visite :",
+   "seeTour": "Le vivre avec un guide :",
    "cultureSub": "De courtes lectures sur les goûts et les métiers que vous rencontrerez dans les bazars : du baklava à l'ayran.",
    "cultureTitle": "La culture turque, en petites bouchées",
    "facts": [
@@ -595,6 +615,36 @@ export const TOUR_PLACES: Record<string, string[]> = {
   'basilica-cistern': ['basilica-cistern'],
   'sultanahmet-hippodrome': ['sultanahmet'],
   'bazaars-tour': ['grand-bazaar'],
+};
+
+// Wave 7 (theme 7, internal linking): each culture article links to
+// the one tour that genuinely covers its subject, so the Discover
+// articles (depth 1-2, indexed) pass readers and crawlers on to the
+// money pages. Matches come from the site's own copy only:
+//  - the Traditional Handicrafts presentation covers carpet, Iznik
+//    tiles and pottery, and coffee/tea (see data/tours.ts);
+//  - the Grand + Spice Bazaars tour covers the bazaar trades
+//    (gold, spices, saffron, lokum);
+//  - the Food Tour covers the food and drink topics;
+//  - the Full-Day tour visits Hagia Sophia and the Sultanahmet
+//    Mosque, the two mosques the mosques article centres on.
+// Two articles have NO match and link to no tour rather than a
+// forced one: mimar-sinan (Sinan's buildings are not on any tour's
+// published itinerary) and istanbul-in-winter (a seasonal overview
+// with no single tour to point at).
+export const ARTICLE_TOUR: Record<string, string> = {
+  'turkish-carpets': 'traditional-handicrafts',
+  'iznik-tiles': 'traditional-handicrafts',
+  'turkish-coffee': 'traditional-handicrafts',
+  'turkish-tea': 'traditional-handicrafts',
+  'bazaar-gold': 'bazaars-tour',
+  'bazaar-spices': 'bazaars-tour',
+  saffron: 'bazaars-tour',
+  'turkish-delight': 'bazaars-tour',
+  'turkish-baklava': 'food-tour',
+  'iskender-and-doner': 'food-tour',
+  ayran: 'food-tour',
+  'mosques-of-istanbul': 'full-day-istanbul',
 };
 
 // Turkish Culture — the blog layer of Discover Istanbul (Ergin,

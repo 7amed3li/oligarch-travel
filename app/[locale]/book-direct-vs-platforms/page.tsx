@@ -58,6 +58,7 @@ export default async function BookDirectPage({
         4: (
           <>
             <GuideCrossLink locale={loc} target="is-a-private-tour-guide-in-istanbul-worth-it" />
+            <GuideCrossLink locale={loc} target="best-private-tour-guide-istanbul" />
             <BookingLinks locale={loc} />
           </>
         ),

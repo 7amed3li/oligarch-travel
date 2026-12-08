@@ -287,7 +287,9 @@ export function DirectVsPlatformTable({ locale }: { locale: Locale }) {
 
 /** One contextual cross-link between the guide articles. */
 const CROSS_LINK: Record<
-  'book-direct-vs-platforms' | 'is-a-private-tour-guide-in-istanbul-worth-it',
+  | 'book-direct-vs-platforms'
+  | 'is-a-private-tour-guide-in-istanbul-worth-it'
+  | 'best-private-tour-guide-istanbul',
   Record<Locale, { text: string; link: string; after: string }>
 > = {
   'book-direct-vs-platforms': {
@@ -354,6 +356,44 @@ const CROSS_LINK: Record<
      "text": "Vous n'êtes pas sûr qu'un guide privé vaille le coup, au départ ? "
     }
   },
+  // Wave 7 (theme 7, internal linking): the best-guide page is the
+  // money page for "best private tour guide in Istanbul" and had one
+  // inbound link (from /guide). The other two guide pages link to it
+  // now, so it has three. Copy fits both source pages (worth-it and
+  // book-direct): it asks what "best" means, then answers with the
+  // page's own checklist (licence, decades, verifiable reviews).
+  'best-private-tour-guide-istanbul': {
+    en: {
+      text: 'Wondering who counts as the best guide in Istanbul? ',
+      link: 'Here is what "best" means',
+      after: ': licence, decades on these streets, and reviews you can verify.',
+    },
+    de: {
+      text: 'Was heißt „bester Guide“ in Istanbul eigentlich? ',
+      link: 'Hier steht, was „bester“ bedeutet',
+      after: ': Lizenz, Jahrzehnte auf diesen Straßen und Bewertungen, die Sie selbst prüfen können.',
+    },
+    zh: {
+      text: '想知道伊斯坦布尔“最好”的导游到底指什么？',
+      link: '这里写了“最好”的意思',
+      after: '：执照、在这些街上带团的年头、可以自己查到的评价。',
+    },
+    tr: {
+      text: 'İstanbul’da "en iyi" rehber ne demek, merak ediyor musunuz? ',
+      link: 'İşte "en iyi"nin gerçek anlamı',
+      after: ': lisans, bu sokaklarda geçen on yıllar ve kendiniz doğrulayabileceğiniz yorumlar.',
+    },
+    ru: {
+      text: 'Интересно, что означает «лучший» гид в Стамбуле? ',
+      link: 'Вот что значит «лучший»',
+      after: ': лицензия, десятилетия на этих улицах и отзывы, которые можно проверить самому.',
+    },
+    "fr": {
+     "after": " : licence, des décennies dans ces rues et des avis que vous pouvez vérifier vous-même.",
+     "link": "Voici ce que « meilleur » veut dire",
+     "text": "Vous vous demandez ce que « meilleur » veut dire pour un guide à Istanbul ? "
+    }
+  },
 };
 
 export function GuideCrossLink({
@@ -361,7 +401,10 @@ export function GuideCrossLink({
   target,
 }: {
   locale: Locale;
-  target: 'book-direct-vs-platforms' | 'is-a-private-tour-guide-in-istanbul-worth-it';
+  target:
+    | 'book-direct-vs-platforms'
+    | 'is-a-private-tour-guide-in-istanbul-worth-it'
+    | 'best-private-tour-guide-istanbul';
 }) {
   const c = CROSS_LINK[target][locale];
   return (

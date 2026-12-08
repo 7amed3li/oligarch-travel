@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { DISCOVER_PAGE, DISCOVER_PLACES, DISCOVER_UI } from '@/data/discover';
-import { LOCALES, type Locale } from '@/data/tours';
+import { DISCOVER_PAGE, DISCOVER_PLACES, DISCOVER_UI, TOUR_PLACES } from '@/data/discover';
+import { LOCALES, TOURS, type Locale } from '@/data/tours';
 import { altFor, ogLocale } from '@/lib/seo';
 import { articleJsonLd, breadcrumbJsonLd, jsonLdString, touristAttractionJsonLd } from '@/lib/schema';
 import AuthorByline from '@/components/AuthorByline';
@@ -57,6 +57,16 @@ export default async function DiscoverPlacePage({
   const loc = locale as Locale;
   const ui = DISCOVER_UI[loc];
   const copy = DISCOVER_PAGE[loc];
+  // Wave 7 (theme 7, internal linking): the reverse of TOUR_PLACES —
+  // the tours that visit this place. The place pages sit at click
+  // depth 1 (linked from the homepage and the Discover hub), while
+  // the tour pages formed a separate island reachable only from each
+  // other; this line is the bridge. Places no tour visits
+  // (archaeology-museum, galata-tower, suleymaniye) render no line
+  // rather than a forced one.
+  const placeTours = Object.entries(TOUR_PLACES)
+    .filter(([, places]) => places.includes(slug))
+    .map(([tourId]) => tourId);
 
   return (
     <>
@@ -148,6 +158,19 @@ export default async function DiscoverPlacePage({
           ) : null}
 
           <div className="di-article-foot">
+            {placeTours.length > 0 ? (
+              <p className="di-tour-line">
+                {copy.seeOnTour}{' '}
+                {placeTours.map((tourId, i) => (
+                  <span key={tourId}>
+                    {i > 0 ? ' · ' : ''}
+                    <Link href={`/${loc}/tours/${tourId}`}>
+                      {TOURS[tourId].content[loc].name}
+                    </Link>
+                  </span>
+                ))}
+              </p>
+            ) : null}
             <Link
               className="di-back"
               href={`/${loc}/discover-istanbul`}

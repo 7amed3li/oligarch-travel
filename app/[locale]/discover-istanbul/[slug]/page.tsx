@@ -2,8 +2,8 @@ import { Fragment } from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { CULTURE_TOPICS, DISCOVER_PAGE, DISCOVER_UI } from '@/data/discover';
-import { LOCALES, type Locale } from '@/data/tours';
+import { ARTICLE_TOUR, CULTURE_TOPICS, DISCOVER_PAGE, DISCOVER_UI } from '@/data/discover';
+import { LOCALES, TOURS, type Locale } from '@/data/tours';
 import { altFor, ogLocale } from '@/lib/seo';
 import { articleJsonLd, breadcrumbJsonLd, jsonLdString } from '@/lib/schema';
 import AuthorByline from '@/components/AuthorByline';
@@ -82,6 +82,12 @@ export default async function CultureArticlePage({
   const related = (CULTURE_RELATED[slug] ?? [])
     .map((id) => findTopic(id))
     .filter((t): t is NonNullable<typeof t> => Boolean(t));
+  // Wave 7 (theme 7, internal linking): the one tour that covers
+  // this article's subject (ARTICLE_TOUR in data/discover.ts).
+  // Articles are the site's indexed content layer; until now they
+  // linked only to each other, the hub and the guide page, never to
+  // a tour. Two articles have no match and render no line.
+  const articleTour = ARTICLE_TOUR[slug];
 
   return (
     <>
@@ -228,6 +234,14 @@ export default async function CultureArticlePage({
           ) : null}
 
           <div className="di-article-foot">
+            {articleTour ? (
+              <p className="di-tour-line">
+                {copy.seeTour}{' '}
+                <Link href={`/${loc}/tours/${articleTour}`}>
+                  {TOURS[articleTour].content[loc].name}
+                </Link>
+              </p>
+            ) : null}
             <Link
               className="di-back"
               href={`/${loc}/discover-istanbul`}

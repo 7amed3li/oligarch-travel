@@ -6,6 +6,7 @@ import TabiiFeature from '@/components/TabiiFeature';
 import ContactForm from '@/components/ContactForm';
 import { PROFILE_LINKS } from '@/data/links';
 import { GUIDE_BIO, GUIDE_FIELD_PHOTOS, GUIDE_FIELD_TITLE } from '@/data/guide';
+import { GUIDE_PAGES } from '@/data/guides';
 import { LOCALES, UI, type Locale } from '@/data/tours';
 import { altFor, ogLocale } from '@/lib/seo';
 import { breadcrumbJsonLd, guidePersonJsonLd, jsonLdString, profilePageJsonLd } from '@/lib/schema';
@@ -26,6 +27,10 @@ const PAGE_COPY: Record<
     chanIntro: string;
     chanItems: string[];
     chanTag: string;
+    // Wave 7 (theme 7, internal linking): heading for the list of
+    // Ergin's guide pages on his bio page (the author page lists the
+    // person's articles — Simon White).
+    guidesTitle: string;
   }
 > = {
   en: {
@@ -40,6 +45,7 @@ const PAGE_COPY: Record<
     chanIntro: 'The up-to-date information you need while planning your Istanbul trip is here:',
     chanItems: ['Museums and mosques', 'Visiting hours and entry information', 'Temporary closures', 'Official announcements', 'Latest news from the Historic Peninsula'],
     chanTag: 'FOLLOW • STAY UP TO DATE • SHARE',
+    guidesTitle: 'Guides by Ergin',
   },
   de: {
     home: 'Startseite',
@@ -53,6 +59,7 @@ const PAGE_COPY: Record<
     chanIntro: 'Die aktuellen Informationen, die Sie zur Planung Ihrer Istanbul-Reise brauchen, finden Sie hier:',
     chanItems: ['Museen und Moscheen', 'Öffnungszeiten und Eintrittsinformationen', 'Vorübergehende Schließungen', 'Offizielle Ankündigungen', 'Aktuelle Nachrichten von der Historischen Halbinsel'],
     chanTag: 'FOLGEN • AKTUELL BLEIBEN • TEILEN',
+    guidesTitle: 'Guides von Ergin',
   },
   zh: {
     home: '首页',
@@ -66,6 +73,7 @@ const PAGE_COPY: Record<
     chanIntro: '规划伊斯坦布尔之旅所需的最新信息都在这里：',
     chanItems: ['博物馆与清真寺', '开放时间与入场信息', '临时关闭通知', '官方公告', '历史半岛最新消息'],
     chanTag: '关注 • 保持更新 • 分享',
+    guidesTitle: 'Ergin 的指南',
   },
   tr: {
     home: 'Ana Sayfa',
@@ -79,6 +87,7 @@ const PAGE_COPY: Record<
     chanIntro: 'İstanbul gezinizi planlarken ihtiyacınız olan güncel bilgiler burada:',
     chanItems: ['Müzeler ve camiler', 'Ziyaret saatleri ve giriş bilgileri', 'Geçici kapanışlar', 'Resmî duyurular', "Tarihi Yarımada'dan güncel haberler"],
     chanTag: 'TAKİP EDİN • GÜNCEL KALIN • PAYLAŞIN',
+    guidesTitle: "Ergin'in Yazıları",
   },
   ru: {
     home: 'Главная',
@@ -92,6 +101,7 @@ const PAGE_COPY: Record<
     chanIntro: 'Здесь собрано всё актуальное, что понадобится при планировании поездки в Стамбул:',
     chanItems: ['Музеи и мечети', 'Часы посещения и информация о входе', 'Временные закрытия', 'Официальные объявления', 'Последние новости Исторического полуострова'],
     chanTag: 'ПОДПИСЫВАЙТЕСЬ • БУДЬТЕ В КУРСЕ • ДЕЛИТЕСЬ',
+    guidesTitle: 'Статьи Эргина',
   },
   "fr": {
    "chanBtn": "Suivre la chaîne",
@@ -110,6 +120,7 @@ const PAGE_COPY: Record<
    "ctaHeadline": "Prêt à parcourir Istanbul avec Ergin ?",
    "ctaKicker": "En direct avec votre guide · TÜRSAB 14998",
    "ctaSub": "Parcourez les visites privées dans tout Sultanahmet ou confirmez vos dates personnellement sur WhatsApp.",
+   "guidesTitle": "Guides par Ergin",
    "home": "Accueil"
   }
 };
@@ -215,6 +226,25 @@ export default async function GuidePage({
               </figure>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Wave 7 (theme 7, internal linking): the author page lists
+          the person's own guide pages, with their H1s as the anchor
+          text. Until now the three guide pages were orphans: the
+          best-guide page had zero inbound internal links, the other
+          two were linked only from each other. /guide is at click
+          depth 1, so this brings all three to depth 2. */}
+      <section className="gp-guides-sec">
+        <div className="wrap">
+          <h2 className="sec gp-field-title">{copy.guidesTitle}</h2>
+          <ul className="gp-guides-list">
+            {GUIDE_PAGES.map((g) => (
+              <li key={g.slug}>
+                <Link href={`/${loc}/${g.slug}`}>{g.h1[loc]}</Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

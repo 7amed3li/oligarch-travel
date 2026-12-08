@@ -50,7 +50,12 @@ export default async function WorthItPage({
       def={def}
       slots={{
         [def.splitTableAfter ?? 0]: <SplitTable locale={loc} />,
-        4: <GuideCrossLink locale={loc} target="book-direct-vs-platforms" />,
+        4: (
+          <>
+            <GuideCrossLink locale={loc} target="book-direct-vs-platforms" />
+            <GuideCrossLink locale={loc} target="best-private-tour-guide-istanbul" />
+          </>
+        ),
       }}
     />
   );
