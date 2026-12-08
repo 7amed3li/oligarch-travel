@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import type { Locale } from '@/data/tours';
 
@@ -91,13 +92,21 @@ export default function TourHeroGallery({
     <>
       <div className="td-hero">
         <div className="td-hero-media">
-          <img
+          {/* Wave 11 (theme 11, Core Web Vitals): the hero is the LCP
+              element on every tour page, so it renders through next/image
+              with priority + sizes: the browser gets a right-sized AVIF/WebP
+              variant for the viewport instead of the full desktop file, and
+              Next preloads it in the head. The fill layout matches the
+              existing .td-hero-bg absolute-fill CSS, so nothing visible
+              changes. */}
+          <Image
             key={currentImg}
             src={`/img/${currentImg}`}
             alt={imageAlts?.[currentImg] ?? title}
             className="td-hero-bg"
-            fetchPriority="high"
-            decoding="async"
+            fill
+            priority
+            sizes="100vw"
           />
           <div className="td-hero-scrim" aria-hidden="true" />
         </div>

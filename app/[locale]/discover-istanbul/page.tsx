@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import {
@@ -90,10 +91,18 @@ export default async function DiscoverIstanbulPage({
       />
       {/* Hero, Hagia Sophia under a navy scrim, title + intro. */}
       <section className="di-hero">
-        <img
+        {/* Wave 11 (theme 11, Core Web Vitals): this image is the LCP
+            element of the Discover hub, so it renders through next/image
+            with priority + sizes instead of a plain img: right-sized
+            AVIF/WebP per viewport, preloaded in the head. Fill matches the
+            existing .di-hero-bg absolute-fill CSS; nothing visible changes. */}
+        <Image
           className="di-hero-bg"
           src="/img/tour-hs-guided.webp"
           alt={ui.title}
+          fill
+          priority
+          sizes="100vw"
         />
         <div className="di-hero-scrim" aria-hidden="true" />
         <div className="wrap di-hero-in">

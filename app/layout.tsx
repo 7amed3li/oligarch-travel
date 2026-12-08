@@ -9,6 +9,7 @@ import FloatingWhatsApp from '@/components/FloatingWhatsApp';
 import SmartSplash from '@/components/SmartSplash';
 import SmoothScroll from '@/components/SmoothScroll';
 import { Analytics } from '@vercel/analytics/next';
+import { SpeedInsights } from '@vercel/speed-insights/next';
 import ClickTracker from '@/components/ClickTracker';
 
 const inter = Inter({
@@ -90,6 +91,11 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
           </SmoothScroll>
         </CartProvider>
         <Analytics />
+        {/* Wave 11 (theme 11): Vercel Speed Insights — real-user Core Web
+            Vitals per route. The site is below CrUX's traffic threshold,
+            so Google has no field data at all; this is the only way to get
+            a real-user LCP/INP/CLS verdict instead of lab guesses. */}
+        <SpeedInsights />
         <ClickTracker />
       </body>
     </html>

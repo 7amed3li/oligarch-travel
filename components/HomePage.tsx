@@ -32,7 +32,6 @@ export default function HomePage({ locale, prices }: { locale: Locale; prices: P
   const u = UI[locale];
   return (
     <>
-      <link rel="preload" as="image" href="/img/hero.webp" type="image/webp" fetchPriority="high" />
       <div className="hero">
         <div className="hero-media">
           <HeroVideo
