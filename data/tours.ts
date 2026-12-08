@@ -1310,6 +1310,7 @@ export const UI: Record<Locale, any> = {
  "en": {
   "nav_tours": "Tours",
   "nav_about": "Your Guide",
+  "nav_press": "Press",
   "nav_reviews": "Reviews",
   "nav_contact": "Contact",
   "booking": "Booking",
@@ -1473,6 +1474,7 @@ export const UI: Record<Locale, any> = {
  "de": {
   "nav_tours": "Touren",
   "nav_about": "Ihr Guide",
+  "nav_press": "Presse",
   "nav_reviews": "Bewertungen",
   "nav_contact": "Kontakt",
   "booking": "Buchung",
@@ -1636,6 +1638,7 @@ export const UI: Record<Locale, any> = {
  "zh": {
   "nav_tours": "导览与门票",
   "nav_about": "您的导游",
+  "nav_press": "媒体",
   "nav_reviews": "游客评价",
   "nav_contact": "联系方式",
   "booking": "预订",
@@ -1799,6 +1802,7 @@ export const UI: Record<Locale, any> = {
  "tr": {
    "nav_tours": "Turlar",
    "nav_about": "Rehberiniz",
+  "nav_press": "Basın",
    "nav_reviews": "Yorumlar",
    "nav_contact": "İletişim",
    "booking": "Rezervasyon",
@@ -2047,6 +2051,7 @@ export const UI: Record<Locale, any> = {
   "menu_hint": "Сначала выберите дату тура, число гостей и язык, потом добавляйте туры ниже. Цены билетов посчитаются автоматически.",
   "menu_word": "Меню",
   "nav_about": "Ваш гид",
+  "nav_press": "Пресса",
   "nav_contact": "Контакты",
   "nav_reviews": "Отзывы",
   "nav_tours": "Туры",
@@ -2216,6 +2221,7 @@ export const UI: Record<Locale, any> = {
   "menu_hint": "Choisissez d'abord : la date de la visite, le nombre de participants et la langue de la visite, puis ajoutez vos visites ci-dessous. Les prix des billets sont calculés automatiquement.",
   "menu_word": "Menu",
   "nav_about": "Votre guide",
+  "nav_press": "Presse",
   "nav_contact": "Contact",
   "nav_reviews": "Avis",
   "nav_tours": "Visites",

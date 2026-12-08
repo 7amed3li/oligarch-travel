@@ -73,6 +73,7 @@ export default function Footer({ locale, u }: { locale: Locale; u: any }) {
             <div className="ft-nav-links">
               <Link href={`${base}#builder`}>{u.tours_title}</Link>
               <Link href={`${base}/guide`}>{u.nav_about}</Link>
+              <Link href={`${base}/press`}>{u.nav_press}</Link>
               <Link href={`${base}#reviews`}>{u.nav_reviews}</Link>
               <Link href={`${base}/booking`}>{u.booking}</Link>
             </div>

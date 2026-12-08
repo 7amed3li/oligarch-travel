@@ -11,6 +11,13 @@ export const WHATSAPP_CHANNEL_URL =
 export const MEETING_POINT_MAPS_URL =
   'https://maps.app.goo.gl/vTuGMLWqoP2tgWH59';
 
+// UNESCO's "Historic Areas of Istanbul" listing (verified live
+// 2026-12-08), cited as the source on the four place pages the
+// listing names explicitly (data/discover.ts PLACE_UNESCO_IDS).
+// Single source of truth: no other copy of this URL should exist.
+export const UNESCO_HISTORIC_AREAS_URL =
+  'https://whc.unesco.org/en/list/356';
+
 // External profile links shown on the review cards.
 // Paste the guide's real profile URLs here. A card links out only when its URL is filled in.
 export type PlatformKey = 'tripadvisor' | 'viator' | 'airbnb';

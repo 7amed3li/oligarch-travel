@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { DISCOVER_PAGE, DISCOVER_PLACES, DISCOVER_UI, TOUR_PLACES } from '@/data/discover';
+import { DISCOVER_PAGE, DISCOVER_PLACES, DISCOVER_UI, PLACE_UNESCO_IDS, TOUR_PLACES } from '@/data/discover';
+import { UNESCO_HISTORIC_AREAS_URL } from '@/data/links';
 import { LOCALES, TOURS, type Locale } from '@/data/tours';
 import { altFor, ogLocale } from '@/lib/seo';
 import { articleJsonLd, breadcrumbJsonLd, jsonLdString, touristAttractionJsonLd } from '@/lib/schema';
@@ -169,6 +170,23 @@ export default async function DiscoverPlacePage({
                     </Link>
                   </span>
                 ))}
+              </p>
+            ) : null}
+            {/* Wave 8 (theme 8, digital PR): the UNESCO source line.
+                Only the four places the listing names explicitly get
+                it; the other four render nothing rather than a forced
+                link. A cited source raises the page's own chance of
+                being cited (inurdemirel, wave 8). */}
+            {PLACE_UNESCO_IDS.includes(slug) ? (
+              <p className="di-source-line">
+                {copy.sourceLabel}{' '}
+                <a
+                  href={UNESCO_HISTORIC_AREAS_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {copy.sourceLinkText}
+                </a>
               </p>
             ) : null}
             <Link

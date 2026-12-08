@@ -88,7 +88,29 @@ export interface DiscoverPageCopy {
   // anchor text site-wide.
   seeOnTour: string;
   seeTour: string;
+  // Wave 8 (theme 8, digital PR): the source line on place pages.
+  // sourceLabel introduces it ("Source:"), sourceLinkText is the
+  // anchor to the UNESCO listing. Only the places UNESCO names
+  // explicitly get the line (see PLACE_UNESCO_IDS below).
+  sourceLabel: string;
+  sourceLinkText: string;
 }
+
+// Wave 8 (theme 8, digital PR): the four places UNESCO's "Historic
+// Areas of Istanbul" listing (whc.unesco.org/en/list/356, verified
+// live 2026-12-08) names explicitly: Hagia Sophia, Topkapi Palace,
+// the Blue Mosque and the Hippodrome (both on the Sultanahmet page),
+// and the Süleymaniye Mosque complex. The other four places get no
+// line rather than a forced one: the listing mentions "monumental
+// cisterns" as a building type but never names the Basilica Cistern,
+// names the Archaeological Park area but not the museum, and never
+// mentions the Grand Bazaar or the Galata Tower.
+export const PLACE_UNESCO_IDS = [
+  'hagia-sophia',
+  'topkapi',
+  'sultanahmet',
+  'suleymaniye',
+];
 
 export const DISCOVER_PAGE: Record<Locale, DiscoverPageCopy> = {
   en: {
@@ -120,6 +142,8 @@ export const DISCOVER_PAGE: Record<Locale, DiscoverPageCopy> = {
     ctaLink: 'Plan your day',
     seeOnTour: 'See this place on a tour:',
     seeTour: 'Experience it with a guide:',
+    sourceLabel: 'Source:',
+    sourceLinkText: 'UNESCO World Heritage: Historic Areas of Istanbul',
   },
   de: {
     home: 'Startseite',
@@ -150,6 +174,8 @@ export const DISCOVER_PAGE: Record<Locale, DiscoverPageCopy> = {
     ctaLink: 'Ihren Tag planen',
     seeOnTour: 'Diesen Ort auf einer Tour erleben:',
     seeTour: 'Mit einem Guide erleben:',
+    sourceLabel: 'Quelle:',
+    sourceLinkText: 'UNESCO-Welterbe: Historische Bereiche von Istanbul',
   },
   zh: {
     home: '首页',
@@ -177,6 +203,8 @@ export const DISCOVER_PAGE: Record<Locale, DiscoverPageCopy> = {
     ctaLink: '规划您的一天',
     seeOnTour: '跟着行程来看看这里：',
     seeTour: '跟着导游去体验：',
+    sourceLabel: '来源：',
+    sourceLinkText: '联合国教科文组织世界遗产：伊斯坦布尔历史区',
   },
   tr: {
     home: 'Ana Sayfa',
@@ -207,6 +235,8 @@ export const DISCOVER_PAGE: Record<Locale, DiscoverPageCopy> = {
     ctaLink: 'Gününüzü planlayın',
     seeOnTour: 'Bu yeri bir turla görün:',
     seeTour: 'Rehberle yaşayın:',
+    sourceLabel: 'Kaynak:',
+    sourceLinkText: "UNESCO Dünya Mirası: İstanbul'un Tarihi Alanları",
   },
   ru: {
    "backToIndex": "Назад к «Открыть Стамбул»",
@@ -214,6 +244,8 @@ export const DISCOVER_PAGE: Record<Locale, DiscoverPageCopy> = {
    "ctaLink": "Спланировать ваш день",
    "seeOnTour": "Увидеть это место в туре:",
    "seeTour": "Посмотреть с гидом:",
+   "sourceLabel": "Источник:",
+   "sourceLinkText": "Всемирное наследие ЮНЕСКО: Исторические районы Стамбула",
    "cultureSub": "Короткие заметки о вкусах и ремёслах, которые встретятся вам на базарах: от пахлавы до айрана.",
    "cultureTitle": "Турецкая культура: понемногу",
    "facts": [
@@ -259,6 +291,8 @@ export const DISCOVER_PAGE: Record<Locale, DiscoverPageCopy> = {
    "ctaLink": "Planifiez votre journée",
    "seeOnTour": "Voir ce lieu en visite :",
    "seeTour": "Le vivre avec un guide :",
+   "sourceLabel": "Source :",
+   "sourceLinkText": "Patrimoine mondial de l'UNESCO : Zones historiques d'Istanbul",
    "cultureSub": "De courtes lectures sur les goûts et les métiers que vous rencontrerez dans les bazars : du baklava à l'ayran.",
    "cultureTitle": "La culture turque, en petites bouchées",
    "facts": [
