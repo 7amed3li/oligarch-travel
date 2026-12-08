@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import { DISCOVER_PAGE, DISCOVER_PLACES, DISCOVER_UI, PLACE_UNESCO_IDS, TOUR_PLACES } from '@/data/discover';
 import { UNESCO_HISTORIC_AREAS_URL } from '@/data/links';
 import { LOCALES, TOURS, type Locale } from '@/data/tours';
-import { altFor, ogLocale } from '@/lib/seo';
+import { SECTION_LASTMOD, altFor, formatUpdatedDate, ogLocale } from '@/lib/seo';
 import { articleJsonLd, breadcrumbJsonLd, jsonLdString, touristAttractionJsonLd } from '@/lib/schema';
 import AuthorByline from '@/components/AuthorByline';
 import ZoomImg from '@/components/ZoomImg';
@@ -83,6 +83,9 @@ export default async function DiscoverPlacePage({
               image: place.img,
               url: `https://www.byzist.com/${loc}/discover-istanbul/place/${slug}`,
               locale: loc,
+              // Wave 9 (theme 9): dateModified matches the visible
+              // "Last updated" line below and the sitemap lastmod.
+              dateModified: SECTION_LASTMOD.discover,
             }),
           ),
         }}
@@ -189,6 +192,13 @@ export default async function DiscoverPlacePage({
                 </a>
               </p>
             ) : null}
+            {/* Wave 9 (theme 9): visible "Last updated", reading the
+                same honest per-section date as the sitemap (lib/seo.ts
+                SECTION_LASTMOD). Freshness is what RAG engines reward;
+                the date moves only when the section's data changes. */}
+            <p className="di-source-line">
+              {copy.updatedLabel}: {formatUpdatedDate(SECTION_LASTMOD.discover, loc)}
+            </p>
             <Link
               className="di-back"
               href={`/${loc}/discover-istanbul`}

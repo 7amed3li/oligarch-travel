@@ -2,34 +2,11 @@ import type { MetadataRoute } from 'next';
 import { CULTURE_TOPICS, DISCOVER_PLACES } from '@/data/discover';
 import { GUIDE_PAGES } from '@/data/guides';
 import { LOCALES, TOURS } from '@/data/tours';
+// Wave 9 (theme 9): the dates live in lib/seo.ts, shared with the
+// visible "Last updated" lines so the two can never drift.
+import { SECTION_LASTMOD } from '@/lib/seo';
 
 const BASE = 'https://www.byzist.com';
-
-// Honest per-section lastmod (wave 1, 2026-12-08): each date is the last
-// commit that changed the data driving that section (git log). Google
-// uses lastmod as a recrawl hint ONLY when it reflects a real content
-// change; stamping every URL with the build date teaches Google to ignore
-// the dates site-wide. Bump a section's date when its data file changes,
-// never stamp all URLs with "today".
-// Verified 2026-12-08: tours.ts 2026-12-08 (Four Seasons meeting-point
-// fix), prices.json + facts.ts 2026-12-04, discover.ts 2026-12-04,
-// guide.ts 2026-12-04, guides.ts 2026-12-03, home page 2026-12-03
-// (home also renders the tour list + price board, so it follows tours).
-// Wave 7 (2026-12-08): /guide moves to 2026-12-08 — the visible
-// "Guides by Ergin" section was added to the page. discover and
-// guidePages stay 2026-12-08: the new contextual tour lines on
-// articles and places are visible content changes dated today.
-// Wave 8 (2026-12-08): new /press page (the mention kit) and the
-// UNESCO source lines on 4 place pages; press dated today, discover
-// stays 2026-12-08.
-const SECTION_LASTMOD: Record<string, string> = {
-  home: '2026-12-08',
-  guide: '2026-12-08',
-  guidePages: '2026-12-08',
-  discover: '2026-12-08',
-  tours: '2026-12-08',
-  press: '2026-12-08',
-};
 
 function lastmodFor(path: string): Date {
   let key = 'tours';

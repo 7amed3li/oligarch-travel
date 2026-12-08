@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ARTICLE_TOUR, CULTURE_TOPICS, DISCOVER_PAGE, DISCOVER_UI } from '@/data/discover';
 import { LOCALES, TOURS, type Locale } from '@/data/tours';
-import { altFor, ogLocale } from '@/lib/seo';
+import { SECTION_LASTMOD, altFor, formatUpdatedDate, ogLocale } from '@/lib/seo';
 import { articleJsonLd, breadcrumbJsonLd, jsonLdString } from '@/lib/schema';
 import AuthorByline from '@/components/AuthorByline';
 import ZoomImg from '@/components/ZoomImg';
@@ -103,6 +103,9 @@ export default async function CultureArticlePage({
               image: topic.img,
               url: `https://www.byzist.com/${loc}/discover-istanbul/${slug}`,
               locale: loc,
+              // Wave 9 (theme 9): dateModified matches the visible
+              // "Last updated" line below and the sitemap lastmod.
+              dateModified: SECTION_LASTMOD.discover,
             }),
           ),
         }}
@@ -242,6 +245,31 @@ export default async function CultureArticlePage({
                 </Link>
               </p>
             ) : null}
+            {/* Wave 9 (theme 9, AI search visibility): the cited source
+                line (Princeton/KDD 2024 "Cite Sources" method: citing
+                sources is the strongest citation tactic, and low-ranked
+                pages gain most). Only articles with a verified source
+                get the line; istanbul-in-winter has none and renders
+                nothing rather than a forced link. */}
+            {topic.source ? (
+              <p className="di-source-line">
+                {copy.sourceLabel}{' '}
+                <a
+                  href={topic.source.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {topic.source.text[loc]}
+                </a>
+              </p>
+            ) : null}
+            {/* Wave 9 (theme 9): visible "Last updated", reading the
+                same honest per-section date as the sitemap (lib/seo.ts
+                SECTION_LASTMOD). Freshness is what RAG engines reward;
+                the date moves only when the section's data changes. */}
+            <p className="di-source-line">
+              {copy.updatedLabel}: {formatUpdatedDate(SECTION_LASTMOD.discover, loc)}
+            </p>
             <Link
               className="di-back"
               href={`/${loc}/discover-istanbul`}

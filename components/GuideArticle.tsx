@@ -9,7 +9,7 @@ import { DISCOVER_PAGE } from '@/data/discover';
 import type { GuidePageDef } from '@/data/guides';
 import { REQUEST_ONLY_TOURS, TOUR_ORDER, TOURS, TRUST, UI, type Locale } from '@/data/tours';
 import { fmtMoney } from '@/lib/cart';
-import { priceText } from '@/lib/seo';
+import { SECTION_LASTMOD, formatUpdatedDate, priceText } from '@/lib/seo';
 import AuthorByline from '@/components/AuthorByline';
 import { getPrices, priceOf } from '@/lib/prices';
 import { AGENCY_ID, PERSON_ID, SITE_URL, breadcrumbJsonLd, faqJsonLd, jsonLdString } from '@/lib/schema';
@@ -592,6 +592,13 @@ export default function GuideArticle({
 
           <div className="di-article-foot">
             <p className="di-article-cta-line">{DISCOVER_PAGE[loc].ctaLine}</p>
+            {/* Wave 9 (theme 9): visible "Last updated", reading the
+                same honest per-section date as the sitemap (lib/seo.ts
+                SECTION_LASTMOD). Freshness is what RAG engines reward;
+                the date moves only when the section's data changes. */}
+            <p className="di-source-line">
+              {DISCOVER_PAGE[loc].updatedLabel}: {formatUpdatedDate(SECTION_LASTMOD.guidePages, loc)}
+            </p>
             <Link href={`/${loc}#builder`} className="gp-btn-primary">
               <span>{u.see_tours}</span>
               <svg

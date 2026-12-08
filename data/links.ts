@@ -18,6 +18,14 @@ export const MEETING_POINT_MAPS_URL =
 export const UNESCO_HISTORIC_AREAS_URL =
   'https://whc.unesco.org/en/list/356';
 
+// UNESCO's Intangible Cultural Heritage listing for Turkish coffee
+// culture and tradition (inscribed 2013, verified live 2026-12-08),
+// cited as the source on the turkish-coffee culture article
+// (data/discover.ts). Single source of truth: no other copy of this
+// URL should exist.
+export const UNESCO_COFFEE_ICH_URL =
+  'https://ich.unesco.org/en/RL/turkish-coffee-culture-and-tradition-00645';
+
 // External profile links shown on the review cards.
 // Paste the guide's real profile URLs here. A card links out only when its URL is filled in.
 export type PlatformKey = 'tripadvisor' | 'viator' | 'airbnb';

@@ -305,6 +305,11 @@ export function articleJsonLd(args: {
   image: string;
   url: string;
   locale: Locale;
+  // Wave 9 (theme 9): the section's honest last-updated date (the same
+  // date the page shows in its visible "Last updated" line and the
+  // sitemap stamps as lastmod). Only pass it when the page visibly
+  // shows the date, so markup and visible content never disagree.
+  dateModified?: string;
 }) {
   return {
     '@context': 'https://schema.org',
@@ -313,6 +318,7 @@ export function articleJsonLd(args: {
     description: args.description,
     image: `${SITE_URL}${args.image}`,
     mainEntityOfPage: args.url,
+    ...(args.dateModified ? { dateModified: args.dateModified } : {}),
     // Wave 5 (theme 5): Article is a CreativeWork, so the page's
     // locale is a valid inLanguage — it pins which language this
     // locale's markup describes.

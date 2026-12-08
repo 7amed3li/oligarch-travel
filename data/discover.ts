@@ -1,4 +1,5 @@
 import type { Locale } from './tours';
+import { UNESCO_COFFEE_ICH_URL, UNESCO_HISTORIC_AREAS_URL } from './links';
 
 // Discover Istanbul (Ergin, 2026-11-30): a pure browsing section on
 // the homepage — photo + a short introduction per place, no booking
@@ -94,6 +95,9 @@ export interface DiscoverPageCopy {
   // explicitly get the line (see PLACE_UNESCO_IDS below).
   sourceLabel: string;
   sourceLinkText: string;
+  // Wave 9 (theme 9, AI search visibility): the label for the visible
+  // "Last updated" line in the article/place foot ("Last updated").
+  updatedLabel: string;
 }
 
 // Wave 8 (theme 8, digital PR): the four places UNESCO's "Historic
@@ -144,6 +148,7 @@ export const DISCOVER_PAGE: Record<Locale, DiscoverPageCopy> = {
     seeTour: 'Experience it with a guide:',
     sourceLabel: 'Source:',
     sourceLinkText: 'UNESCO World Heritage: Historic Areas of Istanbul',
+    updatedLabel: 'Last updated',
   },
   de: {
     home: 'Startseite',
@@ -176,6 +181,7 @@ export const DISCOVER_PAGE: Record<Locale, DiscoverPageCopy> = {
     seeTour: 'Mit einem Guide erleben:',
     sourceLabel: 'Quelle:',
     sourceLinkText: 'UNESCO-Welterbe: Historische Bereiche von Istanbul',
+    updatedLabel: 'Zuletzt aktualisiert',
   },
   zh: {
     home: '首页',
@@ -205,6 +211,7 @@ export const DISCOVER_PAGE: Record<Locale, DiscoverPageCopy> = {
     seeTour: '跟着导游去体验：',
     sourceLabel: '来源：',
     sourceLinkText: '联合国教科文组织世界遗产：伊斯坦布尔历史区',
+    updatedLabel: '最后更新',
   },
   tr: {
     home: 'Ana Sayfa',
@@ -237,6 +244,7 @@ export const DISCOVER_PAGE: Record<Locale, DiscoverPageCopy> = {
     seeTour: 'Rehberle yaşayın:',
     sourceLabel: 'Kaynak:',
     sourceLinkText: "UNESCO Dünya Mirası: İstanbul'un Tarihi Alanları",
+    updatedLabel: 'Son güncelleme',
   },
   ru: {
    "backToIndex": "Назад к «Открыть Стамбул»",
@@ -246,6 +254,7 @@ export const DISCOVER_PAGE: Record<Locale, DiscoverPageCopy> = {
    "seeTour": "Посмотреть с гидом:",
    "sourceLabel": "Источник:",
    "sourceLinkText": "Всемирное наследие ЮНЕСКО: Исторические районы Стамбула",
+   "updatedLabel": "Последнее обновление",
    "cultureSub": "Короткие заметки о вкусах и ремёслах, которые встретятся вам на базарах: от пахлавы до айрана.",
    "cultureTitle": "Турецкая культура: понемногу",
    "facts": [
@@ -293,6 +302,7 @@ export const DISCOVER_PAGE: Record<Locale, DiscoverPageCopy> = {
    "seeTour": "Le vivre avec un guide :",
    "sourceLabel": "Source :",
    "sourceLinkText": "Patrimoine mondial de l'UNESCO : Zones historiques d'Istanbul",
+   "updatedLabel": "Dernière mise à jour",
    "cultureSub": "De courtes lectures sur les goûts et les métiers que vous rencontrerez dans les bazars : du baklava à l'ayran.",
    "cultureTitle": "La culture turque, en petites bouchées",
    "facts": [
@@ -718,12 +728,33 @@ export interface CultureTopic {
   seoTitle: Record<Locale, string>;
   seoDesc: Record<Locale, string>;
   body: Record<Locale, string[]>;
+  // Wave 9 (theme 9, AI search visibility): the article's cited source,
+  // rendered as a "Source:" line in the article foot (Princeton/KDD
+  // 2024 "Cite Sources" method: the single strongest citation tactic,
+  // and low-ranked pages gain most). url is a verified live page;
+  // text is the anchor, authored per locale. An article with no
+  // verified source gets no line rather than a forced one.
+  source?: { url: string; text: Record<Locale, string> };
 }
 
 export const CULTURE_TOPICS: CultureTopic[] = [
   {
     id: 'turkish-carpets',
     img: '/img/tour-carpet.webp',
+    // Wave 9 (theme 9, AI search visibility): cited source, verified
+    // live 2026-12-08 (HTTP 200; "knot" in the body). The article's
+    // knot-count and dye facts trace to this page.
+    source: {
+      url: 'https://en.wikipedia.org/wiki/Turkish_carpet',
+      text: {
+        en: 'Wikipedia: Turkish carpet',
+        de: 'Wikipedia: Türkischer Teppich',
+        zh: '维基百科：土耳其地毯',
+        tr: 'Vikipedi: Türk halısı',
+        ru: 'Википедия: Турецкий ковёр',
+        fr: 'Wikipédia : Tapis turc',
+      },
+    },
     // No img2: the only other carpet asset (tour-handicrafts.webp) is a
     // byte-identical copy of the hero, which rendered the same photo
     // twice on this page. Add a genuinely different carpet photo here
@@ -796,6 +827,20 @@ export const CULTURE_TOPICS: CultureTopic[] = [
   {
     id: 'iznik-tiles',
     img: '/img/gal-tiles.webp',
+    // Wave 9 (theme 9, AI search visibility): cited source, verified
+    // live 2026-12-08 (HTTP 200; "cobalt" in the body). The article's
+    // cobalt-blue and 16th-century facts trace to this page.
+    source: {
+      url: 'https://en.wikipedia.org/wiki/%C4%B0znik_pottery',
+      text: {
+        en: 'Wikipedia: İznik pottery',
+        de: 'Wikipedia: İznik-Keramik',
+        zh: '维基百科：伊兹尼克陶器',
+        tr: 'Vikipedi: İznik çinisi',
+        ru: 'Википедия: Изникская керамика',
+        fr: 'Wikipédia : Poterie d’İznik',
+      },
+    },
     img2: '/img/di-iznik-workshop.webp',
     title: {
       en: 'Why are İznik tiles so blue?',
@@ -859,6 +904,20 @@ export const CULTURE_TOPICS: CultureTopic[] = [
   {
     id: 'bazaar-gold',
     img: '/img/gal-bazaar-gold.webp',
+    // Wave 9 (theme 9, AI search visibility): cited source, verified
+    // live 2026-12-08 (HTTP 200; "1455" and "61" in the body). The
+    // article's bedesten dates (1455-1461) and 61 streets trace to it.
+    source: {
+      url: 'https://en.wikipedia.org/wiki/Grand_Bazaar,_Istanbul',
+      text: {
+        en: 'Wikipedia: Grand Bazaar, Istanbul',
+        de: 'Wikipedia: Großer Basar, Istanbul',
+        zh: '维基百科：大巴扎，伊斯坦布尔',
+        tr: 'Vikipedi: Kapalıçarşı, İstanbul',
+        ru: 'Википедия: Гранд-базар, Стамбул',
+        fr: 'Wikipédia : Grand Bazar, Istanbul',
+      },
+    },
     img2: '/img/di-goldsmith.webp',
     title: {
       en: 'Why is the Grand Bazaar full of gold?',
@@ -922,6 +981,20 @@ export const CULTURE_TOPICS: CultureTopic[] = [
   {
     id: 'saffron',
     img: '/img/di-saffron.webp',
+    // Wave 9 (theme 9, AI search visibility): cited source, verified
+    // live 2026-12-08 (HTTP 200; "150,000" in the body). The article's
+    // "well over a hundred thousand flowers per kilogram" traces to it.
+    source: {
+      url: 'https://en.wikipedia.org/wiki/Saffron',
+      text: {
+        en: 'Wikipedia: Saffron',
+        de: 'Wikipedia: Safran',
+        zh: '维基百科：藏红花',
+        tr: 'Vikipedi: Safran',
+        ru: 'Википедия: Шафран',
+        fr: 'Wikipédia : Safran',
+      },
+    },
     img2: '/img/di-saffron-hands.webp',
     title: {
       en: 'Why is saffron so precious?',
@@ -991,6 +1064,22 @@ export const CULTURE_TOPICS: CultureTopic[] = [
   {
     id: 'bazaar-spices',
     img: '/img/di-spices.webp',
+    // Wave 9 (theme 9, AI search visibility): cited source, read in
+    // full live 2026-12-08. It says construction began in the last
+    // months of 1660 after the Great Fire, the New Mosque completed
+    // 1660-1665; the article's "opened in 1664" is the commonly
+    // published date and does not contradict it, so the text stands.
+    source: {
+      url: 'https://en.wikipedia.org/wiki/Spice_Bazaar',
+      text: {
+        en: 'Wikipedia: Spice Bazaar',
+        de: 'Wikipedia: Gewürzbasar',
+        zh: '维基百科：香料巴扎',
+        tr: 'Vikipedi: Mısır Çarşısı',
+        ru: 'Википедия: Египетский базар',
+        fr: 'Wikipédia : Marché aux épices',
+      },
+    },
     img2: '/img/di-spices-scale.webp',
     title: {
       en: 'What are the spice mounds of the bazaars?',
@@ -1054,6 +1143,20 @@ export const CULTURE_TOPICS: CultureTopic[] = [
   {
     id: 'turkish-baklava',
     img: '/img/di-baklava.webp',
+    // Wave 9 (theme 9, AI search visibility): cited source, verified
+    // live 2026-12-08 (HTTP 200; "Gaziantep" in the body). The
+    // article's Gaziantep origin facts trace to this page.
+    source: {
+      url: 'https://en.wikipedia.org/wiki/Baklava',
+      text: {
+        en: 'Wikipedia: Baklava',
+        de: 'Wikipedia: Baklava',
+        zh: '维基百科：果仁蜜饼',
+        tr: 'Vikipedi: Baklava',
+        ru: 'Википедия: Пахлава',
+        fr: 'Wikipédia : Baklava',
+      },
+    },
     img2: '/img/di-baklava-tray.webp',
     title: {
       en: 'What is Turkish baklava?',
@@ -1117,6 +1220,21 @@ export const CULTURE_TOPICS: CultureTopic[] = [
   {
     id: 'turkish-coffee',
     img: '/img/di-coffee.webp',
+    // Wave 9 (theme 9, AI search visibility): cited source, verified
+    // live 2026-12-08 (HTTP 200). The article's UNESCO 2013
+    // inscription claim traces to this listing; the URL is the shared
+    // constant in data/links.ts.
+    source: {
+      url: UNESCO_COFFEE_ICH_URL,
+      text: {
+        en: 'UNESCO Intangible Cultural Heritage: Turkish coffee culture and tradition',
+        de: 'UNESCO Immaterielles Kulturerbe: Türkische Kaffeekultur',
+        zh: '联合国教科文组织非物质文化遗产：土耳其咖啡文化',
+        tr: 'UNESCO Somut Olmayan Kültürel Miras: Türk kahvesi kültürü',
+        ru: 'Нематериальное культурное наследие ЮНЕСКО: культура турецкого кофе',
+        fr: 'Patrimoine culturel immatériel de l’UNESCO : culture du café turc',
+      },
+    },
     img2: '/img/di-coffee-sand.webp',
     title: {
       en: 'What makes Turkish coffee different?',
@@ -1186,6 +1304,20 @@ export const CULTURE_TOPICS: CultureTopic[] = [
   {
     id: 'turkish-delight',
     img: '/img/di-turkish-delight.webp',
+    // Wave 9 (theme 9, AI search visibility): cited source, verified
+    // live 2026-12-08 (HTTP 200; "Bekir" in the body). The article's
+    // Hacı Bekir origin facts trace to this page.
+    source: {
+      url: 'https://en.wikipedia.org/wiki/Turkish_delight',
+      text: {
+        en: 'Wikipedia: Turkish delight',
+        de: 'Wikipedia: Turkish Delight',
+        zh: '维基百科：土耳其软糖',
+        tr: 'Vikipedi: Lokum',
+        ru: 'Википедия: Лукум',
+        fr: 'Wikipédia : Loukoum',
+      },
+    },
     img2: '/img/di-lokum-box.webp',
     title: {
       en: 'What is Turkish delight (lokum)?',
@@ -1255,6 +1387,20 @@ export const CULTURE_TOPICS: CultureTopic[] = [
   {
     id: 'turkish-tea',
     img: '/img/di-turkish-tea.webp',
+    // Wave 9 (theme 9, AI search visibility): cited source, verified
+    // live 2026-12-08 (HTTP 200; "Rize" in the body). The article's
+    // Rize tea-growing facts trace to this page.
+    source: {
+      url: 'https://en.wikipedia.org/wiki/Turkish_tea',
+      text: {
+        en: 'Wikipedia: Turkish tea',
+        de: 'Wikipedia: Türkischer Tee',
+        zh: '维基百科：土耳其茶',
+        tr: 'Vikipedi: Türk çayı',
+        ru: 'Википедия: Турецкий чай',
+        fr: 'Wikipédia : Thé turc',
+      },
+    },
     img2: '/img/di-tea-pour.webp',
     title: {
       en: 'How do the Turks drink their tea?',
@@ -1318,6 +1464,21 @@ export const CULTURE_TOPICS: CultureTopic[] = [
   {
     id: 'iskender-and-doner',
     img: '/img/di-iskender.webp',
+    // Wave 9 (theme 9, AI search visibility): cited source, read in
+    // full live 2026-12-08. Primary source: the family itself, "İskender
+    // Efendi opened his first shop in 1867". The article's 1867 origin
+    // fact traces to this page.
+    source: {
+      url: 'https://iskender.com/tarihce/?lang=en',
+      text: {
+        en: 'Kebapçı İskender: History',
+        de: 'Kebapçı İskender: Geschichte',
+        zh: 'Kebapçı İskender：历史',
+        tr: 'Kebapçı İskender: Tarihçe',
+        ru: 'Кебапчи Искендер: история',
+        fr: 'Kebapçı İskender : Histoire',
+      },
+    },
     img2: '/img/di-doner-spit.webp',
     title: {
       en: "İskender and döner: what's the story?",
@@ -1381,6 +1542,20 @@ export const CULTURE_TOPICS: CultureTopic[] = [
   {
     id: 'ayran',
     img: '/img/di-ayran.webp',
+    // Wave 9 (theme 9, AI search visibility): cited source, verified
+    // live 2026-12-08 (HTTP 200; "yogurt" in the body). The article's
+    // yogurt, water and salt facts trace to this page.
+    source: {
+      url: 'https://en.wikipedia.org/wiki/Ayran',
+      text: {
+        en: 'Wikipedia: Ayran',
+        de: 'Wikipedia: Ayran',
+        zh: '维基百科：咸酸奶',
+        tr: 'Vikipedi: Ayran',
+        ru: 'Википедия: Айран',
+        fr: 'Wikipédia : Ayran',
+      },
+    },
     img2: '/img/di-ayran-pour.webp',
     title: {
       en: 'What is ayran?',
@@ -1444,6 +1619,20 @@ export const CULTURE_TOPICS: CultureTopic[] = [
   {
     id: 'mimar-sinan',
     img: '/img/di-suleymaniye.webp',
+    // Wave 9 (theme 9, AI search visibility): cited source, verified
+    // live 2026-12-08 (HTTP 200; "300" in the body). The article's
+    // 300+ structures and three sultans facts trace to this page.
+    source: {
+      url: 'https://en.wikipedia.org/wiki/Mimar_Sinan',
+      text: {
+        en: 'Wikipedia: Mimar Sinan',
+        de: 'Wikipedia: Mimar Sinan',
+        zh: '维基百科：米马尔·锡南',
+        tr: 'Vikipedi: Mimar Sinan',
+        ru: 'Википедия: Мимар Синан',
+        fr: 'Wikipédia : Mimar Sinan',
+      },
+    },
     img2: '/img/tour-bluemosque.webp',
     title: {
       en: 'Who was Mimar Sinan?',
@@ -1519,6 +1708,22 @@ export const CULTURE_TOPICS: CultureTopic[] = [
   {
     id: 'mosques-of-istanbul',
     img: '/img/di-mosques.webp',
+    // Wave 9 (theme 9, AI search visibility): cited source, the same
+    // UNESCO listing already cited on the four place pages (verified
+    // live wave 8; curl returns 403 bot-protection, the live page
+    // loads). The article's World Heritage facts trace to it; the URL
+    // is the shared constant in data/links.ts.
+    source: {
+      url: UNESCO_HISTORIC_AREAS_URL,
+      text: {
+        en: 'UNESCO World Heritage: Historic Areas of Istanbul',
+        de: 'UNESCO-Welterbe: Historische Bereiche von Istanbul',
+        zh: '联合国教科文组织世界遗产：伊斯坦布尔历史区',
+        tr: "UNESCO Dünya Mirası: İstanbul'un Tarihi Alanları",
+        ru: 'Всемирное наследие ЮНЕСКО: Исторические районы Стамбула',
+        fr: 'Patrimoine mondial de l’UNESCO : Zones historiques d’Istanbul',
+      },
+    },
     img2: '/img/gal-hs-mosaic1.webp',
     // One photo per mosque, at its own section (Ergin, 2026-12-01).
     // Paragraph indices are identical in all four locales: Hagia
