@@ -289,9 +289,45 @@ export function DirectVsPlatformTable({ locale }: { locale: Locale }) {
 const CROSS_LINK: Record<
   | 'book-direct-vs-platforms'
   | 'is-a-private-tour-guide-in-istanbul-worth-it'
-  | 'best-private-tour-guide-istanbul',
+  | 'best-private-tour-guide-istanbul'
+  | 'how-much-does-a-private-tour-guide-in-istanbul-cost',
   Record<Locale, { text: string; link: string; after: string }>
 > = {
+  // Wave 12 (theme 12, search intent): the cost page is the fourth
+  // guide article. It answers the price question the other three
+  // assume, so all three link to it and it links back to them.
+  'how-much-does-a-private-tour-guide-in-istanbul-cost': {
+    en: {
+      text: 'Wondering what a private guide actually costs? ',
+      link: 'Here is the full price breakdown',
+      after: ': per-group fees, tickets, and what changes the number.',
+    },
+    de: {
+      text: 'Was ein privater Guide wirklich kostet? ',
+      link: 'Hier ist die komplette Preisaufstellung',
+      after: ': Gruppenpreise, Tickets und was die Zahl verändert.',
+    },
+    zh: {
+      text: '想知道私人导游到底多少钱？',
+      link: '这里有完整的价格明细',
+      after: '：按组收费、门票，以及什么会改变这个数字。',
+    },
+    tr: {
+      text: 'Özel rehberin gerçekte ne kadara geldiğini merak ediyor musunuz? ',
+      link: 'İşte tam fiyat dökümü',
+      after: ': grup fiyatları, biletler ve rakamı değiştirenler.',
+    },
+    ru: {
+      text: 'Интересно, сколько на самом деле стоит частный гид? ',
+      link: 'Вот полный разбор цен',
+      after: ': цены за группу, билеты и то, от чего зависит сумма.',
+    },
+    "fr": {
+     "after": " : tarifs par groupe, billets, et ce qui change le chiffre.",
+     "link": "Voici le détail complet des prix",
+     "text": "Vous vous demandez ce qu'un guide privé coûte vraiment ? "
+    }
+  },
   'book-direct-vs-platforms': {
     en: {
       text: 'Booking this guide? Before you pay, ',
@@ -404,7 +440,8 @@ export function GuideCrossLink({
   target:
     | 'book-direct-vs-platforms'
     | 'is-a-private-tour-guide-in-istanbul-worth-it'
-    | 'best-private-tour-guide-istanbul';
+    | 'best-private-tour-guide-istanbul'
+    | 'how-much-does-a-private-tour-guide-in-istanbul-cost';
 }) {
   const c = CROSS_LINK[target][locale];
   return (

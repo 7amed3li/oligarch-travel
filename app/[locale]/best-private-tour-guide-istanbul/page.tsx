@@ -51,7 +51,12 @@ export default async function BestGuidePage({
       slots={{
         [def.reviewsAfter ?? 2]: <ReviewsBlock locale={loc} />,
         [def.priceTableAfter ?? 3]: <TourPriceTable locale={loc} />,
-        4: <GuideCrossLink locale={loc} target="book-direct-vs-platforms" />,
+        4: (
+          <>
+            <GuideCrossLink locale={loc} target="book-direct-vs-platforms" />
+            <GuideCrossLink locale={loc} target="how-much-does-a-private-tour-guide-in-istanbul-cost" />
+          </>
+        ),
       }}
     />
   );

@@ -53,6 +53,10 @@ export function ogLocale(loc: Locale) {
 // Wave 9 (2026-12-08): source lines on 13 culture articles + visible
 // "Last updated" on articles, places and guide pages; all three
 // sections already dated today, so no date moves.
+// Wave 12 (2026-12-08): new cost guide page
+// (how-much-does-a-private-tour-guide-in-istanbul-cost) + cross-links
+// on the best-guide and worth-it pages; guidePages already dated
+// today, so no date moves.
 export const SECTION_LASTMOD: Record<string, string> = {
   home: '2026-12-08',
   guide: '2026-12-08',

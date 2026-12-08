@@ -54,6 +54,7 @@ export default async function WorthItPage({
           <>
             <GuideCrossLink locale={loc} target="book-direct-vs-platforms" />
             <GuideCrossLink locale={loc} target="best-private-tour-guide-istanbul" />
+            <GuideCrossLink locale={loc} target="how-much-does-a-private-tour-guide-in-istanbul-cost" />
           </>
         ),
       }}
