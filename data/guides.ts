@@ -1509,7 +1509,7 @@ export const COST_PAGE: GuidePageDef = {
         bullets: [
           'Included: a licensed professional guide, Ergin Karakoyun, for the hours you book, route planning before you arrive, and the meeting in front of the Four Seasons Hotel in Sultanahmet for Old City tours.',
           'Hotel pickup: available for €25 per group, not per person.',
-          'Not included: entrance tickets. Hagia Sophia €25 per person, Topkapi Palace ₺2,750 per person, Basilica Cistern €40 per person. Skip-the-line adds €2.50 per ticket.',
+          'Not included: entrance tickets. Hagia Sophia €25 per person, Topkapi Palace ₺2,750 per person, Basilica Cistern €40 per person. Skip-the-line adds €2.50 per ticket. Ticket prices checked against the official operators on 10 December 2026: Hagia Sophia visitor area (Ministry of Culture and Tourism), Topkapi Palace combined ticket (Milli Saraylar, millisaraylar.gov.tr), Basilica Cistern (Istanbul Metropolitan Municipality culture company, yerebatan.com).',
           'Not included: a private vehicle or a boat, unless you book the yacht, plus meals and drinks, public transport fares, and anything you buy in the markets.',
           'Not included: tips. Gratuities are at your own discretion, on every tour on this site.',
         ],
@@ -1558,7 +1558,7 @@ export const COST_PAGE: GuidePageDef = {
         bullets: [
           'Enthalten: ein lizenzierter Guide, Ergin Karakoyun, für die Stunden, die Sie buchen, Routenplanung vor Ihrer Ankunft und der Treffpunkt vor dem Four Seasons Hotel in Sultanahmet für Altstadt-Touren.',
           'Hotelabholung: möglich für €25 pro Gruppe, nicht pro Person.',
-          'Nicht enthalten: Eintrittstickets. Hagia Sophia €25 pro Person, Topkapi-Palast ₺2.750 pro Person, Basilika-Zisterne €40 pro Person. Ohne Anstehen kostet jedes Ticket €2,50 mehr.',
+          'Nicht enthalten: Eintrittstickets. Hagia Sophia €25 pro Person, Topkapi-Palast ₺2.750 pro Person, Basilika-Zisterne €40 pro Person. Ohne Anstehen kostet jedes Ticket €2,50 mehr. Die Ticketpreise wurden am 10. Dezember 2026 bei den offiziellen Betreibern geprüft: Besucherbereich der Hagia Sophia (Kultur- und Tourismusministerium), Kombiticket Topkapi-Palast (Milli Saraylar, millisaraylar.gov.tr), Basilika-Zisterne (Kulturgesellschaft der Stadt Istanbul, yerebatan.com).',
           'Nicht enthalten: ein privates Fahrzeug oder ein Boot, außer Sie buchen die Yacht, dazu Essen und Getränke, Fahrkarten für öffentliche Verkehrsmittel und alles, was Sie auf den Märkten kaufen.',
           'Nicht enthalten: Trinkgeld. Ob und wie viel Sie Ihrem Guide geben, liegt bei Ihnen, auf jeder Tour dieser Website.',
         ],
@@ -1607,7 +1607,7 @@ export const COST_PAGE: GuidePageDef = {
         bullets: [
           '包含：持证专业导游 Ergin Karakoyun，按您预订的小时数服务；出发前规划路线；老城行程在苏丹艾哈迈德区四季酒店门前集合。',
           '酒店接送：每组 €25，不按人收。',
-          '不包含：门票。圣索菲亚每人 €25，托普卡帕宫每人 ₺2,750，地下水宫每人 €40。免排队每张票加 €2.50。',
+          '不包含：门票。圣索菲亚每人 €25，托普卡帕宫每人 ₺2,750，地下水宫每人 €40。免排队每张票加 €2.50。门票价格已于 2026 年 12 月 10 日对照官方运营方核实：圣索菲亚参观区（文化和旅游部）、托普卡帕宫联票（Milli Saraylar，millisaraylar.gov.tr）、地下水宫（伊斯坦布尔市文化公司，yerebatan.com）。',
           '不包含：私人车辆或船（游艇除外），以及餐饮、公共交通票价、在市场上买的东西。',
           '不包含：小费。本网站所有行程价格均不含小费，给不给、给多少由您决定。',
         ],
@@ -1656,7 +1656,7 @@ export const COST_PAGE: GuidePageDef = {
         bullets: [
           'Dahil: rezerve ettiğiniz saatler için lisanslı profesyonel rehber Ergin Karakoyun, gelmeden önce rota planlaması ve Eski Şehir turlarında Sultanahmet’te Four Seasons Hotel önünde buluşma.',
           'Otelden alma: grup başına €25, kişi başı değil.',
-          'Dahil değil: giriş biletleri. Ayasofya kişi başı €25, Topkapı Sarayı kişi başı ₺2.750, Yerebatan Sarnıcı kişi başı €40. Hızlı giriş bilet başına €2,50 fark ister.',
+          'Dahil değil: giriş biletleri. Ayasofya kişi başı €25, Topkapı Sarayı kişi başı ₺2.750, Yerebatan Sarnıcı kişi başı €40. Hızlı giriş bilet başına €2,50 fark ister. Bilet fiyatları 10 Aralık 2026 tarihinde resmî işletmecilerden kontrol edildi: Ayasofya ziyaret alanı (Kültür ve Turizm Bakanlığı), Topkapı Sarayı kombine bileti (Millî Saraylar, millisaraylar.gov.tr), Yerebatan Sarnıcı (İstanbul Büyükşehir Belediyesi kültür şirketi, yerebatan.com).',
           'Dahil değil: yatı rezerve etmediyseniz özel araç veya tekne; yemek ve içecekler, toplu taşıma biletleri ve çarşılarda aldıklarınız.',
           'Dahil değil: bahşiş. Bu sitedeki hiçbir tur fiyatına bahşiş dahil değildir, verip vermemek size kalmış.',
         ],
@@ -1705,7 +1705,7 @@ export const COST_PAGE: GuidePageDef = {
       "bullets": [
        "Включено: лицензированный профессиональный гид Эргин Каракоюн на те часы, которые вы забронировали, планирование маршрута до вашего приезда и встреча перед отелем Four Seasons в Султанахмете для туров по Старому городу.",
        "Встреча в отеле: €25 за группу, а не с человека.",
-       "Не включено: входные билеты. Айя-София: €25 с человека, дворец Топкапы: ₺2 750 с человека, Цистерна Базилика: €40 с человека. Проход без очереди добавляет €2,50 к каждому билету.",
+       "Не включено: входные билеты. Айя-София: €25 с человека, дворец Топкапы: ₺2 750 с человека, Цистерна Базилика: €40 с человека. Проход без очереди добавляет €2,50 к каждому билету. Цены на билеты проверены у официальных операторов 10 декабря 2026 года: гостевая зона Айя-Софии (Министерство культуры и туризма), единый билет во дворец Топкапы (Milli Saraylar, millisaraylar.gov.tr), Цистерна Базилика (культурная компания мэрии Стамбула, yerebatan.com).",
        "Не включено: личный транспорт или лодка, если вы не бронируете яхту, а также еда и напитки, билеты на общественный транспорт и всё, что вы купите на рынках.",
        "Не включено: чаевые. Чаевые не входят ни в одну цену тура на этом сайте, давать их гиду или нет, решать только вам."
       ]
@@ -1754,7 +1754,7 @@ export const COST_PAGE: GuidePageDef = {
       "bullets": [
        "Compris : un guide professionnel agréé, Ergin Karakoyun, pour les heures que vous réservez, la planification de l'itinéraire avant votre arrivée, et le rendez-vous devant l'hôtel Four Seasons à Sultanahmet pour les visites de la vieille ville.",
        "Prise en charge à l'hôtel : disponible pour €25 par groupe, pas par personne.",
-       "Non compris : les billets d'entrée. Sainte-Sophie €25 par personne, palais de Topkapi ₺2 750 par personne, Citerne Basilique €40 par personne. Le coupe-file ajoute €2,50 par billet.",
+       "Non compris : les billets d'entrée. Sainte-Sophie €25 par personne, palais de Topkapi ₺2 750 par personne, Citerne Basilique €40 par personne. Le coupe-file ajoute €2,50 par billet. Prix des billets vérifiés auprès des exploitants officiels le 10 décembre 2026 : espace visiteur de Sainte-Sophie (ministère de la Culture et du Tourisme), billet combiné du palais de Topkapi (Milli Saraylar, millisaraylar.gov.tr), Citerne Basilique (société culturelle de la municipalité d'Istanbul, yerebatan.com).",
        "Non compris : un véhicule privé ou un bateau, sauf si vous réservez le yacht, ainsi que les repas et boissons, les titres de transport en commun, et tout ce que vous achetez dans les marchés.",
        "Non compris : les pourboires. Les pourboires ne sont inclus dans aucun prix de visite sur ce site, et c'est à vous de décider d'en donner à votre guide."
       ]

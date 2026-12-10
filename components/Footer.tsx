@@ -66,6 +66,7 @@ export default function Footer({ locale, u }: { locale: Locale; u: any }) {
             <Logo />
             <p className="ft-tagline">{u.hero_kicker}</p>
             <p>{u.footer_line}</p>
+            <p>{u.spelling_line}</p>
           </div>
 
           <nav className="ft-col ft-nav" aria-label="Footer">

@@ -10,8 +10,8 @@ const DISALLOW = ['/admin', '/api/', '/design-board'];
 // Claude-SearchBot (Anthropic search, distinct from ClaudeBot),
 // ChatGPT-User (ChatGPT real-time browse), Perplexity-User
 // (Perplexity real-time fetch), Meta-WebIndexer (Meta AI search).
-// Training crawlers are a separate business decision: GPTBot and
-// ClaudeBot stay ALLOWED for now, pending Hamed's call.
+// Training crawlers: Hamed approved allowing GPTBot and ClaudeBot
+// on 2026-12-10, so both stay explicitly allowed.
 const AI_AND_SEARCH_BOTS = [
   'GPTBot',
   'OAI-SearchBot',
