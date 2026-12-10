@@ -58,8 +58,8 @@ export function ogLocale(loc: Locale) {
 // on the best-guide and worth-it pages; guidePages already dated
 // today, so no date moves.
 export const SECTION_LASTMOD: Record<string, string> = {
-  home: '2026-12-08',
-  guide: '2026-12-08',
+  home: '2026-12-11',
+  guide: '2026-12-11',
   guidePages: '2026-12-08',
   discover: '2026-12-08',
   tours: '2026-12-08',

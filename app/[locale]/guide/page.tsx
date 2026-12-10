@@ -135,7 +135,14 @@ export async function generateMetadata({
   const loc = locale as Locale;
   const u = UI[loc];
   return {
-    title: `Ergin Karakoyun: ${u.nav_about} | BYZIST`,
+    title: {
+      en: 'Licensed Tour Guide in Istanbul, Sultanahmet: Ergin Karakoyun | BYZIST',
+      de: 'Lizenzierter Reiseführer in Istanbul, Sultanahmet: Ergin Karakoyun | BYZIST',
+      zh: '伊斯坦布尔持证导游 Ergin Karakoyun, 苏丹艾哈迈德老城 | BYZIST',
+      tr: 'İstanbul Kokartlı Rehber, Sultanahmet: Ergin Karakoyun | BYZIST',
+      ru: 'Лицензированный гид в Стамбуле, Султанахмет: Эргин Каракоюн | BYZIST',
+      fr: 'Guide officiel à Istanbul, Sultanahmet : Ergin Karakoyun | BYZIST',
+    }[loc],
     description: u.about_paras[0],
     alternates: altFor('/guide', loc),
     openGraph: { ...ogLocale(loc),

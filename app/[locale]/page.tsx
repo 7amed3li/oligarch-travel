@@ -7,6 +7,15 @@ import { getPrices } from '@/lib/prices';
 import { jsonLdString, travelAgencyNode, websiteNode } from '@/lib/schema';
 
 export const dynamic = 'force-dynamic';
+const HOME_TITLE: Record<Locale, string> = {
+  en: 'Private Tour Guide in Istanbul: BYZIST',
+  de: 'Privater Reiseführer in Istanbul: BYZIST',
+  zh: '伊斯坦布尔私人导游: BYZIST',
+  tr: "İstanbul'da Özel Rehber ve Özel Turlar: BYZIST",
+  ru: 'Частный гид в Стамбуле: BYZIST',
+  fr: 'Guide privé à Istanbul : BYZIST',
+};
+
 
 // Item 19: factual homepage description — guide, credentials, tour range
 // and the real entry price computed from data/prices.json (never a
@@ -40,11 +49,11 @@ export async function generateMetadata({
   const minGroup = Math.min(...priced.map((t) => t.perGroup));
   const description = homeDescription(loc, `€${minGroup}`);
   return {
-    title: `${UI[loc].hero_title}: BYZIST`,
+    title: HOME_TITLE[loc],
     description,
     alternates: altFor('', loc),
     openGraph: { ...ogLocale(loc),
-      title: `${UI[loc].hero_title}: BYZIST`,
+      title: HOME_TITLE[loc],
       description,
       url: `/${loc}`,
       siteName: 'BYZIST',
@@ -53,7 +62,7 @@ export async function generateMetadata({
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${UI[loc].hero_title}: BYZIST`,
+      title: HOME_TITLE[loc],
       description,
       images: ['/img/hero.webp'],
     },
