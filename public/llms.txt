@@ -4,13 +4,17 @@
 
 ## Languages and URLs
 
-Every page exists in five locales: English /en/, Deutsch /de/, 中文 /zh/, Türkçe /tr/, Русский /ru/, replace the locale prefix in any URL below for the same page in another language.
+Every page exists in six locales: English /en/, Deutsch /de/, 中文 /zh/, Türkçe /tr/, Русский /ru/, Français /fr/. Replace the locale prefix in any URL below for the same page in another language. Ergin guides personally in English, German, Chinese and Turkish; Russian and French tours are led by guides he personally chooses.
 
 - [Home](https://www.byzist.com/en): all tours, prices and booking
 - [Your guide, Ergin Karakoyun](https://www.byzist.com/en/guide): biography, credentials, documentaries and TV appearances
 - [Booking](https://www.byzist.com/en/booking): build your booking and pay the deposit
 - [Discover Istanbul](https://www.byzist.com/en/discover-istanbul): places and stories of the Old City
 - [Best private tour guide in Istanbul](https://www.byzist.com/en/best-private-tour-guide-istanbul): how to choose a guide, Ergin's verifiable credentials and published review scores
+- [Chinese-speaking private tour guide in Istanbul](https://www.byzist.com/en/istanbul-chinese-speaking-guide): Ergin guides personally in Chinese, scope, prices per group, tickets and meeting point. Chinese version: https://www.byzist.com/zh/istanbul-chinese-speaking-guide
+- [Guide privé sinophone à Istanbul](https://www.byzist.com/fr/istanbul-chinese-speaking-guide): version française de la page du guide sinophone
+- [Accueil en français](https://www.byzist.com/fr): toutes les visites, prix et réservation en français
+- [Votre guide, Ergin Karakoyun](https://www.byzist.com/fr/guide): biographie et références en français
 - [Is a private tour guide in Istanbul worth it?](https://www.byzist.com/en/is-a-private-tour-guide-in-istanbul-worth-it): per-person cost split at group sizes and when a private guide is not worth it
 
 ## Tours (guide fee per group, up to 8 guests)

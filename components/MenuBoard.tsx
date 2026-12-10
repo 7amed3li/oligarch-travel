@@ -253,7 +253,7 @@ export default function MenuBoard({
         <img
           className="whois-img"
           src="/img/di-grand-bazaar.webp"
-          alt=""
+          alt={DISCOVER_UI[locale].title}
           loading="lazy"
         />
         <div className="whois-body">

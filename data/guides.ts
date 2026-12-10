@@ -1926,4 +1926,142 @@ export const COST_PAGE: GuidePageDef = {
   splitTableAfter: 2,
 };
 
-export const GUIDE_PAGES: GuidePageDef[] = [BEST_GUIDE_PAGE, WORTH_IT_PAGE, BOOK_DIRECT_PAGE, COST_PAGE];
+
+export const CHINESE_GUIDE_PAGE: GuidePageDef = {
+  slug: 'istanbul-chinese-speaking-guide',
+  img: '/img/portrait-v2.webp',
+  photos: [
+    {
+      src: 'guide-hagia-sophia.webp',
+      caption: {
+        en: 'Ergin guiding a private group inside Hagia Sophia',
+        de: 'Ergin führt eine private Gruppe durch die Hagia Sophia',
+        zh: 'Ergin 在圣索菲亚大教堂内为私人团讲解',
+        tr: "Ergin, Ayasofya'da özel bir gruba rehberlik ederken",
+        ru: 'Эргин ведёт частную экскурсию внутри собора Святой Софии',
+        fr: "Ergin guidant un groupe privé à l'intérieur de Sainte-Sophie",
+      },
+    },
+  ],
+  seoTitle: {
+    en: 'Chinese-Speaking Private Tour Guide in Istanbul | BYZIST',
+    de: 'Chinesischsprachiger privater Tourguide in Istanbul | BYZIST',
+    zh: '伊斯坦布尔中文导游｜持证私人导游 Ergin | BYZIST',
+    tr: "İstanbul'da Çince Konuşan Özel Tur Rehberi | BYZIST",
+    ru: 'Китайскоязычный частный гид в Стамбуле | BYZIST',
+    fr: 'Guide privé sinophone à Istanbul | BYZIST',
+  },
+  seoDesc: {
+    en: 'Ergin Karakoyun guides personally in Chinese in Istanbul: licensed guide, 32 years in Sultanahmet, private Old City tours per group up to 8 guests, published prices, tickets listed separately.',
+    de: 'Ergin Karakoyun führt persönlich auf Chinesisch in Istanbul: lizenzierter Guide, 32 Jahre in Sultanahmet, private Touren in der Altstadt pro Gruppe bis 8 Gäste, veröffentlichte Preise, Tickets separat ausgewiesen.',
+    zh: 'Ergin Karakoyun 本人在伊斯坦布尔提供中文讲解：持证导游，在苏丹艾哈迈德区带团 32 年，老城私人游按组收费，最多 8 人，价格公开，门票单独列明。',
+    tr: "Ergin Karakoyun İstanbul'da bizzat Çince rehberlik yapar: lisanslı rehber, Sultanahmet'te 32 yıl, 8 kişiye kadar gruplar için özel Eski Şehir turları, yayınlanmış fiyatlar, biletler ayrıca belirtilir.",
+    ru: 'Эргин Каракоюн лично ведёт экскурсии на китайском языке в Стамбуле: лицензированный гид, 32 года в Султанахмете, частные туры по Старому городу за группу до 8 гостей, опубликованные цены, билеты указаны отдельно.',
+    fr: "Ergin Karakoyun guide personnellement en chinois à Istanbul : guide agréé, 32 ans à Sultanahmet, visites privées de la vieille ville par groupe jusqu'à 8 personnes, prix publiés, billets indiqués séparément.",
+  },
+  h1: {
+    en: 'Chinese-Speaking Private Tour Guide in Istanbul',
+    de: 'Chinesischsprachiger privater Tourguide in Istanbul',
+    zh: '伊斯坦布尔中文私人导游',
+    tr: "İstanbul'da Çince Konuşan Özel Tur Rehberi",
+    ru: 'Китайскоязычный частный гид в Стамбуле',
+    fr: 'Guide privé sinophone à Istanbul',
+  },
+  crumbLabel: {
+    en: 'Chinese-Speaking Guide',
+    de: 'Chinesischsprachiger Guide',
+    zh: '中文导游',
+    tr: 'Çince Konuşan Rehber',
+    ru: 'Китайскоязычный гид',
+    fr: 'Guide sinophone',
+  },
+  intro: {
+    en: 'Yes, Istanbul has a Chinese-speaking licensed guide, and you book him directly. Ergin Karakoyun guides personally in Chinese, as he does in English, German and Turkish. He has worked in Sultanahmet for 32 years, is a founding delegate of the Chamber of Turkey Guides, and led the first Topkapi Palace night tour on 29 June 2024. Every tour is private, for your group only, up to 8 guests.',
+    de: 'Ja, Istanbul hat einen chinesischsprachigen lizenzierten Guide, und Sie buchen ihn direkt. Ergin Karakoyun führt persönlich auf Chinesisch, wie auch auf Englisch, Deutsch und Türkisch. Er arbeitet seit 32 Jahren in Sultanahmet, ist Gründungsdelegierter der türkischen Guide-Kammer und führte am 29. Juni 2024 die erste Nachttour im Topkapi-Palast. Jede Tour ist privat, nur für Ihre Gruppe, bis 8 Gäste.',
+    zh: '是的，伊斯坦布尔有会中文的持证导游，而且可以直接预订本人。Ergin Karakoyun 本人提供中文讲解，同时也提供英语、德语和土耳其语讲解。他在苏丹艾哈迈德区带团 32 年，是土耳其导游协会创始代表，2024 年 6 月 29 日带队了托普卡帕宫的首次夜游。每条行程都是私人团，只有您的团，最多 8 人。',
+    tr: "Evet, İstanbul'da Çince konuşan lisanslı bir rehber var ve onu doğrudan rezerve edersiniz. Ergin Karakoyun bizzat Çince rehberlik yapar; İngilizce, Almanca ve Türkçe de öyledir. Sultanahmet'te 32 yıldır çalışır, Türkiye Rehberler Odası kurucu delegesidir ve 29 Haziran 2024'te ilk Topkapı Sarayı gece turunu yapmıştır. Her tur özeldir, sadece sizin grubunuz, en fazla 8 kişi.",
+    ru: 'Да, в Стамбуле есть лицензированный гид, говорящий по-китайски, и вы бронируете его напрямую. Эргин Каракоюн лично ведёт экскурсии на китайском, а также на английском, немецком и турецком. Он работает в Султанахмете 32 года, является делегатом-основателем Палаты гидов Турции и провёл первый ночной тур во дворце Топкапы 29 июня 2024 года. Каждый тур частный, только для вашей группы, до 8 гостей.',
+    fr: "Oui, Istanbul a un guide agréé qui parle chinois, et vous le réservez directement. Ergin Karakoyun guide personnellement en chinois, comme en anglais, en allemand et en turc. Il travaille à Sultanahmet depuis 32 ans, est délégué fondateur de la Chambre des guides de Turquie et a mené la première visite nocturne du palais de Topkapi le 29 juin 2024. Chaque visite est privée, pour votre groupe uniquement, jusqu'à 8 personnes.",
+  },
+  sections: {
+    en: [
+      { heading: 'What Ergin guides in Chinese', paras: ['The Chinese-speaking service covers the published Old City tours: Hagia Sophia in 1 hour, Topkapi Palace with the Harem in 2 hours, the Basilica Cistern in about 45 minutes, Sultanahmet and the Hippodrome, both bazaars in one tour, and half-day or full-day private itineraries. You can also build your own route from the same stops. Russian and French tours are a team service, led by guides Ergin personally chooses; Chinese is Ergin himself.'] },
+      { heading: 'Byzantine and Ottoman Istanbul, explained on site', paras: ['Ergin’s ground is the historic peninsula, where Byzantine and Ottoman Istanbul stand on the same streets. Inside Hagia Sophia he reads the mosaics and the dome as a Byzantine church that became an Ottoman mosque. At Topkapi he walks the courtyards in the order the sultans used them, treasury and Harem included. The Cistern and the Hippodrome fill in the water supply and public life of Constantinople. That is the expertise behind the Chinese commentary: names, dates and stories tied to what is in front of you.'] },
+      { heading: 'Price, duration, tickets and meeting point', paras: ['Guide fees are per private group, never per person, and start at €50 per group for up to 8 guests. Entrance tickets are not included in the guide fee and are listed per person on each tour page: Hagia Sophia €25, Topkapi Palace ₺2,750, Basilica Cistern €40, each with an optional skip-the-line premium of €2.50. Old City tours meet in front of the Four Seasons Hotel, Tevkifhane Sk. No:1, Sultanahmet. The table below is the published price list.'] },
+      { heading: 'How booking works', paras: ['Pick a tour or build your own itinerary on the booking page, pay the 25% deposit, and confirm the details with Ergin on WhatsApp. The person you book is the person who guides you in Chinese. Tours are operated by Oligarch Tour, TÜRSAB document no. 14998.'] },
+    ],
+    de: [
+      { heading: 'Was Ergin auf Chinesisch führt', paras: ['Der chinesischsprachige Service umfasst die veröffentlichten Touren in der Altstadt: Hagia Sophia in 1 Stunde, Topkapi-Palast mit Harem in 2 Stunden, die Cisterna Basilica in etwa 45 Minuten, Sultanahmet und das Hippodrom, beide Basare in einer Tour sowie private Halb- oder Ganztagesrouten. Sie können Ihre Route auch aus denselben Stationen selbst zusammenstellen. Touren auf Russisch und Französisch sind ein Teamservice, geleitet von Guides, die Ergin persönlich auswählt; Chinesisch führt Ergin selbst.'] },
+      { heading: 'Byzantinisches und osmanisches Istanbul, vor Ort erklärt', paras: ['Ergins Gebiet ist die historische Halbinsel, wo byzantinisches und osmanisches Istanbul in denselben Straßen stehen. In der Hagia Sophia liest er Mosaike und Kuppel als byzantinische Kirche, die zur osmanischen Moschee wurde. Im Topkapi geht er die Höfe in der Reihenfolge, in der die Sultane sie nutzten, Schatzkammer und Harem eingeschlossen. Zisterne und Hippodrom ergänzen Wasserversorgung und öffentliches Leben von Konstantinopel. Diese Expertise trägt den chinesischen Kommentar: Namen, Daten und Geschichten, gebunden an das, was vor Ihnen steht.'] },
+      { heading: 'Preis, Dauer, Tickets und Treffpunkt', paras: ['Die Guide-Gebühr gilt pro privater Gruppe, nie pro Person, und beginnt bei €50 pro Gruppe für bis zu 8 Gäste. Eintrittskarten sind in der Guide-Gebühr nicht enthalten und stehen pro Person auf jeder Tourenseite: Hagia Sophia €25, Topkapi-Palast ₺2.750, Cisterna Basilica €40, jeweils mit optionalem Skip-the-Line-Aufpreis von €2,50. Touren in der Altstadt treffen sich vor dem Four Seasons Hotel, Tevkifhane Sk. Nr. 1, Sultanahmet. Die Tabelle unten ist die veröffentlichte Preisliste.'] },
+      { heading: 'So läuft die Buchung', paras: ['Wählen Sie eine Tour oder stellen Sie Ihre Route auf der Buchungsseite zusammen, zahlen Sie die Anzahlung von 25 % und bestätigen Sie die Details mit Ergin per WhatsApp. Die Person, die Sie buchen, führt Sie auch auf Chinesisch. Veranstalter ist Oligarch Tour, TÜRSAB-Dokument Nr. 14998.'] },
+    ],
+    zh: [
+      { heading: 'Ergin 用中文带哪些行程', paras: ['中文讲解覆盖已公布的老城行程：圣索菲亚大教堂 1 小时，托普卡帕宫含后宫 2 小时，地下水宫约 45 分钟，苏丹艾哈迈德与竞技场，大巴扎与香料巴扎合一的行程，以及半日或全日私人路线。您也可以用同样的站点自己拼路线。俄语和法语行程是团队服务，由 Ergin 亲自挑选的导游带领；中文讲解是 Ergin 本人。'] },
+      { heading: '拜占庭与奥斯曼的伊斯坦布尔，现场讲清', paras: ['Ergin 的地盘是历史半岛，拜占庭与奥斯曼的伊斯坦布尔就在同一条街上。在圣索菲亚，他把马赛克和穹顶讲成一座拜占庭教堂如何变成奥斯曼清真寺。在托普卡帕，他按苏丹使用庭院的顺序带您走，含珍宝馆和后宫。地下水宫和竞技场补上君士坦丁堡的供水与公共生活。中文讲解背后的就是这份功底：名字、年份和故事，都对应您眼前的实物。'] },
+      { heading: '价格、时长、门票与集合点', paras: ['导游费按私人团收取，从不按人头收，每组 €50 起，最多 8 人。门票不包含在导游费里，在每条行程页按人列明：圣索菲亚 €25，托普卡帕宫 ₺2,750，地下水宫 €40，每处可选免排队加价 €2.50。老城行程在四季酒店门前集合，地址 Tevkifhane Sk. No:1, Sultanahmet。下表是已公布的价格表。'] },
+      { heading: '预订流程', paras: ['在预订页选一条行程或自己拼路线，支付 25% 定金，再通过 WhatsApp 与 Ergin 确认细节。您预订的人，就是用中文带您的人。行程由 Oligarch Tour 运营，TÜRSAB 文件号 14998。'] },
+    ],
+    tr: [
+      { heading: "Ergin'in Çince yaptığı turlar", paras: ["Çince hizmet, yayınlanmış Eski Şehir turlarını kapsar: Ayasofya 1 saat, Harem dahil Topkapı Sarayı 2 saat, Yerebatan Sarnıcı yaklaşık 45 dakika, Sultanahmet ve Hipodrom, iki çarşı tek turda, ayrıca yarım veya tam gün özel rotalar. Aynı duraklardan kendi rotanızı da kurabilirsiniz. Rusça ve Fransızca turlar ekip hizmetidir, Ergin'in bizzat seçtiği rehberler yapar; Çince turu Ergin'in kendisi yapar."] },
+      { heading: 'Bizans ve Osmanlı İstanbulu, yerinde anlatılır', paras: ["Ergin'in alanı Tarihi Yarımada'dır; Bizans ve Osmanlı İstanbulu aynı sokaklarda durur. Ayasofya'da mozaikleri ve kubbeyi, Osmanlı camisine dönüşmüş bir Bizans kilisesi olarak okur. Topkapı'da avluları sultanların kullandığı sırayla gezer, Hazine ve Harem dahil. Sarnıç ve Hipodrom, Konstantinopolis'in su düzenini ve kamusal hayatını tamamlar. Çince anlatımın arkasındaki uzmanlık budur: önünüzde durana bağlı isimler, tarihler ve hikâyeler."] },
+      { heading: 'Fiyat, süre, biletler ve buluşma noktası', paras: ["Rehber ücreti özel grup başınadır, asla kişi başı değildir ve 8 kişiye kadar grup için €50'den başlar. Giriş biletleri rehber ücretine dahil değildir ve her tur sayfasında kişi başı yazılır: Ayasofya €25, Topkapı Sarayı ₺2.750, Yerebatan Sarnıcı €40, her birinde isteğe bağlı sıra atlama farkı €2,50. Eski Şehir turları Four Seasons Hotel önünde buluşur, Tevkifhane Sk. No:1, Sultanahmet. Aşağıdaki tablo yayınlanmış fiyat listesidir."] },
+      { heading: 'Rezervasyon nasıl çalışır', paras: ["Bir tur seçin ya da rezervasyon sayfasında kendi rotanızı kurun, %25 kaporayı ödeyin ve ayrıntıları Ergin ile WhatsApp üzerinden netleştirin. Rezerve ettiğiniz kişi, size Çince rehberlik edecek kişidir. Turları Oligarch Tour düzenler, TÜRSAB belge no. 14998."] },
+    ],
+    ru: [
+      { heading: 'Что Эргин ведёт на китайском', paras: ['Услуга на китайском языке охватывает опубликованные туры по Старому городу: собор Святой Софии за 1 час, дворец Топкапы с гаремом за 2 часа, цистерну Базилика примерно за 45 минут, Султанахмет и Ипподром, оба базара в одном туре, а также частные маршруты на полдня или целый день. Маршрут можно собрать и самостоятельно из тех же остановок. Туры на русском и французском это командная услуга, их ведут гиды, которых Эргин выбирает лично; на китайском ведёт сам Эргин.'] },
+      { heading: 'Византийский и османский Стамбул, объяснённый на месте', paras: ['Территория Эргина это исторический полуостров, где византийский и османский Стамбул стоят на одних улицах. В соборе Святой Софии он читает мозаики и купол как византийскую церковь, ставшую османской мечетью. В Топкапы он проходит дворы в том порядке, в каком ими пользовались султаны, включая сокровищницу и гарем. Цистерна и Ипподром дополняют картину водоснабжения и общественной жизни Константинополя. За комментарием на китайском стоит именно эта экспертиза: имена, даты и истории, привязанные к тому, что перед вами.'] },
+      { heading: 'Цена, длительность, билеты и место встречи', paras: ['Гонорар гида берётся за частную группу, никогда с человека, и начинается от €50 за группу до 8 гостей. Входные билеты в гонорар не входят и указаны с человека на странице каждого тура: собор Святой Софии €25, дворец Топкапы ₺2 750, цистерна Базилика €40, везде с необязательной доплатой €2,50 за проход без очереди. Туры по Старому городу встречаются перед отелем Four Seasons, Tevkifhane Sk. No:1, Sultanahmet. Таблица ниже это опубликованный прейскурант.'] },
+      { heading: 'Как работает бронирование', paras: ['Выберите тур или соберите свой маршрут на странице бронирования, внесите депозит 25% и уточните детали с Эргином в WhatsApp. Человек, которого вы бронируете, и будет вашим гидом на китайском. Туры организует Oligarch Tour, документ TÜRSAB № 14998.'] },
+    ],
+    fr: [
+      { heading: "Ce qu'Ergin guide en chinois", paras: ["Le service en chinois couvre les visites publiées de la vieille ville : Sainte-Sophie en 1 heure, le palais de Topkapi avec le Harem en 2 heures, la Citerne Basilique en environ 45 minutes, Sultanahmet et l'Hippodrome, les deux bazars en une visite, et des itinéraires privés d'une demi-journée ou d'une journée. Vous pouvez aussi composer votre route avec les mêmes étapes. Les visites en russe et en français sont un service d'équipe, menées par des guides qu'Ergin choisit personnellement ; le chinois, c'est Ergin lui-même."] },
+      { heading: 'Istanbul byzantine et ottomane, expliquée sur place', paras: ["Le terrain d'Ergin est la péninsule historique, où l'Istanbul byzantine et ottomane se tiennent dans les mêmes rues. Dans Sainte-Sophie, il lit les mosaïques et la coupole comme une église byzantine devenue mosquée ottomane. À Topkapi, il parcourt les cours dans l'ordre où les sultans les utilisaient, trésor et Harem compris. La Citerne et l'Hippodrome complètent l'alimentation en eau et la vie publique de Constantinople. Voilà l'expertise derrière le commentaire en chinois : des noms, des dates et des récits liés à ce qui est devant vous."] },
+      { heading: 'Prix, durée, billets et point de rendez-vous', paras: ["Les honoraires du guide sont par groupe privé, jamais par personne, et commencent à €50 par groupe jusqu'à 8 personnes. Les billets d'entrée ne sont pas inclus dans les honoraires et sont indiqués par personne sur chaque page de visite : Sainte-Sophie €25, palais de Topkapi ₺2 750, Citerne Basilique €40, chacun avec un supplément coupe-file facultatif de €2,50. Les visites de la vieille ville se retrouvent devant l'hôtel Four Seasons, Tevkifhane Sk. No:1, Sultanahmet. Le tableau ci-dessous est la grille de prix publiée."] },
+      { heading: 'Comment réserver', paras: ["Choisissez une visite ou composez votre itinéraire sur la page de réservation, payez l'acompte de 25 %, et confirmez les détails avec Ergin sur WhatsApp. La personne que vous réservez est celle qui vous guide en chinois. Les visites sont opérées par Oligarch Tour, document TÜRSAB n° 14998."] },
+    ],
+  },
+  faq: {
+    en: [
+      { q: 'Is there a Chinese-speaking guide in Istanbul?', a: 'Yes. Ergin Karakoyun, a licensed professional tourist guide with 32 years in Sultanahmet, guides personally in Chinese. Russian and French tours are led by guides he personally chooses.' },
+      { q: 'How much does a private guide cost?', a: 'Guide fees are per private group of up to 8 guests, never per person, starting at €50 per group. Entrance tickets are separate and listed per person on each tour page.' },
+      { q: 'Are entrance tickets included?', a: 'No. The guide fee covers guiding only. Tickets are per person: Hagia Sophia €25, Topkapi Palace ₺2,750, Basilica Cistern €40, with an optional skip-the-line premium of €2.50.' },
+      { q: 'Where do we meet?', a: 'Old City tours meet in front of the Four Seasons Hotel, Tevkifhane Sk. No:1, Sultanahmet.' },
+    ],
+    de: [
+      { q: 'Gibt es einen chinesischsprachigen Guide in Istanbul?', a: 'Ja. Ergin Karakoyun, lizenzierter Guide mit 32 Jahren in Sultanahmet, führt persönlich auf Chinesisch. Touren auf Russisch und Französisch leiten Guides, die er persönlich auswählt.' },
+      { q: 'Was kostet ein privater Guide?', a: 'Die Guide-Gebühr gilt pro privater Gruppe bis 8 Gäste, nie pro Person, ab €50 pro Gruppe. Eintrittskarten kommen dazu und stehen pro Person auf jeder Tourenseite.' },
+      { q: 'Sind Eintrittskarten enthalten?', a: 'Nein. Die Gebühr deckt nur die Führung. Tickets pro Person: Hagia Sophia €25, Topkapi-Palast ₺2.750, Cisterna Basilica €40, mit optionalem Skip-the-Line-Aufpreis von €2,50.' },
+      { q: 'Wo treffen wir uns?', a: 'Touren in der Altstadt treffen sich vor dem Four Seasons Hotel, Tevkifhane Sk. Nr. 1, Sultanahmet.' },
+    ],
+    zh: [
+      { q: '伊斯坦布尔有中文导游吗？', a: '有。Ergin Karakoyun 是持证专业导游，在苏丹艾哈迈德区带团 32 年，本人提供中文讲解。俄语和法语行程由他亲自挑选的导游带领。' },
+      { q: '私人导游多少钱？', a: '导游费按私人团收取，最多 8 人，从不按人头收，每组 €50 起。门票另计，在每条行程页按人列明。' },
+      { q: '门票包含在内吗？', a: '不包含。导游费只含讲解。门票按人收取：圣索菲亚 €25，托普卡帕宫 ₺2,750，地下水宫 €40，可选免排队加价 €2.50。' },
+      { q: '在哪里集合？', a: '老城行程在四季酒店门前集合，地址 Tevkifhane Sk. No:1, Sultanahmet。' },
+    ],
+    tr: [
+      { q: "İstanbul'da Çince konuşan rehber var mı?", a: "Var. Lisanslı profesyonel turist rehberi Ergin Karakoyun, Sultanahmet'te 32 yıldır çalışır ve bizzat Çince rehberlik yapar. Rusça ve Fransızca turları bizzat seçtiği rehberler yapar." },
+      { q: 'Özel rehber ne kadar?', a: "Rehber ücreti 8 kişiye kadar özel grup başınadır, asla kişi başı değildir ve grup başına €50'den başlar. Giriş biletleri ayrıdır ve her tur sayfasında kişi başı yazılır." },
+      { q: 'Giriş biletleri dahil mi?', a: "Hayır. Ücret yalnızca rehberliği kapsar. Biletler kişi başıdır: Ayasofya €25, Topkapı Sarayı ₺2.750, Yerebatan Sarnıcı €40, isteğe bağlı sıra atlama farkı €2,50." },
+      { q: 'Nerede buluşuyoruz?', a: "Eski Şehir turları Four Seasons Hotel önünde buluşur, Tevkifhane Sk. No:1, Sultanahmet." },
+    ],
+    ru: [
+      { q: 'Есть ли в Стамбуле гид, говорящий по-китайски?', a: 'Да. Эргин Каракоюн, лицензированный профессиональный гид с 32 годами работы в Султанахмете, лично ведёт экскурсии на китайском. Туры на русском и французском ведут гиды, которых он выбирает лично.' },
+      { q: 'Сколько стоит частный гид?', a: 'Гонорар берётся за частную группу до 8 гостей, никогда с человека, от €50 за группу. Входные билеты оплачиваются отдельно и указаны с человека на странице каждого тура.' },
+      { q: 'Входные билеты включены?', a: 'Нет. Гонорар покрывает только работу гида. Билеты с человека: собор Святой Софии €25, дворец Топкапы ₺2 750, цистерна Базилика €40, с необязательной доплатой €2,50 за проход без очереди.' },
+      { q: 'Где мы встречаемся?', a: 'Туры по Старому городу встречаются перед отелем Four Seasons, Tevkifhane Sk. No:1, Sultanahmet.' },
+    ],
+    fr: [
+      { q: 'Y a-t-il un guide sinophone à Istanbul ?', a: "Oui. Ergin Karakoyun, guide touristique professionnel agréé avec 32 ans à Sultanahmet, guide personnellement en chinois. Les visites en russe et en français sont menées par des guides qu'il choisit personnellement." },
+      { q: 'Combien coûte un guide privé ?', a: "Les honoraires sont par groupe privé jusqu'à 8 personnes, jamais par personne, à partir de €50 par groupe. Les billets d'entrée sont séparés et indiqués par personne sur chaque page de visite." },
+      { q: 'Les billets d’entrée sont-ils inclus ?', a: "Non. Les honoraires couvrent le guidage uniquement. Billets par personne : Sainte-Sophie €25, palais de Topkapi ₺2 750, Citerne Basilique €40, avec un supplément coupe-file facultatif de €2,50." },
+      { q: 'Où nous retrouvons-nous ?', a: "Les visites de la vieille ville se retrouvent devant l'hôtel Four Seasons, Tevkifhane Sk. No:1, Sultanahmet." },
+    ],
+  },
+  priceTableAfter: 2,
+  reviewsAfter: 3,
+};
+
+
+export const GUIDE_PAGES: GuidePageDef[] = [BEST_GUIDE_PAGE, WORTH_IT_PAGE, BOOK_DIRECT_PAGE, COST_PAGE, CHINESE_GUIDE_PAGE];

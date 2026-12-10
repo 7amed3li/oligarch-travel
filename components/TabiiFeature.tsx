@@ -148,7 +148,7 @@ export default function TabiiFeature({ locale }: { locale: Locale }) {
             >
               ×
             </button>
-            <img className="tabii-modal-img" src="/img/tabii-scene-v2.jpg" alt="" />
+            <img className="tabii-modal-img" src="/img/tabii-scene-v2.jpg" alt="Like a Dream: Istanbul, TRT tabii series scene with Ergin Karakoyun" />
             <div className="tabii-modal-body">
               <h3>Like a Dream: Istanbul</h3>
               <p>{MODAL_TEXT[locale]}</p>
@@ -172,7 +172,7 @@ export default function TabiiFeature({ locale }: { locale: Locale }) {
             target="_blank"
             rel="noopener noreferrer"
           >
-            <img src={`/img/tabii-bts-${n}.jpg`} alt="" loading="lazy" />
+            <img src={`/img/tabii-bts-${n}.jpg`} alt={`Like a Dream: Istanbul behind the scenes photo ${n}`} loading="lazy" />
           </a>
         ))}
       </div>

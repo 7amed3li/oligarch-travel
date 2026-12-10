@@ -67,6 +67,9 @@ export function travelAgencyNode() {
       'Private Istanbul tours with licensed guide Ergin Karakoyun, 32 years in Sultanahmet.',
     slogan: '32 years of experience. One city. One guide.',
     areaServed: 'Istanbul',
+    // Team service languages: Ergin personally in en/de/zh/tr, Russian
+    // and French led by guides he personally chooses (visible copy).
+    availableLanguage: ['en', 'de', 'zh', 'tr', 'ru', 'fr'],
     telephone: '+90 555 325 55 65',
     // Wave 3 (theme 3, local SEO): the footer publishes "every day,
     // 09:00–17:00" on every page (data/tours.ts meeting copy), so the
@@ -252,7 +255,10 @@ export function guidePersonJsonLd(args: { locale: Locale; description: string })
       'Istanbul',
       'Turkish culture',
     ],
-    knowsLanguage: ['en', 'de', 'zh', 'tr', 'ru', 'fr'],
+    // Audit fix: Ergin personally guides in four languages; Russian and
+    // French are a team service (visible copy says so on every locale),
+    // so they belong to the agency node, not the Person.
+    knowsLanguage: ['en', 'de', 'zh', 'tr'],
     alumniOf: { '@type': 'CollegeOrUniversity', name: 'Marmara University' },
     hasCredential: {
       '@type': 'EducationalOccupationalCredential',
