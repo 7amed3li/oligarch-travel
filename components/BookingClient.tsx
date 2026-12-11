@@ -20,6 +20,7 @@ import {
   planRemainingMinutes,
   planRoutePoints,
 } from '@/lib/route';
+import { invalidContactField, sendBookingEmailCopy } from '@/lib/contact';
 
 // Guest country dial codes — most guests are outside Turkey (Hamed, 2026-11-21).
 const DIAL_CODES: { name: string; dial: string }[] = [
@@ -71,6 +72,8 @@ export default function BookingClient({
 }) {
   const { items: rawItems, remove, update, clear, meta, plan, setPlan, clearPlan } = useCart();
   const [name, setName] = useState('');
+  const [surname, setSurname] = useState('');
+  const [contactError, setContactError] = useState(false);
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
   const [country, setCountry] = useState(DIAL_CODES[0]);
@@ -340,16 +343,15 @@ export default function BookingClient({
         `Deposit to confirm (${prices.depositPercent}%): ${fmtMoney('EUR', Math.round((cartEUR + pt.total) * prices.depositPercent) / 100)}`,
       );
     }
-    if (name) L.push('', `Name: ${name}`);
-    const rawPhone = phone.trim();
-    if (rawPhone) {
-      const fullPhone = rawPhone.startsWith('+')
-        ? rawPhone
-        : `${country.dial} ${rawPhone.replace(/^0+/, '')}`;
-      L.push(`Phone: ${fullPhone}`);
-    }
-    if (email.trim()) L.push(`Email: ${email.trim()}`);
+    L.push('', `Name: ${name.trim()} ${surname.trim()}`);
+    L.push(`Phone: ${fullPhone()}`);
+    L.push(`Email: ${email.trim()}`);
     return L.join('\n');
+  }
+
+  function fullPhone(): string {
+    const raw = phone.trim();
+    return raw.startsWith('+') ? raw : `${country.dial} ${raw.replace(/^0+/, '')}`;
   }
 
   // The hotel meeting extra is bookable from this review too
@@ -368,9 +370,21 @@ export default function BookingClient({
   }
 
   function confirm() {
+    const bad = invalidContactField({ name, surname, email, phone });
+    if (bad) {
+      setContactError(true);
+      const id = { name: 'bk-name', surname: 'bk-surname', email: 'bk-email', phone: 'bk-phone' }[bad];
+      const el = document.getElementById(id);
+      el?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      window.setTimeout(() => el?.focus(), 350);
+      return;
+    }
+    setContactError(false);
     if (planHotelInvalid()) return;
+    const text = buildMessage();
+    sendBookingEmailCopy(text, { name, surname, email, phone }, fullPhone());
     window.open(
-      `https://wa.me/${prices.whatsapp}?text=${encodeURIComponent(buildMessage())}`,
+      `https://wa.me/${prices.whatsapp}?text=${encodeURIComponent(text)}`,
       '_blank',
     );
   }
@@ -773,8 +787,12 @@ export default function BookingClient({
           </Link>
         </p>
         <div className="field">
-          <label htmlFor="bk-name">{u.your_name}</label>
-          <input id="bk-name" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} />
+          <label htmlFor="bk-name">{bu.f_name}</label>
+          <input id="bk-name" autoComplete="given-name" value={name} onChange={(e) => setName(e.target.value)} required aria-required="true" />
+        </div>
+        <div className="field">
+          <label htmlFor="bk-surname">{bu.f_surname}</label>
+          <input id="bk-surname" autoComplete="family-name" value={surname} onChange={(e) => setSurname(e.target.value)} required aria-required="true" />
         </div>
         <div className="field">
           <label htmlFor="bk-phone">{u.your_phone}</label>
@@ -839,6 +857,8 @@ export default function BookingClient({
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               placeholder="555 123 45 67"
+              required
+              aria-required="true"
             />
           </div>
         </div>
@@ -850,7 +870,14 @@ export default function BookingClient({
             autoComplete="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
+            required
+            aria-required="true"
           />
+          {contactError && (
+            <p className="tb-form-err" role="alert">
+              {bu.need_contact}
+            </p>
+          )}
         </div>
       </div>
       <aside className="totals">

@@ -28,6 +28,7 @@ import Flag from './Flag';
 import { useCart } from './CartProvider';
 import { TOURS, UI as TOURS_UI } from '@/data/tours';
 import { DISCOVER_UI } from '@/data/discover';
+import { invalidContactField, sendBookingEmailCopy } from '@/lib/contact';
 
 const BuilderMap = dynamic(() => import('./BuilderMap'), {
   ssr: false,
@@ -213,11 +214,12 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
   const [pending, setPending] = useState<Record<string, TicketKind>>({});
   const [pendingTier, setPendingTier] = useState<'standard' | 'vip'>('standard');
   const [name, setName] = useState('');
+  const [surname, setSurname] = useState('');
   const [dial, setDial] = useState('+90');
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
   const [requests, setRequests] = useState('');
-  const [sendState, setSendState] = useState<'idle' | 'needdate' | 'needtime' | 'needhotel'>('idle');
+  const [sendState, setSendState] = useState<'idle' | 'needdate' | 'needtime' | 'needhotel' | 'needcontact'>('idle');
   // Hotel search (Ergin screenshot 2026-12-11): typing "hilt" gave
   // no suggestions because the field was manual only. Live
   // suggestions from OpenStreetMap Nominatim, Istanbul bounded;
@@ -757,11 +759,19 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
 
   // The checks both send paths share (Ergin, 2026-12-05): no
   // closed-day conflict, a start time chosen, and the hotel meeting
-  // has its hotel name. The contact check is email-only; WhatsApp
-  // carries the fields exactly as filled. 'closed' scrolls to the
+  // has its hotel name, and first name, surname, email and phone
+  // are all present and valid (Ergin, 2026-12-11). 'closed' scrolls to the
   // guard instead of setting an error state, as the email path has
   // always done.
-  function checkSend(): 'ok' | 'closed' | 'needdate' | 'needtime' | 'needhotel' {
+  function checkSend(): 'ok' | 'closed' | 'needdate' | 'needtime' | 'needhotel' | 'needcontact' {
+    const bad = invalidContactField({ name, surname, email, phone });
+    if (bad) {
+      const id = { name: 'tb-name', surname: 'tb-surname', email: 'tb-email', phone: 'tb-phone' }[bad];
+      const el = document.getElementById(id);
+      el?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      window.setTimeout(() => el?.focus(), 350);
+      return 'needcontact';
+    }
     if (!date) {
       document
         .getElementById('tb-date')
@@ -912,9 +922,9 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
       L.push(`Estimated walking time (live route): ${walkMinutes} min`);
       L.push(`Total time needed: ${totalMinutes} min`);
     }
-    L.push('', `Name: ${name.trim()}`);
-    if (fullPhone) L.push(`WhatsApp: ${fullPhone}`);
-    if (email.trim()) L.push(`Email: ${email.trim()}`);
+    L.push('', `Name: ${name.trim()} ${surname.trim()}`);
+    L.push(`WhatsApp: ${fullPhone}`);
+    L.push(`Email: ${email.trim()}`);
     if (requests.trim()) L.push('', `Special requests:`, requests.trim());
     return L.join('\n');
   }
@@ -926,8 +936,10 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
       if (check !== 'closed') setSendState(check);
       return;
     }
+    const text = buildRequestText();
+    sendBookingEmailCopy(text, { name, surname, email, phone }, fullPhone);
     window.open(
-      `https://wa.me/${prices.whatsapp}?text=${encodeURIComponent(buildRequestText())}`,
+      `https://wa.me/${prices.whatsapp}?text=${encodeURIComponent(text)}`,
       '_blank',
       'noopener,noreferrer',
     );
@@ -2110,6 +2122,20 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder={u.f_name_ph}
+                  required
+                  aria-required="true"
+                />
+              </div>
+              <div className="tb-field">
+                <label htmlFor="tb-surname">{u.f_surname}</label>
+                <input
+                  id="tb-surname"
+                  autoComplete="family-name"
+                  value={surname}
+                  onChange={(e) => setSurname(e.target.value)}
+                  placeholder={u.f_surname_ph}
+                  required
+                  aria-required="true"
                 />
               </div>
               <div className="tb-field">
@@ -2121,6 +2147,8 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder={u.f_email_ph}
+                  required
+                  aria-required="true"
                 />
               </div>
             </div>
@@ -2146,6 +2174,8 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder={u.f_whatsapp_ph}
+                  required
+                  aria-required="true"
                 />
               </div>
             </div>
@@ -2279,6 +2309,11 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
             {sendState === 'needtime' && (
               <p className="tb-form-err" role="alert">
                 {u.need_time}
+              </p>
+            )}
+            {sendState === 'needcontact' && (
+              <p className="tb-form-err" role="alert">
+                {u.need_contact}
               </p>
             )}
             {sendState === 'needhotel' && (
