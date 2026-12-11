@@ -14,14 +14,13 @@ export const GUIDE_FEES: Record<number, number> = { 3: BP.guideFees['3'], 6: BP.
 export const HOTEL_FEE = BP.hotelFee;
 export const CAR_FROM = BP.carFrom;
 
-// Food tour (Ergin, 2026-12-05): a 3-HOUR BLOCK of the guide's
-// hours, not a priced product. It fills a 3-hour service on its own
-// or takes 3 hours inside a 6-hour service. Guiding is paid through
+// Food tour (Ergin, 2026-12-05): a 2-HOUR BLOCK of the guide's
+// hours, not a priced product. It takes 2 hours inside the chosen service (Ergin, 2026-12-11). Guiding is paid through
 // the service hours, so the block has no price of its own; the only
 // charge is the optional tasting package, per person. Mirrors
 // tastingPackage on the food-tour entry in data/prices.json.
 export const FOOD_TOUR_ID = 'food-tour';
-export const FOOD_BLOCK_MINUTES = 180;
+export const FOOD_BLOCK_MINUTES = 120;
 export const FOOD_PACKAGE_EUR = BP.foodPackage;
 
 // Tour extras (Ergin, 2026-12-04): optional paid add-ons offered as
@@ -532,7 +531,7 @@ export const ATTRACTIONS: BuilderAttraction[] = [
     // the block itself never shows a price.
     id: 'food-tour',
     img: 'spice-bazaar-arcade.webp',
-    minutes: 180,
+    minutes: 120,
     countsToTime: true,
     kind: 'block',
     lat: 41.0165,
@@ -540,38 +539,38 @@ export const ATTRACTIONS: BuilderAttraction[] = [
     content: {
       en: {
         name: 'Istanbul Food Tour: Spice Bazaar to Kadıköy',
-        short: 'Three hours of tasting your way from the Spice Bazaar, across the Bosphorus by ferry, to Kadıköy Market.',
-        full: 'We start inside the Spice Bazaar, tasting as we go: herbs and spices, dried fruits and nuts, Turkish delight. Then the ferry across to Kadıköy, and the market streets on the Asian side: local cheeses, cured meats, preserved fish, pickles, seasonal fruit, and a Turkish coffee to finish. The block takes 3 hours of your tour time. Add the tasting package below and the ferry and every tasting are covered; without it, you buy what you like at each stop and pay there.',
+        short: 'Two hours of tasting your way from the Spice Bazaar, across the Bosphorus by ferry, to Kadıköy Market.',
+        full: 'We start inside the Spice Bazaar, tasting as we go: herbs and spices, dried fruits and nuts, Turkish delight. Then the ferry across to Kadıköy, and the market streets on the Asian side: local cheeses, cured meats, preserved fish, pickles, seasonal fruit, and a Turkish coffee to finish. The block takes 2 hours of your tour time. Add the tasting package below and the ferry and every tasting are covered; without it, you buy what you like at each stop and pay there.',
         discover: '',
       },
       de: {
         name: 'Istanbul Food Tour: Gewürzbasar bis Kadıköy',
-        short: 'Drei Stunden Verkosten: vom Gewürzbasar mit der Fähre über den Bosporus zum Markt von Kadıköy.',
-        full: 'Wir starten im Gewürzbasar und kosten uns durch: Kräuter und Gewürze, Trockenfrüchte und Nüsse, türkischer Honig. Dann geht es mit der Fähre nach Kadıköy und durch die Marktgassen auf der asiatischen Seite: einheimische Käse, Pökelwaren, eingelegter Fisch, Essiggemüse, Obst der Saison und zum Abschluss ein türkischer Kaffee. Der Block nimmt 3 Stunden Ihrer Tourzeit. Mit dem Verkostungspaket unten sind Fähre und alle Verkostungen abgedeckt; ohne Paket kaufen Sie an jeder Station selbst und zahlen vor Ort.',
+        short: 'Zwei Stunden Verkosten: vom Gewürzbasar mit der Fähre über den Bosporus zum Markt von Kadıköy.',
+        full: 'Wir starten im Gewürzbasar und kosten uns durch: Kräuter und Gewürze, Trockenfrüchte und Nüsse, türkischer Honig. Dann geht es mit der Fähre nach Kadıköy und durch die Marktgassen auf der asiatischen Seite: einheimische Käse, Pökelwaren, eingelegter Fisch, Essiggemüse, Obst der Saison und zum Abschluss ein türkischer Kaffee. Der Block nimmt 2 Stunden Ihrer Tourzeit. Mit dem Verkostungspaket unten sind Fähre und alle Verkostungen abgedeckt; ohne Paket kaufen Sie an jeder Station selbst und zahlen vor Ort.',
         discover: '',
       },
       zh: {
         name: '伊斯坦布尔美食之旅：香料巴扎到卡德柯伊',
-        short: '三个小时边走边尝：从香料巴扎出发，乘渡轮横渡博斯普鲁斯，到卡德柯伊市场。',
-        full: '我们从香料巴扎开始，一路走一路尝：香草香料、干果坚果、土耳其软糖。然后乘渡轮到卡德柯伊，逛亚洲一侧的市场街道：本地奶酪、腌肉、腌鱼、泡菜、时令水果，最后一杯土耳其咖啡收尾。这一段占您行程中的 3 小时。加上方的品尝套餐，渡轮和沿途所有品尝都包含在内；不加套餐，就在每一站买自己喜欢的，当场付款。',
+        short: '两个小时边走边尝：从香料巴扎出发，乘渡轮横渡博斯普鲁斯，到卡德柯伊市场。',
+        full: '我们从香料巴扎开始，一路走一路尝：香草香料、干果坚果、土耳其软糖。然后乘渡轮到卡德柯伊，逛亚洲一侧的市场街道：本地奶酪、腌肉、腌鱼、泡菜、时令水果，最后一杯土耳其咖啡收尾。这一段占您行程中的 2 小时。加上方的品尝套餐，渡轮和沿途所有品尝都包含在内；不加套餐，就在每一站买自己喜欢的，当场付款。',
         discover: '',
       },
       tr: {
         name: "İstanbul Yemek Turu: Mısır Çarşısı'ndan Kadıköy'e",
-        short: 'Üç saat boyunca tadarak: Mısır Çarşısı’ndan vapurla Boğaz’ı geçip Kadıköy Çarşısı’na.',
-        full: 'Mısır Çarşısı’nda başlıyoruz, gezerken tadıyoruz: baharatlar ve otlar, kuru meyveler ve kuruyemişler, lokum. Sonra vapurla Kadıköy’e, Asya yakasının çarşı sokaklarına: yerli peynirler, şarküteri etleri, turşu balıkları, turşular, mevsim meyveleri ve kapanışta bir Türk kahvesi. Bu blok tur saatinizden 3 saat alır. Aşağıdaki tadım paketini eklerseniz vapur ve bütün tadımlar kapsanır; eklemezseniz her durakta beğendiğinizi kendiniz alır, orada ödersiniz.',
+        short: 'İki saat boyunca tadarak: Mısır Çarşısı’ndan vapurla Boğaz’ı geçip Kadıköy Çarşısı’na.',
+        full: 'Mısır Çarşısı’nda başlıyoruz, gezerken tadıyoruz: baharatlar ve otlar, kuru meyveler ve kuruyemişler, lokum. Sonra vapurla Kadıköy’e, Asya yakasının çarşı sokaklarına: yerli peynirler, şarküteri etleri, turşu balıkları, turşular, mevsim meyveleri ve kapanışta bir Türk kahvesi. Bu blok tur saatinizden 2 saat alır. Aşağıdaki tadım paketini eklerseniz vapur ve bütün tadımlar kapsanır; eklemezseniz her durakta beğendiğinizi kendiniz alır, orada ödersiniz.',
         discover: '',
       },
       ru: {
         name: 'Гастрономический тур по Стамбулу: от Египетского базара до Кадыкёя',
-        short: 'Три часа дегустаций: от Египетского базара на пароме через Босфор к рынку Кадыкёя.',
-        full: 'Начинаем на Египетском базаре и пробуем по пути: травы и специи, сухофрукты и орехи, рахат-лукум. Затем паром до Кадыкёя и рыночные улочки азиатской стороны: местные сыры, вяленое мясо, маринованная рыба, соленья, сезонные фрукты и турецкий кофе в завершение. Блок занимает 3 часа времени вашего тура. С дегустационным пакетом ниже паром и все дегустации включены; без него вы покупаете то, что нравится, на каждой остановке и платите на месте.',
+        short: 'Два часа дегустаций: от Египетского базара на пароме через Босфор к рынку Кадыкёя.',
+        full: 'Начинаем на Египетском базаре и пробуем по пути: травы и специи, сухофрукты и орехи, рахат-лукум. Затем паром до Кадыкёя и рыночные улочки азиатской стороны: местные сыры, вяленое мясо, маринованная рыба, соленья, сезонные фрукты и турецкий кофе в завершение. Блок занимает 2 часа времени вашего тура. С дегустационным пакетом ниже паром и все дегустации включены; без него вы покупаете то, что нравится, на каждой остановке и платите на месте.',
         discover: '',
       },
       fr: {
         name: "Visite gastronomique d'Istanbul : du Bazar aux épices à Kadıköy",
-        short: 'Trois heures à goûter : du Bazar aux épices, le ferry sur le Bosphore, puis le marché de Kadıköy.',
-        full: 'Nous commençons dans le Bazar aux épices, en goûtant au fil des étals : herbes et épices, fruits secs et noix, loukoums. Puis le ferry jusqu’à Kadıköy et les rues du marché, côté asiatique : fromages du pays, charcuteries, poissons marinés, pickles, fruits de saison, et un café turc pour finir. Ce bloc prend 3 heures du temps de votre visite. Avec le forfait dégustation ci-dessous, le ferry et toutes les dégustations sont couverts ; sans lui, vous achetez ce qui vous plaît à chaque arrêt et vous payez sur place.',
+        short: 'Deux heures à goûter : du Bazar aux épices, le ferry sur le Bosphore, puis le marché de Kadıköy.',
+        full: 'Nous commençons dans le Bazar aux épices, en goûtant au fil des étals : herbes et épices, fruits secs et noix, loukoums. Puis le ferry jusqu’à Kadıköy et les rues du marché, côté asiatique : fromages du pays, charcuteries, poissons marinés, pickles, fruits de saison, et un café turc pour finir. Ce bloc prend 2 heures du temps de votre visite. Avec le forfait dégustation ci-dessous, le ferry et toutes les dégustations sont couverts ; sans lui, vous achetez ce qui vous plaît à chaque arrêt et vous payez sur place.',
         discover: '',
       },
     },
@@ -1069,6 +1068,9 @@ export const ATTRACTIONS: BuilderAttraction[] = [
   },
   {
     id: 'bosphorus-vip',
+    // One Bosphorus product (Ergin, 2026-12-11): the luxury yacht
+    // is an option inside the bosphorus card, never its own card.
+    addonOnly: true,
     img: 'tour-bosphorus-yacht-vip.webp',
     minutes: 120,
     countsToTime: true,
@@ -1136,6 +1138,7 @@ export const attractionById = (id: string) => ATTRACTIONS.find((a) => a.id === i
 export interface BuilderSelLike {
   id: string;
   ticket?: TicketKind;
+  tier?: 'standard' | 'vip'; // bosphorus yacht choice, one of the two
 }
 export interface BuilderLine {
   sel: BuilderSelLike;
@@ -1155,7 +1158,13 @@ export function builderLines(
     if (a.kind === 'ticket' && a.ticket) {
       amount = a.ticket[s.ticket === 'fast' ? 'fast' : 'normal'] * guests;
     } else if (a.kind === 'group') {
-      amount = a.groupPrice ?? 0;
+      // Luxury yacht price comes from prices.json groupPrices via
+      // the bosphorus-vip entry; legacy selections stored under the
+      // vip id price the same.
+      amount =
+        s.tier === 'vip' || s.id === 'bosphorus-vip'
+          ? attractionById('bosphorus-vip')?.groupPrice ?? a.groupPrice ?? 0
+          : a.groupPrice ?? 0;
     } else if (a.kind === 'block') {
       amount = foodPkg ? FOOD_PACKAGE_EUR * guests : 0;
     }
@@ -1368,7 +1377,11 @@ export const BUILDER_UI: Record<Locale, any> = {
     time_left_cart: '{t} left',
     summary_tour: 'Your private tour',
     change_btn: 'Change',
-    food_block_tag: '3-HOUR BLOCK',
+    food_block_tag: '2-HOUR BLOCK',
+    bestseller_badge: 'BEST SELLING TOUR',
+    yacht_choose: 'CHOOSE YOUR YACHT',
+    yacht_standard: 'Private yacht',
+    yacht_vip: 'Luxury yacht, drinks included',
     food_pkg_title: 'TASTING PACKAGE',
     food_pkg_line: 'The ferry both ways and every tasting on the route: herbs and spices, dried fruits and nuts, Turkish delight, local cheeses, cured meats, preserved fish, pickles, seasonal fruit, and a Turkish coffee to finish.',
     food_own_line: 'Without the package, you buy your own tastings at the stops and pay there.',
@@ -1576,7 +1589,11 @@ export const BUILDER_UI: Record<Locale, any> = {
     time_left_cart: 'noch {t}',
     summary_tour: 'Ihre private Tour',
     change_btn: 'Ändern',
-    food_block_tag: '3-STUNDEN-BLOCK',
+    food_block_tag: '2-STUNDEN-BLOCK',
+    bestseller_badge: 'MEISTGEBUCHTE TOUR',
+    yacht_choose: 'WÄHLEN SIE IHRE YACHT',
+    yacht_standard: 'Private Yacht',
+    yacht_vip: 'Luxusyacht, Getränke inklusive',
     food_pkg_title: 'VERKOSTUNGSPAKET',
     food_pkg_line: 'Die Fähre hin und zurück und jede Verkostung auf der Route: Kräuter und Gewürze, Trockenfrüchte und Nüsse, türkischer Honig, einheimische Käse, Pökelwaren, eingelegter Fisch, Essiggemüse, Obst der Saison und zum Abschluss ein türkischer Kaffee.',
     food_own_line: 'Ohne das Paket kaufen Sie Ihre Verkostungen an den Stationen selbst und zahlen vor Ort.',
@@ -1784,7 +1801,11 @@ export const BUILDER_UI: Record<Locale, any> = {
     time_left_cart: '剩 {t}',
     summary_tour: '您的私人行程',
     change_btn: '更改',
-    food_block_tag: '3 小时整段',
+    food_block_tag: '2 小时整段',
+    bestseller_badge: '最畅销之旅',
+    yacht_choose: '选择您的游艇',
+    yacht_standard: '私人游艇',
+    yacht_vip: '豪华游艇，含饮品',
     food_pkg_title: '品尝套餐',
     food_pkg_line: '往返渡轮和沿途的每一次品尝：香草香料、干果坚果、土耳其软糖、本地奶酪、腌肉、腌鱼、泡菜、时令水果，最后一杯土耳其咖啡。',
     food_own_line: '不加套餐的话，品尝的东西在每一站自己买、当场付款。',
@@ -1992,7 +2013,11 @@ export const BUILDER_UI: Record<Locale, any> = {
     time_left_cart: '{t} kaldı',
     summary_tour: 'Özel turunuz',
     change_btn: 'Değiştir',
-    food_block_tag: '3 SAATLİK BLOK',
+    food_block_tag: '2 SAATLİK BLOK',
+    bestseller_badge: 'EN ÇOK SATAN TUR',
+    yacht_choose: 'YATINIZI SEÇİN',
+    yacht_standard: 'Özel yat',
+    yacht_vip: 'Lüks yat, içecekler dahil',
     food_pkg_title: 'TADIM PAKETİ',
     food_pkg_line: 'Gidiş dönüş vapur ve rota üzerindeki bütün tadımlar: baharatlar ve otlar, kuru meyveler ve kuruyemişler, lokum, yerli peynirler, şarküteri etleri, turşu balıkları, turşular, mevsim meyveleri ve kapanışta bir Türk kahvesi.',
     food_own_line: 'Paket olmazsa tadımlıkları her durakta kendiniz alır, orada ödersiniz.',
@@ -2143,7 +2168,11 @@ export const BUILDER_UI: Record<Locale, any> = {
    "time_left_cart": "осталось {t}",
    "summary_tour": "Ваш частный тур",
    "change_btn": "Изменить",
-   "food_block_tag": "БЛОК НА 3 ЧАСА",
+   "food_block_tag": "БЛОК НА 2 ЧАСА",
+   "bestseller_badge": "САМЫЙ ПРОДАВАЕМЫЙ ТУР",
+   "yacht_choose": "ВЫБЕРИТЕ ЯХТУ",
+   "yacht_standard": "Частная яхта",
+   "yacht_vip": "Яхта люкс, напитки включены",
    "food_pkg_title": "ДЕГУСТАЦИОННЫЙ ПАКЕТ",
    "food_pkg_line": "Паром туда и обратно и все дегустации по маршруту: травы и специи, сухофрукты и орехи, рахат-лукум, местные сыры, вяленое мясо, маринованная рыба, соленья, сезонные фрукты и турецкий кофе в завершение.",
    "food_own_line": "Без пакета дегустации вы покупаете сами на каждой остановке и платите на месте.",
@@ -2348,7 +2377,11 @@ export const BUILDER_UI: Record<Locale, any> = {
    "time_left_cart": "reste {t}",
    "summary_tour": "Votre visite privée",
    "change_btn": "Modifier",
-   "food_block_tag": "BLOC DE 3 HEURES",
+   "food_block_tag": "BLOC DE 2 HEURES",
+   "bestseller_badge": "VISITE LA PLUS VENDUE",
+   "yacht_choose": "CHOISISSEZ VOTRE YACHT",
+   "yacht_standard": "Yacht privé",
+   "yacht_vip": "Yacht de luxe, boissons incluses",
    "food_pkg_title": "FORFAIT DÉGUSTATION",
    "food_pkg_line": "Le ferry aller-retour et toutes les dégustations du parcours : herbes et épices, fruits secs et noix, loukoums, fromages du pays, charcuteries, poissons marinés, pickles, fruits de saison, et un café turc pour finir.",
    "food_own_line": "Sans le forfait, vous achetez vos dégustations à chaque arrêt et vous payez sur place.",

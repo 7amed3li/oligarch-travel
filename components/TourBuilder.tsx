@@ -204,6 +204,7 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
   const [routeInfo, setRouteInfo] = useState<{ minutes: number; meters: number } | null>(null);
   const [openId, setOpenId] = useState<string | null>(null);
   const [pending, setPending] = useState<Record<string, TicketKind>>({});
+  const [pendingTier, setPendingTier] = useState<'standard' | 'vip'>('standard');
   const [name, setName] = useState('');
   const [dial, setDial] = useState('+90');
   const [phone, setPhone] = useState('');
@@ -424,6 +425,18 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
   const ticketChoice = (id: string): TicketKind | undefined =>
     selEntry(id)?.ticket ?? pending[id] ?? 'normal';
 
+  // One Bosphorus product, two yachts (Ergin, 2026-12-11): the
+  // guest picks standard or luxury inside the single card.
+  const yachtChoice = (): 'standard' | 'vip' =>
+    selEntry('bosphorus')?.tier ?? pendingTier;
+  function chooseYacht(t: 'standard' | 'vip') {
+    if (selEntry('bosphorus')) {
+      setSel((prev) => prev.map((x) => (x.id === 'bosphorus' ? { ...x, tier: t } : x)));
+    } else {
+      setPendingTier(t);
+    }
+  }
+
   function chooseTicket(id: string, t: TicketKind) {
     if (selEntry(id)) {
       setSel((prev) => prev.map((s) => (s.id === id ? { ...s, ticket: t } : s)));
@@ -470,7 +483,7 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
     withCardAnchor(id, () =>
       setSel((prev) => [
         ...prev,
-        { id, ticket: a.kind === 'ticket' ? ticketChoice(id) : undefined },
+        { id, ticket: a.kind === 'ticket' ? ticketChoice(id) : undefined, tier: id === 'bosphorus' ? yachtChoice() : undefined },
       ]),
     );
   }
@@ -555,7 +568,10 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
   // always visible for reading but can never be added — reservations
   // open in May 2027. This supersedes the Saturday/season rule.
   const isInfoOnly = (a: (typeof ATTRACTIONS)[number]) => a.id === 'topkapi-night';
-  const visibleAttractions = ATTRACTIONS.filter((a) => !a.addonOnly);
+  // Food tour first, best seller (Ergin, 2026-12-11).
+  const visibleAttractions = ATTRACTIONS.filter((a) => !a.addonOnly).sort(
+    (x, y) => (x.id === 'food-tour' ? -1 : y.id === 'food-tour' ? 1 : 0),
+  );
 
   // Closed-day guard (2026-12-03): the selected places whose closed
   // day matches the date picked in the booking form. They stay in
@@ -800,11 +816,11 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
           `${i + 1}. ${en.name}, ${l.sel.ticket === 'fast' ? 'Fast-Track' : 'Normal'} ticket × ${guests} guests, ${fmtMoney('EUR', l.amount ?? 0)}`,
         );
       } else if (l.a.kind === 'group') {
-        L.push(`${i + 1}. ${en.name}, ${fmtMoney('EUR', l.amount ?? 0)} / group`);
+        L.push(`${i + 1}. ${en.name}, ${l.sel.tier === 'vip' ? 'Luxury yacht, drinks included' : 'Private yacht'}, ${fmtMoney('EUR', l.amount ?? 0)} / group`);
       } else if (l.a.kind === 'block') {
-        // Food tour block: 3 hours of the service, no price of its
+        // Food tour block: 2 hours of the service, no price of its
         // own; the package line states which way the tastings go.
-        L.push(`${i + 1}. ${en.name}, 3-hour block of the tour (no extra charge)`);
+        L.push(`${i + 1}. ${en.name}, 2-hour block of the tour (no extra charge)`);
         if (foodPkg) {
           L.push(
             `   Tasting package: YES, ${fmtMoney('EUR', FOOD_PACKAGE_EUR)} / person × ${guests} guests, ${fmtMoney('EUR', FOOD_PACKAGE_EUR * guests)} (ferry and all tastings included)`,
@@ -1134,7 +1150,7 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
                   )}
                   {l.a.kind === 'group' && (
                     <span className="tb-line-detail">
-                      {fmtMoney('EUR', l.a.groupPrice ?? 0)} {u.per_group}
+                      {l.sel.tier === 'vip' ? u.yacht_vip : u.yacht_standard} · {fmtMoney('EUR', l.amount ?? 0)} {u.per_group}
                       {' · '}
                       {guests} {guests === 1 ? u.guest_one : u.guest_many}
                       {' · '}
@@ -1353,7 +1369,7 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
             )}
             {l.a.kind === 'group' && (
               <span className="tb-line-detail">
-                {fmtMoney('EUR', l.a.groupPrice ?? 0)} {u.per_group}
+                {l.sel.tier === 'vip' ? u.yacht_vip : u.yacht_standard} · {fmtMoney('EUR', l.amount ?? 0)} {u.per_group}
                 {' · '}
                 {guests} {guests === 1 ? u.guest_one : u.guest_many}
                 {' · '}
@@ -1722,7 +1738,7 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
               const closed = isClosedDay(a);
               const infoOnly = isInfoOnly(a);
               return (
-                <article className={`tb-card${open ? ' open' : ''}${added ? ' added' : ''}${closed ? ' closed' : ''}`} key={a.id} id={`tb-card-${a.id}`}>
+                <article className={`tb-card${a.id === 'food-tour' ? ' tb-card-featured' : ''}${open ? ' open' : ''}${added ? ' added' : ''}${closed ? ' closed' : ''}`} key={a.id} id={`tb-card-${a.id}`}>
                   {/* The head is a div with button semantics so a
                       free place can carry its own one-tap Add
                       button inside it (Ergin, 2026-12-05: no
@@ -1750,6 +1766,9 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
                     <span className="tb-card-main">
                       <span className="tb-card-name">
                         {c.name}
+                        {a.id === 'food-tour' && (
+                          <span className="tb-bestseller-badge">{u.bestseller_badge}</span>
+                        )}
                         {added && (
                           <span className="tb-added-badge">
                             <CheckIcon /> {u.quick_added}
@@ -1900,7 +1919,30 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
                         </>
                       )}
                       {a.kind === 'request' && <p className="tb-note">{u.night_note}</p>}
-                      {a.kind === 'group' && <p className="tb-note">{u.group_note}</p>}
+                      {a.kind === 'group' && a.id === 'bosphorus' && (
+                        <>
+                        <p className="tb-ticket-title">{u.yacht_choose}</p>
+                        <div className="tb-ticket-opts" role="radiogroup" aria-label={u.yacht_choose}>
+                          {(['standard', 'vip'] as const).map((t) => (
+                            <label key={t} className={`tb-ticket-opt${yachtChoice() === t ? ' on' : ''}`}>
+                              <input
+                                type="radio"
+                                name="tb-yacht"
+                                checked={yachtChoice() === t}
+                                onChange={() => chooseYacht(t)}
+                              />
+                              <span className="tb-ticket-name">
+                                {t === 'standard' ? u.yacht_standard : u.yacht_vip}
+                              </span>
+                              <span className="tb-ticket-price">
+                                {fmtMoney('EUR', t === 'vip' ? attractionById('bosphorus-vip')?.groupPrice ?? 0 : a.groupPrice ?? 0)} {u.per_group}
+                              </span>
+                            </label>
+                          ))}
+                        </div>
+                        <p className="tb-note">{u.group_note}</p>
+                        </>
+                      )}
                       {a.kind === 'block' && (
                         <div className="tb-food-pkg">
                           <label className={`tb-ticket-opt${foodPkg ? ' on' : ''}`}>

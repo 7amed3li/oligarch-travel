@@ -23,6 +23,7 @@ export interface CartItem {
 export interface PlanSel {
   id: string; // builder attraction id (data/builder.ts ATTRACTIONS)
   ticket?: 'normal' | 'fast';
+  tier?: 'standard' | 'vip'; // bosphorus yacht choice
 }
 export interface BuilderPlan {
   duration: 3 | 6;

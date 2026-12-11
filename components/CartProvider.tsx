@@ -100,9 +100,19 @@ export default function CartProvider({ children }: { children: ReactNode }) {
             duration: parsed.duration === 6 ? 6 : 3,
             startTime: typeof parsed.startTime === 'string' ? parsed.startTime : EMPTY_PLAN.startTime,
             lang: typeof parsed.lang === 'string' ? parsed.lang : '',
-            sel: parsed.sel.filter(
-              (s: any) => s && typeof s.id === 'string',
-            ),
+            // One Bosphorus product (2026-12-11): a stored luxury
+            // yacht selection becomes the bosphorus card, vip tier.
+            sel: parsed.sel
+              .filter((s: any) => s && typeof s.id === 'string')
+              .map((s: any) =>
+                s.id === 'bosphorus-vip'
+                  ? { id: 'bosphorus', tier: 'vip' as const }
+                  : s,
+              )
+              .filter(
+                (s: any, i: number, arr: any[]) =>
+                  arr.findIndex((x) => x.id === s.id) === i,
+              ),
             extras:
               parsed.extras && typeof parsed.extras === 'object' ? parsed.extras : {},
             hotelName: typeof parsed.hotelName === 'string' ? parsed.hotelName : '',

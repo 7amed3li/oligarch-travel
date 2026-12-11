@@ -410,7 +410,7 @@ export default function BookingClient({
                       {l.a.kind === 'ticket' && l.sel.ticket
                         ? `${l.sel.ticket === 'fast' ? bu.ticket_fast : bu.ticket_normal} · ${planGuests} ${u.guests} · ${bu.approx} ${fmtPlanTime(l.a.minutes)} · ${bu.entrance_line.replace('{price}', fmtMoney('EUR', l.a.ticket![l.sel.ticket === 'fast' ? 'fast' : 'normal']))}`
                         : l.a.kind === 'group'
-                          ? `${fmtMoney('EUR', l.a.groupPrice ?? 0)} ${bu.per_group} · ${bu.approx} ${fmtPlanTime(l.a.minutes)}`
+                          ? `${l.sel.tier === 'vip' ? bu.yacht_vip : bu.yacht_standard} · ${fmtMoney('EUR', l.amount ?? 0)} ${bu.per_group} · ${bu.approx} ${fmtPlanTime(l.a.minutes)}`
                           : l.a.kind === 'block'
                             ? `${bu.approx} ${fmtPlanTime(l.a.minutes)}`
                             : `${bu.approx} ${fmtPlanTime(l.a.minutes)}`}
