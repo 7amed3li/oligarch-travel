@@ -124,6 +124,8 @@ export default function BookingClient({
   );
   const planHotel = TOUR_EXTRAS.find((e) => e.id === 'hotel-pickup');
   const planHotelOn = !!plan.extras['hotel-pickup'];
+  const planCarOn = !!plan.extras['vehicle-transfer'];
+  const planCarOnly = planCarOn && !planHotelOn;
   // Walking time and distance for the plan come from the SAME
   // shared route helper the builder uses (Ergin, 2026-12-05), so
   // the remaining time shown here always equals the builder's for
@@ -237,8 +239,13 @@ export default function BookingClient({
       if (plan.guideOnly) {
         L.push('   Service: GUIDE ONLY (agency or own programme, places and tickets handled by the guest)');
       }
-      if (plan.extras['vehicle-transfer']) {
+      if (planCarOn) {
         const car = TOUR_EXTRAS.find((e) => e.id === 'vehicle-transfer');
+        if (planCarOnly && plan.hotelName.trim()) {
+          L.push(`   Private car pickup: ${plan.hotelName.trim()}`);
+          if (plan.hotelAddr.trim()) L.push(`   Hotel address: ${plan.hotelAddr.trim()}`);
+          L.push('   The car brings the guest to the meeting point in front of Four Seasons Hotel Istanbul at Sultanahmet, where the guide meets them.');
+        }
         L.push(`   Tour extra: private car (from ${fmtMoney('EUR', car?.price ?? 0)} / group, cash on the tour day)`);
       }
       L.push(`   Day plan total: ${fmtMoney('EUR', pt.total)}`);
@@ -259,7 +266,7 @@ export default function BookingClient({
         L.push(
           '   Meeting point map: https://www.google.com/maps/search/?api=1&query=' +
             encodeURIComponent(
-              planHotelOn && plan.hotelName.trim()
+              (planHotelOn || planCarOnly) && plan.hotelName.trim()
                 ? `${plan.hotelName.trim()} Istanbul`
                 : 'Four Seasons Hotel Istanbul at Sultanahmet',
             ),
@@ -270,9 +277,9 @@ export default function BookingClient({
         L.push(
           '   Meeting point and route map: https://www.google.com/maps/dir/?api=1' +
             `&origin=${
-              planHotelOn && plan.hotelLat != null && plan.hotelLng != null
+              (planHotelOn || planCarOnly) && plan.hotelLat != null && plan.hotelLng != null
                 ? `${plan.hotelLat},${plan.hotelLng}`
-                : planHotelOn && plan.hotelName.trim()
+                : (planHotelOn || planCarOnly) && plan.hotelName.trim()
                   ? encodeURIComponent(`${plan.hotelName.trim()} Istanbul`)
                   : `${START_POINT.lat},${START_POINT.lng}`
             }` +
@@ -317,7 +324,7 @@ export default function BookingClient({
   // (Ergin, 2026-12-05): same plan slice, same rule as the builder,
   // no hotel name means neither send path fires.
   function planHotelInvalid(): boolean {
-    if (planActive && planHotelOn && !plan.hotelName.trim()) {
+    if (planActive && (planHotelOn || planCarOn) && !plan.hotelName.trim()) {
       setHotelError(true);
       document
         .getElementById('bk-extras')
@@ -528,7 +535,7 @@ export default function BookingClient({
                           {String(bu[k]).replace('{price}', fmtMoney('EUR', ex.price))}
                         </p>
                       ))}
-                      {ex.id === 'hotel-pickup' && on && (
+                      {ex.id === 'hotel-pickup' && (planHotelOn || planCarOn) && (
                         <div className="cart-inputs-grid">
                           <label className="cart-field">
                             <span>{bu.hotel_name_label}</span>

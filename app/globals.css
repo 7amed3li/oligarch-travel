@@ -2337,12 +2337,12 @@ h3{font-family:var(--font-display),Georgia,'Times New Roman',serif;font-weight:6
 .tb-hero-line-strong{font-weight:700}
 .tb-hero-lead{color:#fff;font-size:clamp(15.5px,2vw,18px);line-height:1.65;margin:20px 0 0;max-width:720px}
 .tb-trust-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px;max-width:900px}
-.tb-trust-card{display:flex;gap:12px;align-items:flex-start;margin:0;padding:16px 18px;border:1px solid #E3B94E;border-radius:14px;background:#F2C94C;color:var(--tb-navy2);font-size:14.5px;line-height:1.55}
+.tb-trust-card{display:flex;gap:12px;align-items:flex-start;margin:0;padding:16px 18px;border:1px solid #E7D9BE;border-radius:14px;background:#FAF4E8;color:var(--tb-navy2);font-size:14.5px;line-height:1.55}
 .tb-trust-check{flex:none;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--tb-navy2);color:#F2C94C}
 .tb-trust-check svg{width:13px;height:13px}
 .tb-hero-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px;max-width:900px}
-.tb-hero-step{display:flex;gap:12px;align-items:flex-start;padding:16px 18px;border:1px solid #E3B94E;border-radius:14px;background:#F2C94C;color:var(--tb-navy2)}
-.tb-hero-step-num{flex:none;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:8px;background:var(--tb-navy2);color:#F2C94C;font-weight:900}
+.tb-hero-step{display:flex;gap:12px;align-items:flex-start;padding:16px 18px;border:1px solid #E7D9BE;border-radius:14px;background:#FAF4E8;color:var(--tb-navy2)}
+.tb-hero-step-num{flex:none;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:8px;background:var(--tb-navy2);color:#FAF4E8;font-weight:900}
 .tb-hero-step strong{display:block;font-size:15px;line-height:1.35}
 .tb-hero-step small{display:block;margin-top:4px;font-size:13.5px;line-height:1.5;color:var(--tb-navy2)}
 @media(max-width:760px){.tb-trust-grid,.tb-hero-steps{grid-template-columns:1fr}.tb-head{padding:42px 0 36px}}
@@ -2356,3 +2356,6 @@ h3{font-family:var(--font-display),Georgia,'Times New Roman',serif;font-weight:6
 #tb-booking{scroll-margin-top:84px}
 
 .tb-card-discover{display:inline-block;margin-top:8px;font-size:13px;font-weight:700;color:var(--navy,#0b1e3a);text-decoration:underline;text-underline-offset:3px}
+
+.tb-fast-gold{color:var(--tb-gold-deep)!important;font-weight:800}
+.tb-lead-down{color:#3E4A5E;margin:0 0 16px;max-width:680px}

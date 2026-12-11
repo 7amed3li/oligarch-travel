@@ -531,6 +531,9 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
   // choice. (Unavailable extras never reach the totals.)
   const hotelExtra = TOUR_EXTRAS.find((e) => e.id === 'hotel-pickup');
   const hotelOn = !!extras['hotel-pickup'];
+  // Private car is fully independent (Ergin, 2026-12-11): guide to
+  // the hotel only, guide plus car, or car only.
+  const carOn = !!extras['vehicle-transfer'];
   const total = totals.total;
   const visitMinutes = totals.visitMinutes;
   // Walking time comes from the live OSRM route (reported by the map);
@@ -645,7 +648,13 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
   // meeting point. With the extra off, the free meeting point is
   // in front of Four Seasons Hotel Istanbul at Sultanahmet.
   const hotelMeeting = hotelOn;
-  const mapStart = hotelMeeting
+  // Car only: the car collects the guest at the hotel and brings
+  // them to the meeting point, where the guide waits in front of
+  // Four Seasons. The map starts at the hotel pickup so the guest
+  // sees their hotel; the basket and WhatsApp name both places.
+  const carOnly = carOn && !hotelOn;
+  const hotelStart = hotelMeeting || carOnly;
+  const mapStart = hotelStart
     ? plan.hotelLat != null && plan.hotelLng != null
       ? { lat: plan.hotelLat, lng: plan.hotelLng }
       : null
@@ -654,7 +663,11 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
     ? hotelName.trim()
       ? `${u.map_start_hotel}: ${hotelName.trim()}`
       : u.map_start_hotel
-    : u.map_start_fs;
+    : carOnly
+      ? hotelName.trim()
+        ? `${u.map_start_car}: ${hotelName.trim()}`
+        : u.map_start_car
+      : u.map_start_fs;
 
   // One-line live summary under the map: the Sultanahmet walking fact
   // before any selection, then the stop count, plus the OSRM walking
@@ -685,7 +698,7 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
         allStops={mapAllStops}
         start={mapStart}
         startLabel={mapStartLabel}
-        hotelStart={hotelMeeting && mapStart !== null}
+        hotelStart={hotelStart && mapStart !== null}
         onRoute={setRouteInfo}
         onFocus={focusAttraction}
       />
@@ -737,7 +750,7 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
       return 'closed';
     }
     if (!startTime) return 'needtime';
-    if (hotelOn && !hotelName.trim()) {
+    if ((hotelOn || carOn) && !hotelName.trim()) {
       document
         .getElementById('tb-extras')
         ?.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -754,14 +767,14 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
   // so Ergin and the guest open the same route (2026-12-11).
   function mapLink(): string {
     const origin =
-      hotelMeeting && plan.hotelLat != null && plan.hotelLng != null
+      hotelStart && plan.hotelLat != null && plan.hotelLng != null
         ? `${plan.hotelLat},${plan.hotelLng}`
-        : hotelMeeting && hotelName.trim()
+        : hotelStart && hotelName.trim()
           ? encodeURIComponent(`${hotelName.trim()} Istanbul`)
           : `${START_POINT.lat},${START_POINT.lng}`;
     if (routeStops.length === 0) {
       return `https://www.google.com/maps/search/?api=1&query=${
-        hotelMeeting && hotelName.trim()
+        hotelStart && hotelName.trim()
           ? encodeURIComponent(`${hotelName.trim()} Istanbul`)
           : encodeURIComponent('Four Seasons Hotel Istanbul at Sultanahmet')
       }`;
@@ -800,8 +813,13 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
     } else {
       L.push('Meeting point: You will meet your guide in front of Four Seasons Hotel Istanbul at Sultanahmet.');
     }
-    if (extras['vehicle-transfer']) {
+    if (carOn) {
       const car = TOUR_EXTRAS.find((e) => e.id === 'vehicle-transfer');
+      if (carOnly) {
+        L.push(`Private car pickup: ${hotelName.trim()}`);
+        if (hotelAddr.trim()) L.push(`Hotel address: ${hotelAddr.trim()}`);
+        L.push('The car brings the guest to the meeting point in front of Four Seasons Hotel Istanbul at Sultanahmet, where the guide meets them.');
+      }
       L.push(
         `Tour extra: private car (from ${fmtMoney('EUR', car?.price ?? 0)} / group, cash on the tour day)`,
       );
@@ -1121,7 +1139,7 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
                   {l.a.kind === 'ticket' && l.sel.ticket && (
                     <span className="tb-line-detail">
                       <select
-                        className="tb-line-select"
+                        className={`tb-line-select${l.sel.ticket === 'fast' ? ' tb-fast-gold' : ''}`}
                         value={l.sel.ticket}
                         onChange={(e) => chooseTicket(l.a.id, e.target.value as TicketKind)}
                         aria-label={l.a.content[locale].name}
@@ -1225,7 +1243,17 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
             {TOUR_EXTRAS.filter((ex) => ex.available !== false && extras[ex.id]).map((ex) => (
               <div className="tb-line" key={ex.id}>
                 <span>{ex.id === 'hotel-pickup' ? u.hotel_line : u[ex.titleKey]}</span>
-                <span className="tb-line-amt">{fmtMoney('EUR', ex.price)}</span>
+                <span className="tb-line-right">
+                  <span className="tb-line-amt">{fmtMoney('EUR', ex.price)}</span>
+                  <button
+                    type="button"
+                    className="tb-line-x"
+                    onClick={() => setExtras((p) => ({ ...p, [ex.id]: false }))}
+                    aria-label={`${u.remove_btn} ${ex.id === 'hotel-pickup' ? u.hotel_line : u[ex.titleKey]}`}
+                  >
+                    ×
+                  </button>
+                </span>
               </div>
             ))}
             <div className="tb-total-row">
@@ -1323,6 +1351,14 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
                 <span className="tb-line-detail">{hotelAddr.trim()}</span>
               )}
             </>
+          ) : carOnly ? (
+            <>
+              {u.car_pickup_line}
+              {hotelName.trim() && (
+                <span className="tb-line-detail">{hotelName.trim()}</span>
+              )}
+              <span className="tb-line-detail">{u.meet_guide_desc}</span>
+            </>
           ) : (
             u.meet_guide_desc
           )}
@@ -1352,7 +1388,7 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
             {l.a.content[locale].name}
             {l.a.kind === 'ticket' && l.sel.ticket && (
               <span className="tb-line-detail">
-                {l.sel.ticket === 'fast' ? u.ticket_fast : u.ticket_normal}
+                {l.sel.ticket === 'fast' ? <span className="tb-fast-gold">{u.ticket_fast}</span> : u.ticket_normal}
                 {' · '}
                 {guests} {guests === 1 ? u.guest_one : u.guest_many}
                 {' · '}
@@ -1480,7 +1516,6 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
             <span className="tb-hero-line">{u.hero_line1}</span>
             <span className="tb-hero-line tb-hero-line-strong">{u.hero_line2}</span>
           </h2>
-          <p className="tb-hero-lead">{u.hero_lead}</p>
           <div className="tb-trust-grid">
             <p className="tb-trust-card">
               <span className="tb-trust-check"><CheckIcon /></span>
@@ -1520,6 +1555,7 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
             <span className="tb-sec-num">01</span> {u.s1}
           </h3>
           <p className="tb-voice">{u.voice_intro}</p>
+          <p className="tb-hero-lead tb-lead-down">{u.hero_lead}</p>
           <div className="tb-panel tb-step1">
             <span className="tb-field-label">{u.service_label}</span>
             <div className="tb-mode-grid" role="radiogroup" aria-label={u.service_label}>
@@ -2117,7 +2153,7 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
                           {String(u[k]).replace('{price}', fmtMoney('EUR', ex.price))}
                         </p>
                       ))}
-                      {ex.id === 'hotel-pickup' && on && (
+                      {ex.id === 'hotel-pickup' && (hotelOn || carOn) && (
                         <div className="tb-grid2 tb-hotel-fields">
                           <div className="tb-field tb-hotel-search">
                             <label htmlFor="tb-hotel-name">{u.hotel_name_label}</label>
