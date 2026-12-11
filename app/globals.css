@@ -2320,3 +2320,31 @@ h3{font-family:var(--font-display),Georgia,'Times New Roman',serif;font-weight:6
 .tb-live-total{margin-top:18px;padding:16px;border:1px solid var(--tb-line);border-radius:14px;background:#fff}
 .tb-meet-line{margin-top:14px;color:var(--tb-navy);font-size:15px;line-height:1.5}
 .tb-deposit-line{margin:16px 0 4px;color:var(--tb-navy);font-weight:600;line-height:1.55}
+
+/* Ergin prototype opening + step one card (2026-12-11 screenshots):
+   navy panel, one-colour display title, trust cards, three steps,
+   clean white step card with large service choices. */
+.tb-head{text-align:left;padding:56px 0 48px}
+.tb-eyebrow{display:inline-block;margin:0 0 18px;padding:6px 14px;border:1px solid rgba(198,161,91,.55);border-radius:999px;color:#fff;font-size:11.5px;font-weight:800;letter-spacing:.22em}
+.tb-hero-title{margin:0;max-width:900px;color:#fff;text-transform:uppercase}
+.tb-hero-line{display:block}
+.tb-hero-line-strong{font-weight:700}
+.tb-hero-lead{color:#fff;font-size:clamp(15.5px,2vw,18px);line-height:1.65;margin:20px 0 0;max-width:720px}
+.tb-trust-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px;max-width:900px}
+.tb-trust-card{display:flex;gap:12px;align-items:flex-start;margin:0;padding:16px 18px;border:1px solid rgba(255,255,255,.22);border-radius:14px;background:rgba(255,255,255,.05);color:#fff;font-size:14.5px;line-height:1.55}
+.tb-trust-check{flex:none;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--tb-gold);color:var(--tb-navy2)}
+.tb-trust-check svg{width:13px;height:13px}
+.tb-hero-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px;max-width:900px}
+.tb-hero-step{display:flex;gap:12px;align-items:flex-start;padding:16px 18px;border:1px solid rgba(255,255,255,.22);border-radius:14px;background:rgba(255,255,255,.05);color:#fff}
+.tb-hero-step-num{flex:none;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:8px;background:var(--tb-gold);color:var(--tb-navy2);font-weight:900}
+.tb-hero-step strong{display:block;font-size:15px;line-height:1.35}
+.tb-hero-step small{display:block;margin-top:4px;font-size:13.5px;line-height:1.5;color:#fff}
+@media(max-width:760px){.tb-trust-grid,.tb-hero-steps{grid-template-columns:1fr}.tb-head{padding:42px 0 36px}}
+.tb-step1{background:#fff;border-radius:20px;padding:26px;box-shadow:0 12px 32px -12px rgba(11,25,44,.14)}
+.tb-step1 .tb-mode-grid{margin-bottom:4px}
+.tb-step1 .tb-duration-card{border:2px solid var(--tb-line);border-radius:16px;padding:20px;text-align:left;gap:6px}
+.tb-step1 .tb-duration-card.on{border-color:var(--tb-gold);background:#FBF6EA}
+.tb-step1 .tb-mode-card.on{border-color:var(--tb-navy);background:var(--tb-navy)}
+.tb-step1 .tb-mode-card.on .tb-mode-big,.tb-step1 .tb-mode-card.on .tb-mode-desc{color:#fff}
+.tb-mode-desc{font-size:14px;line-height:1.55;color:#5D6B82}
+#tb-booking{scroll-margin-top:84px}

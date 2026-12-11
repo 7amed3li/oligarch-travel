@@ -182,10 +182,16 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
   const setGuideOnly = (v: boolean) => {
     setPlan({ guideOnly: v });
     if (v) {
-      window.setTimeout(
-        () => document.getElementById('tb-booking')?.scrollIntoView({ behavior: 'smooth' }),
-        80,
-      );
+      // Ergin 2026-12-11: pressing guide-only must take the guest
+      // straight down to the booking request; only the places and
+      // museums section closes. Wait for the layout to settle after
+      // that section hides, then smooth-scroll with header offset.
+      window.setTimeout(() => {
+        const el = document.getElementById('tb-booking');
+        if (!el) return;
+        const top = el.getBoundingClientRect().top + window.scrollY - 84;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }, 160);
     }
   };
   // Price lookup for the fixed-tour items in the shared basket,
@@ -211,6 +217,36 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
   const [email, setEmail] = useState('');
   const [requests, setRequests] = useState('');
   const [sendState, setSendState] = useState<'idle' | 'needdate' | 'needtime' | 'needhotel'>('idle');
+  // Hotel search (Ergin screenshot 2026-12-11): typing "hilt" gave
+  // no suggestions because the field was manual only. Live
+  // suggestions from OpenStreetMap Nominatim, Istanbul bounded;
+  // picking one fills name and address. Manual typing always works.
+  const [hotelSug, setHotelSug] = useState<{ name: string; addr: string }[]>([]);
+  const [hotelFocus, setHotelFocus] = useState(false);
+  const hotelPicked = useRef(false);
+  useEffect(() => {
+    const q = hotelName.trim();
+    if (!hotelFocus || hotelPicked.current || q.length < 3) {
+      setHotelSug([]);
+      return;
+    }
+    const ctrl = new AbortController();
+    const t = window.setTimeout(async () => {
+      try {
+        const r = await fetch(`/api/hotel-search?q=${encodeURIComponent(q)}`, {
+          signal: ctrl.signal,
+        });
+        const data = (await r.json()) as any;
+        setHotelSug(Array.isArray(data?.hotels) ? data.hotels : []);
+      } catch {
+        setHotelSug([]);
+      }
+    }, 350);
+    return () => {
+      window.clearTimeout(t);
+      ctrl.abort();
+    };
+  }, [hotelName, hotelFocus]);
 
   // The native date input renders inconsistently on mobile (it can show as
   // a blank box), so the field's visible text is rendered by an overlay:
@@ -470,7 +506,10 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
   // info-only night tour, which renders its request wording.
   const totals = useMemo(
     () => builderTotals(guideOnly ? [] : sel, duration, extras, foodPkg, guests),
-    [sel, duration, extras, foodPkg, guests],
+    // guideOnly must be a dependency: without it the totals kept
+    // the agency-mode zero tickets fee after switching back
+    // (Ergin screenshot 2026-12-11, 3 places and tickets fee 0).
+    [sel, duration, extras, foodPkg, guests, guideOnly],
   );
   const lines = totals.lines.map((l) => ({
     sel: l.sel as Sel,
@@ -1025,7 +1064,7 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
             {/* Conversational voice layer (2026-12-04): the read-back
                 summary, in Ergin's voice, built from the live basket
                 state. Shown only once places are in with visit time. */}
-            {sel.length > 0 && visitMinutes > 0 && (
+            {!guideOnly && sel.length > 0 && visitMinutes > 0 && (
               <p className="tb-voice">
                 {u.voice_basket
                   .replace('{places}', `${sel.length} ${placeWord(sel.length)}`)
@@ -1226,7 +1265,7 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
     <aside className="tb-summary" aria-label={u.s5}>
       <h4 className="tb-summary-title">{u.s5}</h4>
       {renderSummaryHeader(false)}
-      {sel.length > 0 && visitMinutes > 0 && (
+      {!guideOnly && sel.length > 0 && visitMinutes > 0 && (
         <p className="tb-voice">
           {u.voice_basket
             .replace('{places}', `${sel.length} ${placeWord(sel.length)}`)
@@ -1394,14 +1433,42 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
   return (
     <div className="tb" id="builder">
       {/* ---------- Builder header ---------- */}
+      {/* Builder opening in Ergin's prototype shape (2026-12-11):
+          navy panel, display title in one colour, trust cards and
+          the three steps. Emphasis is size and weight only. */}
       <div className="tb-head">
         <div className="wrap">
-          <h2 className="tb-hero-title">{u.hero_title}</h2>
-          {u.hero_sub && <p className="tb-hero-sub">{u.hero_sub}</p>}
-          {/* Conversational voice layer (2026-12-04): Ergin speaks
-              first, framing how the builder works. Standing text
-              only, no chat widget, no fake presence. */}
-          {u.voice_intro && <p className="tb-voice tb-voice-intro">{u.voice_intro}</p>}
+          <p className="tb-eyebrow">{u.hero_eyebrow}</p>
+          <h2 className="tb-hero-title">
+            <span className="tb-hero-line">{u.hero_line1}</span>
+            <span className="tb-hero-line tb-hero-line-strong">{u.hero_line2}</span>
+          </h2>
+          <p className="tb-hero-lead">{u.hero_lead}</p>
+          <div className="tb-trust-grid">
+            <p className="tb-trust-card">
+              <span className="tb-trust-check"><CheckIcon /></span>
+              {u.trust_guide}
+            </p>
+            <p className="tb-trust-card">
+              <span className="tb-trust-check"><CheckIcon /></span>
+              {u.trust_pay}
+            </p>
+          </div>
+          <div className="tb-hero-steps">
+            {[
+              [u.hero_step1, u.hero_step1_desc],
+              [u.hero_step2, u.hero_step2_desc],
+              [u.hero_step3, u.hero_step3_desc],
+            ].map(([t, d], i) => (
+              <div className="tb-hero-step" key={t}>
+                <span className="tb-hero-step-num">{i + 1}</span>
+                <span>
+                  <strong>{t}</strong>
+                  <small>{d}</small>
+                </span>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
 
@@ -1416,11 +1483,12 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
             <span className="tb-sec-num">01</span> {u.s1}
           </h3>
           <p className="tb-voice">{u.voice_intro}</p>
-          <div className="tb-panel">
-            <div className="tb-mode-grid" role="radiogroup" aria-label={u.s1}>
+          <div className="tb-panel tb-step1">
+            <span className="tb-field-label">{u.service_label}</span>
+            <div className="tb-mode-grid" role="radiogroup" aria-label={u.service_label}>
               <button
                 type="button"
-                className={`tb-duration-card${!guideOnly ? ' on' : ''}`}
+                className={`tb-duration-card tb-mode-card${!guideOnly ? ' on' : ''}`}
                 onClick={() => setGuideOnly(false)}
                 aria-pressed={!guideOnly}
               >
@@ -1430,10 +1498,11 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
                   </span>
                 )}
                 <span className="tb-mode-big">{u.mode_build}</span>
+                <span className="tb-mode-desc">{u.mode_build_desc}</span>
               </button>
               <button
                 type="button"
-                className={`tb-duration-card${guideOnly ? ' on' : ''}`}
+                className={`tb-duration-card tb-mode-card${guideOnly ? ' on' : ''}`}
                 onClick={() => setGuideOnly(true)}
                 aria-pressed={guideOnly}
               >
@@ -1443,6 +1512,7 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
                   </span>
                 )}
                 <span className="tb-mode-big">{u.mode_guide}</span>
+                <span className="tb-mode-desc">{u.mode_guide_desc}</span>
               </button>
             </div>
             {guideOnly && <p className="tb-note">{u.mode_guide_note}</p>}
@@ -1868,20 +1938,19 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
         </section>
 
         )}
-        {/* ---------- 03 Basket ---------- */}
-        {!guideOnly && (
+        {/* ---------- 03 Basket. Stays visible in guide-only mode:
+            Ergin 2026-12-11, only places and museums close. ---------- */}
         <section className="tb-sec" id="tb-basket" aria-label={u.s5}>
           <h3 className="tb-sec-title">
             <span className="tb-sec-num">03</span> {u.s5}
           </h3>
           <div className="tb-basket">{renderBasketInner(false)}</div>
         </section>
-        )}
 
         {/* ---------- Booking request, map at the bottom ---------- */}
         <section className="tb-sec" id="tb-booking" aria-label={u.s6}>
           <h3 className="tb-sec-title">
-            <span className="tb-sec-num">{guideOnly ? '02' : '04'}</span> {u.s6}
+            <span className="tb-sec-num">04</span> {u.s6}
           </h3>
           <p className="tb-sec-sub">{u.s6_sub}</p>
           <p className="tb-voice">{u.voice_book}</p>
@@ -1979,15 +2048,42 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
                       ))}
                       {ex.id === 'hotel-pickup' && on && (
                         <div className="tb-grid2 tb-hotel-fields">
-                          <div className="tb-field">
+                          <div className="tb-field tb-hotel-search">
                             <label htmlFor="tb-hotel-name">{u.hotel_name_label}</label>
                             <input
                               id="tb-hotel-name"
                               value={hotelName}
-                              onChange={(e) => setHotelName(e.target.value)}
+                              onChange={(e) => {
+                                hotelPicked.current = false;
+                                setHotelName(e.target.value);
+                              }}
+                              onFocus={() => setHotelFocus(true)}
+                              onBlur={() =>
+                                window.setTimeout(() => setHotelFocus(false), 180)
+                              }
                               placeholder={u.hotel_name_ph}
                               autoComplete="off"
                             />
+                            {hotelFocus && hotelSug.length > 0 && (
+                              <ul className="tb-sug" role="listbox">
+                                {hotelSug.map((h, i) => (
+                                  <li key={`${h.name}-${i}`}>
+                                    <button
+                                      type="button"
+                                      onClick={() => {
+                                        hotelPicked.current = true;
+                                        setHotelName(h.name);
+                                        setHotelAddr(h.addr);
+                                        setHotelSug([]);
+                                      }}
+                                    >
+                                      <span className="tb-sug-name">{h.name}</span>
+                                      <span className="tb-sug-addr">{h.addr}</span>
+                                    </button>
+                                  </li>
+                                ))}
+                              </ul>
+                            )}
                           </div>
                           <div className="tb-field">
                             <label htmlFor="tb-hotel-addr">{u.hotel_addr_label}</label>

@@ -108,7 +108,10 @@ export default function CartProvider({ children }: { children: ReactNode }) {
             hotelName: typeof parsed.hotelName === 'string' ? parsed.hotelName : '',
             hotelAddr: typeof parsed.hotelAddr === 'string' ? parsed.hotelAddr : '',
             foodPkg: !!parsed.foodPkg,
-            guideOnly: !!parsed.guideOnly,
+            // Ergin screenshot 2026-12-11: guide-only must never
+            // come back pre-selected. Every visit starts in
+            // build-my-day mode; agency mode is a manual choice.
+            guideOnly: false,
           });
         }
       }
