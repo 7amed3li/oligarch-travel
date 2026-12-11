@@ -1225,7 +1225,7 @@ export const BUILDER_UI: Record<Locale, any> = {
     // Conversational voice layer (2026-12-04): Ergin's own voice in
     // the builder, first person, standing text only. No chat widget,
     // no fake presence, no flattery after every click.
-    voice_intro: 'Tell me how much time you have, how many guests will join, and which places you love. Build your own route here, see the entrance fees and the total in advance, then send it to me. Every request comes to me personally, and I answer it myself.',
+    hero_lead: 'Tell us how much time you have, how many guests will join, and which places you would like to explore. You build your own route and see entrance fees and the total in advance.',
     voice_time: 'Three hours covers the great sights. Six hours lets us slow down and see them properly.',
     voice_guests: 'Tell me how many of you are coming, so I know how many tickets to arrange.',
     voice_meet: 'I meet you in front of the Four Seasons Hotel in Sultanahmet, and that is where every tour starts. If you want me to come to your hotel instead, you will find the hotel meeting among the extras further down.',
@@ -1440,7 +1440,7 @@ export const BUILDER_UI: Record<Locale, any> = {
     // Conversational voice layer (2026-12-04): Ergin's own voice in
     // the builder, first person, standing text only. No chat widget,
     // no fake presence, no flattery after every click.
-    voice_intro: 'Sagen Sie mir, wie viel Zeit Sie haben, wie viele Gäste mitkommen und welche Orte Sie lieben. Stellen Sie Ihre Route hier selbst zusammen, sehen Sie Eintrittspreise und Gesamtbetrag vorab und schicken Sie sie mir. Jede Anfrage kommt persönlich zu mir, und ich antworte Ihnen selbst.',
+    hero_lead: 'Sagen Sie uns, wie viel Zeit Sie haben, wie viele Gäste mitkommen und welche Orte Sie sehen möchten. Sie stellen Ihre Route selbst zusammen und sehen Eintrittspreise und Gesamtbetrag vorab.',
     voice_time: 'Drei Stunden reichen für die großen Sehenswürdigkeiten. Sechs Stunden lassen uns langsamer gehen und alles richtig sehen.',
     voice_guests: 'Sagen Sie mir, wie viele Sie sind, damit ich weiß, wie viele Tickets ich organisieren muss.',
     voice_meet: 'Ich treffe Sie vor dem Four Seasons Hotel in Sultanahmet, dort beginnt jede Tour. Wenn ich zu Ihrem Hotel kommen soll, finden Sie das Treffen am Hotel weiter unten bei den Extras.',
@@ -1655,7 +1655,7 @@ export const BUILDER_UI: Record<Locale, any> = {
     // Conversational voice layer (2026-12-04): Ergin's own voice in
     // the builder, first person, standing text only. No chat widget,
     // no fake presence, no flattery after every click.
-    voice_intro: '告诉我您有多少时间、几位客人同行、喜欢哪些地方。您可以在这里自己拼路线，提前看清门票和总价，再发给我。每个请求都会直接到我手里，由我亲自回复。',
+    hero_lead: '告诉我们您有多少时间、几位客人同行、想看哪些地方。您可以自己拼路线，提前看到门票和总价。',
     voice_time: '三小时够看几个大景点。六小时可以慢慢走，把它们好好看一遍。',
     voice_guests: '告诉我一共几位客人，我好知道要准备多少张票。',
     voice_meet: '我们在苏丹艾哈迈德的四季酒店门前见面，每次行程都从那里出发。如果您想让我到您的酒店来接，下面的附加服务里有酒店会面这一项。',
@@ -1870,7 +1870,7 @@ export const BUILDER_UI: Record<Locale, any> = {
     // Conversational voice layer (2026-12-04): Ergin's own voice in
     // the builder, first person, standing text only. No chat widget,
     // no fake presence, no flattery after every click.
-    voice_intro: 'Ne kadar vaktiniz olduğunu, kaç kişi geleceğinizi ve hangi yerleri sevdiğinizi söyleyin. Rotanızı burada kendiniz kurun, giriş ücretlerini ve toplamı önceden görün, sonra bana gönderin. Her talep bana doğrudan gelir, cevabı da bizzat ben veririm.',
+    hero_lead: 'Ne kadar vaktiniz olduğunu, kaç kişi geleceğinizi ve hangi yerleri görmek istediğinizi söyleyin. Rotanızı kendiniz kurun, giriş ücretlerini ve toplamı önceden görün.',
     voice_time: 'Üç saat büyük yerleri görmeye yeter. Altı saatte ise yavaşlayıp her şeyi hakkıyla görürüz.',
     voice_guests: 'Kaç kişi geleceğinizi söyleyin, kaç bilet ayarlayacağımı bileyim.',
     voice_meet: 'Sizinle Sultanahmet’te Four Seasons Oteli’nin önünde buluşuyorum, her tur oradan başlıyor. Otelinizden almamı isterseniz, aşağıda ekstralar arasında otelde buluşmayı bulursunuz.',
@@ -2280,7 +2280,7 @@ export const BUILDER_UI: Record<Locale, any> = {
    "voice_basket": "Ваш день на данный момент: {places}, около {time} на осмотр, {h} часов вместе.",
    "voice_book": "Отправьте мне это, я прочитаю сам и отвечу, что возможно. Никакой оплаты здесь, только план.",
    "voice_guests": "Скажите, сколько вас будет, чтобы я знал, сколько билетов подготовить.",
-   "voice_intro": "Расскажите, сколько у вас времени, сколько гостей поедет и какие места вы любите. Соберите маршрут здесь сами, заранее посмотрите цены билетов и итог, затем отправьте его мне. Каждый запрос приходит лично ко мне, и я отвечаю сам.",
+   "hero_lead": "Расскажите, сколько у вас времени, сколько гостей поедет и какие места вы хотите увидеть. Вы сами собираете маршрут и заранее видите цены билетов и итог.",
    "voice_meet": "Мы встречаемся у отеля Four Seasons в Султанахмете, оттуда начинается каждый тур. Если хотите, чтобы я приехал за вами в ваш отель, ниже в дополнительных услугах есть встреча в отеле.",
    "voice_places": "Выбирайте то, что вам нравится. Если день получится слишком насыщенным, я честно скажу об этом.",
    "voice_time": "Трёх часов хватит на главные достопримечательности. Шесть часов позволят нам не спешить и всё посмотреть как следует.",
@@ -2493,7 +2493,7 @@ export const BUILDER_UI: Record<Locale, any> = {
    "voice_basket": "Votre journée pour l’instant : {places}, environ {time} de visites, {h} heures ensemble.",
    "voice_book": "Envoyez-moi cela et je le lirai moi-même avant de vous répondre sur ce qui est possible. Aucun paiement ici, juste le plan.",
    "voice_guests": "Dites-moi combien vous serez, pour que je sache combien de billets préparer.",
-   "voice_intro": "Dites-moi combien de temps vous avez, combien de voyageurs vous accompagnent et quels lieux vous aimez. Composez votre parcours ici, voyez les entrées et le total à l’avance, puis envoyez-le-moi. Chaque demande me parvient personnellement, et je vous réponds moi-même.",
+   "hero_lead": "Dites-nous combien de temps vous avez, combien de voyageurs vous accompagnent et quels lieux vous voulez découvrir. Vous composez votre parcours et voyez les entrées et le total à l’avance.",
    "voice_meet": "Je vous retrouve devant le Four Seasons à Sultanahmet, c'est là que commence chaque visite. Si vous voulez que je vienne à votre hôtel, vous trouverez le rendez-vous à l'hôtel dans les options plus bas.",
    "voice_places": "Choisissez ce que vous aimez. Si la journée devient trop chargée, je vous le dirai honnêtement.",
    "voice_time": "Trois heures suffisent pour les grands sites. Six heures nous permettent de ralentir et de tout voir comme il faut.",

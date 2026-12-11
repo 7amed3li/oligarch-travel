@@ -1591,7 +1591,7 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
           <h3 className="tb-sec-title">
             <span className="tb-sec-num">01</span> {u.s1}
           </h3>
-          <p className="tb-voice">{u.voice_intro}</p>
+          <p className="tb-hero-lead tb-lead-down">{u.hero_lead}</p>
           <div className="tb-panel tb-step1">
             <span className="tb-field-label">{u.service_label}</span>
             <div className="tb-mode-grid" role="radiogroup" aria-label={u.service_label}>
