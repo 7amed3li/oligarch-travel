@@ -131,21 +131,53 @@ export default function BookingClient({
   // the remaining time shown here always equals the builder's for
   // the same plan. Before, this page subtracted the visits only
   // and the two surfaces could disagree.
-  const [planRoute, setPlanRoute] = useState<{ minutes: number; meters: number } | null>(null);
-  const planSelKey = plan.sel.map((s) => s.id).join(',');
+  // Keyed to the selection, cleared the moment it changes: the
+  // previous plan's numbers must never show for the new one
+  // (live test, 2026-12-11).
+  const [planRouteState, setPlanRouteState] = useState<{
+    key: string;
+    info: { minutes: number; meters: number } | null;
+  } | null>(null);
+  const planSelKey = [
+    plan.sel.map((s) => s.id).join(','),
+    planHotelOn ? 'hotel' : '',
+    planCarOn ? 'car' : '',
+  ].join('|');
+  const planRoute =
+    planRouteState && planRouteState.key === planSelKey
+      ? planRouteState.info
+      : null;
   useEffect(() => {
     let live = true;
     const pts = planRoutePoints(plan.sel);
     if (pts.length < 2) {
-      setPlanRoute(null);
+      setPlanRouteState({ key: planSelKey, info: null });
       return;
     }
     fetchWalkingRoute(pts)
       .then((r) => {
-        if (live) setPlanRoute(r ? { minutes: r.minutes, meters: r.meters } : null);
+        if (!live) return;
+        if (!r) {
+          setPlanRouteState({ key: planSelKey, info: null });
+          return;
+        }
+        // Hotel meeting: onward transport is separate, so the
+        // walking numbers cover the stops only, matching the
+        // builder. Car-only guests walk from Four Seasons, so
+        // that first leg stays walking there.
+        const minutes = planHotelOn
+          ? Math.max(0, r.minutes - (r.firstLegMinutes ?? 0))
+          : r.minutes;
+        const meters = planHotelOn
+          ? Math.max(0, r.meters - (r.firstLegMeters ?? 0))
+          : r.meters;
+        setPlanRouteState({
+          key: planSelKey,
+          info: minutes > 0 ? { minutes, meters } : null,
+        });
       })
       .catch(() => {
-        if (live) setPlanRoute(null);
+        if (live) setPlanRouteState({ key: planSelKey, info: null });
       });
     return () => {
       live = false;

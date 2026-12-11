@@ -16,6 +16,7 @@ export interface WalkingRoute {
   meters: number;
   latlngs: [number, number][];
   firstLegMinutes: number | null;
+  firstLegMeters: number | null;
 }
 
 // The route's points: the fixed meeting point first, then every
@@ -53,12 +54,15 @@ export async function fetchWalkingRoute(
   const latlngs: [number, number][] = geom.map(([lng, lat]) => [lat, lng]);
   const minutes = Math.max(1, Math.round(route.duration / 60));
   const walkLegSec = route.legs?.[0]?.duration;
+  const walkLegMeters = route.legs?.[0]?.distance;
   return {
     minutes,
     meters: route.distance,
     latlngs,
     firstLegMinutes:
       typeof walkLegSec === 'number' ? Math.round(walkLegSec / 60) : null,
+    firstLegMeters:
+      typeof walkLegMeters === 'number' ? walkLegMeters : null,
   };
 }
 

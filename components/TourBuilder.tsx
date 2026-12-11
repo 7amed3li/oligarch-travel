@@ -201,7 +201,14 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
   // guest tried to switch to inside the sheet when the current
   // selection no longer fits it; drives the in-sheet notice.
   const [sheetDurNotice, setSheetDurNotice] = useState<number | null>(null);
-  const [routeInfo, setRouteInfo] = useState<{ minutes: number; meters: number } | null>(null);
+  // Route numbers carry the key of the selection they were
+  // computed for; a restored saved plan or a changed selection
+  // can never show the previous route's numbers (live test
+  // 2026-12-11: 50 min / 3.7 km shown for a 12 min selection).
+  const [routeState, setRouteState] = useState<{
+    key: string;
+    info: { minutes: number; meters: number; carMinutes: number | null } | null;
+  } | null>(null);
   const [openId, setOpenId] = useState<string | null>(null);
   const [pending, setPending] = useState<Record<string, TicketKind>>({});
   const [pendingTier, setPendingTier] = useState<'standard' | 'vip'>('standard');
@@ -517,11 +524,15 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
     // (Ergin screenshot 2026-12-11, 3 places and tickets fee 0).
     [sel, duration, extras, foodPkg, guests, guideOnly],
   );
-  const lines = totals.lines.map((l) => ({
-    sel: l.sel as Sel,
-    a: l.a,
-    amount: (l.a.kind === 'request' ? null : l.amount) as number | null,
-  }));
+  const lines = useMemo(
+    () =>
+      totals.lines.map((l) => ({
+        sel: l.sel as Sel,
+        a: l.a,
+        amount: (l.a.kind === 'request' ? null : l.amount) as number | null,
+      })),
+    [totals],
+  );
   // The basket's TOTAL TICKETS FEE row counts ticketed places only;
   // the yacht's per-group price is not a ticket.
   const ticketsFeeTotal = totals.ticketsFee;
@@ -534,11 +545,21 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
   // Private car is fully independent (Ergin, 2026-12-11): guide to
   // the hotel only, guide plus car, or car only.
   const carOn = !!extras['vehicle-transfer'];
+  const routeKey = [
+    sel.map((x) => x.id).join(','),
+    hotelOn ? 'hotel' : '',
+    carOn ? 'car' : '',
+    plan.hotelLat ?? '',
+    plan.hotelLng ?? '',
+  ].join('|');
+  const routeInfo =
+    routeState && routeState.key === routeKey ? routeState.info : null;
   const total = totals.total;
   const visitMinutes = totals.visitMinutes;
   // Walking time comes from the live OSRM route (reported by the map);
   // when no route is available it simply adds nothing.
-  const walkMinutes = routeInfo?.minutes ?? null;
+  const walkMinutes =
+    routeInfo && routeInfo.minutes > 0 ? routeInfo.minutes : null;
   const totalMinutes = visitMinutes + (walkMinutes ?? 0);
   const overTime = totalMinutes > duration * 60;
   // Time budget (Ergin, 2026-12-05): what is left of the chosen
@@ -677,9 +698,12 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
     if (n === 0) return u.map_fact;
     const stopsText =
       n === 1 ? u.map_stop_1 : u.map_stops_n.replace('{n}', String(n));
-    if (n >= 2 && routeInfo) {
+    if (n >= 2 && routeInfo && routeInfo.minutes > 0) {
       const dist = fmtDistance(routeInfo.meters, locale);
-      return `${stopsText} · ${dist} · ${fmtTime(routeInfo.minutes)} ${u.map_onfoot}`;
+      const walk = `${stopsText} · ${dist} · ${fmtTime(routeInfo.minutes)} ${u.map_onfoot}`;
+      return carOn && routeInfo.carMinutes
+        ? `${walk} · ${u.car_time_label}: ${fmtTime(routeInfo.carMinutes)}`
+        : walk;
     }
     return stopsText;
   })();
@@ -699,7 +723,8 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
         start={mapStart}
         startLabel={mapStartLabel}
         hotelStart={hotelStart && mapStart !== null}
-        onRoute={setRouteInfo}
+        routeKey={routeKey}
+        onRoute={(info, key) => setRouteState({ key, info })}
         onFocus={focusAttraction}
       />
       <p className="tb-map-summary">{mapSummary}</p>
@@ -1276,10 +1301,16 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
                 </div>
               </>
             )}
-            {routeInfo !== null && (
+            {routeInfo !== null && routeInfo.meters > 0 && (
               <div className="tb-visit-row">
                 <span>{u.dist_label}</span>
                 <span className="tb-visit-amt">{fmtDistance(routeInfo.meters, locale)}</span>
+              </div>
+            )}
+            {carOn && routeInfo?.carMinutes != null && (
+              <div className="tb-visit-row">
+                <span>{u.car_time_label}</span>
+                <span className="tb-visit-amt">{fmtTime(routeInfo.carMinutes)}</span>
               </div>
             )}
             <div className="tb-visit-row">
@@ -1490,10 +1521,16 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
           </div>
         </>
       )}
-      {routeInfo !== null && (
+      {routeInfo !== null && routeInfo.meters > 0 && (
         <div className="tb-visit-row">
           <span>{u.dist_label}</span>
           <span className="tb-visit-amt">{fmtDistance(routeInfo.meters, locale)}</span>
+        </div>
+      )}
+      {carOn && routeInfo?.carMinutes != null && (
+        <div className="tb-visit-row">
+          <span>{u.car_time_label}</span>
+          <span className="tb-visit-amt">{fmtTime(routeInfo.carMinutes)}</span>
         </div>
       )}
       <div className="tb-visit-row">
@@ -1750,8 +1787,24 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
               <p className="tb-note">{u.live_total_note}</p>
             </div>
             <p className="tb-meet-line">
-              <span className="tb-meet-badge">{u.free_badge}</span> {u.s2_fixed}:{' '}
-              {u.meet_guide_desc} {u.meet_paid_note}
+              {hotelOn ? (
+                <>
+                  {u.s2_fixed}: {u.meet_hotel_title}
+                  {hotelName.trim() ? `: ${hotelName.trim()}` : ''}
+                  {hotelAddr.trim() ? `, ${hotelAddr.trim()}` : ''}
+                </>
+              ) : carOnly ? (
+                <>
+                  {u.s2_fixed}: {u.car_pickup_line}
+                  {hotelName.trim() ? `: ${hotelName.trim()}` : ''}.{' '}
+                  {u.meet_guide_desc}
+                </>
+              ) : (
+                <>
+                  <span className="tb-meet-badge">{u.free_badge}</span>{' '}
+                  {u.s2_fixed}: {u.meet_guide_desc} {u.meet_paid_note}
+                </>
+              )}
             </p>
           </div>
         </section>

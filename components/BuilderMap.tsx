@@ -45,6 +45,7 @@ export default function BuilderMap({
   start,
   startLabel,
   hotelStart,
+  routeKey = '',
   onRoute,
   onFocus,
   picking,
@@ -56,7 +57,11 @@ export default function BuilderMap({
   start: MapPoint | null;
   startLabel: string;
   hotelStart?: boolean;
-  onRoute?: (info: { minutes: number; meters: number } | null) => void;
+  routeKey?: string;
+  onRoute?: (
+    info: { minutes: number; meters: number; carMinutes: number | null } | null,
+    key: string,
+  ) => void;
   onFocus?: (id: string) => void;
   picking?: boolean;
   onPick?: (p: MapPoint) => void;
@@ -67,8 +72,11 @@ export default function BuilderMap({
   const routeRef = useRef<any>(null);
   const LRef = useRef<any>(null);
   const seqRef = useRef(0);
+  const drawSigRef = useRef('');
   const routeCbRef = useRef(onRoute);
   routeCbRef.current = onRoute;
+  const routeKeyRef = useRef(routeKey);
+  routeKeyRef.current = routeKey;
   const hotelStartRef = useRef(hotelStart);
   hotelStartRef.current = hotelStart;
   const focusRef = useRef(onFocus);
@@ -134,7 +142,7 @@ export default function BuilderMap({
   useEffect(() => {
     draw();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [stops, boatStops, allStops, start, startLabel]);
+  }, [stops, boatStops, allStops, start, startLabel, routeKey]);
 
   function draw() {
     const L = LRef.current;
@@ -142,7 +150,23 @@ export default function BuilderMap({
     const layer = layerRef.current;
     const routeLayer = routeRef.current;
     if (!L || !map || !layer || !routeLayer) return;
+    // Same selection, same start: never redraw. Redrawing cleared
+    // the tile layer's siblings on every parent render and showed
+    // a momentary tile glitch when an extra was re-toggled
+    // (live test, 2026-12-11).
+    const sig = JSON.stringify([
+      stops.map((x) => x.id),
+      boatStops.map((x) => x.id),
+      start,
+      startLabel,
+      hotelStartRef.current ?? false,
+    ]);
+    if (sig === drawSigRef.current) return;
+    drawSigRef.current = sig;
     const seq = ++seqRef.current;
+    // The container may have been hidden or resized since the last
+    // draw; without this Leaflet keeps stale tile positions.
+    map.invalidateSize();
     layer.clearLayers();
     routeLayer.clearLayers();
     const selectedIds = new Set(stops.map((s) => s.id));
@@ -225,7 +249,7 @@ export default function BuilderMap({
         .on('click', () => focusRef.current?.(s.id));
     });
     if (stops.length === 0) {
-      routeCbRef.current?.(null);
+      routeCbRef.current?.(null, routeKeyRef.current);
       // Nothing selected yet: frame the meeting point and all the pins
       // so the visitor sees the whole cluster at a glance.
       if (allStops.length > 0) {
@@ -244,9 +268,12 @@ export default function BuilderMap({
       }
       return;
     }
+    // Numbers from the previous selection must never sit next to
+    // the new one while the route loads (live test, 2026-12-11).
+    routeCbRef.current?.(null, routeKeyRef.current);
     // Immediate fallback line; replaced by the OSRM geometry on success.
     L.polyline(pts, { color: '#A07D2C', weight: 3, dashArray: '6 6' }).addTo(routeLayer);
-    map.fitBounds(L.latLngBounds(pts).pad(0.18));
+    map.fitBounds(L.latLngBounds(pts).pad(0.18)); // pts[0] is the start flag (hotel or Four Seasons)
     fetchRoute(seq, pts);
   }
 
@@ -264,27 +291,70 @@ export default function BuilderMap({
       if (seq !== seqRef.current) return; // a newer selection superseded this
       const latlngs = r.latlngs;
       routeLayer.clearLayers();
-      L.polyline(latlngs, { color: '#A07D2C', weight: 4 }).addTo(routeLayer);
-      map.fitBounds(L.latLngBounds(latlngs).pad(0.12));
-      const totalMinutes = r.minutes;
-      routeCbRef.current?.({ minutes: totalMinutes, meters: r.meters });
-      // Hotel-start rule (2026-11-30): when the route starts at the
-      // guest's hotel, the first leg is a taxi ride, not a walk.
-      // Walking legs of 15 min or less stay walking (the hotel is
-      // effectively in Sultanahmet). Longer legs use the OSRM car
-      // time calibrated x2.5 for Istanbul traffic, clamped to 15-45
-      // min and rounded up to the nearest 5; any car-lookup failure
-      // falls back to a flat 30 min. Cached per (hotel, first stop).
-      const walkLeg = r.firstLegMinutes;
-      if (!hotelStartRef.current || walkLeg === null || walkLeg <= 15 || pts.length < 2) return;
+      // Hotel start (guide meeting or car pickup): the first leg
+      // is transport, not walking. The walking numbers cover the
+      // stops only; the hotel leg is drawn dashed and its car time
+      // is reported separately, never inside WALKING TIME/DISTANCE
+      // (live test, 2026-12-11).
+      const hotelLeg =
+        hotelStartRef.current && pts.length >= 2 && r.firstLegMinutes !== null;
+      const walkMinutes = hotelLeg
+        ? Math.max(0, r.minutes - (r.firstLegMinutes ?? 0))
+        : r.minutes;
+      const walkMeters = hotelLeg
+        ? Math.max(0, r.meters - (r.firstLegMeters ?? 0))
+        : r.meters;
+      if (hotelLeg) {
+        L.polyline([pts[0], pts[1]], {
+          color: '#10283E',
+          weight: 3,
+          dashArray: '2 7',
+        }).addTo(routeLayer);
+      }
+      // Gold walking line covers the stops only: trim the hotel
+      // leg's geometry (everything before the point nearest the
+      // first stop) so the map never draws a walk from the hotel.
+      let walkLine = latlngs;
+      if (hotelLeg) {
+        let best = 0;
+        let bestD = Infinity;
+        latlngs.forEach(([la, ln], i) => {
+          const d = (la - pts[1][0]) ** 2 + (ln - pts[1][1]) ** 2;
+          if (d < bestD) { bestD = d; best = i; }
+        });
+        walkLine = latlngs.slice(best);
+      }
+      if (walkLine.length >= 2)
+        L.polyline(walkLine, { color: '#A07D2C', weight: 4 }).addTo(routeLayer);
+      // Frame the whole picture: route geometry plus the start
+      // flag itself, so the hotel flag is inside the bounds in
+      // hotel-meeting mode exactly as in car mode.
+      map.fitBounds(
+        L.latLngBounds([...latlngs, ...pts]).pad(0.12),
+      );
+      routeCbRef.current?.(
+        { minutes: walkMinutes, meters: walkMeters, carMinutes: null },
+        routeKeyRef.current,
+      );
+      if (!hotelLeg) return;
+      // Car time for the hotel leg: OSRM car route calibrated x2.5
+      // for Istanbul traffic, clamped to 15-45 min, rounded up to
+      // the nearest 5; failure falls back to a flat 30. A short
+      // hotel leg (15 min walk or less) is a quick hop, reported
+      // at its walking minutes. Cached per (hotel, first stop).
+      const walkLeg = r.firstLegMinutes ?? 0;
       const key = `${pts[0][0]},${pts[0][1]}|${pts[1][0]},${pts[1][1]}`;
       const applyLeg = (leg: number) => {
         if (seq !== seqRef.current) return;
-        routeCbRef.current?.({
-          minutes: totalMinutes - walkLeg + leg,
-          meters: r.meters,
-        });
+        routeCbRef.current?.(
+          { minutes: walkMinutes, meters: walkMeters, carMinutes: leg },
+          routeKeyRef.current,
+        );
       };
+      if (walkLeg <= 15) {
+        applyLeg(Math.max(5, walkLeg));
+        return;
+      }
       const cached = carLegCache.get(key);
       if (cached !== undefined) {
         applyLeg(cached);
@@ -313,7 +383,7 @@ export default function BuilderMap({
     } catch {
       if (seq !== seqRef.current) return;
       // Straight-line fallback stays on the map; no route info to add.
-      routeCbRef.current?.(null);
+      routeCbRef.current?.(null, routeKeyRef.current);
     }
   }
 
