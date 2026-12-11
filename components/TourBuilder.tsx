@@ -715,7 +715,7 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
   const basketMap = (
     <div className="tb-basket-map">
       <h4 className="tb-sub-title">{u.s4}</h4>
-      <p className="tb-sec-sub">{u.s4_sub}</p>
+      <p className="tb-sec-sub">{carOn ? u.s4_sub_car : u.s4_sub}</p>
       <BuilderMap
         stops={routeStops}
         boatStops={boatStops}
@@ -1592,7 +1592,6 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
             <span className="tb-sec-num">01</span> {u.s1}
           </h3>
           <p className="tb-voice">{u.voice_intro}</p>
-          <p className="tb-hero-lead tb-lead-down">{u.hero_lead}</p>
           <div className="tb-panel tb-step1">
             <span className="tb-field-label">{u.service_label}</span>
             <div className="tb-mode-grid" role="radiogroup" aria-label={u.service_label}>
@@ -1778,6 +1777,12 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
                 <span>{u.tickets_total_label}</span>
                 <span className="tb-line-amt">{fmtMoney('EUR', ticketsFeeTotal)}</span>
               </div>
+              {TOUR_EXTRAS.filter((ex) => ex.available !== false && extras[ex.id]).map((ex) => (
+                <div className="tb-line" key={ex.id}>
+                  <span>{ex.id === 'hotel-pickup' ? u.hotel_line : u[ex.titleKey]}</span>
+                  <span className="tb-line-amt">{fmtMoney('EUR', ex.price)}</span>
+                </div>
+              ))}
               <div className="tb-total-row">
                 <span>{u.total_label}</span>
                 <span className="tb-total-amt tb-total-pop" key={total}>
