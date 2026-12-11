@@ -16,6 +16,15 @@ const GUIDE_LINKS: Record<Locale, { best: string; cost: string; direct: string; 
   fr: { best: 'Meilleur guide privé à Istanbul', cost: "Prix d'un guide privé à Istanbul", direct: 'Réserver en direct ou via une plateforme', chinese: 'Guide sinophone à Istanbul' },
 };
 
+const DESIGNER_CREDIT: Record<Locale, { before: string; after: string }> = {
+  en: { before: 'Designed and developed by ', after: '' },
+  de: { before: 'Design und Entwicklung von ', after: '' },
+  zh: { before: '由 ', after: ' 设计与开发' },
+  tr: { before: '', after: ' tarafından tasarlandı ve geliştirildi' },
+  ru: { before: 'Дизайн и разработка: ', after: '' },
+  fr: { before: 'Conçu et développé par ', after: '' },
+};
+
 function IconTile({ children }: { children: React.ReactNode }) {
   return (
     <span className="ft-icon" aria-hidden="true">
@@ -170,6 +179,13 @@ export default function Footer({ locale, u }: { locale: Locale; u: any }) {
 
         <div className="ft-bottom">
           <span>&copy; {year} BYZIST</span>
+          <span className="ft-credit">
+            {DESIGNER_CREDIT[locale].before}
+            <a href={`https://www.hamedmohamed.dev/${locale === 'tr' ? 'tr' : 'en'}`} rel="author">
+              Hamed Mohamed
+            </a>
+            {DESIGNER_CREDIT[locale].after}
+          </span>
         </div>
       </div>
     </footer>
