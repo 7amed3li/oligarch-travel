@@ -4,6 +4,7 @@
 // only renders it. The same FAQ strings are mirrored into FAQPage
 // schema by the page (item 16 hygiene: verbatim, never markup-only).
 import type { TourFacts as TourFactsData } from '@/data/facts';
+import FaqAccordion from '@/components/FaqAccordion';
 
 export default function TourFacts({ facts }: { facts: TourFactsData }) {
   return (
@@ -36,14 +37,7 @@ export default function TourFacts({ facts }: { facts: TourFactsData }) {
       </ul>
 
       <h2 className="td-facts-h">{facts.faqTitle}</h2>
-      <div className="td-faq">
-        {facts.faq.map((f) => (
-          <div className="td-faq-item" key={f.q}>
-            <h3>{f.q}</h3>
-            <p>{f.a}</p>
-          </div>
-        ))}
-      </div>
+      <FaqAccordion items={facts.faq} />
     </div>
   );
 }

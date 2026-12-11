@@ -11,6 +11,7 @@ import { REQUEST_ONLY_TOURS, TOUR_ORDER, TOURS, TRUST, UI, type Locale } from '@
 import { fmtMoney } from '@/lib/cart';
 import { SECTION_LASTMOD, formatUpdatedDate, priceText } from '@/lib/seo';
 import AuthorByline from '@/components/AuthorByline';
+import FaqAccordion from '@/components/FaqAccordion';
 import { getPrices, priceOf } from '@/lib/prices';
 import { AGENCY_ID, PERSON_ID, SITE_URL, breadcrumbJsonLd, faqJsonLd, jsonLdString } from '@/lib/schema';
 
@@ -618,14 +619,7 @@ export default function GuideArticle({
           ))}
 
           <h2 className="ga-h2">{FAQ_TITLE[loc]}</h2>
-          <div className="td-faq">
-            {faq.map((f) => (
-              <div className="td-faq-item" key={f.q}>
-                <h3>{f.q}</h3>
-                <p>{f.a}</p>
-              </div>
-            ))}
-          </div>
+          <FaqAccordion items={faq} />
 
           <div className="di-article-foot">
             <p className="di-article-cta-line">{DISCOVER_PAGE[loc].ctaLine}</p>
