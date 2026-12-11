@@ -111,5 +111,32 @@
    "minGuests": 1,
    "maxGuests": 8
   }
- ]
+ ],
+ "builder": {
+  "guideFees": {
+   "3": 180,
+   "6": 235
+  },
+  "hotelFee": 25,
+  "carFrom": 35,
+  "foodPackage": 49,
+  "attractionTickets": {
+   "topkapi": {
+    "normal": 55,
+    "fast": 57.5
+   },
+   "hagia-sophia": {
+    "normal": 25,
+    "fast": 27.5
+   },
+   "basilica-cistern": {
+    "normal": 40,
+    "fast": 42.5
+   }
+  },
+  "groupPrices": {
+   "bosphorus": 500,
+   "bosphorus-vip": 700
+  }
+ }
 }

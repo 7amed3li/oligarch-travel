@@ -108,6 +108,7 @@ export default function CartProvider({ children }: { children: ReactNode }) {
             hotelName: typeof parsed.hotelName === 'string' ? parsed.hotelName : '',
             hotelAddr: typeof parsed.hotelAddr === 'string' ? parsed.hotelAddr : '',
             foodPkg: !!parsed.foodPkg,
+            guideOnly: !!parsed.guideOnly,
           });
         }
       }
@@ -175,7 +176,7 @@ export default function CartProvider({ children }: { children: ReactNode }) {
   // One basket, one count (Ergin, 2026-12-05): the fixed-tour items
   // plus the builder day plan, which counts as one basket entry once
   // it holds any place.
-  const count = items.length + (plan.sel.length > 0 ? 1 : 0);
+  const count = items.length + (plan.sel.length > 0 || plan.guideOnly ? 1 : 0);
 
   return (
     <Ctx.Provider value={{ items, count, meta, setMeta, plan, setPlan, clearPlan, currency, setCurrency, add, remove, update, clear }}>

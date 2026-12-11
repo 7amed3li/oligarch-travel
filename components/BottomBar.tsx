@@ -62,7 +62,7 @@ export default function BottomBar({ locale, u }: { locale: Locale; u: any }) {
   const planGuests = Math.min(8, Math.max(1, meta.people));
   const planTotal =
     plan.sel.length > 0
-      ? builderTotals(plan.sel, plan.duration, plan.extras, plan.foodPkg, planGuests).total
+      ? builderTotals(plan.guideOnly ? [] : plan.sel, plan.duration, plan.extras, plan.foodPkg, planGuests).total
       : 0;
   const total =
     (priceMap && items.length > 0

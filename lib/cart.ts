@@ -33,6 +33,7 @@ export interface BuilderPlan {
   hotelName: string;
   hotelAddr: string;
   foodPkg: boolean; // tasting package on the food-tour block in `sel`
+  guideOnly?: boolean; // agency / own programme: places and tickets skipped
 }
 export const EMPTY_PLAN: BuilderPlan = {
   duration: 3,
@@ -43,6 +44,7 @@ export const EMPTY_PLAN: BuilderPlan = {
   hotelName: '',
   hotelAddr: '',
   foodPkg: false,
+  guideOnly: false,
 };
 
 export const PREMIUM_CURRENCY = 'EUR';

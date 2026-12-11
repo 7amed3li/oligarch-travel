@@ -25,7 +25,16 @@ export interface TourPrice {
   // data/builder.ts for the tour builder, which prices separately.
   tastingPackage?: { amount: number; currency: string };
 }
+export interface BuilderPrices {
+  guideFees: Record<string, number>;
+  hotelFee: number;
+  carFrom: number;
+  foodPackage: number;
+  attractionTickets: Record<string, { normal: number; fast: number }>;
+  groupPrices: Record<string, number>;
+}
 export interface PriceConfig {
+  builder?: BuilderPrices;
   depositPercent: number;
   whatsapp: string;
   version?: number;

@@ -2309,3 +2309,14 @@ h3{font-family:var(--font-display),Georgia,'Times New Roman',serif;font-weight:6
 .topstrip .ts-time{color:#C6A15B;font-variant-numeric:tabular-nums}
 .topstrip .ts-sep{color:#C6A15B;opacity:.7}
 @media (max-width:640px){.topstrip{font-size:10px;gap:7px;padding:6px 8px}}
+
+/* Builder final version (2026-12-11): service-type choice, added
+   badge on every card, live total from step one, deposit sentence. */
+.tb-mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+@media(max-width:640px){.tb-mode-grid{grid-template-columns:1fr}}
+.tb-mode-big{font-weight:700;font-size:17px;color:var(--tb-navy);line-height:1.35}
+.tb-added-badge{display:inline-flex;align-items:center;gap:4px;margin-inline-start:10px;padding:2px 10px;border-radius:999px;background:var(--tb-navy);color:#fff;font-size:12px;font-weight:700;vertical-align:middle;white-space:nowrap}
+.tb-added-badge svg{width:12px;height:12px}
+.tb-live-total{margin-top:18px;padding:16px;border:1px solid var(--tb-line);border-radius:14px;background:#fff}
+.tb-meet-line{margin-top:14px;color:var(--tb-navy);font-size:15px;line-height:1.5}
+.tb-deposit-line{margin:16px 0 4px;color:var(--tb-navy);font-weight:600;line-height:1.55}

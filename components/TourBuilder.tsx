@@ -25,9 +25,8 @@ import {
 import type { PriceConfig, TourPrice } from '@/lib/prices';
 import { fmtDistance, planRemainingMinutes } from '@/lib/route';
 import Flag from './Flag';
-import FooterMeetingCard from './FooterMeetingCard';
 import { useCart } from './CartProvider';
-import { MEETING_DEFAULT, TOURS, UI as TOURS_UI } from '@/data/tours';
+import { TOURS, UI as TOURS_UI } from '@/data/tours';
 
 const BuilderMap = dynamic(() => import('./BuilderMap'), {
   ssr: false,
@@ -88,10 +87,6 @@ const LANGS: { code: GuideLang; label: string; en: string }[] = [
 // Ergin's start times (2026-12-03): the 10.00 start is offered only
 // on the 6-hour tour.
 const START_TIMES = ['8.30', '9.00', '9.30', '10.00'];
-
-// Shared empty stop list for the meeting step's location-only map:
-// a stable reference, so that map does not redraw on every render.
-const NO_STOPS: { id: string; name: string; lat: number; lng: number; closed?: boolean }[] = [];
 
 // The builder's selection items live in the shared basket plan
 // (lib/cart BuilderPlan); Sel is that item shape.
@@ -181,6 +176,18 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
     setPlan({ sel: typeof up === 'function' ? up(plan.sel) : up });
   const foodPkg = plan.foodPkg;
   const setFoodPkg = (v: boolean) => setPlan({ foodPkg: v });
+  // Final version (Ergin, 2026-12-11): agency / own-programme guests
+  // skip places and tickets and go straight to the booking request.
+  const guideOnly = !!plan.guideOnly;
+  const setGuideOnly = (v: boolean) => {
+    setPlan({ guideOnly: v });
+    if (v) {
+      window.setTimeout(
+        () => document.getElementById('tb-booking')?.scrollIntoView({ behavior: 'smooth' }),
+        80,
+      );
+    }
+  };
   // Price lookup for the fixed-tour items in the shared basket,
   // built from the server-passed price config (lib/prices itself is
   // server-only and cannot be imported into this client component).
@@ -203,7 +210,7 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
   const [requests, setRequests] = useState('');
-  const [sendState, setSendState] = useState<'idle' | 'sending' | 'sent' | 'error' | 'need' | 'needtime' | 'needhotel'>('idle');
+  const [sendState, setSendState] = useState<'idle' | 'needdate' | 'needtime' | 'needhotel'>('idle');
 
   // The native date input renders inconsistently on mobile (it can show as
   // a blank box), so the field's visible text is rendered by an overlay:
@@ -462,7 +469,7 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
   // never disagree on a number. `amount` is null only for the
   // info-only night tour, which renders its request wording.
   const totals = useMemo(
-    () => builderTotals(sel, duration, extras, foodPkg, guests),
+    () => builderTotals(guideOnly ? [] : sel, duration, extras, foodPkg, guests),
     [sel, duration, extras, foodPkg, guests],
   );
   const lines = totals.lines.map((l) => ({
@@ -571,22 +578,16 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
   // The itinerary attractions are always pinned on the map (the night
   // tour and the yachts have no fixed stop, so they are not pinned);
   // closed-day attractions keep their pin, dimmed (Ergin, 2026-11-30).
+  // Final version (2026-12-11): the booking map shows the meeting
+  // point and the chosen places only, no pin clutter.
   const mapAllStops = useMemo(
     () =>
-      ATTRACTIONS.filter(
-        (a) => (a.kind === 'ticket' || a.kind === 'free') && !a.addonOnly,
-      ).map((a) => ({
-        id: a.id,
-        // Map pins use the short label when one exists (audit #6):
-        // the full Hippodrome name wrapped over three lines and
-        // covered its own pin.
-        name: a.content[locale].pin ?? a.content[locale].name,
-        lat: a.lat,
-        lng: a.lng,
-        closed: isClosedDay(a),
+      routeStops.map((st) => ({
+        ...st,
+        name: attractionById(st.id)?.content[locale].pin ?? st.name,
+        closed: false,
       })),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [locale, tourDay],
+    [routeStops, locale],
   );
   // The route always starts at the fixed meeting point: the hotel
   // extra changes where Ergin meets the guest, not where the
@@ -659,9 +660,13 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
   // carries the fields exactly as filled. 'closed' scrolls to the
   // guard instead of setting an error state, as the email path has
   // always done.
-  function checkSend(
-    withContact: boolean,
-  ): 'ok' | 'closed' | 'needtime' | 'needhotel' | 'need' {
+  function checkSend(): 'ok' | 'closed' | 'needdate' | 'needtime' | 'needhotel' {
+    if (!date) {
+      document
+        .getElementById('tb-date')
+        ?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return 'needdate';
+    }
     if (closedConflicts.length > 0) {
       document
         .getElementById('tb-closed-guard')
@@ -675,9 +680,6 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
         ?.scrollIntoView({ behavior: 'smooth', block: 'center' });
       return 'needhotel';
     }
-    if (withContact && (!name.trim() || (!email.trim() && !fullPhone))) {
-      return 'need';
-    }
     return 'ok';
   }
 
@@ -685,6 +687,28 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
   // the fixed tours in the cart, exactly as the email path has
   // always assembled it. Both send paths use it, so a guest with a
   // mixed basket never has to leave the builder to send.
+  // Google Maps link with the meeting point and every chosen stop,
+  // so Ergin and the guest open the same route (2026-12-11).
+  function mapLink(): string {
+    const origin = `${START_POINT.lat},${START_POINT.lng}`;
+    if (routeStops.length === 0) {
+      return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+        'Four Seasons Hotel Istanbul at Sultanahmet',
+      )}`;
+    }
+    const dest = routeStops[routeStops.length - 1];
+    const way = routeStops
+      .slice(0, -1)
+      .map((st) => `${st.lat},${st.lng}`)
+      .join('|');
+    return (
+      `https://www.google.com/maps/dir/?api=1&origin=${origin}` +
+      `&destination=${dest.lat},${dest.lng}` +
+      (way ? `&waypoints=${encodeURIComponent(way)}` : '') +
+      '&travelmode=walking'
+    );
+  }
+
   function buildRequestText(): string {
     const L: string[] = ['NEW TOUR BUILDER REQUEST: BYZIST website', ''];
     L.push(`Tour duration: ${duration} hours (private guide ${fmtMoney('EUR', GUIDE_FEES[duration])} / group)`);
@@ -692,14 +716,26 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
     L.push(`Start time: ${startTime}`);
     L.push(`Guests: ${guests}`);
     L.push(`Guide language: ${LANGS.find((l) => l.code === lang)?.en || 'English'}`);
+    L.push(
+      guideOnly
+        ? 'Service: GUIDE ONLY (agency or own programme, places and tickets handled by the guest)'
+        : 'Service: custom day built on the website',
+    );
     L.push('Meeting point: In front of Four Seasons Hotel Istanbul at Sultanahmet (free)');
     if (hotelOn && hotelExtra) {
       L.push(`Tour extra: hotel meeting (+${fmtMoney('EUR', hotelExtra.price)} / group)`);
       L.push(`Hotel: ${hotelName.trim()}`);
       L.push(`Hotel address: ${hotelAddr.trim() || '-'}`);
     }
+    if (extras['vehicle-transfer']) {
+      const car = TOUR_EXTRAS.find((e) => e.id === 'vehicle-transfer');
+      L.push(
+        `Tour extra: private car (from ${fmtMoney('EUR', car?.price ?? 0)} / group, cash on the tour day)`,
+      );
+    }
     L.push('', 'Itinerary:');
-    if (lines.length === 0) L.push('(no attractions selected)');
+    if (guideOnly) L.push('(guide only, own programme)');
+    else if (lines.length === 0) L.push('(no attractions selected)');
     lines.forEach((l, i) => {
       const en = l.a.content.en;
       if (l.a.kind === 'ticket' && l.sel.ticket) {
@@ -726,6 +762,10 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
       }
     });
     L.push('', `Estimated total: ${fmtMoney('EUR', total)}`);
+    L.push(
+      `Deposit to confirm (${prices.depositPercent}%): ${fmtMoney('EUR', Math.round(total * prices.depositPercent) / 100)}`,
+    );
+    L.push('', 'Meeting point and route map:', mapLink());
     // One basket (Ergin, 2026-12-05): fixed tours added from their
     // pages ride in the SAME basket and the SAME request.
     if (cartItems.length > 0) {
@@ -763,33 +803,9 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
     return L.join('\n');
   }
 
-  async function submit() {
-    if (sendState === 'sending') return;
-    const check = checkSend(true);
-    if (check !== 'ok') {
-      if (check !== 'closed') setSendState(check);
-      return;
-    }
-    setSendState('sending');
-    try {
-      const res = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: name.trim(),
-          reach: email.trim() || fullPhone,
-          message: buildRequestText(),
-        }),
-      });
-      const data = await res.json().catch(() => ({}));
-      setSendState(res.ok && data?.ok ? 'sent' : 'error');
-    } catch {
-      setSendState('error');
-    }
-  }
 
   function submitWhatsApp() {
-    const check = checkSend(false);
+    const check = checkSend();
     if (check !== 'ok') {
       if (check !== 'closed') setSendState(check);
       return;
@@ -827,7 +843,7 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
       window.setTimeout(() => scrollToId(id), 60);
     };
     return (
-      sel.length > 0 && (
+      (sel.length > 0 || guideOnly) && (
         <div className="tb-sum-head">
           <p className="tb-sum-head-line">
             {u.summary_tour} · {u.guests_count.replace('{n}', String(guests))}
@@ -932,7 +948,7 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
   // section panel (desktop sidebar / mobile flow) and the mobile
   // basket sheet that opens from the sticky bottom bar. Same state
   // and handlers, so both always show the same basket.
-  const renderBasketInner = (inSheet: boolean, extras?: ReactNode) => (
+  const renderBasketInner = (inSheet: boolean, extraBlock?: ReactNode) => (
     <>
             {renderSummaryHeader(inSheet)}
             {/* Inline editors, sheet only (Hamed, 2026-12-05): the
@@ -1133,12 +1149,12 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
               <span>{u.tickets_total_label}</span>
               <span className="tb-line-amt">{fmtMoney('EUR', ticketsFeeTotal)}</span>
             </div>
-            {hotelOn && hotelExtra && (
-              <div className="tb-line">
-                <span>{u.hotel_line}</span>
-                <span className="tb-line-amt">{fmtMoney('EUR', hotelExtra.price)}</span>
+            {TOUR_EXTRAS.filter((ex) => ex.available !== false && extras[ex.id]).map((ex) => (
+              <div className="tb-line" key={ex.id}>
+                <span>{ex.id === 'hotel-pickup' ? u.hotel_line : u[ex.titleKey]}</span>
+                <span className="tb-line-amt">{fmtMoney('EUR', ex.price)}</span>
               </div>
-            )}
+            ))}
             <div className="tb-total-row">
               <span>{u.total_label}</span>
               <span className="tb-total-amt tb-total-pop" key={total}>{fmtMoney('EUR', total)}</span>
@@ -1183,7 +1199,7 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
               </p>
             )}
             {cartAlso}
-            {extras}
+            {extraBlock}
             <button
               type="button"
               className="tb-review-btn"
@@ -1334,12 +1350,12 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
         <span>{u.tickets_total_label}</span>
         <span className="tb-line-amt">{fmtMoney('EUR', ticketsFeeTotal)}</span>
       </div>
-      {hotelOn && hotelExtra && (
-        <div className="tb-line">
-          <span>{u.hotel_line}</span>
-          <span className="tb-line-amt">{fmtMoney('EUR', hotelExtra.price)}</span>
+      {TOUR_EXTRAS.filter((ex) => ex.available !== false && extras[ex.id]).map((ex) => (
+        <div className="tb-line" key={ex.id}>
+          <span>{ex.id === 'hotel-pickup' ? u.hotel_line : u[ex.titleKey]}</span>
+          <span className="tb-line-amt">{fmtMoney('EUR', ex.price)}</span>
         </div>
-      )}
+      ))}
       <div className="tb-total-row">
         <span>{u.total_label}</span>
         <span className="tb-total-amt tb-total-pop" key={total}>
@@ -1390,112 +1406,218 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
       </div>
 
       <div className="wrap">
-        {/* ---------- 01 Step 1: How much time do you have ---------- */}
-        <section className="tb-sec" id="tb-duration" aria-label={u.time_q}>
+        {/* ---------- 01 Your tour details first (final version,
+            Ergin 2026-12-11): date, start time, guests, guide
+            language, duration and service type before places, so
+            closed days are known before the day is built. The live
+            estimated total, tickets included, shows from here. --- */}
+        <section className="tb-sec" id="tb-details" aria-label={u.s1}>
           <h3 className="tb-sec-title">
-            <span className="tb-sec-num">01</span> {u.time_q}
+            <span className="tb-sec-num">01</span> {u.s1}
           </h3>
-          <p className="tb-sec-sub">{u.time_sub}</p>
-          <p className="tb-voice">{u.voice_time}</p>
+          <p className="tb-voice">{u.voice_intro}</p>
           <div className="tb-panel">
-            <div className="tb-duration-grid">
-              {([3, 6] as const).map((h) => (
-                <button
-                  key={h}
-                  type="button"
-                  className={`tb-duration-card${duration === h ? ' on' : ''}`}
-                  onClick={() => setDuration(h)}
-                  aria-pressed={duration === h}
-                >
-                  {duration === h && (
-                    <span className="tb-selected">
-                      <CheckIcon /> {u.selected}
-                    </span>
-                  )}
-                  <span className="tb-duration-big">
-                    {u.max_word} {h} {u.hours_word}
+            <div className="tb-mode-grid" role="radiogroup" aria-label={u.s1}>
+              <button
+                type="button"
+                className={`tb-duration-card${!guideOnly ? ' on' : ''}`}
+                onClick={() => setGuideOnly(false)}
+                aria-pressed={!guideOnly}
+              >
+                {!guideOnly && (
+                  <span className="tb-selected">
+                    <CheckIcon /> {u.selected}
                   </span>
-                  <span className="tb-duration-price">{fmtMoney('EUR', GUIDE_FEES[h])}</span>
-                  <span className="tb-duration-upto">{u.dur_upto}</span>
+                )}
+                <span className="tb-mode-big">{u.mode_build}</span>
+              </button>
+              <button
+                type="button"
+                className={`tb-duration-card${guideOnly ? ' on' : ''}`}
+                onClick={() => setGuideOnly(true)}
+                aria-pressed={guideOnly}
+              >
+                {guideOnly && (
+                  <span className="tb-selected">
+                    <CheckIcon /> {u.selected}
+                  </span>
+                )}
+                <span className="tb-mode-big">{u.mode_guide}</span>
+              </button>
+            </div>
+            {guideOnly && <p className="tb-note">{u.mode_guide_note}</p>}
+            <div className="tb-field">
+              <label htmlFor="tb-date">{u.date_label}</label>
+              <div className="tb-date">
+                <span className="tb-date-icon">
+                  <CalendarIcon />
+                </span>
+                <input
+                  id="tb-date"
+                  type="date"
+                  min={new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/Istanbul' })}
+                  lang={locale === 'en' ? 'en-GB' : locale}
+                  value={date}
+                  onChange={(e) => setDate(e.target.value)}
+                  // F20 (cycle 48): the native date input only opens
+                  // its calendar when the (invisible) picker indicator
+                  // is clicked; a click elsewhere on the field only
+                  // focuses it. Open the picker on any click.
+                  onClick={(e) => {
+                    const el = e.currentTarget as HTMLInputElement & {
+                      showPicker?: () => void;
+                    };
+                    try {
+                      el.showPicker?.();
+                    } catch {
+                      // Picker already open, or no picker: ignore.
+                    }
+                  }}
+                />
+                <span className={`tb-date-text${date ? ' set' : ''}`} aria-hidden="true">
+                  {date ? dateText : u.date_hint}
+                </span>
+              </div>
+            </div>
+            {closedConflicts.length > 0 && (
+              <div id="tb-closed-guard">
+                {closedConflicts.map((a) => (
+                  <div className="tb-closed-guard" role="alert" key={a.id}>
+                    <p>
+                      {(a.id === 'grand-bazaar'
+                        ? u.closed_guard_sun
+                        : u.closed_guard_tue
+                      ).replace('{name}', a.content[locale].name)}
+                    </p>
+                    <button
+                      type="button"
+                      className="tb-remove-btn"
+                      onClick={() => remove(a.id)}
+                    >
+                      {u.remove_btn}
+                    </button>
+                  </div>
+                ))}
+              </div>
+            )}
+            <div className="tb-field" id="tb-start">
+              <span className="tb-field-label">{u.start_label}</span>
+              <div className="tb-lang-grid tb-start-grid">
+                {START_TIMES.map((t) => {
+                  const only6 = t === '10.00';
+                  const off = only6 && duration === 3;
+                  return (
+                    <button
+                      key={t}
+                      type="button"
+                      className={`tb-lang-card${startTime === t ? ' on' : ''}`}
+                      onClick={() => setStartTime(t)}
+                      disabled={off}
+                      aria-pressed={startTime === t}
+                    >
+                      {t}
+                      {only6 && <span className="tb-start-hint">{u.start_only6}</span>}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+            <div className="tb-field">
+              <span className="tb-field-label">{u.lang_label}</span>
+              <div className="tb-lang-grid">
+                {LANGS.map((l) => (
+                  <button
+                    key={l.code}
+                    type="button"
+                    className={`tb-lang-card${lang === l.code ? ' on' : ''}`}
+                    onClick={() => setLang(l.code)}
+                    aria-pressed={lang === l.code}
+                  >
+                    <Flag code={l.code} />
+                    {l.label}
+                  </button>
+                ))}
+              </div>
+              <p className="tb-note">{u.lang_guides_note}</p>
+            </div>
+            <div className="tb-field" id="tb-guests">
+              <span className="tb-field-label">{u.guests_label}</span>
+              <div className="tb-stepper">
+                <button
+                  type="button"
+                  aria-label="−"
+                  onClick={() => setGuests((g) => Math.max(1, g - 1))}
+                  disabled={guests <= 1}
+                >
+                  −
                 </button>
-              ))}
+                <span className="tb-stepper-val">{guests}</span>
+                <button
+                  type="button"
+                  aria-label="+"
+                  onClick={() => setGuests((g) => Math.min(8, g + 1))}
+                  disabled={guests >= 8}
+                >
+                  +
+                </button>
+              </div>
+              <p className="tb-note">{u.guests_note}</p>
             </div>
-            <p className="tb-fee-disclaimer">{u.fee_disclaimer}</p>
-          </div>
-        </section>
-
-        {/* ---------- 02 Step 2: How many guests ---------- */}
-        <section className="tb-sec" id="tb-guests" aria-label={u.guests_label}>
-          <h3 className="tb-sec-title">
-            <span className="tb-sec-num">02</span> {u.guests_label}
-          </h3>
-          <p className="tb-voice">{u.voice_guests}</p>
-          <div className="tb-panel">
-            <div className="tb-stepper">
-              <button
-                type="button"
-                aria-label="−"
-                onClick={() => setGuests((g) => Math.max(1, g - 1))}
-                disabled={guests <= 1}
-              >
-                −
-              </button>
-              <span className="tb-stepper-val">{guests}</span>
-              <button
-                type="button"
-                aria-label="+"
-                onClick={() => setGuests((g) => Math.min(8, g + 1))}
-                disabled={guests >= 8}
-              >
-                +
-              </button>
+            <div className="tb-field" id="tb-duration">
+              <span className="tb-field-label">{u.time_q}</span>
+              <div className="tb-duration-grid">
+                {([3, 6] as const).map((h) => (
+                  <button
+                    key={h}
+                    type="button"
+                    className={`tb-duration-card${duration === h ? ' on' : ''}`}
+                    onClick={() => setDuration(h)}
+                    aria-pressed={duration === h}
+                  >
+                    {duration === h && (
+                      <span className="tb-selected">
+                        <CheckIcon /> {u.selected}
+                      </span>
+                    )}
+                    <span className="tb-duration-big">
+                      {h} {u.hours_word}
+                    </span>
+                    <span className="tb-duration-price">{fmtMoney('EUR', GUIDE_FEES[h])}</span>
+                    <span className="tb-duration-upto">{u.dur_upto}</span>
+                  </button>
+                ))}
+              </div>
+              <p className="tb-fee-disclaimer">{u.fee_disclaimer}</p>
             </div>
-            <p className="tb-note">{u.guests_note}</p>
+            <div className="tb-live-total" aria-live="polite">
+              <div className="tb-line">
+                <span>{u.guide_line.replace('{h}', String(duration))}</span>
+                <span className="tb-line-amt">{fmtMoney('EUR', GUIDE_FEES[duration])}</span>
+              </div>
+              <div className="tb-line">
+                <span>{u.tickets_total_label}</span>
+                <span className="tb-line-amt">{fmtMoney('EUR', ticketsFeeTotal)}</span>
+              </div>
+              <div className="tb-total-row">
+                <span>{u.total_label}</span>
+                <span className="tb-total-amt tb-total-pop" key={total}>
+                  {fmtMoney('EUR', total)}
+                </span>
+              </div>
+              <p className="tb-note">{u.live_total_note}</p>
+            </div>
+            <p className="tb-meet-line">
+              <span className="tb-meet-badge">{u.free_badge}</span> {u.s2_fixed}:{' '}
+              {u.meet_guide_desc}
+            </p>
           </div>
         </section>
 
-        {/* ---------- 03 Step 3: Meeting point. Fixed since
-            2026-12-04 (Ergin): always Sultanahmet, in front of the
-            Four Seasons. Information only, no choice; meeting at the
-            guest's hotel is a paid extra in the booking step (06).
-            The location map here only shows the meeting point; the
-            itinerary route map lives in the basket, step 05. ---------- */}
-        <section className="tb-sec" id="tb-meeting" aria-label={u.s2_fixed}>
-          <h3 className="tb-sec-title">
-            <span className="tb-sec-num">03</span> {u.s2_fixed}
-          </h3>
-          <p className="tb-voice">{u.voice_meet}</p>
-          <div className="tb-meet-info">
-            <span className="tb-meet-badge">{u.free_badge}</span>
-            <span className="tb-meet-title">{u.meet_guide_title}</span>
-            <span className="tb-meet-desc">
-              <span className="tb-meet-line">{u.meet_guide_desc}</span>
-              <span className="tb-meet-line">{u.meet_guide_line2}</span>
-            </span>
-          </div>
-          <div className="tb-hotel-map">
-            <BuilderMap
-              stops={NO_STOPS}
-              boatStops={NO_STOPS}
-              allStops={NO_STOPS}
-              start={START_POINT}
-              startLabel={u.map_start_fs}
-            />
-          </div>
-          <div className="tb-meeting-card">
-            <FooterMeetingCard
-              locale={locale}
-              address={MEETING_DEFAULT[locale]}
-              meetingNote={TOURS_UI[locale].meeting}
-              label={TOURS_UI[locale].meeting_label}
-            />
-          </div>
-        </section>
-
-        {/* ---------- 04 Step 4: Add places you want to visit ---------- */}
+        {/* ---------- 02 Places (skipped for guide-only) ---------- */}
+        {!guideOnly && (
         <section className="tb-sec" id="itinerary" aria-label={u.s3}>
           <h3 className="tb-sec-title">
-            <span className="tb-sec-num">04</span> {u.s3}
+            <span className="tb-sec-num">02</span> {u.s3}
           </h3>
           <p className="tb-sec-sub">{u.s3_sub}</p>
           <p className="tb-voice">{u.voice_places}</p>
@@ -1535,7 +1657,14 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
                       </span>
                     )}
                     <span className="tb-card-main">
-                      <span className="tb-card-name">{c.name}</span>
+                      <span className="tb-card-name">
+                        {c.name}
+                        {added && (
+                          <span className="tb-added-badge">
+                            <CheckIcon /> {u.quick_added}
+                          </span>
+                        )}
+                      </span>
                       <span className="tb-card-short">{c.short}</span>
                       <span className="tb-card-meta">
                         {a.kind !== 'request' && (
@@ -1738,118 +1867,26 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
           </div>
         </section>
 
-        {/* ---------- 05 Step 5: Basket, with the tour map inside ---------- */}
+        )}
+        {/* ---------- 03 Basket ---------- */}
+        {!guideOnly && (
         <section className="tb-sec" id="tb-basket" aria-label={u.s5}>
           <h3 className="tb-sec-title">
-            <span className="tb-sec-num">05</span> {u.s5}
+            <span className="tb-sec-num">03</span> {u.s5}
           </h3>
-          <div className="tb-basket">{renderBasketInner(false, basketMap)}</div>
-
+          <div className="tb-basket">{renderBasketInner(false)}</div>
         </section>
+        )}
 
-        {/* ---------- 06 Booking request ---------- */}
+        {/* ---------- Booking request, map at the bottom ---------- */}
         <section className="tb-sec" id="tb-booking" aria-label={u.s6}>
           <h3 className="tb-sec-title">
-            <span className="tb-sec-num">06</span> {u.s6}
+            <span className="tb-sec-num">{guideOnly ? '02' : '04'}</span> {u.s6}
           </h3>
           <p className="tb-sec-sub">{u.s6_sub}</p>
           <p className="tb-voice">{u.voice_book}</p>
           <div className="tb-book-grid">
           <div className="tb-form">
-            <div className="tb-field">
-              <label htmlFor="tb-date">{u.date_label}</label>
-              <div className="tb-date">
-                <span className="tb-date-icon">
-                  <CalendarIcon />
-                </span>
-                <input
-                  id="tb-date"
-                  type="date"
-                  min={new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/Istanbul' })}
-                  lang={locale === 'en' ? 'en-GB' : locale}
-                  value={date}
-                  onChange={(e) => setDate(e.target.value)}
-                  // F20 (cycle 48): the native date input only opens
-                  // its calendar when the (invisible) picker indicator
-                  // is clicked; a click elsewhere on the field only
-                  // focuses it. Open the picker on any click.
-                  onClick={(e) => {
-                    const el = e.currentTarget as HTMLInputElement & {
-                      showPicker?: () => void;
-                    };
-                    try {
-                      el.showPicker?.();
-                    } catch {
-                      // Picker already open, or no picker: ignore.
-                    }
-                  }}
-                />
-                <span className={`tb-date-text${date ? ' set' : ''}`} aria-hidden="true">
-                  {date ? dateText : u.date_hint}
-                </span>
-              </div>
-            </div>
-            {closedConflicts.length > 0 && (
-              <div id="tb-closed-guard">
-                {closedConflicts.map((a) => (
-                  <div className="tb-closed-guard" role="alert" key={a.id}>
-                    <p>
-                      {(a.id === 'grand-bazaar'
-                        ? u.closed_guard_sun
-                        : u.closed_guard_tue
-                      ).replace('{name}', a.content[locale].name)}
-                    </p>
-                    <button
-                      type="button"
-                      className="tb-remove-btn"
-                      onClick={() => remove(a.id)}
-                    >
-                      {u.remove_btn}
-                    </button>
-                  </div>
-                ))}
-              </div>
-            )}
-            <div className="tb-field" id="tb-start">
-              <span className="tb-field-label">{u.start_label}</span>
-              <div className="tb-lang-grid tb-start-grid">
-                {START_TIMES.map((t) => {
-                  const only6 = t === '10.00';
-                  const off = only6 && duration === 3;
-                  return (
-                    <button
-                      key={t}
-                      type="button"
-                      className={`tb-lang-card${startTime === t ? ' on' : ''}`}
-                      onClick={() => setStartTime(t)}
-                      disabled={off}
-                      aria-pressed={startTime === t}
-                    >
-                      {t}
-                      {only6 && <span className="tb-start-hint">{u.start_only6}</span>}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-            <div className="tb-field">
-              <span className="tb-field-label">{u.lang_label}</span>
-              <div className="tb-lang-grid">
-                {LANGS.map((l) => (
-                  <button
-                    key={l.code}
-                    type="button"
-                    className={`tb-lang-card${lang === l.code ? ' on' : ''}`}
-                    onClick={() => setLang(l.code)}
-                    aria-pressed={lang === l.code}
-                  >
-                    <Flag code={l.code} />
-                    {l.label}
-                  </button>
-                ))}
-              </div>
-              <p className="tb-note">{u.lang_guides_note}</p>
-            </div>
             <div className="tb-grid2">
               <div className="tb-field">
                 <label htmlFor="tb-name">{u.f_name}</label>
@@ -1931,12 +1968,13 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
                         />
                         <span className="tb-ticket-name">{u[ex.titleKey]}</span>
                         <span className="tb-ticket-price">
-                          +{fmtMoney('EUR', ex.price)} {u.per_group}
+                          {ex.id === 'vehicle-transfer' ? `${u.from_word} ` : '+'}
+                          {fmtMoney('EUR', ex.price)} {u.per_group}
                         </span>
                       </label>
                       {ex.descKeys.map((k) => (
                         <p className="tb-opt-desc" key={k}>
-                          {u[k]}
+                          {String(u[k]).replace('{price}', fmtMoney('EUR', ex.price))}
                         </p>
                       ))}
                       {ex.id === 'hotel-pickup' && on && (
@@ -1967,14 +2005,15 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
                 })}
               </div>
             </div>
-            <button
-              type="button"
-              className="tb-send-btn"
-              onClick={submit}
-              disabled={sendState === 'sending' || closedConflicts.length > 0}
-            >
-              {sendState === 'sending' ? u.sending : u.send_btn}
-            </button>
+            {basketMap}
+            <p className="tb-deposit-line">
+              {u.deposit_line
+                .replace('{percent}', String(prices.depositPercent))
+                .replace(
+                  '{amount}',
+                  fmtMoney('EUR', Math.round(total * prices.depositPercent) / 100),
+                )}
+            </p>
             <button
               type="button"
               className="tb-send-btn tb-send-wa"
@@ -1983,19 +2022,9 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
             >
               {u.send_wa_btn}
             </button>
-            {sendState === 'sent' && (
-              <p className="tb-form-ok" role="status">
-                {u.sent_msg}
-              </p>
-            )}
-            {sendState === 'error' && (
+            {sendState === 'needdate' && (
               <p className="tb-form-err" role="alert">
-                {u.error_msg}
-              </p>
-            )}
-            {sendState === 'need' && (
-              <p className="tb-form-err" role="alert">
-                {u.need_contact}
+                {u.need_date}
               </p>
             )}
             {sendState === 'needtime' && (
@@ -2046,7 +2075,7 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
           <b key={total} className="tb-total-pop">{fmtMoney('EUR', total)}</b>
           <span>
             {fmtMoney('EUR', GUIDE_FEES[duration])} {u.guide_fee_word} ·{' '}
-            {sel.length} {cartPlaceWord(sel.length)} ·{' '}
+            {guideOnly ? u.mode_guide : `${sel.length} ${cartPlaceWord(sel.length)}`} ·{' '}
             {u.time_left_cart.replace('{t}', fmtTime(Math.max(0, remainingMinutes)))}
           </span>
         </div>

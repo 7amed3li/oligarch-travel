@@ -10,6 +10,7 @@ import {
   FOOD_PACKAGE_EUR,
   FOOD_TOUR_ID,
   GUIDE_FEES,
+  START_POINT,
   TOUR_EXTRAS,
   builderTotals,
 } from '@/data/builder';
@@ -72,7 +73,6 @@ export default function BookingClient({
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
-  const [mailState, setMailState] = useState<'idle' | 'sending' | 'sent' | 'error' | 'need'>('idle');
   const [country, setCountry] = useState(DIAL_CODES[0]);
   const [ccOpen, setCcOpen] = useState(false);
   const [ccQuery, setCcQuery] = useState('');
@@ -116,10 +116,10 @@ export default function BookingClient({
     }
     return n === 1 && bu.place_one !== bu.place_many ? bu.place_one : bu.places_word;
   };
-  const planActive = plan.sel.length > 0;
+  const planActive = plan.sel.length > 0 || !!plan.guideOnly;
   const planGuests = Math.min(8, Math.max(1, meta.people));
   const pt = useMemo(
-    () => builderTotals(plan.sel, plan.duration, plan.extras, plan.foodPkg, planGuests),
+    () => builderTotals(plan.guideOnly ? [] : plan.sel, plan.duration, plan.extras, plan.foodPkg, planGuests),
     [plan, planGuests],
   );
   const planHotel = TOUR_EXTRAS.find((e) => e.id === 'hotel-pickup');
@@ -236,7 +236,36 @@ export default function BookingClient({
         if (plan.hotelName) L.push(`   Hotel: ${plan.hotelName}`);
         if (plan.hotelAddr) L.push(`   Hotel address: ${plan.hotelAddr}`);
       }
+      if (plan.guideOnly) {
+        L.push('   Service: GUIDE ONLY (agency or own programme, places and tickets handled by the guest)');
+      }
+      if (plan.extras['vehicle-transfer']) {
+        const car = TOUR_EXTRAS.find((e) => e.id === 'vehicle-transfer');
+        L.push(`   Tour extra: private car (from ${fmtMoney('EUR', car?.price ?? 0)} / group, cash on the tour day)`);
+      }
       L.push(`   Day plan total: ${fmtMoney('EUR', pt.total)}`);
+      L.push('   Meeting point: In front of Four Seasons Hotel Istanbul at Sultanahmet (free)');
+      const stops = plan.guideOnly
+        ? []
+        : pt.lines
+            .filter((l) => l.a.kind === 'ticket' || l.a.kind === 'free')
+            .map((l) => l.a);
+      if (stops.length === 0) {
+        L.push(
+          '   Meeting point map: https://www.google.com/maps/search/?api=1&query=' +
+            encodeURIComponent('Four Seasons Hotel Istanbul at Sultanahmet'),
+        );
+      } else {
+        const dest = stops[stops.length - 1];
+        const way = stops.slice(0, -1).map((a) => `${a.lat},${a.lng}`).join('|');
+        L.push(
+          '   Meeting point and route map: https://www.google.com/maps/dir/?api=1' +
+            `&origin=${START_POINT.lat},${START_POINT.lng}` +
+            `&destination=${dest.lat},${dest.lng}` +
+            (way ? `&waypoints=${encodeURIComponent(way)}` : '') +
+            '&travelmode=walking',
+        );
+      }
     }
     const LANG_EN: Record<string, string> = { en: 'English', de: 'German', zh: 'Chinese', tr: 'Turkish', ru: 'Russian', fr: 'French' };
     L.push('', `Tour language: ${LANG_EN[plan.lang || meta.lang] || 'English'}`);
@@ -253,6 +282,9 @@ export default function BookingClient({
         0,
       );
       L.push('', `Combined total: ${fmtMoney('EUR', cartEUR + pt.total)}`);
+      L.push(
+        `Deposit to confirm (${prices.depositPercent}%): ${fmtMoney('EUR', Math.round((cartEUR + pt.total) * prices.depositPercent) / 100)}`,
+      );
     }
     if (name) L.push('', `Name: ${name}`);
     const rawPhone = phone.trim();
@@ -289,39 +321,6 @@ export default function BookingClient({
     );
   }
 
-  // Second send mechanic on the same basket (Ergin, 2026-12-05):
-  // the email request the builder has always used, now carrying the
-  // entire unified basket. The guest picks at this final step.
-  async function sendEmail() {
-    if (mailState === 'sending') return;
-    if (planHotelInvalid()) return;
-    const rawPhone = phone.trim();
-    const fullPhone = rawPhone
-      ? rawPhone.startsWith('+')
-        ? rawPhone
-        : `${country.dial} ${rawPhone.replace(/^0+/, '')}`
-      : '';
-    if (!name.trim() || (!email.trim() && !fullPhone)) {
-      setMailState('need');
-      return;
-    }
-    setMailState('sending');
-    try {
-      const res = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: name.trim(),
-          reach: email.trim() || fullPhone,
-          message: buildMessage(),
-        }),
-      });
-      const data = await res.json().catch(() => ({}));
-      setMailState(res.ok && data?.ok ? 'sent' : 'error');
-    } catch {
-      setMailState('error');
-    }
-  }
 
   if (items.length === 0 && !planActive) {
     return (
@@ -506,12 +505,12 @@ export default function BookingClient({
                           }
                         />
                         <span>
-                          {bu[ex.titleKey]}: +{fmtMoney('EUR', ex.price)} {bu.per_group}
+                          {bu[ex.titleKey]}: {ex.id === 'vehicle-transfer' ? `${bu.from_word} ` : '+'}{fmtMoney('EUR', ex.price)} {bu.per_group}
                         </span>
                       </label>
                       {ex.descKeys.map((k) => (
                         <p className="small" key={k}>
-                          {bu[k]}
+                          {String(bu[k]).replace('{price}', fmtMoney('EUR', ex.price))}
                         </p>
                       ))}
                       {ex.id === 'hotel-pickup' && on && (
@@ -802,7 +801,17 @@ export default function BookingClient({
       </div>
       <aside className="totals">
         {(() => {
-          const dt = displayTotals(items, byId, prices.depositPercent);
+          const dt0 = displayTotals(items, byId, prices.depositPercent);
+          const planEUR = planActive ? pt.total : 0;
+          const dt = {
+            subtotal: dt0.subtotal + planEUR,
+            deposit:
+              Math.round((dt0.subtotal + planEUR) * prices.depositPercent) / 100,
+            remainder:
+              dt0.subtotal +
+              planEUR -
+              Math.round((dt0.subtotal + planEUR) * prices.depositPercent) / 100,
+          };
           return (
             <div>
               {/* One headline total for the whole basket (Ergin,
@@ -810,7 +819,7 @@ export default function BookingClient({
                   fixed-only with the plan appended below. */}
               <div className="trow">
                 <span>{u.total}</span>
-                <span>{fmtMoneyD('EUR', dt.subtotal + (planActive ? pt.total : 0))}</span>
+                <span>{fmtMoneyD('EUR', dt.subtotal)}</span>
               </div>
               <div className="trow dep">
                 <span>
@@ -836,29 +845,6 @@ export default function BookingClient({
         <button className="confirm-btn" onClick={confirm} style={{ marginTop: 16 }}>
           {u.confirm}
         </button>
-        <button
-          className="confirm-btn"
-          onClick={sendEmail}
-          disabled={mailState === 'sending'}
-          style={{ marginTop: 10 }}
-        >
-          {mailState === 'sending' ? bu.sending : bu.send_btn}
-        </button>
-        {mailState === 'sent' && (
-          <p className="small" role="status">
-            {bu.sent_msg}
-          </p>
-        )}
-        {mailState === 'error' && (
-          <p className="small" role="alert">
-            {bu.error_msg}
-          </p>
-        )}
-        {mailState === 'need' && (
-          <p className="small" role="alert">
-            {bu.need_contact}
-          </p>
-        )}
         <p className="small">{u.booking_note}</p>
         <button
           className="remove"

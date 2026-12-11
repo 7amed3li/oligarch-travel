@@ -1,13 +1,18 @@
 // ============================================================
 // BYZIST — Interactive Tour Builder data (Ergin / ChatGPT concept,
-// approved 2026-11-29). Prices here are the BUILDER's own prices in
-// EUR (per the approved spec) — they do not come from data/prices.json.
-// Guide fee and hotel fee are per GROUP; tickets are per PERSON.
+// approved 2026-11-29; final version approved 2026-12-11). Every
+// builder price comes from data/prices.json (builder block), the
+// one price source. Guide fee and hotel fee are per GROUP; tickets
+// are per PERSON.
 // ============================================================
 import type { Locale } from './tours';
+import pricesJson from './prices.json';
 
-export const GUIDE_FEES: Record<number, number> = { 3: 180, 6: 235 };
-export const HOTEL_FEE = 25;
+const BP = (pricesJson as any).builder;
+
+export const GUIDE_FEES: Record<number, number> = { 3: BP.guideFees['3'], 6: BP.guideFees['6'] };
+export const HOTEL_FEE = BP.hotelFee;
+export const CAR_FROM = BP.carFrom;
 
 // Food tour (Ergin, 2026-12-05): a 3-HOUR BLOCK of the guide's
 // hours, not a priced product. It fills a 3-hour service on its own
@@ -17,7 +22,7 @@ export const HOTEL_FEE = 25;
 // tastingPackage on the food-tour entry in data/prices.json.
 export const FOOD_TOUR_ID = 'food-tour';
 export const FOOD_BLOCK_MINUTES = 180;
-export const FOOD_PACKAGE_EUR = 49;
+export const FOOD_PACKAGE_EUR = BP.foodPackage;
 
 // Tour extras (Ergin, 2026-12-04): optional paid add-ons offered as
 // checkboxes at the bottom of the booking step, in the manner of
@@ -48,14 +53,13 @@ export const TOUR_EXTRAS: TourExtra[] = [
     available: true,
   },
   {
-    // Vehicle transfer (Ergin, 2026-12-05): does NOT exist for now.
-    // The structure is ready; flip `available` to true (and set a
-    // real price) when Ergin offers it. Never rendered while false.
+    // Private car (Ergin, 2026-12-11): offered from the prices.json
+    // carFrom amount per group, final price by route and hours.
     id: 'vehicle-transfer',
-    price: 0,
+    price: CAR_FROM,
     titleKey: 'transfer_title',
-    descKeys: [],
-    available: false,
+    descKeys: ['car_line'],
+    available: true,
   },
 ];
 // Four Seasons Hotel Istanbul at Sultanahmet — the standard start point.
@@ -1113,6 +1117,13 @@ export const ATTRACTIONS: BuilderAttraction[] = [
   },
 ];
 
+// Ticket and group prices are bound to data/prices.json: the values
+// in the attraction entries above are only shape, prices.json wins.
+for (const a of ATTRACTIONS) {
+  if (BP.attractionTickets[a.id]) a.ticket = BP.attractionTickets[a.id];
+  if (BP.groupPrices[a.id]) a.groupPrice = BP.groupPrices[a.id];
+}
+
 export const attractionById = (id: string) => ATTRACTIONS.find((a) => a.id === id);
 
 // ---- Shared builder basket math (Ergin, 2026-12-05) ----
@@ -1267,8 +1278,8 @@ export const BUILDER_UI: Record<Locale, any> = {
     hotel_addr_ph: 'Verified address or enter manually',
     hotel_line1: 'Your guide will meet you at your hotel',
     hotel_line2: 'Vehicle transfer *IS NOT* included',
-    hotel_fee_line: 'The €25 fee applies per group, not per person',
-    hotel_cost_line: 'The €25 covers only the guide’s travel cost to your hotel.',
+    hotel_fee_line: 'The {price} fee applies per group, not per person',
+    hotel_cost_line: 'The {price} covers only the guide’s travel cost to your hotel.',
     hotel_transport_line: 'Transportation from your hotel to the Historical Peninsula and other attractions is not included and must be paid separately by guests.',
     s3: 'ADD PLACES YOU WANT TO VISIT',
     s3_sub: 'Select the destinations you’d like to include in your tour. Each attraction has its own story, suggested visit time and ticket options.',
@@ -1303,7 +1314,7 @@ export const BUILDER_UI: Record<Locale, any> = {
     night_res_note: 'Reservations open in May 2027',
     group_note: 'A private yacht for your group only: 2 hours on the Bosphorus.',
     s4: 'YOUR TOUR MAP',
-    s4_sub: 'All the sights are pinned from the start, tap a pin to open its card, and your walking route draws itself as you add stops.',
+    s4_sub: 'Your meeting point and the places you chose, with the walking route between them.',
     map_start_fs: 'Four Seasons Hotel: your meeting point',
     map_start_hotel: 'Your hotel: your meeting point',
     map_empty: 'Add attractions above and they will appear here as numbered stops.',
@@ -1373,6 +1384,13 @@ export const BUILDER_UI: Record<Locale, any> = {
     also_in_basket: 'ALSO IN YOUR BASKET',
     combined_label: 'COMBINED ESTIMATE',
     transfer_title: 'Vehicle transfer',
+    mode_build: 'Build my day with places',
+    mode_guide: 'Guide only, I have my own plan',
+    mode_guide_note: 'For agencies and guests with their own programme. Places and tickets are skipped and you go straight to the booking request.',
+    car_line: 'Private car from {price} per group, paid in cash on the tour day. The final price depends on the route and the hours.',
+    deposit_line: 'To confirm, a {percent}% deposit ({amount}) is arranged with Ergin on WhatsApp. The rest is paid on the tour day.',
+    need_date: 'Please choose your tour date first.',
+    live_total_note: 'Estimated total, tickets included. It updates as you choose.',
     request_note: 'This is a booking request for confirmation, not an instant confirmed reservation or payment.',
     hour_s: 'hour',
     hours_s: 'hours',
@@ -1452,8 +1470,8 @@ export const BUILDER_UI: Record<Locale, any> = {
     hotel_addr_ph: 'Bestätigte Adresse oder manuell eingeben',
     hotel_line1: 'Ihr Guide trifft Sie an Ihrem Hotel',
     hotel_line2: 'Ein Fahrzeugtransfer ist *NICHT* inklusive',
-    hotel_fee_line: 'Die Gebühr von 25 € gilt pro Gruppe, nicht pro Person',
-    hotel_cost_line: 'Die 25 € decken nur die Fahrtkosten Ihres Guides zu Ihrem Hotel.',
+    hotel_fee_line: 'Die Gebühr von {price} gilt pro Gruppe, nicht pro Person',
+    hotel_cost_line: 'Die {price} decken nur die Fahrtkosten Ihres Guides zu Ihrem Hotel.',
     hotel_transport_line: 'Der Transport von Ihrem Hotel zur Historischen Halbinsel und zu den anderen Sehenswürdigkeiten ist nicht enthalten und wird von den Gästen separat bezahlt.',
     s3: 'FÜGEN SIE DIE ORTE HINZU, DIE SIE SEHEN MÖCHTEN',
     s3_sub: 'Wählen Sie die Orte aus, die Sie sehen möchten. Jede Sehenswürdigkeit bringt ihre eigene Geschichte mit, eine empfohlene Besuchszeit und Ticketoptionen.',
@@ -1488,7 +1506,7 @@ export const BUILDER_UI: Record<Locale, any> = {
     night_res_note: 'Reservierungen öffnen im Mai 2027',
     group_note: 'Eine private Yacht nur für Ihre Gruppe: 2 Stunden auf dem Bosporus.',
     s4: 'IHRE TOUR-KARTE',
-    s4_sub: 'Alle Sehenswürdigkeiten sind von Anfang an markiert. Tippen Sie auf eine Markierung, um ihre Karte zu öffnen. Ihre Fußwegroute entsteht, sobald Sie Stationen hinzufügen.',
+    s4_sub: 'Ihr Treffpunkt und die gewählten Orte, mit dem Fußweg dazwischen.',
     map_start_fs: 'Four Seasons Hotel: Ihr Treffpunkt',
     map_start_hotel: 'Ihr Hotel: Ihr Treffpunkt',
     map_empty: 'Fügen Sie oben Sehenswürdigkeiten hinzu, dann erscheinen sie hier als nummerierte Stationen.',
@@ -1558,6 +1576,13 @@ export const BUILDER_UI: Record<Locale, any> = {
     also_in_basket: 'AUCH IN IHREM KORB',
     combined_label: 'GESAMTSCHÄTZUNG',
     transfer_title: 'Fahrzeugtransfer',
+    mode_build: 'Meinen Tag mit Orten zusammenstellen',
+    mode_guide: 'Nur Guide, ich habe meinen eigenen Plan',
+    mode_guide_note: 'Für Agenturen und Gäste mit eigenem Programm. Orte und Tickets werden übersprungen, es geht direkt zur Buchungsanfrage.',
+    car_line: 'Privates Auto ab {price} pro Gruppe, bar am Tourtag zu zahlen. Der Endpreis hängt von Route und Stunden ab.',
+    deposit_line: 'Zur Bestätigung vereinbaren Sie mit Ergin per WhatsApp eine Anzahlung von {percent} % ({amount}). Der Rest wird am Tourtag gezahlt.',
+    need_date: 'Bitte wählen Sie zuerst Ihr Tourdatum.',
+    live_total_note: 'Geschätzter Gesamtpreis, Tickets inklusive. Er aktualisiert sich bei jeder Auswahl.',
     request_note: 'Dies ist eine Buchungsanfrage zur Bestätigung, keine sofort bestätigte Reservierung oder Zahlung.',
     hour_s: 'Stunde',
     hours_s: 'Stunden',
@@ -1673,7 +1698,7 @@ export const BUILDER_UI: Record<Locale, any> = {
     night_res_note: '2027 年 5 月开放预订',
     group_note: '只属于您团队的私人游艇：博斯普鲁斯海峡 2 小时。',
     s4: '您的旅程地图',
-    s4_sub: '所有景点都标在地图上。点图钉就能打开对应卡片，加了站点后，步行路线会自动生成。',
+    s4_sub: '集合点和您选好的景点，还有中间的步行路线。',
     map_start_fs: '四季酒店：您的集合地点',
     map_start_hotel: '您的酒店：您的集合地点',
     map_empty: '在上方添加景点，它们会以编号站点的形式出现在这里。',
@@ -1743,6 +1768,13 @@ export const BUILDER_UI: Record<Locale, any> = {
     also_in_basket: '购物车里还有',
     combined_label: '合计预估',
     transfer_title: '车辆接送',
+    mode_build: '自己选景点，拼一天行程',
+    mode_guide: '只要导游，我有自己的安排',
+    mode_guide_note: '适合旅行社和已有行程的客人。跳过景点和门票，直接填写预订请求。',
+    car_line: '包车每组 {price} 起，活动当天付现金。最终价格看路线和时长。',
+    deposit_line: '确认预订需付 {percent}% 定金（{amount}），在 WhatsApp 上和 Ergin 谈好，余款活动当天付。',
+    need_date: '请先选好活动日期。',
+    live_total_note: '预估总价，含门票。您每选一项，价格都会更新。',
     request_note: '这是用于确认的预订请求，不是即时确认的预订或付款。',
     hour_s: '小时',
     hours_s: '小时',
@@ -1822,8 +1854,8 @@ export const BUILDER_UI: Record<Locale, any> = {
     hotel_addr_ph: 'Doğrulanmış adres ya da elle giriş',
     hotel_line1: 'Rehberiniz sizinle otelinizde buluşur',
     hotel_line2: 'Araç transferi dahil *DEĞİLDİR*',
-    hotel_fee_line: '€25 ücreti kişi başı değil, grup başınadır',
-    hotel_cost_line: '€25, yalnızca rehberin otelinize geliş yol masrafını karşılar.',
+    hotel_fee_line: '{price} ücreti kişi başı değil, grup başınadır',
+    hotel_cost_line: '{price}, yalnızca rehberin otelinize geliş yol masrafını karşılar.',
     hotel_transport_line: 'Otelinizden Tarihi Yarımada’ya ve diğer mekânlara ulaşım dahil değildir; misafirler tarafından ayrıca ödenir.',
     s3: 'ZİYARET ETMEK İSTEDİĞİNİZ YERLERİ EKLEYİN',
     s3_sub: 'Görmek istediğiniz yerleri seçin. Her mekânın kendi hikâyesi, önerilen ziyaret süresi ve bilet seçenekleri vardır.',
@@ -1858,7 +1890,7 @@ export const BUILDER_UI: Record<Locale, any> = {
     night_res_note: "Rezervasyonlar Mayıs 2027'de açılacak",
     group_note: 'Sadece grubunuza özel bir yat: Boğaz’da 2 saat.',
     s4: 'TUR HARİTANIZ',
-    s4_sub: 'Mekânların tamamı baştan işaretli, kartını açmak için işaretine dokunun; durak ekledikçe yürüyüş rotanız kendiliğinden oluşur.',
+    s4_sub: 'Buluşma noktanız ve seçtiğiniz mekânlar, aralarındaki yürüyüş rotasıyla.',
     map_start_fs: 'Four Seasons Hotel: buluşma noktanız',
     map_start_hotel: 'Oteliniz: buluşma noktanız',
     map_empty: 'Yukarıdan mekân ekleyin; burada numaralı duraklar olarak görünürler.',
@@ -1928,6 +1960,13 @@ export const BUILDER_UI: Record<Locale, any> = {
     also_in_basket: 'SEPETİNİZDE AYRICA',
     combined_label: 'TOPLAM TAHMİNİ',
     transfer_title: 'Araç transferi',
+    mode_build: 'Günümü mekânlarla oluştur',
+    mode_guide: 'Sadece rehber, kendi programım var',
+    mode_guide_note: 'Acenteler ve kendi programı olan misafirler için. Mekânlar ve biletler atlanır, doğrudan rezervasyon isteğine geçersiniz.',
+    car_line: 'Özel araç grup başına {price} başlayan fiyatlarla, tur günü nakit ödenir. Kesin fiyat rotaya ve süreye göre belirlenir.',
+    deposit_line: 'Onay için %{percent} ön ödeme ({amount}) WhatsApp üzerinden Ergin ile kararlaştırılır. Kalanı tur günü ödenir.',
+    need_date: 'Lütfen önce tur tarihinizi seçin.',
+    live_total_note: 'Biletler dahil tahmini toplam. Seçtikçe güncellenir.',
     request_note: 'Bu bir rezervasyon talebidir; anında onay ya da ödeme anlamına gelmez.',
     hour_s: 'saat',
     hours_s: 'saat',
@@ -1999,8 +2038,8 @@ export const BUILDER_UI: Record<Locale, any> = {
    "hero_title": "Соберите собственный частный тур по Стамбулу за несколько простых шагов",
    "hotel_addr_label": "АДРЕС ОТЕЛЯ",
    "hotel_addr_ph": "Подтверждённый адрес или введите вручную",
-   "hotel_fee_line": "Плата €25 берётся за группу, а не с человека",
-   "hotel_cost_line": "Плата €25 покрывает только проезд гида до вашего отеля.",
+   "hotel_fee_line": "Плата {price} берётся за группу, а не с человека",
+   "hotel_cost_line": "Плата {price} покрывает только проезд гида до вашего отеля.",
    "hotel_transport_line": "Транспорт от вашего отеля до Исторического полуострова и других достопримечательностей не включён и оплачивается гостями отдельно.",
    "hotel_line": "Встреча в отеле",
    "hotel_line1": "Гид встретит вас в вашем отеле",
@@ -2056,6 +2095,13 @@ export const BUILDER_UI: Record<Locale, any> = {
    "also_in_basket": "ТАКЖЕ В ВАШЕЙ КОРЗИНЕ",
    "combined_label": "ОБЩАЯ ОЦЕНКА",
    "transfer_title": "Трансфер на автомобиле",
+   "mode_build": "Собрать мой день из мест",
+   "mode_guide": "Только гид, у меня свой план",
+   "mode_guide_note": "Для агентств и гостей со своей программой. Места и билеты пропускаются, вы сразу переходите к заявке на бронирование.",
+   "car_line": "Частный автомобиль от {price} за группу, оплата наличными в день тура. Итоговая цена зависит от маршрута и часов.",
+   "deposit_line": "Для подтверждения депозит {percent}% ({amount}) согласовывается с Эргином в WhatsApp. Остальное оплачивается в день тура.",
+   "need_date": "Сначала выберите дату тура.",
+   "live_total_note": "Примерный итог, билеты включены. Сумма обновляется при каждом выборе.",
    "night_badge": "СЕЗОННО · ВЕЧЕРА ИЮН–ОКТ",
    "night_note": "Вечерняя программа, требуется предварительное бронирование. Цена по запросу, без цены билета.",
    "night_res_note": "Бронирование открывается в мае 2027 года",
@@ -2080,7 +2126,7 @@ export const BUILDER_UI: Record<Locale, any> = {
    "s3": "ДОБАВЬТЕ МЕСТА, КОТОРЫЕ ХОТИТЕ ПОСЕТИТЬ",
    "s3_sub": "Выберите места, которые хотите увидеть. У каждого своя история, рекомендуемое время посещения и варианты билетов.",
    "s4": "КАРТА ВАШЕГО ТУРА",
-   "s4_sub": "Все места отмечены сразу. Нажмите на метку, чтобы открыть карточку, а пешеходный маршрут построится сам по мере добавления остановок.",
+   "s4_sub": "Место встречи и выбранные вами места, с пешеходным маршрутом между ними.",
    "s5": "КОРЗИНА МОЕГО ТУРА",
    "s6": "ЗАПРОС НА БРОНИРОВАНИЕ",
    "s6_sub": "Отправьте нам маршрут, который вы собрали. Мы рассмотрим его и подтвердим, есть ли места.",
@@ -2183,8 +2229,8 @@ export const BUILDER_UI: Record<Locale, any> = {
    "hero_title": "Créez votre propre expérience privée d'Istanbul en quelques étapes simples",
    "hotel_addr_label": "ADRESSE DE L'HÔTEL",
    "hotel_addr_ph": "Adresse vérifiée ou saisie manuelle",
-   "hotel_cost_line": "Les €25 couvrent uniquement les frais de déplacement de votre guide jusqu'à votre hôtel.",
-   "hotel_fee_line": "Les €25 s'appliquent par groupe, et non par personne",
+   "hotel_cost_line": "Les {price} couvrent uniquement les frais de déplacement de votre guide jusqu'à votre hôtel.",
+   "hotel_fee_line": "Les {price} s'appliquent par groupe, et non par personne",
    "hotel_line": "Rendez-vous à l'hôtel",
    "hotel_line1": "Votre guide viendra vous retrouver à votre hôtel",
    "hotel_line2": "Le transfert en véhicule *N'EST PAS* inclus",
@@ -2238,6 +2284,13 @@ export const BUILDER_UI: Record<Locale, any> = {
    "also_in_basket": "AUSSI DANS VOTRE PANIER",
    "combined_label": "ESTIMATION TOTALE",
    "transfer_title": "Transfert en véhicule",
+   "mode_build": "Composer ma journée avec des lieux",
+   "mode_guide": "Guide seulement, j'ai mon propre programme",
+   "mode_guide_note": "Pour les agences et les voyageurs qui ont déjà leur programme. Les lieux et les billets sont sautés, vous passez directement à la demande de réservation.",
+   "car_line": "Voiture privée à partir de {price} par groupe, payée en espèces le jour de la visite. Le prix final dépend de l'itinéraire et des heures.",
+   "deposit_line": "Pour confirmer, un acompte de {percent} % ({amount}) s'arrange avec Ergin sur WhatsApp. Le reste se paie le jour de la visite.",
+   "need_date": "Choisissez d'abord la date de votre visite.",
+   "live_total_note": "Total estimé, billets inclus. Il se met à jour à chaque choix.",
    "need_time": "Veuillez choisir l'heure de votre visite.",
    "night_badge": "SAISONNIER · SOIRÉES DE JUIN À OCTOBRE",
    "night_note": "Un programme en soirée, réservation à l'avance obligatoire. Prix sur demande, pas de prix de billet.",
@@ -2260,7 +2313,7 @@ export const BUILDER_UI: Record<Locale, any> = {
    "s3": "AJOUTEZ LES LIEUX QUE VOUS VOULEZ VISITER",
    "s3_sub": "Choisissez les destinations que vous souhaitez inclure dans votre visite. Chaque lieu a sa propre histoire, une durée de visite conseillée et des options de billets.",
    "s4": "LA CARTE DE VOTRE VISITE",
-   "s4_sub": "Tous les sites sont épinglés dès le départ ; touchez une épingle pour ouvrir sa fiche, et votre itinéraire à pied se dessine au fur et à mesure que vous ajoutez des étapes.",
+   "s4_sub": "Votre point de rendez-vous et les lieux choisis, avec l'itinéraire à pied entre eux.",
    "s5": "MON PANIER DE VISITE",
    "s6": "DEMANDE DE RÉSERVATION",
    "s6_sub": "Envoyez-nous l'itinéraire que vous préférez. Nous l'examinerons et confirmerons la disponibilité.",
