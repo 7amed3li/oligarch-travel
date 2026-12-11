@@ -1582,72 +1582,18 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
       </div>
 
       <div className="wrap">
-        {/* ---------- 01 Your tour details first (final version,
-            Ergin 2026-12-11): date, start time, guests, guide
-            language, duration and service type before places, so
-            closed days are known before the day is built. The live
-            estimated total, tickets included, shows from here. --- */}
+        {/* ---------- 01 Your tour details first (Ergin
+            2026-12-11): tour date, guests, tour language, time
+            available, tour start time, then service type below,
+            before places, so closed days are known before the
+            day is built. The live estimated total, tickets
+            included, shows from here. --- */}
         <section className="tb-sec" id="tb-details" aria-label={u.s1}>
           <h3 className="tb-sec-title">
             <span className="tb-sec-num">01</span> {u.s1}
           </h3>
           <p className="tb-hero-lead tb-lead-down">{u.hero_lead}</p>
           <div className="tb-panel tb-step1">
-            <span className="tb-field-label">{u.service_label}</span>
-            <div className="tb-mode-grid" role="radiogroup" aria-label={u.service_label}>
-              <button
-                type="button"
-                className={`tb-duration-card tb-mode-card${!guideOnly ? ' on' : ''}`}
-                onClick={() => setGuideOnly(false)}
-                aria-pressed={!guideOnly}
-              >
-                {!guideOnly && (
-                  <span className="tb-selected">
-                    <CheckIcon /> {u.selected}
-                  </span>
-                )}
-                <span className="tb-mode-big">{u.mode_build}</span>
-                <span className="tb-mode-desc">{u.mode_build_desc}</span>
-              </button>
-              <button
-                type="button"
-                className={`tb-duration-card tb-mode-card${guideOnly ? ' on' : ''}`}
-                onClick={() => setGuideOnly(true)}
-                aria-pressed={guideOnly}
-              >
-                {guideOnly && (
-                  <span className="tb-selected">
-                    <CheckIcon /> {u.selected}
-                  </span>
-                )}
-                <span className="tb-mode-big">{u.mode_guide}</span>
-                <span className="tb-mode-desc">{u.mode_guide_desc}</span>
-              </button>
-            </div>
-            {guideOnly && <p className="tb-note">{u.mode_guide_note}</p>}
-            <div className="tb-field" id="tb-guests">
-              <span className="tb-field-label">{u.guests_label}</span>
-              <div className="tb-stepper">
-                <button
-                  type="button"
-                  aria-label="−"
-                  onClick={() => setGuests((g) => Math.max(1, g - 1))}
-                  disabled={guests <= 1}
-                >
-                  −
-                </button>
-                <span className="tb-stepper-val">{guests}</span>
-                <button
-                  type="button"
-                  aria-label="+"
-                  onClick={() => setGuests((g) => Math.min(8, g + 1))}
-                  disabled={guests >= 8}
-                >
-                  +
-                </button>
-              </div>
-              <p className="tb-note">{u.guests_note}</p>
-            </div>
             <div className="tb-field">
               <label htmlFor="tb-date">{u.date_label}</label>
               <div className="tb-date">
@@ -1702,27 +1648,28 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
                 ))}
               </div>
             )}
-            <div className="tb-field" id="tb-start">
-              <span className="tb-field-label">{u.start_label}</span>
-              <div className="tb-lang-grid tb-start-grid">
-                {START_TIMES.map((t) => {
-                  const only6 = t === '10.00';
-                  const off = only6 && duration === 3;
-                  return (
-                    <button
-                      key={t}
-                      type="button"
-                      className={`tb-lang-card${startTime === t ? ' on' : ''}`}
-                      onClick={() => setStartTime(t)}
-                      disabled={off}
-                      aria-pressed={startTime === t}
-                    >
-                      {t}
-                      {only6 && <span className="tb-start-hint">{u.start_only6}</span>}
-                    </button>
-                  );
-                })}
+            <div className="tb-field" id="tb-guests">
+              <span className="tb-field-label">{u.guests_label}</span>
+              <div className="tb-stepper">
+                <button
+                  type="button"
+                  aria-label="−"
+                  onClick={() => setGuests((g) => Math.max(1, g - 1))}
+                  disabled={guests <= 1}
+                >
+                  −
+                </button>
+                <span className="tb-stepper-val">{guests}</span>
+                <button
+                  type="button"
+                  aria-label="+"
+                  onClick={() => setGuests((g) => Math.min(8, g + 1))}
+                  disabled={guests >= 8}
+                >
+                  +
+                </button>
               </div>
+              <p className="tb-note">{u.guests_note}</p>
             </div>
             <div className="tb-field">
               <span className="tb-field-label">{u.lang_label}</span>
@@ -1768,6 +1715,60 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
               </div>
               <p className="tb-fee-disclaimer">{u.fee_disclaimer}</p>
             </div>
+            <div className="tb-field" id="tb-start">
+              <span className="tb-field-label">{u.start_label}</span>
+              <div className="tb-lang-grid tb-start-grid">
+                {START_TIMES.map((t) => {
+                  const only6 = t === '10.00';
+                  const off = only6 && duration === 3;
+                  return (
+                    <button
+                      key={t}
+                      type="button"
+                      className={`tb-lang-card${startTime === t ? ' on' : ''}`}
+                      onClick={() => setStartTime(t)}
+                      disabled={off}
+                      aria-pressed={startTime === t}
+                    >
+                      {t}
+                      {only6 && <span className="tb-start-hint">{u.start_only6}</span>}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+            <span className="tb-field-label">{u.service_label}</span>
+            <div className="tb-mode-grid" role="radiogroup" aria-label={u.service_label}>
+              <button
+                type="button"
+                className={`tb-duration-card tb-mode-card${!guideOnly ? ' on' : ''}`}
+                onClick={() => setGuideOnly(false)}
+                aria-pressed={!guideOnly}
+              >
+                {!guideOnly && (
+                  <span className="tb-selected">
+                    <CheckIcon /> {u.selected}
+                  </span>
+                )}
+                <span className="tb-mode-big">{u.mode_build}</span>
+                <span className="tb-mode-desc">{u.mode_build_desc}</span>
+              </button>
+              <button
+                type="button"
+                className={`tb-duration-card tb-mode-card${guideOnly ? ' on' : ''}`}
+                onClick={() => setGuideOnly(true)}
+                aria-pressed={guideOnly}
+              >
+                {guideOnly && (
+                  <span className="tb-selected">
+                    <CheckIcon /> {u.selected}
+                  </span>
+                )}
+                <span className="tb-mode-big">{u.mode_guide}</span>
+                <span className="tb-mode-desc">{u.mode_guide_desc}</span>
+              </button>
+            </div>
+            {guideOnly && <p className="tb-note">{u.mode_guide_note}</p>}
             <div className="tb-live-total" aria-live="polite">
               <div className="tb-line">
                 <span>{u.guide_line.replace('{h}', String(duration))}</span>
