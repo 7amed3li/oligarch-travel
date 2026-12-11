@@ -14,13 +14,13 @@ export const GUIDE_FEES: Record<number, number> = { 3: BP.guideFees['3'], 6: BP.
 export const HOTEL_FEE = BP.hotelFee;
 export const CAR_FROM = BP.carFrom;
 
-// Food tour (Ergin, 2026-12-05): a 2-HOUR BLOCK of the guide's
-// hours, not a priced product. It takes 2 hours inside the chosen service (Ergin, 2026-12-11). Guiding is paid through
+// Food tour (Ergin, 2026-12-05): a 3-HOUR BLOCK of the guide's
+// hours, not a priced product. It takes 3 hours inside the chosen service (Ergin, 2026-12-11). Guiding is paid through
 // the service hours, so the block has no price of its own; the only
 // charge is the optional tasting package, per person. Mirrors
 // tastingPackage on the food-tour entry in data/prices.json.
 export const FOOD_TOUR_ID = 'food-tour';
-export const FOOD_BLOCK_MINUTES = 120;
+export const FOOD_BLOCK_MINUTES = 180;
 export const FOOD_PACKAGE_EUR = BP.foodPackage;
 
 // Tour extras (Ergin, 2026-12-04): optional paid add-ons offered as
@@ -48,7 +48,7 @@ export const TOUR_EXTRAS: TourExtra[] = [
     id: 'hotel-pickup',
     price: HOTEL_FEE,
     titleKey: 'meet_hotel_title',
-    descKeys: ['hotel_line1', 'hotel_cost_line', 'hotel_transport_line', 'hotel_fee_line'],
+    descKeys: ['hotel_desc'],
     available: true,
   },
   {
@@ -531,7 +531,7 @@ export const ATTRACTIONS: BuilderAttraction[] = [
     // the block itself never shows a price.
     id: 'food-tour',
     img: 'spice-bazaar-arcade.webp',
-    minutes: 120,
+    minutes: 180,
     countsToTime: true,
     kind: 'block',
     lat: 41.0165,
@@ -539,38 +539,38 @@ export const ATTRACTIONS: BuilderAttraction[] = [
     content: {
       en: {
         name: 'Istanbul Food Tour: Spice Bazaar to Kadıköy',
-        short: 'Two hours of tasting your way from the Spice Bazaar, across the Bosphorus by ferry, to Kadıköy Market.',
-        full: 'We start inside the Spice Bazaar, tasting as we go: herbs and spices, dried fruits and nuts, Turkish delight. Then the ferry across to Kadıköy, and the market streets on the Asian side: local cheeses, cured meats, preserved fish, pickles, seasonal fruit, and a Turkish coffee to finish. The block takes 2 hours of your tour time. Add the tasting package below and the ferry and every tasting are covered; without it, you buy what you like at each stop and pay there.',
+        short: 'Tasting your way from the Spice Bazaar, across the Bosphorus by ferry, to Kadıköy Market.',
+        full: 'We start inside the Spice Bazaar, tasting as we go: herbs and spices, dried fruits and nuts, Turkish delight. Then the ferry across to Kadıköy, and the market streets on the Asian side: local cheeses, cured meats, preserved fish, pickles, seasonal fruit, and a Turkish coffee to finish. The block takes 3 hours of your tour time. Add the tasting package below and the ferry and every tasting are covered; without it, you buy what you like at each stop and pay there.',
         discover: '',
       },
       de: {
         name: 'Istanbul Food Tour: Gewürzbasar bis Kadıköy',
-        short: 'Zwei Stunden Verkosten: vom Gewürzbasar mit der Fähre über den Bosporus zum Markt von Kadıköy.',
-        full: 'Wir starten im Gewürzbasar und kosten uns durch: Kräuter und Gewürze, Trockenfrüchte und Nüsse, türkischer Honig. Dann geht es mit der Fähre nach Kadıköy und durch die Marktgassen auf der asiatischen Seite: einheimische Käse, Pökelwaren, eingelegter Fisch, Essiggemüse, Obst der Saison und zum Abschluss ein türkischer Kaffee. Der Block nimmt 2 Stunden Ihrer Tourzeit. Mit dem Verkostungspaket unten sind Fähre und alle Verkostungen abgedeckt; ohne Paket kaufen Sie an jeder Station selbst und zahlen vor Ort.',
+        short: 'Verkosten vom Gewürzbasar, mit der Fähre über den Bosporus, bis zum Markt von Kadıköy.',
+        full: 'Wir starten im Gewürzbasar und kosten uns durch: Kräuter und Gewürze, Trockenfrüchte und Nüsse, türkischer Honig. Dann geht es mit der Fähre nach Kadıköy und durch die Marktgassen auf der asiatischen Seite: einheimische Käse, Pökelwaren, eingelegter Fisch, Essiggemüse, Obst der Saison und zum Abschluss ein türkischer Kaffee. Der Block nimmt 3 Stunden Ihrer Tourzeit. Mit dem Verkostungspaket unten sind Fähre und alle Verkostungen abgedeckt; ohne Paket kaufen Sie an jeder Station selbst und zahlen vor Ort.',
         discover: '',
       },
       zh: {
         name: '伊斯坦布尔美食之旅：香料巴扎到卡德柯伊',
-        short: '两个小时边走边尝：从香料巴扎出发，乘渡轮横渡博斯普鲁斯，到卡德柯伊市场。',
-        full: '我们从香料巴扎开始，一路走一路尝：香草香料、干果坚果、土耳其软糖。然后乘渡轮到卡德柯伊，逛亚洲一侧的市场街道：本地奶酪、腌肉、腌鱼、泡菜、时令水果，最后一杯土耳其咖啡收尾。这一段占您行程中的 2 小时。加上方的品尝套餐，渡轮和沿途所有品尝都包含在内；不加套餐，就在每一站买自己喜欢的，当场付款。',
+        short: '边走边尝：从香料巴扎出发，乘渡轮横渡博斯普鲁斯，到卡德柯伊市场。',
+        full: '我们从香料巴扎开始，一路走一路尝：香草香料、干果坚果、土耳其软糖。然后乘渡轮到卡德柯伊，逛亚洲一侧的市场街道：本地奶酪、腌肉、腌鱼、泡菜、时令水果，最后一杯土耳其咖啡收尾。这一段占您行程中的 3 小时。加上方的品尝套餐，渡轮和沿途所有品尝都包含在内；不加套餐，就在每一站买自己喜欢的，当场付款。',
         discover: '',
       },
       tr: {
         name: "İstanbul Yemek Turu: Mısır Çarşısı'ndan Kadıköy'e",
-        short: 'İki saat boyunca tadarak: Mısır Çarşısı’ndan vapurla Boğaz’ı geçip Kadıköy Çarşısı’na.',
-        full: 'Mısır Çarşısı’nda başlıyoruz, gezerken tadıyoruz: baharatlar ve otlar, kuru meyveler ve kuruyemişler, lokum. Sonra vapurla Kadıköy’e, Asya yakasının çarşı sokaklarına: yerli peynirler, şarküteri etleri, turşu balıkları, turşular, mevsim meyveleri ve kapanışta bir Türk kahvesi. Bu blok tur saatinizden 2 saat alır. Aşağıdaki tadım paketini eklerseniz vapur ve bütün tadımlar kapsanır; eklemezseniz her durakta beğendiğinizi kendiniz alır, orada ödersiniz.',
+        short: 'Tadarak ilerleyin: Mısır Çarşısı’ndan vapurla Boğaz’ı geçip Kadıköy Çarşısı’na.',
+        full: 'Mısır Çarşısı’nda başlıyoruz, gezerken tadıyoruz: baharatlar ve otlar, kuru meyveler ve kuruyemişler, lokum. Sonra vapurla Kadıköy’e, Asya yakasının çarşı sokaklarına: yerli peynirler, şarküteri etleri, turşu balıkları, turşular, mevsim meyveleri ve kapanışta bir Türk kahvesi. Bu blok tur saatinizden 3 saat alır. Aşağıdaki tadım paketini eklerseniz vapur ve bütün tadımlar kapsanır; eklemezseniz her durakta beğendiğinizi kendiniz alır, orada ödersiniz.',
         discover: '',
       },
       ru: {
         name: 'Гастрономический тур по Стамбулу: от Египетского базара до Кадыкёя',
-        short: 'Два часа дегустаций: от Египетского базара на пароме через Босфор к рынку Кадыкёя.',
-        full: 'Начинаем на Египетском базаре и пробуем по пути: травы и специи, сухофрукты и орехи, рахат-лукум. Затем паром до Кадыкёя и рыночные улочки азиатской стороны: местные сыры, вяленое мясо, маринованная рыба, соленья, сезонные фрукты и турецкий кофе в завершение. Блок занимает 2 часа времени вашего тура. С дегустационным пакетом ниже паром и все дегустации включены; без него вы покупаете то, что нравится, на каждой остановке и платите на месте.',
+        short: 'Дегустации по пути: от Египетского базара на пароме через Босфор к рынку Кадыкёя.',
+        full: 'Начинаем на Египетском базаре и пробуем по пути: травы и специи, сухофрукты и орехи, рахат-лукум. Затем паром до Кадыкёя и рыночные улочки азиатской стороны: местные сыры, вяленое мясо, маринованная рыба, соленья, сезонные фрукты и турецкий кофе в завершение. Блок занимает 3 часа времени вашего тура. С дегустационным пакетом ниже паром и все дегустации включены; без него вы покупаете то, что нравится, на каждой остановке и платите на месте.',
         discover: '',
       },
       fr: {
         name: "Visite gastronomique d'Istanbul : du Bazar aux épices à Kadıköy",
-        short: 'Deux heures à goûter : du Bazar aux épices, le ferry sur le Bosphore, puis le marché de Kadıköy.',
-        full: 'Nous commençons dans le Bazar aux épices, en goûtant au fil des étals : herbes et épices, fruits secs et noix, loukoums. Puis le ferry jusqu’à Kadıköy et les rues du marché, côté asiatique : fromages du pays, charcuteries, poissons marinés, pickles, fruits de saison, et un café turc pour finir. Ce bloc prend 2 heures du temps de votre visite. Avec le forfait dégustation ci-dessous, le ferry et toutes les dégustations sont couverts ; sans lui, vous achetez ce qui vous plaît à chaque arrêt et vous payez sur place.',
+        short: 'Goûter en chemin : du Bazar aux épices, le ferry sur le Bosphore, puis le marché de Kadıköy.',
+        full: 'Nous commençons dans le Bazar aux épices, en goûtant au fil des étals : herbes et épices, fruits secs et noix, loukoums. Puis le ferry jusqu’à Kadıköy et les rues du marché, côté asiatique : fromages du pays, charcuteries, poissons marinés, pickles, fruits de saison, et un café turc pour finir. Ce bloc prend 3 heures du temps de votre visite. Avec le forfait dégustation ci-dessous, le ferry et toutes les dégustations sont couverts ; sans lui, vous achetez ce qui vous plaît à chaque arrêt et vous payez sur place.',
         discover: '',
       },
     },
@@ -1287,6 +1287,7 @@ export const BUILDER_UI: Record<Locale, any> = {
     hotel_addr_label: 'HOTEL ADDRESS',
     hotel_addr_ph: 'Verified address or enter manually',
     hotel_line1: 'Your guide will meet you at your hotel',
+    hotel_desc: "Add this service if you'd like to meet your guide in your hotel. The {price} applies per group, not per person and covers only the guide's travel cost to your hotel. Transportation from your hotel to sightseeing places is not included and must be paid separately by guests.",
     hotel_line2: 'Vehicle transfer *IS NOT* included',
     hotel_fee_line: 'The {price} fee applies per group, not per person.',
     hotel_cost_line: 'The {price} covers only the guide’s travel cost to your hotel.',
@@ -1381,7 +1382,7 @@ export const BUILDER_UI: Record<Locale, any> = {
     time_left_cart: '{t} left',
     summary_tour: 'Your private tour',
     change_btn: 'Change',
-    food_block_tag: '2-HOUR BLOCK',
+    food_block_tag: '3-HOUR BLOCK',
     bestseller_badge: 'BEST SELLING TOUR',
     yacht_choose: 'CHOOSE YOUR YACHT',
     yacht_standard: 'Private yacht',
@@ -1502,6 +1503,7 @@ export const BUILDER_UI: Record<Locale, any> = {
     hotel_addr_label: 'HOTELADRESSE',
     hotel_addr_ph: 'Bestätigte Adresse oder manuell eingeben',
     hotel_line1: 'Ihr Guide trifft Sie an Ihrem Hotel',
+    hotel_desc: 'Buchen Sie diese Leistung dazu, wenn Sie Ihren Guide an Ihrem Hotel treffen möchten. Die {price} gelten pro Gruppe, nicht pro Person, und decken nur die Fahrtkosten Ihres Guides zu Ihrem Hotel. Der Transport von Ihrem Hotel zu den Sehenswürdigkeiten ist nicht enthalten und wird von den Gästen separat bezahlt.',
     hotel_line2: 'Ein Fahrzeugtransfer ist *NICHT* inklusive',
     hotel_fee_line: 'Die Gebühr von {price} gilt pro Gruppe, nicht pro Person.',
     hotel_cost_line: 'Die {price} decken nur die Fahrtkosten Ihres Guides zu Ihrem Hotel.',
@@ -1596,7 +1598,7 @@ export const BUILDER_UI: Record<Locale, any> = {
     time_left_cart: 'noch {t}',
     summary_tour: 'Ihre private Tour',
     change_btn: 'Ändern',
-    food_block_tag: '2-STUNDEN-BLOCK',
+    food_block_tag: '3-STUNDEN-BLOCK',
     bestseller_badge: 'MEISTGEBUCHTE TOUR',
     yacht_choose: 'WÄHLEN SIE IHRE YACHT',
     yacht_standard: 'Private Yacht',
@@ -1717,6 +1719,7 @@ export const BUILDER_UI: Record<Locale, any> = {
     hotel_addr_label: '酒店地址',
     hotel_addr_ph: '已确认的地址，或手动输入',
     hotel_line1: '导游到您的酒店和您会合',
+    hotel_desc: '如果您想在酒店和导游会合，可以加上这项服务。{price} 按团收，不按人收，仅包含导游前往您酒店的路费。从酒店到各景点的交通不包含在内，需由客人另行支付。',
     hotel_line2: '*不包含*车辆接送',
     hotel_fee_line: '{price} 按团收，不按人收。',
     hotel_cost_line: '{price} 仅包含导游前往您酒店的路费。',
@@ -1811,7 +1814,7 @@ export const BUILDER_UI: Record<Locale, any> = {
     time_left_cart: '剩 {t}',
     summary_tour: '您的私人行程',
     change_btn: '更改',
-    food_block_tag: '2 小时整段',
+    food_block_tag: '3 小时整段',
     bestseller_badge: '最畅销之旅',
     yacht_choose: '选择您的游艇',
     yacht_standard: '私人游艇',
@@ -1932,6 +1935,7 @@ export const BUILDER_UI: Record<Locale, any> = {
     hotel_addr_label: 'OTEL ADRESİ',
     hotel_addr_ph: 'Doğrulanmış adres ya da elle giriş',
     hotel_line1: 'Rehberiniz sizinle otelinizde buluşur',
+    hotel_desc: 'Rehberinizle otelinizde buluşmak isterseniz bu hizmeti ekleyin. {price} kişi başı değil grup başınadır ve yalnızca rehberin otelinize geliş yol masrafını karşılar. Otelinizden gezilecek yerlere ulaşım dahil değildir; misafirler tarafından ayrıca ödenir.',
     hotel_line2: 'Araç transferi dahil *DEĞİLDİR*',
     hotel_fee_line: '{price} ücreti kişi başı değil, grup başınadır.',
     hotel_cost_line: '{price}, yalnızca rehberin otelinize geliş yol masrafını karşılar.',
@@ -2026,7 +2030,7 @@ export const BUILDER_UI: Record<Locale, any> = {
     time_left_cart: '{t} kaldı',
     summary_tour: 'Özel turunuz',
     change_btn: 'Değiştir',
-    food_block_tag: '2 SAATLİK BLOK',
+    food_block_tag: '3 SAATLİK BLOK',
     bestseller_badge: 'EN ÇOK SATAN TUR',
     yacht_choose: 'YATINIZI SEÇİN',
     yacht_standard: 'Özel yat',
@@ -2144,6 +2148,7 @@ export const BUILDER_UI: Record<Locale, any> = {
    "hotel_transport_line": "Транспорт от вашего отеля до Исторического полуострова и других достопримечательностей не включён и оплачивается гостями отдельно.",
    "hotel_line": "Встреча в отеле",
    "hotel_line1": "Гид встретит вас в вашем отеле",
+   "hotel_desc": "Добавьте эту услугу, если хотите встретиться с гидом в вашем отеле. Плата {price} берётся за группу, а не с человека, и покрывает только проезд гида до вашего отеля. Транспорт от отеля к достопримечательностям не включён и оплачивается гостями отдельно.",
    "hotel_line2": "Трансфер на автомобиле *НЕ* включён",
    "hotel_name_label": "НАЙДИТЕ ВАШ ОТЕЛЬ",
    "hotel_name_ph": "Начните вводить название отеля",
@@ -2182,7 +2187,7 @@ export const BUILDER_UI: Record<Locale, any> = {
    "time_left_cart": "осталось {t}",
    "summary_tour": "Ваш частный тур",
    "change_btn": "Изменить",
-   "food_block_tag": "БЛОК НА 2 ЧАСА",
+   "food_block_tag": "БЛОК НА 3 ЧАСА",
    "bestseller_badge": "САМЫЙ ПРОДАВАЕМЫЙ ТУР",
    "yacht_choose": "ВЫБЕРИТЕ ЯХТУ",
    "yacht_standard": "Частная яхта",
@@ -2357,6 +2362,7 @@ export const BUILDER_UI: Record<Locale, any> = {
    "hotel_fee_line": "Les {price} s’appliquent par groupe, et non par personne.",
    "hotel_line": "Rendez-vous à l'hôtel",
    "hotel_line1": "Votre guide viendra vous retrouver à votre hôtel",
+   "hotel_desc": "Ajoutez ce service si vous souhaitez retrouver votre guide à votre hôtel. Les {price} s'appliquent par groupe, et non par personne, et couvrent uniquement les frais de déplacement de votre guide jusqu'à votre hôtel. Le transport de votre hôtel vers les sites à visiter n'est pas inclus et doit être payé séparément par les participants.",
    "hotel_line2": "Le transfert en véhicule *N'EST PAS* inclus",
    "hotel_name_label": "RECHERCHEZ VOTRE HÔTEL",
    "hotel_name_ph": "Commencez à taper le nom de votre hôtel",
@@ -2394,7 +2400,7 @@ export const BUILDER_UI: Record<Locale, any> = {
    "time_left_cart": "reste {t}",
    "summary_tour": "Votre visite privée",
    "change_btn": "Modifier",
-   "food_block_tag": "BLOC DE 2 HEURES",
+   "food_block_tag": "BLOC DE 3 HEURES",
    "bestseller_badge": "VISITE LA PLUS VENDUE",
    "yacht_choose": "CHOISISSEZ VOTRE YACHT",
    "yacht_standard": "Yacht privé",

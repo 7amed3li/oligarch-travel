@@ -2345,7 +2345,7 @@ h3{font-family:var(--font-display),Georgia,'Times New Roman',serif;font-weight:6
 .tb-hero-step-num{flex:none;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:8px;background:var(--tb-navy2);color:#FAF4E8;font-weight:900}
 .tb-hero-step strong{display:block;font-size:15px;line-height:1.35}
 .tb-hero-step small{display:block;margin-top:4px;font-size:13.5px;line-height:1.5;color:var(--tb-navy2)}
-@media(max-width:760px){.tb-trust-grid,.tb-hero-steps{grid-template-columns:1fr}.tb-head{padding:42px 0 36px}}
+@media(max-width:760px){.tb-trust-grid{display:none}.tb-hero-steps{grid-template-columns:1fr}.tb-head{padding:42px 0 36px}}
 .tb-step1{background:#fff;border-radius:20px;padding:26px;box-shadow:0 12px 32px -12px rgba(11,25,44,.14)}
 .tb-step1 .tb-mode-grid{margin-bottom:4px}
 .tb-step1 .tb-duration-card{border:2px solid var(--tb-line);border-radius:16px;padding:20px;text-align:left;gap:6px}

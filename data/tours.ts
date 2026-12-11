@@ -853,7 +853,7 @@ export const TOURS: Record<string, TourDef> = {
     "name": "Istanbul Food Tour: Spice Bazaar and Kadıköy Market",
     "tagline": "Two markets, two continents, and a table's worth of tastings in between.",
     "intro": "The Spice Bazaar in Eminönü has sold saffron, dried fruit and Turkish delight since the 1660s, and Istanbul still does its real food shopping across the water in Kadıköy. This tour joins the two: you taste your way through the first market, cross the Bosphorus by ferry, and finish among the market streets where the city's own cooks buy their ingredients.",
-    "duration": "2 hours",
+    "duration": "3 hours",
     "group": "Private group, up to 8 guests",
     "desc": "We start at the Spice Bazaar, among the spice pyramids, dried fruits, nuts and lokum, and your guide explains what goes into a Turkish kitchen and how to judge quality before you buy. Then the ferry from Eminönü carries us to Kadıköy on the Asian side: fishmongers, pickle shops, delicatessens, bakeries and sweet shops, street after street of them. Along the way you taste Turkish delight, dried fruits and nuts, cheeses, cured meats, preserved fish, pickled vegetables, seasonal fruit, spices and a Turkish coffee; taken together, the tastings take the place of a meal. The tour ends in Kadıköy, and your guide will point you to the right ferry back, or onward to your next stop.",
     "included": [
@@ -865,13 +865,13 @@ export const TOURS: Record<string, TourDef> = {
      "Personal shopping",
      "Hotel pickup and drop-off"
     ],
-    "note": "The food tour takes 2 hours of your time with me, inside the hours you booked, and my guiding is already paid in those hours, so the tour itself adds no price. The tasting package is optional at €49 per person and covers the ferry both ways and every tasting on the route. Without it, you simply buy what you like at each stop and pay there. If anyone in your group has dietary restrictions, write them in your request so I can plan the tastings around them."
+    "note": "The food tour takes 3 hours of your time with me, inside the hours you booked, and my guiding is already paid in those hours, so the tour itself adds no price. The tasting package is optional at €49 per person and covers the ferry both ways and every tasting on the route. Without it, you simply buy what you like at each stop and pay there. If anyone in your group has dietary restrictions, write them in your request so I can plan the tastings around them."
    },
    "de": {
     "name": "Istanbul Food-Tour: Gewürzbasar und Kadıköy-Markt",
     "tagline": "Zwei Märkte, zwei Kontinente und dazwischen ein Tisch voller Kostproben.",
     "intro": "Der Gewürzbasar in Eminönü verkauft seit den 1660er Jahren Safran, Trockenfrüchte und Lokum, und seinen echten Lebensmitteleinkauf erledigt Istanbul bis heute drüben in Kadıköy. Diese Tour verbindet beides: Sie kosten sich durch den ersten Markt, setzen mit der Fähre über den Bosporus und enden in den Marktgassen, in denen die Köche der Stadt ihre Zutaten kaufen.",
-    "duration": "2 Stunden",
+    "duration": "3 Stunden",
     "group": "Private Gruppe, bis 8 Gäste",
     "desc": "Wir beginnen im Gewürzbasar, zwischen Gewürzpyramiden, Trockenfrüchten, Nüssen und Lokum, und Ihr Guide erklärt, was in eine türkische Küche gehört und woran Sie Qualität erkennen, bevor Sie kaufen. Dann bringt uns die Fähre von Eminönü nach Kadıköy auf die asiatische Seite: Fischhändler, Läden für Eingelegtes, Delikatessen, Bäckereien und Süßwaren, Gasse für Gasse. Unterwegs kosten Sie Lokum, Trockenfrüchte und Nüsse, Käse, getrocknetes Fleisch, eingelegten Fisch, eingelegtes Gemüse, Obst der Saison, Gewürze und einen türkischen Kaffee; zusammengenommen ersetzen die Kostproben eine Mahlzeit. Die Tour endet in Kadıköy, und Ihr Guide zeigt Ihnen die passende Fähre zurück oder den Weg zu Ihrem nächsten Ziel.",
     "included": [
@@ -883,13 +883,13 @@ export const TOURS: Record<string, TourDef> = {
      "Persönliche Einkäufe",
      "Hotelabholung und Rücktransfer"
     ],
-    "note": "Die Food-Tour nimmt 2 Stunden Ihrer Zeit mit mir, innerhalb der gebuchten Stunden, und meine Führung ist in diesen Stunden bereits bezahlt, die Tour selbst kostet also nichts extra. Das Verkostungspaket ist optional für 49 € pro Person und deckt die Fähre hin und zurück und alle Verkostungen auf der Route. Ohne Paket kaufen Sie an jeder Station, was Ihnen gefällt, und zahlen vor Ort. Wenn jemand in Ihrer Gruppe bestimmte Dinge nicht essen darf, schreiben Sie es in Ihre Anfrage, damit ich die Verkostungen danach planen kann."
+    "note": "Die Food-Tour nimmt 3 Stunden Ihrer Zeit mit mir, innerhalb der gebuchten Stunden, und meine Führung ist in diesen Stunden bereits bezahlt, die Tour selbst kostet also nichts extra. Das Verkostungspaket ist optional für 49 € pro Person und deckt die Fähre hin und zurück und alle Verkostungen auf der Route. Ohne Paket kaufen Sie an jeder Station, was Ihnen gefällt, und zahlen vor Ort. Wenn jemand in Ihrer Gruppe bestimmte Dinge nicht essen darf, schreiben Sie es in Ihre Anfrage, damit ich die Verkostungen danach planen kann."
    },
    "zh": {
     "name": "伊斯坦布尔美食之旅：香料巴扎与卡德柯伊市场",
     "tagline": "两个市场，两个大洲，中间是一路吃过去的品尝。",
     "intro": "埃米诺努的香料巴扎从 17 世纪 60 年代起就出售藏红花、干果和土耳其软糖，而伊斯坦布尔人真正买菜的地方，至今仍在海峡对岸的卡德柯伊。这条路线把两边连起来：您先在第一个市场一路品尝，再乘渡轮穿过博斯普鲁斯海峡，最后走进这座城市的厨师们买食材的市场街道。",
-    "duration": "2 小时",
+    "duration": "3 小时",
     "group": "私人团，最多 8 人",
     "desc": "我们从香料巴扎开始，在香料堆、干果、坚果和软糖之间，导游会讲土耳其厨房里用什么、买之前怎么辨别品质。然后从埃米诺努乘渡轮到亚洲一侧的卡德柯伊：鱼店、腌菜店、熟食店、面包房和甜品店，一条街接着一条街。一路上您会品尝土耳其软糖、干果和坚果、奶酪、腌制肉类、腌鱼、腌菜、时令水果、香料和一杯土耳其咖啡；这些品尝加起来，可以顶一顿饭。行程在卡德柯伊结束，导游会告诉您回程渡轮怎么乘，或者怎么去下一个目的地。",
     "included": [
@@ -901,13 +901,13 @@ export const TOURS: Record<string, TourDef> = {
      "个人购物",
      "酒店接送"
     ],
-    "note": "美食之旅占您和我在一起的 2 小时，就在您预订的时长之内，我的导游服务已经包含在这些小时里，所以这段行程本身不另收费。品尝套餐是可选的，每人 49 欧元，包含往返渡轮和沿途的每一次品尝。不加套餐，就在每一站买自己喜欢的，当场付款。如果团里有人有饮食限制，请写在请求里，我好提前按限制安排品尝。"
+    "note": "美食之旅占您和我在一起的 3 小时，就在您预订的时长之内，我的导游服务已经包含在这些小时里，所以这段行程本身不另收费。品尝套餐是可选的，每人 49 欧元，包含往返渡轮和沿途的每一次品尝。不加套餐，就在每一站买自己喜欢的，当场付款。如果团里有人有饮食限制，请写在请求里，我好提前按限制安排品尝。"
    },
    "tr": {
     "name": "İstanbul Yemek Turu: Mısır Çarşısı ve Kadıköy Pazarı",
     "tagline": "İki çarşı, iki kıta, arada bir sofra dolusu tadım.",
     "intro": "Eminönü'ndeki Mısır Çarşısı 1660'lardan beri safran, kuru meyve ve lokum satar; İstanbul asıl mutfak alışverişini hâlâ karşıda, Kadıköy'de yapar. Bu tur ikisini birbirine bağlar: ilk çarşıda tadarak ilerlersiniz, vapurla Boğaz'ı geçersiniz ve şehrin aşçılarının malzeme aldığı pazar sokaklarında bitirirsiniz.",
-    "duration": "2 saat",
+    "duration": "3 saat",
     "group": "Özel grup, en fazla 8 kişi",
     "desc": "Mısır Çarşısı'nda başlıyoruz: baharat yığınları, kuru meyveler, kuruyemişler ve lokumlar arasında rehberiniz Türk mutfağına neyin girdiğini ve almadan önce kalitenin nasıl anlaşılacağını anlatır. Sonra Eminönü'nden vapura binip Asya yakasındaki Kadıköy'e geçiyoruz: balıkçılar, turşucular, şarküteriler, fırınlar ve tatlıcılar, sokak sokak. Yol boyunca lokum, kuru meyve ve kuruyemiş, peynirler, kuru etler, salamura balık, turşular, mevsim meyveleri, baharatlar ve bir Türk kahvesi tadarsınız; tadımların toplamı bir öğünün yerini tutar. Tur Kadıköy'de biter, rehberiniz dönüş vapurunu ya da bir sonraki durağınıza gidişi gösterir.",
     "included": [
@@ -919,11 +919,11 @@ export const TOURS: Record<string, TourDef> = {
      "Kişisel alışveriş",
      "Otelden alma ve bırakma"
     ],
-    "note": "Yemek turu benimle geçireceğiniz sürenin 2 saatini alır, rezervasyon saatlerinizin içinde; rehberliğim bu saatlerin içinde zaten ödenmiştir, yani turun kendisi ek bir ücret getirmez. Tadım paketi isteğe bağlıdır, kişi başı 49 €'dur ve gidiş dönüş vapuru ve rota üzerindeki bütün tadımları kapsar. Paketsiz de her durakta beğendiğinizi kendiniz alır, orada ödersiniz. Grubunuzda beslenme kısıtı olan varsa talebinize yazın, tadımları ona göre planlayayım."
+    "note": "Yemek turu benimle geçireceğiniz sürenin 3 saatini alır, rezervasyon saatlerinizin içinde; rehberliğim bu saatlerin içinde zaten ödenmiştir, yani turun kendisi ek bir ücret getirmez. Tadım paketi isteğe bağlıdır, kişi başı 49 €'dur ve gidiş dönüş vapuru ve rota üzerindeki bütün tadımları kapsar. Paketsiz de her durakta beğendiğinizi kendiniz alır, orada ödersiniz. Grubunuzda beslenme kısıtı olan varsa talebinize yazın, tadımları ona göre planlayayım."
    },
    "ru": {
     "desc": "Начинаем на Рынке специй, среди пирамид пряностей, сухофруктов, орехов и лукума, и ваш гид расскажет, из чего складывается турецкая кухня и как понять качество до покупки. Потом паром из Эминёню везёт нас в Кадыкёй на азиатской стороне: рыбные ряды, лавки солений, деликатесы, пекарни и кондитерские, улица за улицей. По пути вы попробуете лукум, сухофрукты и орехи, сыры, вяленое мясо, маринованную рыбу, соленья, сезонные фрукты, специи и турецкий кофе; вместе эти дегустации заменяют полноценный обед. Тур заканчивается в Кадыкёе, и гид подскажет, каким паромом вернуться или как добраться до следующего места.",
-    "duration": "2 часа",
+    "duration": "3 часа",
     "group": "Частная группа, до 8 гостей",
     "included": [
      "Частный лицензированный гид только для вашей группы",
@@ -936,12 +936,12 @@ export const TOURS: Record<string, TourDef> = {
      "Личные покупки",
      "Трансфер из отеля и обратно"
     ],
-    "note": "Гастрономический тур занимает 2 часа вашего времени со мной, внутри забронированных часов, и мои услуги гида в эти часы уже оплачены, поэтому сам тур ничего не добавляет к цене. Дегустационный пакет необязателен, 49 € с человека, и покрывает паром туда и обратно и все дегустации по маршруту. Без него вы просто покупаете то, что нравится, на каждой остановке и платите на месте. Если у кого-то в вашей группе есть ограничения в еде, напишите о них в запросе, чтобы я спланировал дегустации с их учётом.",
+    "note": "Гастрономический тур занимает 3 часа вашего времени со мной, внутри забронированных часов, и мои услуги гида в эти часы уже оплачены, поэтому сам тур ничего не добавляет к цене. Дегустационный пакет необязателен, 49 € с человека, и покрывает паром туда и обратно и все дегустации по маршруту. Без него вы просто покупаете то, что нравится, на каждой остановке и платите на месте. Если у кого-то в вашей группе есть ограничения в еде, напишите о них в запросе, чтобы я спланировал дегустации с их учётом.",
     "tagline": "Два рынка, два континента, а между ними целый стол дегустаций."
    },
    "fr": {
     "desc": "Nous commençons au Marché aux épices, entre les pyramides d'épices, les fruits secs, les noix et les loukoums, et votre guide vous explique ce qui compose une cuisine turque et comment juger la qualité avant d'acheter. Puis le ferry d'Eminönü nous emmène à Kadıköy, sur la rive asiatique : poissonniers, boutiques de légumes marinés, charcuteries, boulangeries et pâtisseries, rue après rue. En chemin, vous goûtez loukoums, fruits secs et noix, fromages, viandes séchées, poisson mariné, légumes marinés, fruits de saison, épices et un café turc ; réunies, ces dégustations tiennent lieu de repas. La visite se termine à Kadıköy, et votre guide vous indiquera le ferry du retour ou la suite de votre route.",
-    "duration": "2 heures",
+    "duration": "3 heures",
     "group": "Groupe privé, jusqu'à 8 personnes",
     "included": [
      "Guide agréé privé, pour votre groupe uniquement",
@@ -954,7 +954,7 @@ export const TOURS: Record<string, TourDef> = {
      "Achats personnels",
      "Prise en charge et retour à l'hôtel"
     ],
-    "note": "La visite gastronomique prend 2 heures de votre temps avec moi, dans les heures réservées, et mes services de guide sont déjà payés dans ces heures, la visite elle-même n'ajoute donc aucun prix. Le forfait dégustation est optionnel, à 49 € par personne, et couvre le ferry aller-retour et toutes les dégustations du parcours. Sans lui, vous achetez simplement ce qui vous plaît à chaque arrêt et vous payez sur place. Si quelqu'un dans votre groupe a des restrictions alimentaires, écrivez-les dans votre demande pour que je prévoie les dégustations en conséquence.",
+    "note": "La visite gastronomique prend 3 heures de votre temps avec moi, dans les heures réservées, et mes services de guide sont déjà payés dans ces heures, la visite elle-même n'ajoute donc aucun prix. Le forfait dégustation est optionnel, à 49 € par personne, et couvre le ferry aller-retour et toutes les dégustations du parcours. Sans lui, vous achetez simplement ce qui vous plaît à chaque arrêt et vous payez sur place. Si quelqu'un dans votre groupe a des restrictions alimentaires, écrivez-les dans votre demande pour que je prévoie les dégustations en conséquence.",
     "tagline": "Deux marchés, deux continents, et une table de dégustations entre les deux."
    }
   }
@@ -1426,8 +1426,8 @@ export const UI: Record<Locale, any> = {
   "tour_lang": "Tour language",
   "night_badge": "June – September · Bookings not open yet: starts in June",
   "request_badge": "Price on request",
-  "food_block_line": "2-hour block · tasting package +{price} {pp}",
-  "food_block_short": "2-hour block of your tour time",
+  "food_block_line": "3-hour block · tasting package +{price} {pp}",
+  "food_block_short": "3-hour block of your tour time",
   "food_pkg_title": "Tasting package",
   "food_pkg_line": "The ferry both ways and every tasting on the route: herbs and spices, dried fruits and nuts, Turkish delight, local cheeses, cured meats, preserved fish, pickles, seasonal fruit, and a Turkish coffee to finish.",
   "food_own_line": "Without the package, you buy your own tastings at the stops and pay there.",
@@ -1591,8 +1591,8 @@ export const UI: Record<Locale, any> = {
   "tour_lang": "Tour-Sprache",
   "night_badge": "Juni – September · Buchung noch nicht möglich: Start im Juni",
   "request_badge": "Preis auf Anfrage",
-  "food_block_line": "2-Stunden-Block · Verkostungspaket +{price} {pp}",
-  "food_block_short": "2-Stunden-Block Ihrer Tourzeit",
+  "food_block_line": "3-Stunden-Block · Verkostungspaket +{price} {pp}",
+  "food_block_short": "3-Stunden-Block Ihrer Tourzeit",
   "food_pkg_title": "Verkostungspaket",
   "food_pkg_line": "Die Fähre hin und zurück und jede Verkostung auf der Route: Kräuter und Gewürze, Trockenfrüchte und Nüsse, türkischer Honig, einheimische Käse, Pökelwaren, eingelegter Fisch, Essiggemüse, Obst der Saison und zum Abschluss ein türkischer Kaffee.",
   "food_own_line": "Ohne das Paket kaufen Sie Ihre Verkostungen an den Stationen selbst und zahlen vor Ort.",
@@ -1756,8 +1756,8 @@ export const UI: Record<Locale, any> = {
   "tour_lang": "导览语言",
   "night_badge": "6 月 – 9 月 · 暂未开放预订： 6 月开始",
   "request_badge": "价格面议",
-  "food_block_line": "2 小时整段 · 品尝套餐 +{price}{pp}",
-  "food_block_short": "占用您行程时长的 2 小时整段",
+  "food_block_line": "3 小时整段 · 品尝套餐 +{price}{pp}",
+  "food_block_short": "占用您行程时长的 3 小时整段",
   "food_pkg_title": "品尝套餐",
   "food_pkg_line": "往返渡轮和沿途的每一次品尝：香草香料、干果坚果、土耳其软糖、本地奶酪、腌肉、腌鱼、泡菜、时令水果，最后一杯土耳其咖啡。",
   "food_own_line": "不加套餐的话，品尝的东西在每一站自己买、当场付款。",
@@ -1921,8 +1921,8 @@ export const UI: Record<Locale, any> = {
    "tour_lang": "Tur Dili",
    "night_badge": "Haziran – Eylül · Rezervasyon henüz yapılamıyor: Haziran'da başlıyor",
    "request_badge": "Fiyatı sorunuz",
-   "food_block_line": "2 saatlik blok · tadım paketi +{price} {pp}",
-   "food_block_short": "Tur saatinizden 2 saatlik blok",
+   "food_block_line": "3 saatlik blok · tadım paketi +{price} {pp}",
+   "food_block_short": "Tur saatinizden 3 saatlik blok",
    "food_pkg_title": "Tadım paketi",
    "food_pkg_line": "Gidiş dönüş vapur ve rota üzerindeki bütün tadımlar: baharatlar ve otlar, kuru meyveler ve kuruyemişler, lokum, yerli peynirler, şarküteri etleri, turşu balıkları, turşular, mevsim meyveleri ve kapanışta bir Türk kahvesi.",
    "food_own_line": "Paket olmazsa tadımlıkları her durakta kendiniz alır, orada ödersiniz.",
@@ -2062,8 +2062,8 @@ export const UI: Record<Locale, any> = {
   "nav_tours": "Туры",
   "night_badge": "Июнь – сентябрь · Бронирование пока закрыто: начало в июне",
   "request_badge": "Цена по запросу",
-  "food_block_line": "Блок на 2 часа · дегустационный пакет +{price} {pp}",
-  "food_block_short": "Блок на 2 часа из времени вашего тура",
+  "food_block_line": "Блок на 3 часа · дегустационный пакет +{price} {pp}",
+  "food_block_short": "Блок на 3 часа из времени вашего тура",
   "food_pkg_title": "Дегустационный пакет",
   "food_pkg_line": "Паром туда и обратно и все дегустации по маршруту: травы и специи, сухофрукты и орехи, рахат-лукум, местные сыры, вяленое мясо, маринованная рыба, соленья, сезонные фрукты и турецкий кофе в завершение.",
   "food_own_line": "Без пакета дегустации вы покупаете сами на каждой остановке и платите на месте.",
@@ -2233,8 +2233,8 @@ export const UI: Record<Locale, any> = {
   "nav_tours": "Visites",
   "night_badge": "Juin – septembre · Réservations pas encore ouvertes : ouverture en juin",
   "request_badge": "Prix sur demande",
-  "food_block_line": "Bloc de 2 heures · forfait dégustation +{price} {pp}",
-  "food_block_short": "Bloc de 2 heures sur le temps de votre visite",
+  "food_block_line": "Bloc de 3 heures · forfait dégustation +{price} {pp}",
+  "food_block_short": "Bloc de 3 heures sur le temps de votre visite",
   "food_pkg_title": "Forfait dégustation",
   "food_pkg_line": "Le ferry aller-retour et toutes les dégustations du parcours : herbes et épices, fruits secs et noix, loukoums, fromages du pays, charcuteries, poissons marinés, pickles, fruits de saison, et un café turc pour finir.",
   "food_own_line": "Sans le forfait, vous achetez vos dégustations à chaque arrêt et vous payez sur place.",

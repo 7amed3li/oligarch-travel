@@ -861,9 +861,9 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
       } else if (l.a.kind === 'group') {
         L.push(`${i + 1}. ${en.name}, ${l.sel.tier === 'vip' ? 'Luxury yacht, drinks included' : 'Private yacht'}, ${fmtMoney('EUR', l.amount ?? 0)} / group`);
       } else if (l.a.kind === 'block') {
-        // Food tour block: 2 hours of the service, no price of its
+        // Food tour block: 3 hours of the service, no price of its
         // own; the package line states which way the tastings go.
-        L.push(`${i + 1}. ${en.name}, 2-hour block of the tour (no extra charge)`);
+        L.push(`${i + 1}. ${en.name}, 3-hour block of the tour (no extra charge)`);
         if (foodPkg) {
           L.push(
             `   Tasting package: YES, ${fmtMoney('EUR', FOOD_PACKAGE_EUR)} / person × ${guests} guests, ${fmtMoney('EUR', FOOD_PACKAGE_EUR * guests)} (ferry and all tastings included)`,
@@ -1792,26 +1792,6 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
               </div>
               <p className="tb-note">{u.live_total_note}</p>
             </div>
-            <p className="tb-meet-line">
-              {hotelOn ? (
-                <>
-                  {u.s2_fixed}: {u.meet_hotel_title}
-                  {hotelName.trim() ? `: ${hotelName.trim()}` : ''}
-                  {hotelAddr.trim() ? `, ${hotelAddr.trim()}` : ''}
-                </>
-              ) : carOnly ? (
-                <>
-                  {u.s2_fixed}: {u.car_pickup_line}
-                  {hotelName.trim() ? `: ${hotelName.trim()}` : ''}.{' '}
-                  {u.meet_guide_desc}
-                </>
-              ) : (
-                <>
-                  <span className="tb-meet-badge">{u.free_badge}</span>{' '}
-                  {u.s2_fixed}: {u.meet_guide_desc} {u.meet_paid_note}
-                </>
-              )}
-            </p>
           </div>
         </section>
 
@@ -1822,7 +1802,6 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
             <span className="tb-sec-num">02</span> {u.s3}
           </h3>
           <p className="tb-sec-sub">{u.s3_sub}</p>
-          <p className="tb-voice">{u.voice_places}</p>
           <p className="tb-note">{u.tap_hint}</p>
           <div className="tb-cards">
             {visibleAttractions.map((a) => {
@@ -1872,12 +1851,12 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
                       </span>
                       <span className="tb-card-short">{c.short}</span>
                       <span className="tb-card-meta">
-                        {a.kind !== 'request' && (
+                        {a.kind !== 'request' && a.id !== 'food-tour' && (
                           <span className="tb-meta-time">
                             <ClockIcon /> {u.approx} {fmtTime(a.minutes)}
                           </span>
                         )}
-                        {a.id !== 'grand-bazaar' && (
+                        {a.id !== 'grand-bazaar' && a.id !== 'food-tour' && (
                           <span className="tb-meta-price">
                             {(a.id === 'topkapi' ||
                               a.id === 'hagia-sophia' ||

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import GuideArticle, { GuideCrossLink, ReviewsBlock, TourPriceTable } from '@/components/GuideArticle';
+import GuideArticle, { GuideCrossLink, ReviewsBlock } from '@/components/GuideArticle';
 import { BEST_GUIDE_PAGE } from '@/data/guides';
 import { LOCALES, type Locale } from '@/data/tours';
 import { altFor, ogLocale } from '@/lib/seo';
@@ -50,8 +50,7 @@ export default async function BestGuidePage({
       def={def}
       slots={{
         [def.reviewsAfter ?? 2]: <ReviewsBlock locale={loc} />,
-        [def.priceTableAfter ?? 3]: <TourPriceTable locale={loc} />,
-        4: (
+        3: (
           <>
             <GuideCrossLink locale={loc} target="book-direct-vs-platforms" />
             <GuideCrossLink locale={loc} target="how-much-does-a-private-tour-guide-in-istanbul-cost" />

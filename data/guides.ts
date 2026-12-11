@@ -131,12 +131,6 @@ export const BEST_GUIDE_PAGE: GuidePageDef = {
         ],
       },
       {
-        heading: 'Tours and prices: published, per group',
-        paras: [
-          'Every set tour is one flat price per private group of up to 8 guests; entrance tickets are per person and listed separately on each tour page. No quote forms, no “price on request” for the standard tours:',
-        ],
-      },
-      {
         heading: 'How booking works',
         paras: [
           'Pick a set tour below, or build your own itinerary on the homepage: a private guide costs €180 for 3 hours or €235 for 6 hours, with hotel pickup available at €25 per group. A 25% deposit confirms the booking, Ergin confirms personally on WhatsApp, and Old City tours meet in front of the Four Seasons Hotel in Sultanahmet. The guide you book is the guide who meets you.',
@@ -168,12 +162,6 @@ export const BEST_GUIDE_PAGE: GuidePageDef = {
         heading: 'Bewertungen, die Sie selbst prüfen können',
         paras: [
           'Glauben Sie den Werten nicht, nur weil diese Seite sie nennt. Öffnen Sie die Profile selbst. Dieselben Bewertungen stehen überall auf dieser Website, und sie stehen auf Plattformen, die BYZIST nicht kontrolliert:',
-        ],
-      },
-      {
-        heading: 'Touren und Preise: veröffentlicht, pro Gruppe',
-        paras: [
-          'Jede feste Tour kostet einen Pauschalpreis pro privater Gruppe von bis zu 8 Gästen. Die Eintrittstickets sind pro Person und auf jeder Tour-Seite separat ausgewiesen. Keine Anfrageformulare, kein „Preis auf Anfrage“ bei den Standardtouren:',
         ],
       },
       {
@@ -211,12 +199,6 @@ export const BEST_GUIDE_PAGE: GuidePageDef = {
         ],
       },
       {
-        heading: '行程与价格：已公布，按组计价',
-        paras: [
-          '每条固定行程都是一个价格，按组算，最多 8 人。门票按人算，在各行程页面单独写明。不用填询价表，标准行程也没有“价格面议”。',
-        ],
-      },
-      {
         heading: '预订方式',
         paras: [
           '在下方选一条固定行程，也可以在首页自己拼路线：私人导游 3 小时 €180，6 小时 €235；酒店接送可加选，每组 €25。付 25% 定金确认预订，Ergin 会亲自在 WhatsApp 上确认。老城行程在苏丹艾哈迈德区四季酒店门前集合。您订的导游，就是到时和您见面的导游。',
@@ -248,12 +230,6 @@ export const BEST_GUIDE_PAGE: GuidePageDef = {
         heading: 'Kendiniz kontrol edebileceğiniz yorumlar',
         paras: [
           'Puanlara bu sayfa yazdığı için inanmayın, profilleri açın. Aynı puanlar bu sitenin her yerinde gösterilir ve BYZIST’in kontrol etmediği platformlarda durur:',
-        ],
-      },
-      {
-        heading: 'Turlar ve fiyatlar: yayınlanmış, grup başına',
-        paras: [
-          'Her sabit tur, en fazla 8 kişilik özel grup için tek bir sabit fiyattır; giriş biletleri kişi başıdır ve her tur sayfasında ayrı listelenir. Teklif formu yok, standart turlarda “fiyat sorunuz” yok:',
         ],
       },
       {
@@ -291,12 +267,6 @@ export const BEST_GUIDE_PAGE: GuidePageDef = {
       ]
      },
      {
-      "heading": "Туры и цены: опубликованы, за группу",
-      "paras": [
-       "У каждого готового тура одна фиксированная цена за частную группу до 8 гостей. Входные билеты оплачиваются с человека и указаны отдельно на странице тура. Никаких форм «запросить цену» и никакого «цена по запросу» для стандартных туров:"
-      ]
-     },
-     {
       "heading": "Как работает бронирование",
       "paras": [
        "Выберите готовый тур ниже или соберите собственный маршрут на главной странице. Частный гид стоит €180 за 3 часа или €235 за 6 часов, а за €25 за группу гид встретит вас в отеле. Бронирование подтверждает депозит 25%, Эргин подтверждает его лично в WhatsApp, а туры по Старому городу начинаются перед отелем Four Seasons в Султанахмете. Вести вас будет именно тот гид, которого вы забронировали."
@@ -328,12 +298,6 @@ export const BEST_GUIDE_PAGE: GuidePageDef = {
       "heading": "Des avis que vous pouvez vérifier vous-même",
       "paras": [
        "Ne croyez pas les notes sur la parole de cette page. Ouvrez les profils. Les mêmes notes sont affichées sur tout ce site, et elles vivent sur des plateformes que BYZIST ne contrôle pas :"
-      ]
-     },
-     {
-      "heading": "Visites et prix : publiés, par groupe",
-      "paras": [
-       "Chaque visite toute prête est un prix forfaitaire par groupe privé de 8 invités maximum ; les billets d'entrée sont par personne et listés séparément sur chaque page de visite. Pas de formulaires de devis, pas de « prix sur demande » pour les visites standard :"
       ]
      },
      {
@@ -478,7 +442,6 @@ export const BEST_GUIDE_PAGE: GuidePageDef = {
      }
     ]
   },
-  priceTableAfter: 3,
   reviewsAfter: 2,
 };
 
