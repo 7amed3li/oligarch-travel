@@ -232,9 +232,7 @@ export default function BookingClient({
         }
       });
       if (planHotelOn && planHotel) {
-        L.push(`   Tour extra: hotel meeting (+${fmtMoney('EUR', planHotel.price)} / group)`);
-        if (plan.hotelName) L.push(`   Hotel: ${plan.hotelName}`);
-        if (plan.hotelAddr) L.push(`   Hotel address: ${plan.hotelAddr}`);
+        L.push(`   Tour extra: meet your guide at your hotel (+${fmtMoney('EUR', planHotel.price)} / group)`);
       }
       if (plan.guideOnly) {
         L.push('   Service: GUIDE ONLY (agency or own programme, places and tickets handled by the guest)');
@@ -244,7 +242,14 @@ export default function BookingClient({
         L.push(`   Tour extra: private car (from ${fmtMoney('EUR', car?.price ?? 0)} / group, cash on the tour day)`);
       }
       L.push(`   Day plan total: ${fmtMoney('EUR', pt.total)}`);
-      L.push('   Meeting point: In front of Four Seasons Hotel Istanbul at Sultanahmet (free)');
+      // One meeting point (Ergin, 2026-12-11): the picked hotel
+      // when the hotel meeting is on, Four Seasons otherwise.
+      if (planHotelOn && plan.hotelName.trim()) {
+        L.push(`   Meeting point: ${plan.hotelName.trim()}`);
+        if (plan.hotelAddr.trim()) L.push(`   Hotel address: ${plan.hotelAddr.trim()}`);
+      } else {
+        L.push('   Meeting point: You will meet your guide in front of Four Seasons Hotel Istanbul at Sultanahmet.');
+      }
       const stops = plan.guideOnly
         ? []
         : pt.lines
@@ -253,14 +258,24 @@ export default function BookingClient({
       if (stops.length === 0) {
         L.push(
           '   Meeting point map: https://www.google.com/maps/search/?api=1&query=' +
-            encodeURIComponent('Four Seasons Hotel Istanbul at Sultanahmet'),
+            encodeURIComponent(
+              planHotelOn && plan.hotelName.trim()
+                ? `${plan.hotelName.trim()} Istanbul`
+                : 'Four Seasons Hotel Istanbul at Sultanahmet',
+            ),
         );
       } else {
         const dest = stops[stops.length - 1];
         const way = stops.slice(0, -1).map((a) => `${a.lat},${a.lng}`).join('|');
         L.push(
           '   Meeting point and route map: https://www.google.com/maps/dir/?api=1' +
-            `&origin=${START_POINT.lat},${START_POINT.lng}` +
+            `&origin=${
+              planHotelOn && plan.hotelLat != null && plan.hotelLng != null
+                ? `${plan.hotelLat},${plan.hotelLng}`
+                : planHotelOn && plan.hotelName.trim()
+                  ? encodeURIComponent(`${plan.hotelName.trim()} Istanbul`)
+                  : `${START_POINT.lat},${START_POINT.lng}`
+            }` +
             `&destination=${dest.lat},${dest.lng}` +
             (way ? `&waypoints=${encodeURIComponent(way)}` : '') +
             '&travelmode=walking',
@@ -520,7 +535,7 @@ export default function BookingClient({
                             <input
                               id="bk-hotel-name"
                               value={plan.hotelName}
-                              onChange={(e) => setPlan({ hotelName: e.target.value })}
+                              onChange={(e) => setPlan({ hotelName: e.target.value, hotelLat: null, hotelLng: null })}
                               placeholder={bu.hotel_name_ph}
                               autoComplete="off"
                             />

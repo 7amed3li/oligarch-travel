@@ -22,14 +22,21 @@ export async function GET(req: NextRequest) {
     const data: any = await r.json();
     const rows = Array.isArray(data?.features) ? data.features : [];
     const hotels = rows
-      .map((f: any) => f?.properties)
-      .filter((x: any) => x && x.name)
-      .map((x: any) => ({
-        name: String(x.name),
-        addr: [x.street, x.housenumber, x.district || x.locality, x.city || 'İstanbul', x.postcode]
-          .filter(Boolean)
-          .join(', '),
-      }));
+      .filter((f: any) => f?.properties?.name)
+      .map((f: any) => {
+        const x = f.properties;
+        const c = f.geometry?.coordinates;
+        return {
+          name: String(x.name),
+          addr: [x.street, x.housenumber, x.district || x.locality, x.city || 'İstanbul', x.postcode]
+            .filter(Boolean)
+            .join(', '),
+          // Photon geometry is [lng, lat]; the builder map start
+          // pin sits on the picked hotel (Ergin, 2026-12-11).
+          lat: Array.isArray(c) && typeof c[1] === 'number' ? c[1] : null,
+          lng: Array.isArray(c) && typeof c[0] === 'number' ? c[0] : null,
+        };
+      });
     return NextResponse.json({ hotels });
   } catch {
     return NextResponse.json({ hotels: [] });

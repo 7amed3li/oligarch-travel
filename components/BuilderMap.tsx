@@ -53,7 +53,7 @@ export default function BuilderMap({
   stops: MapStop[];
   boatStops?: MapStop[];
   allStops: MapStop[];
-  start: MapPoint;
+  start: MapPoint | null;
   startLabel: string;
   hotelStart?: boolean;
   onRoute?: (info: { minutes: number; meters: number } | null) => void;
@@ -97,7 +97,7 @@ export default function BuilderMap({
       const map = L.map(elRef.current, {
         scrollWheelZoom: false,
         dragging: !touchMq.matches,
-      }).setView([start.lat, start.lng], 14);
+      }).setView(start ? [start.lat, start.lng] : [41.0082, 28.9784], 14);
       map.attributionControl.setPrefix(false);
       L.tileLayer(
         'https://mt{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}',
@@ -186,10 +186,15 @@ export default function BuilderMap({
       iconSize: [32, 32],
       iconAnchor: [16, 16],
     });
-    L.marker([start.lat, start.lng], { icon: startIcon, zIndexOffset: 500 })
-      .addTo(layer)
-      .bindPopup(startLabel);
-    const pts: [number, number][] = [[start.lat, start.lng]];
+    // No start point when the hotel meeting is on but the hotel has
+    // no coordinates: the places route still draws, and Four Seasons
+    // is never shown as the meeting point (Ergin, 2026-12-11).
+    if (start) {
+      L.marker([start.lat, start.lng], { icon: startIcon, zIndexOffset: 500 })
+        .addTo(layer)
+        .bindPopup(startLabel);
+    }
+    const pts: [number, number][] = start ? [[start.lat, start.lng]] : [];
     stops.forEach((s, i) => {
       const icon = L.divIcon({
         className: 'tb-pin-wrap',
@@ -226,7 +231,7 @@ export default function BuilderMap({
       if (allStops.length > 0) {
         map.fitBounds(
           L.latLngBounds([
-            [start.lat, start.lng],
+            ...(start ? [[start.lat, start.lng] as [number, number]] : []),
             ...allStops.map((s): [number, number] => [s.lat, s.lng]),
             ...boatStops.map((s): [number, number] => [s.lat, s.lng]),
           ]).pad(0.22),
@@ -235,7 +240,7 @@ export default function BuilderMap({
         // Location-only use (the meeting step's map since 2026-12-03):
         // no pins to frame, so centre on the start point itself; the
         // start moves when the guest picks or pins a hotel.
-        map.setView([start.lat, start.lng], Math.max(map.getZoom(), 14));
+        if (start) map.setView([start.lat, start.lng], Math.max(map.getZoom(), 14));
       }
       return;
     }

@@ -107,6 +107,8 @@ export default function CartProvider({ children }: { children: ReactNode }) {
               parsed.extras && typeof parsed.extras === 'object' ? parsed.extras : {},
             hotelName: typeof parsed.hotelName === 'string' ? parsed.hotelName : '',
             hotelAddr: typeof parsed.hotelAddr === 'string' ? parsed.hotelAddr : '',
+            hotelLat: typeof parsed.hotelLat === 'number' ? parsed.hotelLat : null,
+            hotelLng: typeof parsed.hotelLng === 'number' ? parsed.hotelLng : null,
             foodPkg: !!parsed.foodPkg,
             // Ergin screenshot 2026-12-11: guide-only must never
             // come back pre-selected. Every visit starts in

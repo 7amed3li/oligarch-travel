@@ -32,6 +32,11 @@ export interface BuilderPlan {
   extras: Record<string, boolean>;
   hotelName: string;
   hotelAddr: string;
+  // Coordinates of the hotel picked from search suggestions, so the
+  // map start pin can sit on the guest's hotel (Ergin, 2026-12-11).
+  // Null for a manually typed hotel.
+  hotelLat?: number | null;
+  hotelLng?: number | null;
   foodPkg: boolean; // tasting package on the food-tour block in `sel`
   guideOnly?: boolean; // agency / own programme: places and tickets skipped
 }

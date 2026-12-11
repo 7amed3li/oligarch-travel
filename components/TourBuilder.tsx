@@ -214,7 +214,7 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
   // no suggestions because the field was manual only. Live
   // suggestions from OpenStreetMap Nominatim, Istanbul bounded;
   // picking one fills name and address. Manual typing always works.
-  const [hotelSug, setHotelSug] = useState<{ name: string; addr: string }[]>([]);
+  const [hotelSug, setHotelSug] = useState<{ name: string; addr: string; lat?: number | null; lng?: number | null }[]>([]);
   const [hotelFocus, setHotelFocus] = useState(false);
   const hotelPicked = useRef(false);
   useEffect(() => {
@@ -621,10 +621,24 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
       })),
     [routeStops, locale],
   );
-  // The route always starts at the fixed meeting point: the hotel
-  // extra changes where Ergin meets the guest, not where the
-  // walking route is drawn from.
-  const mapStart = START_POINT;
+  // One meeting point, no contradiction (Ergin, 2026-12-11): with
+  // the hotel meeting on, the meeting point IS the guest's hotel in
+  // the basket, the WhatsApp text and on the map. Its pin uses the
+  // picked hotel's coordinates; a manually typed hotel has none, so
+  // no start pin is drawn and Four Seasons never poses as the
+  // meeting point. With the extra off, the free meeting point is
+  // in front of Four Seasons Hotel Istanbul at Sultanahmet.
+  const hotelMeeting = hotelOn;
+  const mapStart = hotelMeeting
+    ? plan.hotelLat != null && plan.hotelLng != null
+      ? { lat: plan.hotelLat, lng: plan.hotelLng }
+      : null
+    : START_POINT;
+  const mapStartLabel = hotelMeeting
+    ? hotelName.trim()
+      ? `${u.map_start_hotel}: ${hotelName.trim()}`
+      : u.map_start_hotel
+    : u.map_start_fs;
 
   // One-line live summary under the map: the Sultanahmet walking fact
   // before any selection, then the stop count, plus the OSRM walking
@@ -654,7 +668,8 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
         boatStops={boatStops}
         allStops={mapAllStops}
         start={mapStart}
-        startLabel={u.map_start_fs}
+        startLabel={mapStartLabel}
+        hotelStart={hotelMeeting && mapStart !== null}
         onRoute={setRouteInfo}
         onFocus={focusAttraction}
       />
@@ -722,11 +737,18 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
   // Google Maps link with the meeting point and every chosen stop,
   // so Ergin and the guest open the same route (2026-12-11).
   function mapLink(): string {
-    const origin = `${START_POINT.lat},${START_POINT.lng}`;
+    const origin =
+      hotelMeeting && plan.hotelLat != null && plan.hotelLng != null
+        ? `${plan.hotelLat},${plan.hotelLng}`
+        : hotelMeeting && hotelName.trim()
+          ? encodeURIComponent(`${hotelName.trim()} Istanbul`)
+          : `${START_POINT.lat},${START_POINT.lng}`;
     if (routeStops.length === 0) {
-      return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-        'Four Seasons Hotel Istanbul at Sultanahmet',
-      )}`;
+      return `https://www.google.com/maps/search/?api=1&query=${
+        hotelMeeting && hotelName.trim()
+          ? encodeURIComponent(`${hotelName.trim()} Istanbul`)
+          : encodeURIComponent('Four Seasons Hotel Istanbul at Sultanahmet')
+      }`;
     }
     const dest = routeStops[routeStops.length - 1];
     const way = routeStops
@@ -753,11 +775,14 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
         ? 'Service: GUIDE ONLY (agency or own programme, places and tickets handled by the guest)'
         : 'Service: custom day built on the website',
     );
-    L.push('Meeting point: In front of Four Seasons Hotel Istanbul at Sultanahmet (free)');
     if (hotelOn && hotelExtra) {
-      L.push(`Tour extra: hotel meeting (+${fmtMoney('EUR', hotelExtra.price)} / group)`);
-      L.push(`Hotel: ${hotelName.trim()}`);
-      L.push(`Hotel address: ${hotelAddr.trim() || '-'}`);
+      // The hotel IS the meeting point (Ergin, 2026-12-11): name and
+      // address only, no Four Seasons line beside it.
+      L.push(`Meeting point: ${hotelName.trim()}`);
+      if (hotelAddr.trim()) L.push(`Hotel address: ${hotelAddr.trim()}`);
+      L.push(`Tour extra: meet your guide at your hotel (+${fmtMoney('EUR', hotelExtra.price)} / group)`);
+    } else {
+      L.push('Meeting point: You will meet your guide in front of Four Seasons Hotel Istanbul at Sultanahmet.');
     }
     if (extras['vehicle-transfer']) {
       const car = TOUR_EXTRAS.find((e) => e.id === 'vehicle-transfer');
@@ -1275,12 +1300,15 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
       <div className="tb-sum-fact">
         <span className="tb-sum-label">{u.s2_fixed}</span>
         <span className="tb-sum-val">
-          {u.meet_guide_title}
-          {hotelOn && (
-            <span className="tb-line-detail">
-              {u.meet_hotel_title}
-              {hotelName ? `: ${hotelName}` : ''}
-            </span>
+          {hotelOn ? (
+            <>
+              {hotelName.trim() || u.meet_hotel_title}
+              {hotelAddr.trim() && (
+                <span className="tb-line-detail">{hotelAddr.trim()}</span>
+              )}
+            </>
+          ) : (
+            u.meet_guide_desc
           )}
         </span>
       </div>
@@ -1671,7 +1699,7 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
             </div>
             <p className="tb-meet-line">
               <span className="tb-meet-badge">{u.free_badge}</span> {u.s2_fixed}:{' '}
-              {u.meet_guide_desc}
+              {u.meet_guide_desc} {u.meet_paid_note}
             </p>
           </div>
         </section>
@@ -2056,7 +2084,11 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
                               value={hotelName}
                               onChange={(e) => {
                                 hotelPicked.current = false;
-                                setHotelName(e.target.value);
+                                setPlan({
+                                  hotelName: e.target.value,
+                                  hotelLat: null,
+                                  hotelLng: null,
+                                });
                               }}
                               onFocus={() => setHotelFocus(true)}
                               onBlur={() =>
@@ -2073,8 +2105,12 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
                                       type="button"
                                       onClick={() => {
                                         hotelPicked.current = true;
-                                        setHotelName(h.name);
-                                        setHotelAddr(h.addr);
+                                        setPlan({
+                                          hotelName: h.name,
+                                          hotelAddr: h.addr,
+                                          hotelLat: h.lat ?? null,
+                                          hotelLng: h.lng ?? null,
+                                        });
                                         setHotelSug([]);
                                       }}
                                     >
