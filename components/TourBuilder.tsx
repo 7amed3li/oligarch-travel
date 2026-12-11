@@ -1537,6 +1537,29 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
               </button>
             </div>
             {guideOnly && <p className="tb-note">{u.mode_guide_note}</p>}
+            <div className="tb-field" id="tb-guests">
+              <span className="tb-field-label">{u.guests_label}</span>
+              <div className="tb-stepper">
+                <button
+                  type="button"
+                  aria-label="−"
+                  onClick={() => setGuests((g) => Math.max(1, g - 1))}
+                  disabled={guests <= 1}
+                >
+                  −
+                </button>
+                <span className="tb-stepper-val">{guests}</span>
+                <button
+                  type="button"
+                  aria-label="+"
+                  onClick={() => setGuests((g) => Math.min(8, g + 1))}
+                  disabled={guests >= 8}
+                >
+                  +
+                </button>
+              </div>
+              <p className="tb-note">{u.guests_note}</p>
+            </div>
             <div className="tb-field">
               <label htmlFor="tb-date">{u.date_label}</label>
               <div className="tb-date">
@@ -1630,29 +1653,6 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
                 ))}
               </div>
               <p className="tb-note">{u.lang_guides_note}</p>
-            </div>
-            <div className="tb-field" id="tb-guests">
-              <span className="tb-field-label">{u.guests_label}</span>
-              <div className="tb-stepper">
-                <button
-                  type="button"
-                  aria-label="−"
-                  onClick={() => setGuests((g) => Math.max(1, g - 1))}
-                  disabled={guests <= 1}
-                >
-                  −
-                </button>
-                <span className="tb-stepper-val">{guests}</span>
-                <button
-                  type="button"
-                  aria-label="+"
-                  onClick={() => setGuests((g) => Math.min(8, g + 1))}
-                  disabled={guests >= 8}
-                >
-                  +
-                </button>
-              </div>
-              <p className="tb-note">{u.guests_note}</p>
             </div>
             <div className="tb-field" id="tb-duration">
               <span className="tb-field-label">{u.time_q}</span>
