@@ -2348,3 +2348,5 @@ h3{font-family:var(--font-display),Georgia,'Times New Roman',serif;font-weight:6
 .tb-step1 .tb-mode-card.on .tb-mode-big,.tb-step1 .tb-mode-card.on .tb-mode-desc{color:#fff}
 .tb-mode-desc{font-size:14px;line-height:1.55;color:#5D6B82}
 #tb-booking{scroll-margin-top:84px}
+
+.tb-card-discover{display:inline-block;margin-top:8px;font-size:13px;font-weight:700;color:var(--navy,#0b1e3a);text-decoration:underline;text-underline-offset:3px}

@@ -27,6 +27,7 @@ import { fmtDistance, planRemainingMinutes } from '@/lib/route';
 import Flag from './Flag';
 import { useCart } from './CartProvider';
 import { TOURS, UI as TOURS_UI } from '@/data/tours';
+import { DISCOVER_UI } from '@/data/discover';
 
 const BuilderMap = dynamic(() => import('./BuilderMap'), {
   ssr: false,
@@ -1787,6 +1788,14 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
                           richer `full`. The discover strings stay in
                           the data, unused here. */}
                       <p className="tb-card-full">{c.full}</p>
+                      {/* Ergin 2026-12-11: homepage Discover section
+                          removed; the place card links its Discover
+                          page instead, keeping the internal link. */}
+                      {['topkapi','hagia-sophia','sultanahmet','basilica-cistern'].includes(a.id) && (
+                        <a className="tb-card-discover" href={`/${locale}/discover-istanbul/place/${a.id}`}>
+                          {DISCOVER_UI[locale].cardCta}: {c.name}
+                        </a>
+                      )}
                       {a.wish && <p className="tb-wish">{a.wish[locale]}</p>}
                       {a.options && a.options.length > 0 && (
                         <>

@@ -1,7 +1,6 @@
 import { profileMetaFor } from '@/data/links';
 import TabiiFeature from './TabiiFeature';
 import TourBuilder from './TourBuilder';
-import DiscoverIstanbul from './DiscoverIstanbul';
 import HeroVideo from './HeroVideo';
 import GuideTeaser from './GuideTeaser';
 import WhyBookDirect from './WhyBookDirect';
@@ -89,10 +88,10 @@ export default function HomePage({ locale, prices }: { locale: Locale; prices: P
           cards' expanded view (owner rule: no repeated blocks). */}
       <TourBuilder locale={locale} prices={prices} />
 
-      {/* Discover Istanbul (Ergin, 2026-11-30): browsing section in
-          place of the retired meeting-point block: four Old City
-          places to read about, no booking buttons. */}
-      <DiscoverIstanbul locale={locale} />
+      {/* Discover Istanbul section removed from the homepage at
+          Ergin's request (2026-12-11). The Discover pages stay live
+          and indexed; header nav and footer link them, and each
+          builder place card links its Discover place page. */}
 
       <WhyBookDirect locale={locale} title={u.why_title} items={u.why} />
 
