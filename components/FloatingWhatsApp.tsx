@@ -1,9 +1,15 @@
 'use client';
 import { useState, useEffect } from 'react';
+import { usePathname } from 'next/navigation';
+import { ARIA } from '@/lib/aria';
+import { LOCALES, type Locale } from '@/data/tours';
 
 const WA_NUMBER = '905553255565';
 
 export default function FloatingWhatsApp() {
+  const pathname = usePathname() || '';
+  const seg = pathname.split('/')[1] as Locale;
+  const locale: Locale = LOCALES.includes(seg) ? seg : 'en';
   const [visible, setVisible] = useState(false);
   const [hovered, setHovered] = useState(false);
   const [chanVisible, setChanVisible] = useState(false);
@@ -41,7 +47,7 @@ export default function FloatingWhatsApp() {
       className={`wa-float-wrap ${visible ? 'wa-visible' : ''}${chanVisible ? ' wa-suppressed' : ''}`}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      aria-label="Contact Ergin on WhatsApp"
+      aria-label={ARIA[locale].contactWhatsApp}
     >
       <div className={`wa-float-tooltip ${hovered ? 'wa-tooltip-open' : ''}`}>
         <span className="wa-dot-online" />
@@ -56,7 +62,7 @@ export default function FloatingWhatsApp() {
         target="_blank"
         rel="noopener noreferrer"
         className="wa-float-btn"
-        aria-label="Chat with Ergin Karakoyun on WhatsApp"
+        aria-label={ARIA[locale].chatWhatsApp}
       >
         <span className="wa-pulse-ring" />
         <svg

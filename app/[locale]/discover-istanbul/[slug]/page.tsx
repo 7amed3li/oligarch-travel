@@ -8,6 +8,7 @@ import { SECTION_LASTMOD, altFor, formatUpdatedDate, ogLocale } from '@/lib/seo'
 import { articleJsonLd, breadcrumbJsonLd, jsonLdString } from '@/lib/schema';
 import AuthorByline from '@/components/AuthorByline';
 import ZoomImg from '@/components/ZoomImg';
+import { ARIA } from '@/lib/aria';
 
 export const dynamic = 'force-dynamic';
 
@@ -128,7 +129,7 @@ export default async function CultureArticlePage({
       />
       <div className="gp-head">
         <div className="wrap">
-          <nav className="crumb" aria-label="Breadcrumb">
+          <nav className="crumb" aria-label={ARIA[loc].breadcrumb}>
             <Link href={`/${loc}`}>{copy.home}</Link>
             <span className="crumb-sep" aria-hidden="true" />
             <Link href={`/${loc}/discover-istanbul`}>{ui.title}</Link>

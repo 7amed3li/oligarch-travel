@@ -7,6 +7,7 @@ import Flag from './Flag';
 import { useCart } from './CartProvider';
 import { LOCALES, type Locale } from '@/data/tours';
 import { DISP_CURS } from '@/lib/cart';
+import { ARIA } from '@/lib/aria';
 
 const LANG_LABEL: Record<Locale, string> = { en: 'EN', de: 'DE', zh: '中文', tr: 'TR',
 ru: "RU",
@@ -97,7 +98,7 @@ export default function Header({
               if (curRef.current?.open) langRef.current?.removeAttribute('open');
             }}
           >
-            <summary className="lang-btn" aria-label="Currency">
+            <summary className="lang-btn" aria-label={ARIA[locale].currency}>
               <span>{DISP_CURS.find((c) => c.code === currency)?.symbol}</span>
               <span className="cur-code">{currency}</span>
               <svg className="lang-chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -135,7 +136,7 @@ export default function Header({
               if (langRef.current?.open) curRef.current?.removeAttribute('open');
             }}
           >
-            <summary className="lang-btn" aria-label="Language">
+            <summary className="lang-btn" aria-label={ARIA[locale].language}>
               <Flag code={locale} />
               <span className="lang-cur-full">{LANG_NAME[locale]}</span>
               <span className="lang-cur-short">{LANG_LABEL[locale]}</span>
@@ -173,7 +174,7 @@ export default function Header({
           <button
             type="button"
             className="mobile-toggle"
-            aria-label="Toggle navigation menu"
+            aria-label={ARIA[locale].toggleMenu}
             aria-expanded={mobileMenuOpen}
             onClick={() => setMobileMenuOpen((v) => !v)}
           >
@@ -195,7 +196,7 @@ export default function Header({
         </div>
       </div>
       {mobileMenuOpen && (
-        <nav className="mobile-nav" aria-label="Mobile navigation">
+        <nav className="mobile-nav" aria-label={ARIA[locale].mobileNav}>
           <div className="wrap mobile-nav-in">
             <Link href={`${base}#builder`} onClick={() => setMobileMenuOpen(false)}>
               {u.nav_tours}

@@ -25,6 +25,7 @@ import {
 import type { PriceConfig, TourPrice } from '@/lib/prices';
 import { fmtDistance, planRemainingMinutes } from '@/lib/route';
 import Flag from './Flag';
+import { ARIA } from '@/lib/aria';
 import { useCart } from './CartProvider';
 import { TOURS, UI as TOURS_UI } from '@/data/tours';
 import { DISCOVER_UI } from '@/data/discover';
@@ -728,6 +729,7 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
         routeKey={routeKey}
         onRoute={(info, key) => setRouteState({ key, info })}
         onFocus={focusAttraction}
+        locale={locale}
       />
       <p className="tb-map-summary">{mapSummary}</p>
     </div>
@@ -2156,7 +2158,7 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
               <label htmlFor="tb-phone">{u.f_whatsapp}</label>
               <div className="tb-phone-row">
                 <select
-                  aria-label="Country code"
+                  aria-label={ARIA[locale].countryCode}
                   value={dial}
                   onChange={(e) => setDial(e.target.value)}
                 >

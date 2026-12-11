@@ -9,6 +9,7 @@ import { DISCOVER_PAGE } from '@/data/discover';
 import type { GuidePageDef } from '@/data/guides';
 import { REQUEST_ONLY_TOURS, TOUR_ORDER, TOURS, TRUST, UI, type Locale } from '@/data/tours';
 import { fmtMoney } from '@/lib/cart';
+import { ARIA } from '@/lib/aria';
 import { SECTION_LASTMOD, formatUpdatedDate, priceText } from '@/lib/seo';
 import AuthorByline from '@/components/AuthorByline';
 import FaqAccordion from '@/components/FaqAccordion';
@@ -570,7 +571,7 @@ export default function GuideArticle({
 
       <div className="gp-head">
         <div className="wrap">
-          <nav className="crumb" aria-label="Breadcrumb">
+          <nav className="crumb" aria-label={ARIA[loc].breadcrumb}>
             <Link href={`/${loc}`}>{HOME_LABEL[loc]}</Link>
             <span className="crumb-sep" aria-hidden="true" />
             <span className="crumb-current">{def.crumbLabel[loc]}</span>

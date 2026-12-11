@@ -28,6 +28,7 @@ import { getPrices, priceOf, pricesById } from '@/lib/prices';
 import { DISCOVER_PLACES, TOUR_PLACES } from '@/data/discover';
 import { priceDisplay, type DispCur } from '@/lib/cart';
 import { jsonLdString, tourJsonLd } from '@/lib/schema';
+import { ARIA } from '@/lib/aria';
 
 export const dynamic = 'force-dynamic';
 
@@ -303,7 +304,7 @@ export default async function TourPage({
 
       <section className="td-body-sec">
         <div className="wrap">
-          <nav className="crumb td-crumb" aria-label="Breadcrumb">
+          <nav className="crumb td-crumb" aria-label={ARIA[loc].breadcrumb}>
             <Link href={`/${loc}`}>{copy.home}</Link>
             <span className="crumb-sep" aria-hidden="true" />
             <Link href={`/${loc}#builder`}>{u.nav_tours}</Link>

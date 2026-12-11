@@ -6,6 +6,7 @@ import { useCart } from './CartProvider';
 import { MEETING_DEFAULT, type Locale } from '@/data/tours';
 import { displayTotals, fmtMoneyD } from '@/lib/cart';
 import { builderTotals } from '@/data/builder';
+import { ARIA } from '@/lib/aria';
 import type { TourPrice } from '@/lib/prices';
 
 // Fixed bottom bar, Lucky Sushi style (Ergin, 2026-11-20: "Menü cart
@@ -118,7 +119,7 @@ export default function BottomBar({ locale, u }: { locale: Locale; u: any }) {
 .otq-total{display:block;font-size:11.5px;font-weight:800;color:#1A2B49;line-height:1.2}
 }
 `}</style>
-    <nav className="otqnav" aria-label="Quick actions" ref={navRef}>
+    <nav className="otqnav" aria-label={ARIA[locale].quickActions} ref={navRef}>
       <Link className={`otq-item${activeBooking ? ' is-active' : ''}`} href={`/${locale}/booking`}>
         <span className="otq-ic">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

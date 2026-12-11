@@ -11,6 +11,7 @@ import {
 import { LOCALES, type Locale } from '@/data/tours';
 import { altFor, ogLocale } from '@/lib/seo';
 import { breadcrumbJsonLd, jsonLdString, touristDestinationJsonLd } from '@/lib/schema';
+import { ARIA } from '@/lib/aria';
 
 export const dynamic = 'force-dynamic';
 
@@ -106,7 +107,7 @@ export default async function DiscoverIstanbulPage({
         />
         <div className="di-hero-scrim" aria-hidden="true" />
         <div className="wrap di-hero-in">
-          <nav className="crumb di-crumb" aria-label="Breadcrumb">
+          <nav className="crumb di-crumb" aria-label={ARIA[loc].breadcrumb}>
             <Link href={`/${loc}`}>{copy.home}</Link>
             <span className="crumb-sep" aria-hidden="true" />
             <span className="di-crumb-current">{ui.title}</span>

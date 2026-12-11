@@ -10,6 +10,7 @@ import { GUIDE_PAGES } from '@/data/guides';
 import { LOCALES, UI, type Locale } from '@/data/tours';
 import { altFor, ogLocale } from '@/lib/seo';
 import { breadcrumbJsonLd, guidePersonJsonLd, jsonLdString, profilePageJsonLd } from '@/lib/schema';
+import { ARIA } from '@/lib/aria';
 
 export const dynamic = 'force-dynamic';
 
@@ -200,7 +201,7 @@ export default async function GuidePage({
 
       <div className="gp-head">
         <div className="wrap">
-          <nav className="crumb" aria-label="Breadcrumb">
+          <nav className="crumb" aria-label={ARIA[loc].breadcrumb}>
             <Link href={`/${loc}`}>{copy.home}</Link>
             <span className="crumb-sep" aria-hidden="true" />
             <span className="crumb-current">{u.nav_about}</span>

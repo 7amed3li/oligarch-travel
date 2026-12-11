@@ -20,6 +20,7 @@ import {
   ticketPerPersonDisplay,
 } from '@/lib/cart';
 import { MEETING_POINT_MAPS_URL } from '@/data/links';
+import { ARIA } from '@/lib/aria';
 
 // Restaurant-menu booking board (Ergin, 2026-11-20): the guest FIRST sets
 // the date and the number of people at the top, then adds tours like
@@ -393,7 +394,7 @@ function TourModal({
             <button
               type="button"
               className="tmodal-zoom"
-              aria-label="Zoom"
+              aria-label={ARIA[locale].zoom}
               title="Zoom"
               onClick={(e) => {
                 e.stopPropagation();
@@ -619,7 +620,7 @@ function TourModal({
         <button
           type="button"
           className="tmodal-x"
-          aria-label="Close"
+          aria-label={ARIA[locale].close}
           onClick={(e) => {
             e.stopPropagation();
             onClose();
@@ -660,7 +661,7 @@ function TourModal({
                 e.stopPropagation();
                 setZoom(false);
               }}
-              aria-label="Close"
+              aria-label={ARIA[locale].close}
             >
               <svg
                 width="20"
@@ -687,7 +688,7 @@ function TourModal({
                   type="button"
                   className="td-lb-arrow"
                   onClick={() => setGi((i) => (i - 1 + gallery.length) % gallery.length)}
-                  aria-label="Previous photo"
+                  aria-label={ARIA[locale].previousPhoto}
                 >
                   <svg
                     width="18"
@@ -710,7 +711,7 @@ function TourModal({
                   type="button"
                   className="td-lb-arrow"
                   onClick={() => setGi((i) => (i + 1) % gallery.length)}
-                  aria-label="Next photo"
+                  aria-label={ARIA[locale].nextPhoto}
                 >
                   <svg
                     width="18"

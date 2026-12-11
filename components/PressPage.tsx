@@ -9,6 +9,7 @@ import { WHATSAPP_CHANNEL_URL } from '@/data/links';
 import { PRESS_PAGE } from '@/data/press';
 import type { Locale } from '@/data/tours';
 import { ReviewsBlock, TourPriceTable } from '@/components/GuideArticle';
+import { ARIA } from '@/lib/aria';
 import {
   AGENCY_ID,
   SITE_URL,
@@ -63,7 +64,7 @@ export default function PressPage({ locale }: { locale: Locale }) {
 
       <div className="gp-head">
         <div className="wrap">
-          <nav className="crumb" aria-label="Breadcrumb">
+          <nav className="crumb" aria-label={ARIA[loc].breadcrumb}>
             <Link href={`/${loc}`}>{HOME_LABEL[loc]}</Link>
             <span className="crumb-sep" aria-hidden="true" />
             <span className="crumb-current">{def.crumbLabel[loc]}</span>

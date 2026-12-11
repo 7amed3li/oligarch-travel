@@ -1,6 +1,8 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { ARIA } from '@/lib/aria';
+import type { Locale } from '@/data/tours';
 
 // Slim utility strip at the very top of every page (Ergin's standing
 // habit on his sites, 2026-11-30): Istanbul date, the Istanbul time
@@ -31,7 +33,7 @@ function fmtTime(d: Date): string {
   }).format(d);
 }
 
-export default function TopStrip() {
+export default function TopStrip({ locale }: { locale: Locale }) {
   const [now, setNow] = useState<Date | null>(null);
   const [tempC, setTempC] = useState<number | null>(null);
 
@@ -67,7 +69,7 @@ export default function TopStrip() {
   }, []);
 
   return (
-    <div className="topstrip" aria-label="Istanbul: date, time and weather">
+    <div className="topstrip" aria-label={ARIA[locale].topStrip}>
       <span className="ts-item">Istanbul{now ? `, ${fmtDate(now)}` : ''}</span>
       {now && (
         <>

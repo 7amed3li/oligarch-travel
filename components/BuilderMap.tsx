@@ -3,6 +3,8 @@
 import { useEffect, useRef } from 'react';
 import 'leaflet/dist/leaflet.css';
 import { fetchWalkingRoute } from '@/lib/route';
+import { ARIA } from '@/lib/aria';
+import type { Locale } from '@/data/tours';
 
 export interface MapStop {
   id: string;
@@ -50,6 +52,7 @@ export default function BuilderMap({
   onFocus,
   picking,
   onPick,
+  locale,
 }: {
   stops: MapStop[];
   boatStops?: MapStop[];
@@ -65,6 +68,7 @@ export default function BuilderMap({
   onFocus?: (id: string) => void;
   picking?: boolean;
   onPick?: (p: MapPoint) => void;
+  locale: Locale;
 }) {
   const elRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<any>(null);
@@ -392,7 +396,7 @@ export default function BuilderMap({
       ref={elRef}
       className="tb-map"
       role="application"
-      aria-label="Tour map"
+      aria-label={ARIA[locale].tourMap}
       style={picking ? { cursor: 'crosshair' } : undefined}
     />
   );

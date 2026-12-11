@@ -25,7 +25,7 @@ export default async function LocaleLayout({
     <>
       <div className="site-top">
         <Header locale={loc} u={UI[loc]} segment={segment} />
-        <TopStrip />
+        <TopStrip locale={loc} />
       </div>
       <main>{children}</main>
       <Footer locale={loc} u={UI[loc]} />

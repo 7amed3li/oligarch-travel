@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { BUILDER_UI } from '@/data/builder';
 import { UI, type Locale } from '@/data/tours';
+import { ARIA } from '@/lib/aria';
 
 // ============================================================
 // TRT tabii feature: the official TRT tabii logo on top, the FEATURED
@@ -144,7 +145,7 @@ export default function TabiiFeature({ locale }: { locale: Locale }) {
               type="button"
               className="tabii-modal-x"
               onClick={() => setOpen(false)}
-              aria-label="Close"
+              aria-label={ARIA[locale].close}
             >
               ×
             </button>

@@ -7,6 +7,7 @@ import WhyBookDirect from './WhyBookDirect';
 import TrustTicker from './TrustTicker';
 import { TRUST, TRUST_NOTE, UI, VIDEO_URL, type Locale } from '@/data/tours';
 import { type PriceConfig } from '@/lib/prices';
+import { ARIA } from '@/lib/aria';
 
 function ExternalIcon() {
   return (
@@ -37,7 +38,7 @@ export default function HomePage({ locale, prices }: { locale: Locale; prices: P
             poster="/img/hero.webp"
             webmSrc={VIDEO_URL}
             mp4Src="/img/hero-video.mp4"
-            alt="Hagia Sophia and the Bosphorus at dusk: aerial view"
+            alt={ARIA[locale].heroAlt}
           />
           <div className="hero-shade"></div>
         </div>
