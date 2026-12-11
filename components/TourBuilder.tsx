@@ -181,19 +181,11 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
   // skip places and tickets and go straight to the booking request.
   const guideOnly = !!plan.guideOnly;
   const setGuideOnly = (v: boolean) => {
+    // Ergin correction 2026-12-11: pressing guide-only hides only
+    // section 02 (places) and must NOT scroll anywhere. Date, time,
+    // language and guests in section 01 still need choosing first;
+    // the guest scrolls down to booking themselves.
     setPlan({ guideOnly: v });
-    if (v) {
-      // Ergin 2026-12-11: pressing guide-only must take the guest
-      // straight down to the booking request; only the places and
-      // museums section closes. Wait for the layout to settle after
-      // that section hides, then smooth-scroll with header offset.
-      window.setTimeout(() => {
-        const el = document.getElementById('tb-booking');
-        if (!el) return;
-        const top = el.getBoundingClientRect().top + window.scrollY - 84;
-        window.scrollTo({ top, behavior: 'smooth' });
-      }, 160);
-    }
   };
   // Price lookup for the fixed-tour items in the shared basket,
   // built from the server-passed price config (lib/prices itself is
