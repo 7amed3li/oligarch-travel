@@ -864,6 +864,19 @@ footer.site a.ft-btn-maps:active,.ft-btn-copy:active{transform:scale(.98)}
 .ft-btn-copy.is-copied{background:var(--mist);border-color:var(--accent-deep);color:var(--accent-deep)}
 .ft-bottom{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;margin-top:44px;padding-top:20px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink-soft)}
 .ft-credit a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.ft-agency{margin-top:44px;padding:26px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.72)}
+.ft-agency-logos{display:flex;align-items:center;gap:26px;flex-wrap:wrap}
+.ft-agency-logos .logo{color:var(--ink)}
+.ft-agency-divider{width:1px;height:46px;background:var(--line)}
+.ft-agency-logos img{display:block;width:190px;max-width:62vw;height:auto}
+.ft-agency h4{margin:24px 0 14px;font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+.ft-agency-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 28px;font-style:normal}
+.ft-agency-grid span{display:flex;flex-direction:column;gap:3px;min-width:0}
+.ft-agency-grid small{font-size:10.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-soft)}
+.ft-agency-grid a,.ft-agency-grid b{font-size:14.5px;font-weight:600;line-height:1.45;color:var(--ink);text-decoration:none;overflow-wrap:anywhere}
+.ft-agency-grid a:hover{color:var(--accent-deep);text-decoration:underline;text-underline-offset:3px}
+@media (max-width:760px){.ft-agency-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.ft-agency{padding:22px 18px}.ft-agency-logos{gap:18px}.ft-agency-divider{display:none}.ft-agency-grid{grid-template-columns:1fr}}
 @media (max-width:960px){
   .ft-grid{grid-template-columns:1fr 1fr;gap:32px}
   .ft-brand p{max-width:none}

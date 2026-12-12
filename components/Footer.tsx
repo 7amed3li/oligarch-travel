@@ -26,6 +26,15 @@ const DESIGNER_CREDIT: Record<Locale, { before: string; after: string }> = {
   fr: { before: 'Conçu et développé par ', after: '' },
 };
 
+const AGENCY_UI: Record<Locale, { title: string; address: string; phone: string; email: string }> = {
+  en: { title: 'Agency contact', address: 'Address', phone: 'Phone', email: 'Email' },
+  de: { title: 'Agenturkontakt', address: 'Adresse', phone: 'Telefon', email: 'E-Mail' },
+  zh: { title: '旅行社联系方式', address: '地址', phone: '电话', email: '邮箱' },
+  tr: { title: 'Acente iletişim bilgileri', address: 'Adres', phone: 'Telefon', email: 'E-posta' },
+  ru: { title: 'Контакты агентства', address: 'Адрес', phone: 'Телефон', email: 'Эл. почта' },
+  fr: { title: "Coordonnées de l'agence", address: 'Adresse', phone: 'Téléphone', email: 'E-mail' },
+};
+
 function IconTile({ children }: { children: React.ReactNode }) {
   return (
     <span className="ft-icon" aria-hidden="true">
@@ -176,6 +185,54 @@ export default function Footer({ locale, u }: { locale: Locale; u: any }) {
               </a>
             </div>
           </div>
+        </div>
+
+        <div className="ft-agency">
+          <div className="ft-agency-logos">
+            <Logo />
+            <span className="ft-agency-divider" aria-hidden="true" />
+            <a href="https://oligarchtour.com/" target="_blank" rel="noopener noreferrer" aria-label="Oligarch Tour">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/img/logo-oligarch-tour.webp" alt="Oligarch Tour" width={550} height={133} loading="lazy" />
+            </a>
+          </div>
+          <h4>{AGENCY_UI[locale].title}</h4>
+          <address className="ft-agency-grid">
+            <span>
+              <small>{AGENCY_UI[locale].address}</small>
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=Dugmeciler+Mah.+8.+Gul+Sk.+No%3A8+Eyupsultan+Istanbul"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Dugmeciler Mah. 8. Gul Sk. No:8 Eyupsultan-İSTANBUL
+              </a>
+            </span>
+            <span>
+              <small>{AGENCY_UI[locale].phone}</small>
+              <a href="tel:+905462508595">+90 546 250 85 95</a>
+            </span>
+            <span>
+              <small>{AGENCY_UI[locale].email}</small>
+              <a href="mailto:info@oligarchtour.com">info@oligarchtour.com</a>
+            </span>
+            <span>
+              <small>WhatsApp</small>
+              <a href="https://wa.me/905462508595" target="_blank" rel="noopener noreferrer">
+                +905462508595
+              </a>
+            </span>
+            <span>
+              <small>Instagram</small>
+              <a href="https://instagram.com/Oligarchtour" target="_blank" rel="noopener noreferrer">
+                @Oligarchtour
+              </a>
+            </span>
+            <span>
+              <small>WeChat</small>
+              <b>+905462508595</b>
+            </span>
+          </address>
         </div>
 
         <div className="ft-bottom">
