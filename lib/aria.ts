@@ -22,6 +22,7 @@ export const ARIA: Record<
     contactWhatsApp: string;
     chatWhatsApp: string;
     heroAlt: string;
+    waTooltip: string;
   }
 > = {
   en: {
@@ -42,6 +43,7 @@ export const ARIA: Record<
     contactWhatsApp: 'Contact Ergin on WhatsApp',
     chatWhatsApp: 'Chat with Ergin Karakoyun on WhatsApp',
     heroAlt: 'Hagia Sophia and the Bosphorus at dusk: aerial view',
+    waTooltip: 'Online · Licensed Istanbul Guide',
   },
   de: {
     currency: 'Währung',
@@ -61,6 +63,7 @@ export const ARIA: Record<
     contactWhatsApp: 'Ergin per WhatsApp kontaktieren',
     chatWhatsApp: 'Mit Ergin Karakoyun auf WhatsApp chatten',
     heroAlt: 'Hagia Sophia und der Bosporus in der Abenddämmerung: Luftaufnahme',
+    waTooltip: 'Online · Lizenzierter Istanbul-Führer',
   },
   zh: {
     currency: '货币',
@@ -80,6 +83,7 @@ export const ARIA: Record<
     contactWhatsApp: '通过 WhatsApp 联系 Ergin',
     chatWhatsApp: '在 WhatsApp 上与 Ergin Karakoyun 聊天',
     heroAlt: '黄昏时分的圣索菲亚大教堂与博斯普鲁斯海峡：航拍图',
+    waTooltip: '在线 · 伊斯坦布尔持证导游',
   },
   tr: {
     currency: 'Para birimi',
@@ -99,6 +103,7 @@ export const ARIA: Record<
     contactWhatsApp: "WhatsApp'tan Ergin'e ulaşın",
     chatWhatsApp: "WhatsApp'ta Ergin Karakoyun ile sohbet edin",
     heroAlt: 'Alacakaranlıkta Ayasofya ve Boğaz: havadan görünüm',
+    waTooltip: 'Çevrimiçi · Lisanslı İstanbul Rehberi',
   },
   ru: {
     currency: 'Валюта',
@@ -118,6 +123,7 @@ export const ARIA: Record<
     contactWhatsApp: 'Связаться с Эргином в WhatsApp',
     chatWhatsApp: 'Написать Эргину Каракоюну в WhatsApp',
     heroAlt: 'Айя-София и Босфор в сумерках: вид с воздуха',
+    waTooltip: 'Онлайн · Лицензированный гид по Стамбулу',
   },
   fr: {
     currency: 'Devise',
@@ -137,5 +143,6 @@ export const ARIA: Record<
     contactWhatsApp: 'Contacter Ergin sur WhatsApp',
     chatWhatsApp: 'Discuter avec Ergin Karakoyun sur WhatsApp',
     heroAlt: "Sainte-Sophie et le Bosphore au crépuscule : vue aérienne",
+    waTooltip: "En ligne · Guide agréé à Istanbul",
   },
 };

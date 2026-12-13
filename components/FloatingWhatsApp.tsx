@@ -53,7 +53,7 @@ export default function FloatingWhatsApp() {
         <span className="wa-dot-online" />
         <div className="wa-tooltip-text">
           <strong>Ergin Karakoyun</strong>
-          <small>Online · Licensed Istanbul Guide</small>
+          <small>{ARIA[locale].waTooltip}</small>
         </div>
       </div>
 

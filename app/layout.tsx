@@ -56,7 +56,7 @@ export const metadata = {
   title: 'Istanbul Tours | BYZIST',
   description:
     'Skip-the-line tickets and private guided tours of Hagia Sophia, Topkapi Palace, Grand Bazaar, and Bosphorus yacht cruises with licensed guide Ergin Karakoyun. Book direct, 25% deposit, confirmed on WhatsApp.',
-  icons: { icon: '/icon.svg' },
+  icons: { icon: '/icon.svg', apple: '/apple-icon.png' },
 };
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
