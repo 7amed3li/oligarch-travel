@@ -24,7 +24,7 @@ export default async function BookingPage({ params }: { params: Promise<{ locale
   return (
     <section>
       <div className="wrap">
-        <h2 className="sec">{UI[loc].your_booking}</h2>
+        <h1 className="sec">{UI[loc].your_booking}</h1>
         <div style={{ marginTop: 22 }}>
           <BookingClient locale={loc} u={UI[loc]} prices={prices} byId={pricesById(prices)} />
         </div>
