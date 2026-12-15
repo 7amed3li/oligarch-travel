@@ -869,6 +869,7 @@ footer.site a.ft-btn-maps:active,.ft-btn-copy:active{transform:scale(.98)}
 .ft-agency-logos .logo{color:var(--ink)}
 .ft-agency-divider{width:1px;height:46px;background:var(--line)}
 .ft-agency-logos img{display:block;width:190px;max-width:62vw;height:auto}
+.ft-tursab{margin:22px 0 0}.ft-tursab a{display:inline-block}.ft-tursab img{display:block;width:290px;max-width:100%;height:auto}
 .ft-agency h4{margin:24px 0 14px;font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
 .ft-agency-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 28px;font-style:normal}
 .ft-agency-grid span{display:flex;flex-direction:column;gap:3px;min-width:0}

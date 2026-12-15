@@ -166,7 +166,7 @@ export default function Footer({ locale, u }: { locale: Locale; u: any }) {
 
               <a
                 className="ft-row"
-                href="https://instagram.com/topkapipalacemuseum"
+                href="https://instagram.com/byz_ist"
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -179,7 +179,7 @@ export default function Footer({ locale, u }: { locale: Locale; u: any }) {
                 </IconTile>
                 <span className="ft-row-text">
                   <small>{u.instagram_label}</small>
-                  <b>@topkapipalacemuseum</b>
+                  <b>@byz_ist</b>
                 </span>
                 <ExternalArrow />
               </a>
@@ -196,6 +196,20 @@ export default function Footer({ locale, u }: { locale: Locale; u: any }) {
               <img src="/img/logo-oligarch-tour.webp" alt="Oligarch Tour" width={550} height={133} loading="lazy" />
             </a>
           </div>
+          <p className="ft-tursab">
+            {/* TÜRSAB DDS instructions: plain link, NO rel=noreferrer,
+                so the verification page receives this site as referrer. */}
+            <a href="https://www.tursab.org.tr/tr/ddsv" target="_blank" aria-label="TÜRSAB Digital Verification System, Licence Nr 14998">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={locale === 'tr' ? '/img/tursab-dds-14998.png' : '/img/tursab-dvs-14998.png'}
+                alt={locale === 'tr' ? 'TÜRSAB Dijital Doğrulama Sistemi, Belge No 14998' : 'TÜRSAB Digital Verification System, Licence Nr 14998'}
+                width={290}
+                height={132}
+                loading="lazy"
+              />
+            </a>
+          </p>
           <h4>{AGENCY_UI[locale].title}</h4>
           <address className="ft-agency-grid">
             <span>
@@ -210,22 +224,18 @@ export default function Footer({ locale, u }: { locale: Locale; u: any }) {
             </span>
             <span>
               <small>{AGENCY_UI[locale].phone}</small>
-              <a href="tel:+905462508595">+90 546 250 85 95</a>
-            </span>
-            <span>
-              <small>{AGENCY_UI[locale].email}</small>
-              <a href="mailto:info@oligarchtour.com">info@oligarchtour.com</a>
+              <a href="tel:+905553255565">+90 555 325 55 65</a>
             </span>
             <span>
               <small>WhatsApp</small>
-              <a href="https://wa.me/905462508595" target="_blank" rel="noopener noreferrer">
-                +905462508595
+              <a href="https://wa.me/905553255565" target="_blank" rel="noopener noreferrer">
+                +90 555 325 55 65
               </a>
             </span>
             <span>
               <small>Instagram</small>
-              <a href="https://instagram.com/Oligarchtour" target="_blank" rel="noopener noreferrer">
-                @Oligarchtour
+              <a href="https://instagram.com/byz_ist" target="_blank" rel="noopener noreferrer">
+                @byz_ist
               </a>
             </span>
             <span>
