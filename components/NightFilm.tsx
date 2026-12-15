@@ -36,7 +36,7 @@ export default function NightFilm({
           >
             <img
               src="https://i.ytimg.com/vi/F_U0Zlypl54/maxresdefault.jpg"
-              alt=""
+              alt={title ?? caption}
               loading="lazy"
               onError={(e) => {
                 const img = e.currentTarget;

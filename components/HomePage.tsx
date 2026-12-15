@@ -128,7 +128,7 @@ export default function HomePage({ locale, prices }: { locale: Locale; prices: P
                         <img
                           className="rv-platform-logo"
                           src={meta.logo}
-                          alt=""
+                          alt={meta.name}
                           loading="lazy"
                         />
                         {meta.name}
@@ -145,7 +145,7 @@ export default function HomePage({ locale, prices }: { locale: Locale; prices: P
                       <img
                         className="rv-stat-badge-logo"
                         src={meta.logo}
-                        alt=""
+                        alt={meta.name}
                         loading="lazy"
                       />
                     ) : null}
@@ -202,7 +202,7 @@ export default function HomePage({ locale, prices }: { locale: Locale; prices: P
                         <img
                           className="rv-quote-logo"
                           src={qMeta.logo}
-                          alt=""
+                          alt={qMeta.name}
                           loading="lazy"
                         />
                         <span>{qCta}</span>

@@ -33,7 +33,7 @@ export default function NatGeoFilm({
             onClick={() => setOn(true)}
             aria-label={play}
           >
-            <img src="/img/natgeo-1996-poster.jpg" alt="" loading="lazy" />
+            <img src="/img/natgeo-1996-poster.jpg" alt={title} loading="lazy" />
             <span className="gs-video-play" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="30" height="30">
                 <path d="M8 5v14l11-7z" fill="currentColor" />

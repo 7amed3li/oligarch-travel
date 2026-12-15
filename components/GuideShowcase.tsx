@@ -423,7 +423,7 @@ export default function GuideShowcase({
               >
                 <img
                   src="https://i.ytimg.com/vi/F_U0Zlypl54/maxresdefault.jpg"
-                  alt=""
+                  alt={copy.video.title}
                   loading="lazy"
                   onError={(e) => {
                     const img = e.currentTarget;
@@ -467,7 +467,7 @@ export default function GuideShowcase({
                 onClick={() => setNatgeoOn(true)}
                 aria-label={copy.natgeo.play}
               >
-                <img src="/img/natgeo-1996-poster.jpg" alt="" loading="lazy" />
+                <img src="/img/natgeo-1996-poster.jpg" alt={copy.natgeo.title} loading="lazy" />
                 <span className="gs-video-play" aria-hidden="true">
                   <svg viewBox="0 0 24 24" width="30" height="30">
                     <path d="M8 5v14l11-7z" fill="currentColor" />

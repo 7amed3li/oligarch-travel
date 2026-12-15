@@ -379,7 +379,7 @@ function TourModal({
             <img
               className="tmodal-head-bg"
               src={`/img/${gallery[Math.min(gi, gallery.length - 1)]}`}
-              alt=""
+              alt={c.name}
               aria-hidden="true"
             />
             <img
@@ -427,9 +427,9 @@ function TourModal({
                   type="button"
                   className={i === gi ? 'tm-thumb active' : 'tm-thumb'}
                   onClick={() => setGi(i)}
-                  aria-label={`Photo ${i + 1}`}
+                  aria-label={`${c.name} (${i + 1}/${gallery.length})`}
                 >
-                  <img src={`/img/${g}`} alt="" loading="lazy" />
+                  <img src={`/img/${g}`} alt={`${c.name} (${i + 1}/${gallery.length})`} loading="lazy" />
                 </button>
               ))}
             </div>

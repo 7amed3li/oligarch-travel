@@ -56,7 +56,7 @@ export default function TrustTicker({ items, note }: { items: [string, string, (
         <div className="trust-track">
           {items.map(([v, l, logo, langs]) => (
             <div className="trust-item" key={l}>
-              {logo && <img className="trust-logo" src={logo} alt="" loading="lazy" />}
+              {logo && <img className="trust-logo" src={logo} alt={l} loading="lazy" />}
               <div className="trust-val">{v}</div>
               {langs ? (
                 <div className="trust-langs">
@@ -80,7 +80,7 @@ export default function TrustTicker({ items, note }: { items: [string, string, (
         <div className="trust-track trust-track-dup" aria-hidden="true">
           {items.map(([v, l, logo, langs]) => (
             <div className="trust-item" key={`dup-${l}`}>
-              {logo && <img className="trust-logo" src={logo} alt="" loading="lazy" />}
+              {logo && <img className="trust-logo" src={logo} alt={l} loading="lazy" />}
               <div className="trust-val">{v}</div>
               {langs ? (
                 <div className="trust-langs">

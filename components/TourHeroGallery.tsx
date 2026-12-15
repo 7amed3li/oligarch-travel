@@ -171,7 +171,7 @@ export default function TourHeroGallery({
                       className={idx === activeIdx ? 'td-thumb is-active' : 'td-thumb'}
                       onClick={() => setActiveIdx(idx)}
                     >
-                      <img src={`/img/${img}`} alt="" loading="lazy" decoding="async" width={56} height={40} />
+                      <img src={`/img/${img}`} alt={imageAlts?.[img] ?? `${title} (${idx + 1}/${count})`} loading="lazy" decoding="async" width={56} height={40} />
                     </button>
                   ))}
                 </div>
