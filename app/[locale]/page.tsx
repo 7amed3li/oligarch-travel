@@ -23,17 +23,17 @@ const HOME_TITLE: Record<Locale, string> = {
 function homeDescription(loc: Locale, fromPrice: string): string {
   switch (loc) {
     case 'de':
-      return `Private Istanbul-Touren mit lizenziertem Guide Ergin Karakoyun, 32 Jahre in Sultanahmet, TÜRSAB 14998. Hagia Sophia, Topkapi-Palast, die Basare und eine private Bosporus-Yacht: ab ${fromPrice} pro Gruppe, Treffpunkt vor dem Four Seasons Hotel, Sultanahmet.`;
+      return `Private Istanbul-Touren ab ${fromPrice} pro Gruppe bis 8 Personen, mit lizenziertem Guide Ergin Karakoyun, 32 Jahre in Sultanahmet, TÜRSAB 14998. Treffpunkt: Four Seasons Hotel, Sultanahmet.`;
     case 'zh':
-      return `持证导游 Ergin Karakoyun 的伊斯坦布尔私人游，苏丹艾哈迈德 32 年经验，TÜRSAB 14998。圣索菲亚、托普卡帕宫、巴扎与博斯普鲁斯私人游艇：每组 ${fromPrice} 起，集合于苏丹艾哈迈德四季酒店门前。`;
+      return `伊斯坦布尔私人游每组 ${fromPrice} 起，最多 8 人，持证导游 Ergin Karakoyun，苏丹艾哈迈德 32 年经验，TÜRSAB 14998。集合：苏丹艾哈迈德四季酒店门前。`;
     case 'tr':
-      return `Lisanslı rehber Ergin Karakoyun ile özel İstanbul turları, Sultanahmet'te 32 yıl, TÜRSAB 14998. Ayasofya, Topkapı Sarayı, çarşılar ve özel Boğaz yatı: grup başına ${fromPrice} fiyatından başlayan turlar, buluşma Four Seasons Hotel önü, Sultanahmet.`;
+      return `Özel İstanbul turları grup başına ${fromPrice} fiyatından başlar, 8 kişiye kadar. Lisanslı rehber Ergin Karakoyun, Sultanahmet'te 32 yıl, TÜRSAB 14998. Buluşma: Four Seasons Hotel önü.`;
     case 'ru':
-      return `Частные туры по Стамбулу с лицензированным гидом Эргином Каракоюном, 32 года в Султанахмете, TÜRSAB 14998. Айя-София, дворец Топкапы, базары и частная яхта на Босфоре: от ${fromPrice} за группу, встреча перед отелем Four Seasons, Султанахмет.`;
+      return `Частные туры по Стамбулу от ${fromPrice} за группу до 8 человек, лицензированный гид Эргин Каракоюн, 32 года в Султанахмете, TÜRSAB 14998. Встреча: отель Four Seasons.`;
     case 'fr':
-      return `Visites privées d'Istanbul avec le guide agréé Ergin Karakoyun, 32 ans à Sultanahmet, TÜRSAB 14998. Sainte-Sophie, le palais de Topkapi, les bazars et un yacht privé sur le Bosphore : à partir de ${fromPrice} par groupe, rendez-vous devant l'hôtel Four Seasons, Sultanahmet.`;
+      return `Visites privées d'Istanbul à partir de ${fromPrice} par groupe jusqu'à 8 personnes, guide agréé Ergin Karakoyun, 32 ans à Sultanahmet, TÜRSAB 14998. Rendez-vous : Four Seasons.`;
     default:
-      return `Private Istanbul tours with licensed guide Ergin Karakoyun, 32 years in Sultanahmet, TÜRSAB 14998. Hagia Sophia, Topkapi Palace, the bazaars and a private Bosphorus yacht: from ${fromPrice} per group, meeting in front of the Four Seasons Hotel, Sultanahmet.`;
+      return `Private Istanbul tours from ${fromPrice} per group of up to 8, with licensed guide Ergin Karakoyun, 32 years in Sultanahmet, TÜRSAB 14998. Meeting point: Four Seasons Hotel.`;
   }
 }
 

@@ -61,6 +61,12 @@ export default function HomePage({ locale, prices }: { locale: Locale; prices: P
                 })()}
               </h1>
               <p className="hero-sub">{u.hero_sub}</p>
+              <p className="hero-price">
+                {String(u.hero_price || '')
+                  .replace('{from}', `€${Math.min(...prices.tours.filter((t) => t.perGroup > 0).map((t) => t.perGroup))}`)
+                  .replace('{fee3}', `€${prices.builder?.guideFees?.['3'] ?? ''}`)
+                  .replace('{fee6}', `€${prices.builder?.guideFees?.['6'] ?? ''}`)}
+              </p>
             </div>
           </div>
         </div>

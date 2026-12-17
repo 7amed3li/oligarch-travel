@@ -86,6 +86,7 @@ nav.main a:hover{color:var(--accent-deep)}
 .kicker{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);padding:6px 14px;border-radius:999px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
 .hero h1{font-size:clamp(34px,5.4vw,58px);font-weight:900;max-width:820px;margin:20px auto 0}
 .hero-sub{font-size:clamp(16px,2vw,19px);color:rgba(255,255,255,.92);max-width:640px;margin:16px auto 0}
+.hero-price{font-size:clamp(15px,1.8vw,18px);font-weight:600;color:#fff;max-width:640px;margin:10px auto 0;text-shadow:0 1px 10px rgba(0,0,0,.65)}
 /* search / booking bar — the one dominant hero element */
 .bookbar{display:flex;align-items:stretch;gap:0;background:#fff;border-radius:14px;padding:8px;max-width:920px;margin:36px auto 0;box-shadow:var(--shadow-lg);text-align:left;color:var(--ink)}
 .bookbar:focus-within{box-shadow:var(--shadow-lg),0 0 0 3px rgba(201,58,27,.45)}
