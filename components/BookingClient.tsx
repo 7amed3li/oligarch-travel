@@ -21,6 +21,7 @@ import {
   planRoutePoints,
 } from '@/lib/route';
 import { invalidContactField, sendBookingEmailCopy } from '@/lib/contact';
+import { isRouteTour } from '@/lib/routePricing';
 
 // Guest country dial codes — most guests are outside Turkey (Hamed, 2026-11-21).
 const DIAL_CODES: { name: string; dial: string }[] = [
@@ -93,7 +94,11 @@ export default function BookingClient({
   // 2026-12-05): it lives in the plan as a block, so a stale line
   // for it is dropped here too and can never double up.
   const items = rawItems.filter(
-    (it) => it.tourId !== FOOD_TOUR_ID && byId[it.tourId] && TOURS[it.tourId],
+    (it) =>
+      it.tourId !== FOOD_TOUR_ID &&
+      !isRouteTour(it.tourId) &&
+      byId[it.tourId] &&
+      TOURS[it.tourId],
   );
 
   const totals = useMemo(

@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import type { PriceConfig, TourPrice } from '@/lib/prices';
 import { TOURS } from '@/data/tours';
+import { isRouteTour } from '@/lib/routePricing';
 
 // Mobile-first price editor: one card per tour, big labelled inputs, and a
 // sticky save bar so the Save button is always within thumb reach on a phone.
@@ -52,6 +53,22 @@ export default function AdminClient() {
         : prev,
     );
 
+  const setGuideFee = (hours: '3' | '6', value: string) =>
+    setCfg((prev) =>
+      prev?.builder
+        ? {
+            ...prev,
+            builder: {
+              ...prev.builder,
+              guideFees: {
+                ...prev.builder.guideFees,
+                [hours]: value === '' ? 0 : Number(value),
+              },
+            },
+          }
+        : prev,
+    );
+
   const setTour = (id: string, field: keyof TourPrice, value: string) =>
     setCfg((prev) =>
       prev
@@ -94,8 +111,9 @@ export default function AdminClient() {
       <div className="adm-wrap">
         <h2 className="sec">BYZIST: Price admin</h2>
         <p className="sec-sub">
-          Edit prices only. The tour list is fixed. Changes are saved to the server and appear on
-          the site immediately.
+          Edit prices only. Route pages have no separate guide price: guests choose the 3-hour or
+          6-hour private tour below. Changes are saved to the server and appear on the site
+          immediately.
         </p>
         <div className="adm-top-actions">
           <a className="btn ghost adm-action" href="/en" target="_blank" rel="noopener">
@@ -110,24 +128,64 @@ export default function AdminClient() {
         ) : (
           <>
             <div className="adm-cards">
+              {cfg.builder ? (
+                <article className="adm-card">
+                  <h3 className="adm-card-title">Private guide</h3>
+                  <p className="adm-card-cur">
+                    Per private group of up to 8 guests. Every sightseeing route is arranged inside
+                    these chosen hours.
+                  </p>
+                  <AdmField id="guide-3" label="3 hours" suffix="EUR">
+                    <input
+                      id="guide-3"
+                      className="adm-input"
+                      type="number"
+                      inputMode="decimal"
+                      step="0.01"
+                      min="0"
+                      value={cfg.builder.guideFees['3'] ?? 0}
+                      onChange={(e) => setGuideFee('3', e.target.value)}
+                    />
+                  </AdmField>
+                  <AdmField id="guide-6" label="6 hours" suffix="EUR">
+                    <input
+                      id="guide-6"
+                      className="adm-input"
+                      type="number"
+                      inputMode="decimal"
+                      step="0.01"
+                      min="0"
+                      value={cfg.builder.guideFees['6'] ?? 0}
+                      onChange={(e) => setGuideFee('6', e.target.value)}
+                    />
+                  </AdmField>
+                </article>
+              ) : null}
               {cfg.tours.map((t) => (
                 <article className="adm-card" key={t.id}>
                   <h3 className="adm-card-title">
                     {TOURS[t.id]?.content.en.name || t.id}
                   </h3>
                   <p className="adm-card-cur">Prices in {t.currency}</p>
-                  <AdmField id={`grp-${t.id}`} label="Price / group" suffix={t.currency}>
-                    <input
-                      id={`grp-${t.id}`}
-                      className="adm-input"
-                      type="number"
-                      inputMode="decimal"
-                      step="0.01"
-                      min="0"
-                      value={t.perGroup}
-                      onChange={(e) => setTour(t.id, 'perGroup', e.target.value)}
-                    />
-                  </AdmField>
+                  {isRouteTour(t.id) ? (
+                    <p className="adm-card-cur">
+                      Route only. No separate guide price: arranged inside the chosen 3-hour or
+                      6-hour private tour.
+                    </p>
+                  ) : (
+                    <AdmField id={`grp-${t.id}`} label="Price / group" suffix={t.currency}>
+                      <input
+                        id={`grp-${t.id}`}
+                        className="adm-input"
+                        type="number"
+                        inputMode="decimal"
+                        step="0.01"
+                        min="0"
+                        value={t.perGroup}
+                        onChange={(e) => setTour(t.id, 'perGroup', e.target.value)}
+                      />
+                    </AdmField>
+                  )}
                   {t.ticket ? (
                     <>
                       <AdmField

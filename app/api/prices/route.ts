@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { getPrices, savePrices, type PriceConfig } from '@/lib/prices';
 import { isAdminRequest } from '@/lib/auth';
+import { isRouteTour } from '@/lib/routePricing';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -36,8 +37,10 @@ export async function PUT(req: NextRequest) {
       if (!inc) return t;
       const out: any = {
         ...t,
-        perPerson: num(inc.perPerson, t.id + '.perPerson'),
-        perGroup: num(inc.perGroup, t.id + '.perGroup'),
+        // Sightseeing route pages have no separate base price. Their
+        // guide fee is the builder 3-hour or 6-hour fee below.
+        perPerson: isRouteTour(t.id) ? 0 : num(inc.perPerson, t.id + '.perPerson'),
+        perGroup: isRouteTour(t.id) ? 0 : num(inc.perGroup, t.id + '.perGroup'),
         minGuests: Math.max(1, Math.round(num(inc.minGuests, t.id + '.minGuests'))),
         maxGuests: Math.max(1, Math.round(num(inc.maxGuests, t.id + '.maxGuests'))),
       };
@@ -58,7 +61,17 @@ export async function PUT(req: NextRequest) {
       100,
       Math.max(0, num(body.depositPercent ?? current.depositPercent, 'depositPercent')),
     );
-    const saved = savePrices({ ...current, tours, depositPercent });
+    const builder = current.builder
+      ? {
+          ...current.builder,
+          guideFees: {
+            ...current.builder.guideFees,
+            '3': num(body.builder?.guideFees?.['3'] ?? current.builder.guideFees['3'], 'builder.guideFees.3'),
+            '6': num(body.builder?.guideFees?.['6'] ?? current.builder.guideFees['6'], 'builder.guideFees.6'),
+          },
+        }
+      : current.builder;
+    const saved = savePrices({ ...current, builder, tours, depositPercent });
     return NextResponse.json(saved);
   } catch (e: any) {
     return NextResponse.json({ error: String(e?.message || e) }, { status: 400 });

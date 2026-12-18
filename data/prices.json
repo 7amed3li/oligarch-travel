@@ -7,7 +7,7 @@
    "id": "hagia-sophia",
    "currency": "EUR",
    "perPerson": 0,
-   "perGroup": 75,
+   "perGroup": 0,
    "minGuests": 1,
    "maxGuests": 8,
    "ticket": {
@@ -20,7 +20,7 @@
    "id": "topkapi-palace",
    "currency": "EUR",
    "perPerson": 0,
-   "perGroup": 135,
+   "perGroup": 0,
    "minGuests": 1,
    "maxGuests": 8,
    "ticket": {
@@ -33,7 +33,7 @@
    "id": "basilica-cistern",
    "currency": "EUR",
    "perPerson": 0,
-   "perGroup": 50,
+   "perGroup": 0,
    "minGuests": 1,
    "maxGuests": 8,
    "ticket": {
@@ -46,7 +46,7 @@
    "id": "sultanahmet-hippodrome",
    "currency": "EUR",
    "perPerson": 0,
-   "perGroup": 50,
+   "perGroup": 0,
    "minGuests": 1,
    "maxGuests": 8
   },
@@ -54,7 +54,7 @@
    "id": "full-day-istanbul",
    "currency": "EUR",
    "perPerson": 0,
-   "perGroup": 235,
+   "perGroup": 0,
    "minGuests": 1,
    "maxGuests": 8
   },
@@ -62,7 +62,7 @@
    "id": "half-day-istanbul",
    "currency": "EUR",
    "perPerson": 0,
-   "perGroup": 150,
+   "perGroup": 0,
    "minGuests": 1,
    "maxGuests": 8
   },
@@ -70,7 +70,7 @@
    "id": "bazaars-tour",
    "currency": "EUR",
    "perPerson": 0,
-   "perGroup": 80,
+   "perGroup": 0,
    "minGuests": 1,
    "maxGuests": 8
   },

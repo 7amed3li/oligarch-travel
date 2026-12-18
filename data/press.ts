@@ -90,7 +90,7 @@ export const PRESS_PAGE: PressPageDef = {
       {
         heading: 'How to cite BYZIST',
         paras: [
-          'Use the name BYZIST and link to https://www.byzist.com. Prices are per group, not per person, and they are the same here and on the booking page: the table below is generated from the same price list the booking page uses. If you quote a price, quote it per group and name the tour.',
+          'Use the name BYZIST and link to https://www.byzist.com. Route pages have no separate guide price: we arrange these routes inside a private tour, and guests choose 3 hours or 6 hours per group of up to 8. The table below is generated from the same prices the booking page uses. If you quote a price, quote the chosen hours per group, not a route as a separately priced tour.',
         ],
       },
       {
@@ -130,7 +130,7 @@ export const PRESS_PAGE: PressPageDef = {
       {
         heading: 'So zitieren Sie BYZIST',
         paras: [
-          'Nennen Sie den Namen BYZIST und verlinken Sie https://www.byzist.com. Die Preise gelten pro Gruppe, nicht pro Person, und sie sind hier und auf der Buchungsseite dieselben: Die Tabelle unten wird aus derselben Preisliste erzeugt. Wenn Sie einen Preis nennen, nennen Sie ihn pro Gruppe und mit dem Namen der Tour.',
+          'Nennen Sie den Namen BYZIST und verlinken Sie https://www.byzist.com. Routenseiten haben keinen eigenen Guide-Preis: Diese Routen stellen wir in einer privaten Tour zusammen, und Gäste wählen 3 oder 6 Stunden pro Gruppe bis 8 Personen. Die Tabelle unten wird aus denselben Preisen erzeugt wie die Buchungsseite. Wenn Sie einen Preis nennen, nennen Sie die gewählten Stunden pro Gruppe, nicht eine Route als separat bepreiste Tour.',
         ],
       },
       {
@@ -170,7 +170,7 @@ export const PRESS_PAGE: PressPageDef = {
       {
         heading: '怎么引用 BYZIST',
         paras: [
-          '请用 BYZIST 这个名字，并链接 https://www.byzist.com。价格是按团算的，不是按人算的；下面这张表和预订页用的是同一份价目表。写价格时请按团写，并写清楚是哪条行程。',
+          '请用 BYZIST 这个名字，并链接 https://www.byzist.com。路线页没有单独的导游价格：这些路线会安排进私人行程，客人按组选择 3 小时或 6 小时，每组最多 8 人。下面这张表和预订页使用同一套价格。写价格时请写所选时长和按组价格，不要把路线写成单独定价的行程。',
         ],
       },
       {
@@ -210,7 +210,7 @@ export const PRESS_PAGE: PressPageDef = {
       {
         heading: "BYZIST'i nasıl anarsınız",
         paras: [
-          'BYZIST adını kullanın ve https://www.byzist.com adresine bağlantı verin. Fiyatlar kişi başı değil grup başınadır; aşağıdaki tabloyla rezervasyon sayfası aynı fiyat listesinden beslenir. Fiyat yazacaksanız grup başına yazın ve turu adıyla belirtin.',
+          'BYZIST adını kullanın ve https://www.byzist.com adresine bağlantı verin. Rota sayfalarının ayrı bir rehber fiyatı yoktur: Bu rotaları özel turun içinde düzenleriz; misafirler 8 kişiye kadar grup için 3 veya 6 saat seçer. Aşağıdaki tablo, rezervasyon sayfasıyla aynı fiyatlardan üretilir. Fiyat yazacaksanız rotayı ayrı fiyatlı tur gibi değil, seçilen saati grup başına yazın.',
         ],
       },
       {
@@ -250,7 +250,7 @@ export const PRESS_PAGE: PressPageDef = {
       {
         heading: 'Как ссылаться на BYZIST',
         paras: [
-          'Называйте бренд BYZIST и давайте ссылку https://www.byzist.com. Цены указаны за группу, а не с человека, и здесь и на странице бронирования они одни и те же: таблица ниже берётся из того же прайса. Если называете цену, называйте её за группу и с названием тура.',
+          'Называйте бренд BYZIST и давайте ссылку https://www.byzist.com. У страниц маршрутов нет отдельной цены гида: эти маршруты мы организуем внутри частного тура, а гости выбирают 3 или 6 часов за группу до 8 человек. Таблица ниже берётся из тех же цен, что и страница бронирования. Если называете цену, называйте выбранные часы за группу, а не маршрут как отдельно оценённый тур.',
         ],
       },
       {
@@ -290,7 +290,7 @@ export const PRESS_PAGE: PressPageDef = {
       {
         heading: 'Comment citer BYZIST',
         paras: [
-          "Utilisez le nom BYZIST et mettez un lien vers https://www.byzist.com. Les prix sont par groupe, pas par personne, et ils sont identiques ici et sur la page de réservation : le tableau ci-dessous est généré à partir de la même grille de prix. Si vous citez un prix, citez-le par groupe et en nommant la visite.",
+          "Utilisez le nom BYZIST et mettez un lien vers https://www.byzist.com. Les pages de parcours n'ont pas de prix de guide séparé : nous organisons ces parcours dans une visite privée, et les voyageurs choisissent 3 ou 6 heures par groupe jusqu'à 8 personnes. Le tableau ci-dessous est généré à partir des mêmes prix que la page de réservation. Si vous citez un prix, citez les heures choisies par groupe, pas un parcours comme une visite tarifée séparément.",
         ],
       },
       {
@@ -316,12 +316,12 @@ export const PRESS_PAGE: PressPageDef = {
     fr: 'Presse',
   },
   priceTitle: {
-    en: 'Tour prices, per group',
-    de: 'Tourpreise, pro Gruppe',
-    zh: '行程价格，按团计',
-    tr: 'Tur fiyatları, grup başına',
-    ru: 'Цены туров, за группу',
-    fr: 'Prix des visites, par groupe',
+    en: 'Route guidance and separate product prices',
+    de: 'Routenhinweise und Preise separater Produkte',
+    zh: '路线说明与单独产品价格',
+    tr: 'Rota yönlendirmesi ve ayrı ürün fiyatları',
+    ru: 'Маршруты и цены отдельных продуктов',
+    fr: 'Parcours et prix des produits séparés',
   },
   reviewsTitle: {
     en: 'What guests say, where you can check it',

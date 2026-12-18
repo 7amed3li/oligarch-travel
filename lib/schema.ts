@@ -32,6 +32,13 @@ import {
 } from '@/data/links';
 import { meetingPoint, type Locale, type TourDef, type TourContent } from '@/data/tours';
 import type { TourPrice } from '@/lib/prices';
+import {
+  guideFee,
+  isRouteTour,
+  routeGuidanceText,
+  routeOfferName,
+  type GuideFees,
+} from '@/lib/routePricing';
 
 export const SITE_URL = 'https://www.byzist.com';
 export const AGENCY_ID = `${SITE_URL}/#travelagency`;
@@ -168,7 +175,23 @@ const STOPS: Record<string, { name: string; type: 'TouristAttraction' | 'Place' 
  * Tiered pricing (yacht standard/luxury) becomes an AggregateOffer with
  * the exact endpoints the page displays (item 14).
  */
-function offerFor(price: TourPrice, url: string) {
+function offerFor(
+  price: TourPrice,
+  url: string,
+  locale: Locale,
+  guideFees?: GuideFees,
+) {
+  if (isRouteTour(price.id)) {
+    return ([3, 6] as const).map((hours) => ({
+      '@type': 'Offer',
+      name: routeOfferName(locale, hours),
+      description: routeGuidanceText(locale, guideFees),
+      price: guideFee(hours, guideFees),
+      priceCurrency: 'EUR',
+      availability: 'https://schema.org/InStock',
+      url,
+    }));
+  }
   if (price.luxuryGroup) {
     return {
       '@type': 'AggregateOffer',
@@ -472,8 +495,9 @@ export function tourJsonLd(args: {
   seasonal: boolean;
   breadcrumb?: CrumbItem[];
   faq?: FaqEntry[];
+  guideFees?: GuideFees;
 }) {
-  const { locale, slug, tour, content, price, seasonal, breadcrumb, faq } = args;
+  const { locale, slug, tour, content, price, seasonal, breadcrumb, faq, guideFees } = args;
   const url = `${SITE_URL}/${locale}/tours/${slug}`;
   // Food tour (Ergin, 2026-12-05): the tour is a 3-hour block of the
   // guide's hours and has NO offer of its own. The only offer is the
@@ -494,7 +518,7 @@ export function tourJsonLd(args: {
           availability: 'https://schema.org/InStock',
           url,
         }
-      : offerFor(price, url);
+      : offerFor(price, url, locale, guideFees);
 
   const trip: Record<string, unknown> = {
     '@type': 'TouristTrip',

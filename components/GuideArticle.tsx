@@ -15,6 +15,7 @@ import AuthorByline from '@/components/AuthorByline';
 import FaqAccordion from '@/components/FaqAccordion';
 import { getPrices, priceOf } from '@/lib/prices';
 import { AGENCY_ID, PERSON_ID, SITE_URL, breadcrumbJsonLd, faqJsonLd, jsonLdString } from '@/lib/schema';
+import { ROUTE_PRICE_LABEL, guideFee, routeOfferName } from '@/lib/routePricing';
 
 const HOME_LABEL: Record<Locale, string> = {
   en: 'Home',
@@ -94,7 +95,7 @@ const TABLE_LABELS: Record<
   }
 };
 
-/** All set tours with durations and per-group prices, from the data. */
+/** Route pages and separate products, priced from prices.json. */
 export function TourPriceTable({ locale }: { locale: Locale }) {
   const loc = locale;
   const labels = TABLE_LABELS[loc];
@@ -121,7 +122,7 @@ export function TourPriceTable({ locale }: { locale: Locale }) {
                 <Link href={`/${loc}/tours/${id}`}>{c.name}</Link>
               </th>
               <td className="ga-td-plain">{c.duration}</td>
-              <td>{seasonal ? u.night_badge : requestOnly ? u.request_badge : priceText(loc, tp)}</td>
+              <td>{seasonal ? u.night_badge : requestOnly ? u.request_badge : priceText(loc, tp, prices.builder?.guideFees)}</td>
             </tr>
           );
         })}
@@ -135,12 +136,11 @@ export function SplitTable({ locale }: { locale: Locale }) {
   const loc = locale;
   const labels = TABLE_LABELS[loc];
   const prices = getPrices();
-  const ids = ['hagia-sophia', 'topkapi-palace', 'full-day-istanbul'];
   return (
     <table className="td-price-table ga-table">
       <thead>
         <tr>
-          <th scope="col">{labels.tour}</th>
+          <th scope="col">{ROUTE_PRICE_LABEL[loc]}</th>
           <th scope="col">{labels.fee}</th>
           <th scope="col">{labels.each8}</th>
           <th scope="col">{labels.each4}</th>
@@ -148,16 +148,15 @@ export function SplitTable({ locale }: { locale: Locale }) {
         </tr>
       </thead>
       <tbody>
-        {ids.map((id) => {
-          const tp = priceOf(prices, id);
-          const fee = tp.perGroup;
+        {([3, 6] as const).map((hours) => {
+          const fee = guideFee(hours, prices.builder?.guideFees);
           return (
-            <tr key={id}>
-              <th scope="row">{TOURS[id].content[loc].name}</th>
-              <td>{fmtMoney(tp.currency, fee)}</td>
-              <td>{fmtMoney(tp.currency, fee / 8)}</td>
-              <td>{fmtMoney(tp.currency, fee / 4)}</td>
-              <td>{fmtMoney(tp.currency, fee / 2)}</td>
+            <tr key={hours}>
+              <th scope="row">{routeOfferName(loc, hours)}</th>
+              <td>{fmtMoney('EUR', fee)}</td>
+              <td>{fmtMoney('EUR', fee / 8)}</td>
+              <td>{fmtMoney('EUR', fee / 4)}</td>
+              <td>{fmtMoney('EUR', fee / 2)}</td>
             </tr>
           );
         })}
@@ -228,13 +227,26 @@ export function DirectVsPlatformTable({ locale }: { locale: Locale }) {
   const loc = locale;
   const labels = COMPARE_LABELS[loc];
   const prices = getPrices();
-  const ids = [
-    'hagia-sophia',
-    'topkapi-palace',
-    'full-day-istanbul',
-    'basilica-cistern',
-    'bazaars-tour',
-    'bosphorus-yacht',
+  const yacht = priceOf(prices, 'bosphorus-yacht');
+  const rows = [
+    ...([3, 6] as const).map((hours) => ({
+      key: `guide-${hours}`,
+      name: routeOfferName(loc, hours),
+      href: `/${loc}#builder`,
+      fee: guideFee(hours, prices.builder?.guideFees),
+    })),
+    {
+      key: 'bosphorus-yacht',
+      name: TOURS['bosphorus-yacht'].content[loc].name,
+      href: `/${loc}/tours/bosphorus-yacht`,
+      fee: yacht.perGroup,
+    },
+    {
+      key: 'bosphorus-yacht-luxury',
+      name: `${TOURS['bosphorus-yacht'].content[loc].name} (${labels.luxury})`,
+      href: `/${loc}/tours/bosphorus-yacht`,
+      fee: yacht.luxuryGroup ?? 0,
+    },
   ];
   const platformTotal = (fee: number) =>
     `${fmtMoney('EUR', Math.round(fee / 0.75))}–${fmtMoney('EUR', Math.round(fee / 0.7))}`;
@@ -250,36 +262,16 @@ export function DirectVsPlatformTable({ locale }: { locale: Locale }) {
           </tr>
         </thead>
         <tbody>
-          {ids.map((id) => {
-            const tp = priceOf(prices, id);
-            const fee = tp.perGroup;
-            return (
-              <tr key={id}>
-                <th scope="row">
-                  <Link href={`/${loc}/tours/${id}`}>{TOURS[id].content[loc].name}</Link>
-                </th>
-                <td>{fmtMoney(tp.currency, fee)}</td>
-                <td>{fmtMoney(tp.currency, fee / 4)}</td>
-                <td>{platformTotal(fee)}</td>
-              </tr>
-            );
-          })}
-          {(() => {
-            const tp = priceOf(prices, 'bosphorus-yacht');
-            const fee = tp.luxuryGroup ?? 0;
-            return (
-              <tr key="bosphorus-yacht-luxury">
-                <th scope="row">
-                  <Link href={`/${loc}/tours/bosphorus-yacht`}>
-                    {TOURS['bosphorus-yacht'].content[loc].name} ({labels.luxury})
-                  </Link>
-                </th>
-                <td>{fmtMoney(tp.currency, fee)}</td>
-                <td>{fmtMoney(tp.currency, fee / 4)}</td>
-                <td>{platformTotal(fee)}</td>
-              </tr>
-            );
-          })()}
+          {rows.map((row) => (
+            <tr key={row.key}>
+              <th scope="row">
+                <Link href={row.href}>{row.name}</Link>
+              </th>
+              <td>{fmtMoney('EUR', row.fee)}</td>
+              <td>{fmtMoney('EUR', row.fee / 4)}</td>
+              <td>{platformTotal(row.fee)}</td>
+            </tr>
+          ))}
         </tbody>
       </table>
       <p>{labels.note}</p>

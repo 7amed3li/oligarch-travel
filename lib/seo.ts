@@ -1,6 +1,7 @@
 import { LOCALES, TOURS, type Locale, type TourContent } from '@/data/tours';
 import { fmtMoneyIn } from '@/lib/cart';
 import type { TourPrice } from '@/lib/prices';
+import { isRouteTour, routePriceText, type GuideFees } from '@/lib/routePricing';
 
 export function altFor(path: string, loc: Locale) {
   const languages: Record<string, string> = {};
@@ -58,11 +59,11 @@ export function ogLocale(loc: Locale) {
 // on the best-guide and worth-it pages; guidePages already dated
 // today, so no date moves.
 export const SECTION_LASTMOD: Record<string, string> = {
-  home: '2026-12-11',
+  home: '2026-12-18',
   guide: '2026-12-11',
-  guidePages: '2026-12-08',
+  guidePages: '2026-12-18',
   discover: '2026-12-08',
-  tours: '2026-12-08',
+  tours: '2026-12-18',
   press: '2026-12-08',
 };
 
@@ -118,8 +119,9 @@ function money(price: TourPrice, n: number): string {
   return fmtMoneyIn(price.currency, n, 'EUR');
 }
 
-/** "€75 per group" / "€500–€700 per group" / "Free" — from the price object. */
-export function priceText(loc: Locale, price: TourPrice): string {
+/** Route guidance, yacht range, food package or free, from prices.json. */
+export function priceText(loc: Locale, price: TourPrice, guideFees?: GuideFees): string {
+  if (isRouteTour(price.id)) return routePriceText(loc, guideFees);
   const w = PRICE_WORDS[loc];
   if (price.perGroup === 0 && price.perPerson === 0) {
     // Food tour (Ergin, 2026-12-05): priceless block of the guide's
@@ -220,9 +222,10 @@ export function tourDescription(
   price: TourPrice,
   meeting: string,
   seasonal: boolean,
+  guideFees?: GuideFees,
 ): string {
   const facts = [content.duration, content.group];
-  if (!seasonal) facts.push(priceText(loc, price));
+  if (!seasonal) facts.push(priceText(loc, price, guideFees));
   const f = facts.join(', ');
   switch (loc) {
     case 'de':
@@ -252,6 +255,7 @@ export function tourFactLine(
   price: TourPrice,
   meeting: string,
   seasonal: boolean,
+  guideFees?: GuideFees,
 ): string {
   const who: Record<Locale, string> = {
     en: 'Licensed guide Ergin Karakoyun',
@@ -262,7 +266,7 @@ export function tourFactLine(
     fr: 'Guide agréé Ergin Karakoyun',
   };
   const parts = [who[loc]];
-  if (!seasonal) parts.push(priceText(loc, price));
+  if (!seasonal) parts.push(priceText(loc, price, guideFees));
   parts.push(content.duration, meeting);
   return parts.join(' · ');
 }

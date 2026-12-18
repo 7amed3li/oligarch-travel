@@ -7,6 +7,7 @@ import {
   type CartItem,
   type DispCur,
 } from '@/lib/cart';
+import { isRouteTour } from '@/lib/routePricing';
 
 // Booking meta chosen FIRST, before any tour is added (Ergin, 2026-11-20):
 // the guest sets the tour date and the number of people at the top, then
@@ -69,11 +70,15 @@ export default function CartProvider({ children }: { children: ReactNode }) {
       if (raw) {
         const parsed = JSON.parse(raw);
         // The food tour is a builder plan block, never a fixed-cart
-        // item (Ergin, 2026-12-05): drop any stale fixed-cart entry
-        // for it left by the old tour-page bypass, so it can never
-        // be double-added next to the plan block.
+        // item. Sightseeing route pages also left the fixed cart on
+        // 2026-12-18: drop stale entries so a retired set-tour price
+        // can never reappear in totals or a booking message.
         if (Array.isArray(parsed)) {
-          setItems(parsed.filter((it) => it && it.tourId !== 'food-tour'));
+          setItems(
+            parsed.filter(
+              (it) => it && it.tourId !== 'food-tour' && !isRouteTour(it.tourId),
+            ),
+          );
         }
       }
       const savedCur = localStorage.getItem(CUR_KEY) as DispCur | null;
@@ -169,11 +174,13 @@ export default function CartProvider({ children }: { children: ReactNode }) {
       lang: patch.lang !== undefined ? patch.lang : prev.lang,
     }));
 
-  const add = (tourId: string, date: string, people: number, opts?: { ticket?: boolean; skip?: boolean; tier?: 'standard' | 'luxury'; foodPkg?: boolean }) =>
+  const add = (tourId: string, date: string, people: number, opts?: { ticket?: boolean; skip?: boolean; tier?: 'standard' | 'luxury'; foodPkg?: boolean }) => {
+    if (tourId === 'food-tour' || isRouteTour(tourId)) return;
     setItems((prev) => [
       ...prev,
       { tourId, date, people, ticket: opts?.ticket, skip: opts?.skip, tier: opts?.tier, foodPkg: opts?.foodPkg },
     ]);
+  };
   const remove = (idx: number) => setItems((prev) => prev.filter((_, i) => i !== idx));
   const update = (idx: number, patch: Partial<CartItem>) =>
     setItems((prev) => prev.map((it, i) => (i === idx ? { ...it, ...patch } : it)));

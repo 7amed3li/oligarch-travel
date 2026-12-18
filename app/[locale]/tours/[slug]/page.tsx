@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation';
 import { cookies } from 'next/headers';
 import AddToBooking from '@/components/AddToBooking';
 import FoodPlanBox from '@/components/FoodPlanBox';
+import RoutePlanBox from '@/components/RoutePlanBox';
 import TourFacts from '@/components/TourFacts';
 import { tourFacts } from '@/data/facts';
 import NatGeoFilm from '@/components/NatGeoFilm';
@@ -29,6 +30,7 @@ import { DISCOVER_PLACES, TOUR_PLACES } from '@/data/discover';
 import { priceDisplay, type DispCur } from '@/lib/cart';
 import { jsonLdString, tourJsonLd } from '@/lib/schema';
 import { ARIA } from '@/lib/aria';
+import { ROUTE_CTA, ROUTE_PRICE_LABEL, isRouteTour } from '@/lib/routePricing';
 
 export const dynamic = 'force-dynamic';
 
@@ -168,7 +170,7 @@ export async function generateMetadata({
   const seasonal = SEASONAL_TOURS.includes(slug);
   const noPrice = seasonal || REQUEST_ONLY_TOURS.includes(slug);
   const title = tourTitle(loc, slug, c);
-  const description = tourDescription(loc, slug, c, tp, meetingPoint(loc, slug), noPrice);
+  const description = tourDescription(loc, slug, c, tp, meetingPoint(loc, slug), noPrice, prices.builder?.guideFees);
   return {
     title,
     description,
@@ -208,6 +210,7 @@ export default async function TourPage({
     (id) =>
       id !== slug &&
       id !== 'food-tour' &&
+      !isRouteTour(id) &&
       !SEASONAL_TOURS.includes(id) &&
       !REQUEST_ONLY_TOURS.includes(id),
   ).map((id) => ({
@@ -228,7 +231,8 @@ export default async function TourPage({
   ];
   const companions = rotated.slice(0, 3);
 
-  const isFree = tp.perGroup === 0 && tp.perPerson === 0;
+  const routeTour = isRouteTour(slug);
+  const isFree = !routeTour && tp.perGroup === 0 && tp.perPerson === 0;
   const ratingText = RATINGS[slug]?.[loc] as string | undefined;
   const meetAddr = meetingPoint(loc, slug);
   // Wave 1: contextual links from this indexed tour page to its place
@@ -269,6 +273,7 @@ export default async function TourPage({
     requestOnly,
     requestBadge: u.request_badge,
     depositPercent: prices.depositPercent,
+    guideFees: prices.builder?.guideFees,
   });
   const jsonLd = tourJsonLd({
     locale: loc,
@@ -279,9 +284,10 @@ export default async function TourPage({
     seasonal: noPrice,
     breadcrumb,
     faq: facts.faq,
+    guideFees: prices.builder?.guideFees,
   });
   // Item 28: answer capsule rendered under the H1 in the hero.
-  const factLine = tourFactLine(loc, slug, c, tp, meetAddr, noPrice);
+  const factLine = tourFactLine(loc, slug, c, tp, meetAddr, noPrice, prices.builder?.guideFees);
 
   return (
     <>
@@ -361,9 +367,9 @@ export default async function TourPage({
                 </svg>
               </span>
               <div className="td-spec-text">
-                <span className="lbl">{noPrice || isFree ? copy.priceLabel : u.price_from}</span>
+                <span className="lbl">{routeTour ? ROUTE_PRICE_LABEL[loc] : noPrice || isFree ? copy.priceLabel : u.price_from}</span>
                 <strong>
-                  {seasonal ? u.night_badge : requestOnly ? u.request_badge : priceDisplay(tp, u, dispCur)}
+                  {seasonal ? u.night_badge : requestOnly ? u.request_badge : priceDisplay(tp, u, dispCur, loc, prices.builder?.guideFees)}
                 </strong>
               </div>
             </div>
@@ -373,10 +379,10 @@ export default async function TourPage({
             <div className="td-mobile-cta">
               <div className="td-mc-price">
                 <small>{copy.directLine}</small>
-                <strong>{priceDisplay(tp, u, dispCur)}</strong>
+                <strong>{priceDisplay(tp, u, dispCur, loc, prices.builder?.guideFees)}</strong>
               </div>
               <a className="td-mc-btn" href="#tour-bookbox">
-                {u.book_now}
+                {routeTour ? ROUTE_CTA[loc] : u.book_now}
               </a>
             </div>
           )}
@@ -556,12 +562,18 @@ export default async function TourPage({
                 <>
                   <div className="td-bb-head">
                     <span className="td-bb-kicker">{copy.directLine}</span>
-                    <div className="price-now">{priceDisplay(tp, u, dispCur)}</div>
+                    <div className="price-now">{priceDisplay(tp, u, dispCur, loc, prices.builder?.guideFees)}</div>
                     {tp.ticket ? (
                       <div className="td-bb-ticket-hint">{copy.ticketAvailable}</div>
                     ) : null}
                   </div>
-                  {slug === 'food-tour' ? (
+                  {routeTour ? (
+                    <RoutePlanBox
+                      locale={loc}
+                      tourId={slug}
+                      guideFees={prices.builder?.guideFees}
+                    />
+                  ) : slug === 'food-tour' ? (
                     <FoodPlanBox locale={loc} u={u} price={tp} />
                   ) : (
                     <AddToBooking locale={loc} u={u} tourId={slug} price={tp} others={others} />
@@ -607,7 +619,7 @@ export default async function TourPage({
                     <h3>{cc.name}</h3>
                     <p>{cc.tagline}</p>
                     <div className="td-more-foot">
-                      <strong>{priceDisplay(cp, u, dispCur)}</strong>
+                      <strong>{priceDisplay(cp, u, dispCur, loc, prices.builder?.guideFees)}</strong>
                       <span className="td-more-go">{u.details_link || 'View details'} →</span>
                     </div>
                   </div>

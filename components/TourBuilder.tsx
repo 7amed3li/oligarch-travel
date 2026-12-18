@@ -30,6 +30,7 @@ import { useCart } from './CartProvider';
 import { TOURS, UI as TOURS_UI } from '@/data/tours';
 import { DISCOVER_UI } from '@/data/discover';
 import { invalidContactField, sendBookingEmailCopy } from '@/lib/contact';
+import { isRouteTour } from '@/lib/routePricing';
 
 const BuilderMap = dynamic(() => import('./BuilderMap'), {
   ssr: false,
@@ -146,7 +147,8 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
   // the same store the fixed-tour cart and /booking use, so every
   // surface shows and sends ONE basket. The setters below keep the
   // builder's local call sites unchanged.
-  const { plan, setPlan, meta, setMeta, items: cartItems } = useCart();
+  const { plan, setPlan, meta, setMeta, items: rawCartItems } = useCart();
+  const cartItems = rawCartItems.filter((it) => !isRouteTour(it.tourId));
   const duration = plan.duration;
   const setDuration = (d: 3 | 6) => {
     setTimeNotice(null);
@@ -898,7 +900,7 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
     // pages ride in the SAME basket and the SAME request.
     if (cartItems.length > 0) {
       const per = cartTotals(cartItems, byId, 25);
-      L.push('', 'Also in the basket (fixed tours):');
+      L.push('', 'Also in the basket:');
       cartItems.forEach((it, i) => {
         const tp = byId[it.tourId];
         const nm = TOURS[it.tourId]?.content.en.name ?? it.tourId;
@@ -1596,9 +1598,9 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
       </div>
 
       <div className="wrap">
-        {/* ---------- 01 Your tour details first (Ergin
-            2026-12-11): tour date, guests, tour language, time
-            available, tour start time, then service type below,
+        {/* ---------- 01 Your tour details first: tour date, tour
+            start time directly under it (Ergin, 2026-12-18), then
+            guests, tour language, time available and service type,
             before places, so closed days are known before the
             day is built. The live estimated total, tickets
             included, shows from here. --- */}
@@ -1639,6 +1641,28 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
                 <span className={`tb-date-text${date ? ' set' : ''}`} aria-hidden="true">
                   {date ? dateText : u.date_hint}
                 </span>
+              </div>
+            </div>
+            <div className="tb-field" id="tb-start">
+              <span className="tb-field-label">{u.start_label}</span>
+              <div className="tb-lang-grid tb-start-grid">
+                {START_TIMES.map((t) => {
+                  const only6 = t === '10.00';
+                  const off = only6 && duration === 3;
+                  return (
+                    <button
+                      key={t}
+                      type="button"
+                      className={`tb-lang-card${startTime === t ? ' on' : ''}`}
+                      onClick={() => setStartTime(t)}
+                      disabled={off}
+                      aria-pressed={startTime === t}
+                    >
+                      {t}
+                      {only6 && <span className="tb-start-hint">{u.start_only6}</span>}
+                    </button>
+                  );
+                })}
               </div>
             </div>
             {closedConflicts.length > 0 && (
@@ -1728,28 +1752,6 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
                 ))}
               </div>
               <p className="tb-fee-disclaimer">{u.fee_disclaimer}</p>
-            </div>
-            <div className="tb-field" id="tb-start">
-              <span className="tb-field-label">{u.start_label}</span>
-              <div className="tb-lang-grid tb-start-grid">
-                {START_TIMES.map((t) => {
-                  const only6 = t === '10.00';
-                  const off = only6 && duration === 3;
-                  return (
-                    <button
-                      key={t}
-                      type="button"
-                      className={`tb-lang-card${startTime === t ? ' on' : ''}`}
-                      onClick={() => setStartTime(t)}
-                      disabled={off}
-                      aria-pressed={startTime === t}
-                    >
-                      {t}
-                      {only6 && <span className="tb-start-hint">{u.start_only6}</span>}
-                    </button>
-                  );
-                })}
-              </div>
             </div>
             <span className="tb-field-label">{u.service_label}</span>
             <div className="tb-mode-grid" role="radiogroup" aria-label={u.service_label}>

@@ -1,10 +1,13 @@
 import type { TourPrice } from './prices';
+import type { Locale } from '@/data/tours';
+import { isRouteTour, routePriceText, type GuideFees } from './routePricing';
 
 // Pure cart math — shared by client components and tests.
-// Restaurant model (Ergin, 2026-11-19): every tour is ONE flat price per
-// group. Entrance tickets are an optional per-person add-on: the museum's
-// normal price + a €2.50 skip-the-line premium per ticket. Totals are
-// computed per currency component (all tours and tickets priced in EUR).
+// Separate products (yacht, handicrafts) keep their own cart lines.
+// Sightseeing route pages are not cart products (Ergin, 2026-12-18):
+// they are arranged inside the builder's 3-hour or 6-hour private tour.
+// Entrance tickets are an optional per-person add-on: the museum's
+// normal price + a €2.50 skip-the-line premium per ticket.
 export interface CartItem {
   tourId: string;
   date: string; // yyyy-mm-dd or ''
@@ -63,8 +66,13 @@ export function lineComponents(tp: TourPrice, it: CartItem): Record<string, numb
   const add = (cur: string, n: number) => {
     if (n) out[cur] = round2((out[cur] || 0) + n);
   };
-  const group = it.tier === 'luxury' && tp.luxuryGroup ? tp.luxuryGroup : tp.perGroup;
-  add(tp.currency, group + tp.perPerson * it.people);
+  // Legacy route-tour cart lines are dropped by CartProvider. If one
+  // reaches this helper through an old surface, never charge its retired
+  // set-tour price; only an explicitly selected ticket can remain.
+  if (!isRouteTour(tp.id)) {
+    const group = it.tier === 'luxury' && tp.luxuryGroup ? tp.luxuryGroup : tp.perGroup;
+    add(tp.currency, group + tp.perPerson * it.people);
+  }
   if (it.ticket && tp.ticket) {
     add(tp.ticket.currency, tp.ticket.amount * it.people);
     if (it.skip) add(PREMIUM_CURRENCY, tp.ticket.premium * it.people);
@@ -205,8 +213,20 @@ export function skipGroupTotalDisplay(tp: TourPrice, people: number): string {
 }
 
 // Card / page price line, localized via UI strings.
-export function priceDisplay(tp: TourPrice, ui: any, target?: DispCur): string {
+export function priceDisplay(
+  tp: TourPrice,
+  ui: any,
+  target?: DispCur,
+  locale: Locale = 'en',
+  guideFees?: GuideFees,
+): string {
   const T: DispCur = target || CUR;
+  if (isRouteTour(tp.id)) {
+    const base = routePriceText(locale, guideFees, (amount) =>
+      fmtMoneyIn('EUR', amount, T),
+    );
+    return tp.ticket ? `${base} + ${ui.tickets_word || 'ticket'} ${ui.per_person}` : base;
+  }
   if (tp.perGroup === 0 && tp.perPerson === 0) {
     // Food tour (Ergin, 2026-12-05): no price for the block itself —
     // the line states the 3-hour block and the optional package price.

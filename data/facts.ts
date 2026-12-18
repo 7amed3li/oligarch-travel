@@ -13,6 +13,13 @@ import { fmtMoney } from '@/lib/cart';
 import { priceText } from '@/lib/seo';
 import { NIGHT_STORY, type Locale, type TourContent } from '@/data/tours';
 import type { TourPrice } from '@/lib/prices';
+import {
+  formatGuideFee,
+  guideFee,
+  isRouteTour,
+  routeGuidanceText,
+  type GuideFees,
+} from '@/lib/routePricing';
 
 export interface FactRow {
   label: string;
@@ -386,8 +393,9 @@ export function tourFacts(args: {
   requestOnly?: boolean;
   requestBadge?: string;
   depositPercent: number;
+  guideFees?: GuideFees;
 }): TourFacts {
-  const { locale: loc, slug, content: c, price: tp, meeting, seasonal, depositPercent } = args;
+  const { locale: loc, slug, content: c, price: tp, meeting, seasonal, depositPercent, guideFees } = args;
   const requestOnly = args.requestOnly ?? false;
   const copy = COPY[loc];
   const max = tp.maxGuests;
@@ -397,8 +405,26 @@ export function tourFacts(args: {
   // wrong while the package exists and the hours are paid.
   const isFood =
     !!tp.tastingPackage && tp.perGroup === 0 && tp.perPerson === 0 && !seasonal && !requestOnly;
-  const isFree = tp.perGroup === 0 && tp.perPerson === 0 && !seasonal && !requestOnly && !isFood;
-  const perPersonShare = tp.perGroup > 0 ? fmtMoney(tp.currency, tp.perGroup / max) : '';
+  const routeTour = isRouteTour(slug);
+  const isFree = !routeTour && tp.perGroup === 0 && tp.perPerson === 0 && !seasonal && !requestOnly && !isFood;
+  const routeShare = (() => {
+    const three = formatGuideFee(loc, guideFee(3, guideFees) / max);
+    const six = formatGuideFee(loc, guideFee(6, guideFees) / max);
+    const templates: Record<Locale, string> = {
+      en: `${three} for 3 hours or ${six} for 6 hours`,
+      de: `${three} für 3 Stunden oder ${six} für 6 Stunden`,
+      zh: `3 小时每人 ${three}，6 小时每人 ${six}`,
+      tr: `3 saat için ${three} veya 6 saat için ${six}`,
+      ru: `${three} за 3 часа или ${six} за 6 часов`,
+      fr: `${three} pour 3 heures ou ${six} pour 6 heures`,
+    };
+    return templates[loc];
+  })();
+  const perPersonShare = routeTour
+    ? routeShare
+    : tp.perGroup > 0
+      ? fmtMoney(tp.currency, tp.perGroup / max)
+      : '';
 
   // ---- price table rows ----
   const rows: FactRow[] = [];
@@ -418,7 +444,7 @@ export function tourFacts(args: {
       value: fmtMoney(tp.tastingPackage!.currency, tp.tastingPackage!.amount),
     });
   } else {
-    rows.push({ label: copy.guideFee, value: priceText(loc, tp) });
+    rows.push({ label: copy.guideFee, value: priceText(loc, tp, guideFees) });
   }
   if (!seasonal && !requestOnly && tp.ticket) {
     const t = tp.ticket;
@@ -452,7 +478,9 @@ export function tourFacts(args: {
       ? copy.foodCostA(fmtMoney(tp.tastingPackage!.currency, tp.tastingPackage!.amount))
       : isFree
         ? copy.aCostFree
-        : copy.aCostPlain(priceText(loc, tp), max);
+        : routeTour
+          ? routeGuidanceText(loc, guideFees)
+          : copy.aCostPlain(priceText(loc, tp, guideFees), max);
     if (tp.ticket) {
       const t = tp.ticket;
       a +=
@@ -469,7 +497,7 @@ export function tourFacts(args: {
   return {
     priceTitle: seasonal ? copy.nightTitle : copy.priceTitle,
     rows,
-    mathLine: !seasonal && tp.perGroup > 0 ? copy.mathLine(max, perPersonShare) : undefined,
+    mathLine: !seasonal && (routeTour || tp.perGroup > 0) ? copy.mathLine(max, perPersonShare) : undefined,
     worthTitle: seasonal || requestOnly ? undefined : copy.worthTitle,
     worthText: seasonal || requestOnly
       ? undefined

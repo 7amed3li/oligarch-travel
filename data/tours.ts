@@ -28,18 +28,18 @@ export const TOURS: Record<string, TourDef> = {
     "intro": "Built in 537 as the world's greatest cathedral, Hagia Sophia was the spiritual heart of Byzantium for nearly a thousand years before becoming an Ottoman imperial mosque. Its vast dome and golden mosaics still leave visitors speechless.",
     "duration": "1 hour",
     "group": "Private group, up to 8 guests",
-    "desc": "Hagia Sophia with a private licensed guide for your party only: the great dome, the Upper Gallery mosaics and the Deësis, explained by a Byzantine and Ottoman specialist with 32 years in Sultanahmet. Add the skip-the-line entrance ticket below with one click, or bring your own. After the tour you are free to stay inside until closing time.",
+    "desc": "Hagia Sophia with a private licensed guide for your party only: the great dome, the Upper Gallery mosaics and the Deësis, explained by a Byzantine and Ottoman specialist with 32 years in Sultanahmet. Choose the skip-the-line entrance ticket in the builder, or bring your own. After the tour you are free to stay inside until closing time.",
     "included": [
      "Private licensed guide for your party only",
      "Flexible start time, arranged with your guide",
      "Stay inside after the tour until closing time"
     ],
     "not_included": [
-     "Entrance ticket: add it below, or buy your own",
+     "Entrance ticket: choose it in the builder, or buy your own",
      "Hotel pickup and drop-off",
      "Gratuities"
     ],
-    "note": "One price per group of up to 8 guests. Children aged 0–6 enter free; please bring a valid passport for them."
+    "note": "This route is arranged inside your chosen 3-hour or 6-hour private tour. Children aged 0–6 enter free; please bring a valid passport for them."
    },
    "de": {
     "name": "Hagia-Sophia-Tour",
@@ -47,18 +47,18 @@ export const TOURS: Record<string, TourDef> = {
     "intro": "Erbaut 537 als größte Kathedrale der Welt, war die Hagia Sophia fast tausend Jahre lang das geistige Zentrum von Byzanz, bevor sie osmanische Kaisermoschee wurde. Ihre gewaltige Kuppel und ihre goldenen Mosaiken beeindrucken bis heute jeden, der hineinkommt.",
     "duration": "1 Stunde",
     "group": "Private Gruppe, bis 8 Gäste",
-    "desc": "Die Hagia Sophia nur für Ihre Gruppe, mit privatem, lizenziertem Guide: die große Kuppel, die Mosaiken der Oberen Galerie und die Deësis, erklärt von einem Spezialisten für Byzanz und die Osmanen mit 32 Jahren Erfahrung in Sultanahmet. Das Ticket ohne Anstehen fügen Sie unten mit einem Klick hinzu, oder Sie bringen Ihr eigenes mit. Nach der Tour bleiben Sie einfach drinnen, bis geschlossen wird.",
+    "desc": "Die Hagia Sophia nur für Ihre Gruppe, mit privatem, lizenziertem Guide: die große Kuppel, die Mosaiken der Oberen Galerie und die Deësis, erklärt von einem Spezialisten für Byzanz und die Osmanen mit 32 Jahren Erfahrung in Sultanahmet. Das Ticket ohne Anstehen wählen Sie im Baukasten, oder Sie bringen Ihr eigenes mit. Nach der Tour bleiben Sie einfach drinnen, bis geschlossen wird.",
     "included": [
      "Privater lizenzierter Guide nur für Ihre Gruppe",
      "Startzeit nach Absprache mit Ihrem Guide",
      "Danach bis zur Schließung drinnen bleiben"
     ],
     "not_included": [
-     "Eintrittsticket: unten dazubuchen oder selbst kaufen",
+     "Eintrittsticket: im Baukasten wählen oder selbst kaufen",
      "Hotelabholung und Rücktransfer",
      "Trinkgelder"
     ],
-    "note": "Preis pro Gruppe, bis 8 Gäste. Kinder von 0–6 Jahren kommen kostenlos hinein, bitte bringen Sie für sie einen gültigen Reisepass mit."
+    "note": "Diese Route stellen wir in Ihrer gewählten privaten Tour über 3 oder 6 Stunden zusammen. Kinder von 0–6 Jahren kommen kostenlos hinein, bitte bringen Sie für sie einen gültigen Reisepass mit."
    },
    "zh": {
     "name": "圣索菲亚大教堂之旅",
@@ -66,18 +66,18 @@ export const TOURS: Record<string, TourDef> = {
     "intro": "圣索菲亚大教堂建于 537 年，曾是世界上最大的教堂，近千年间一直是拜占庭的精神中心，后来成为奥斯曼帝国清真寺。巨大的穹顶和金色镶嵌画保存至今，依然十分壮观。",
     "duration": "1 小时",
     "group": "私人团，最多 8 人",
-    "desc": "私人持证导游只带您的团，讲解圣索菲亚大教堂的穹顶、上层画廊的镶嵌画和《代伊西斯》。导游在苏丹艾哈迈德区带团 32 年，专长是拜占庭和奥斯曼文化。门票可在下方加购免排队票，也可以自带。导览结束后，您可以留在馆内，直到闭馆。",
+    "desc": "私人持证导游只带您的团，讲解圣索菲亚大教堂的穹顶、上层画廊的镶嵌画和《代伊西斯》。导游在苏丹艾哈迈德区带团 32 年，专长是拜占庭和奥斯曼文化。免排队门票可在行程定制中选择，也可以自带。导览结束后，您可以留在馆内，直到闭馆。",
     "included": [
      "私人持证导游，只带您的团",
      "开始时间灵活，与导游协商",
      "导览结束后可停留至闭馆"
     ],
     "not_included": [
-     "门票：可在下方添加，或自行购买",
+     "门票：可在行程定制中选择，或自行购买",
      "酒店接送",
      "小费"
     ],
-    "note": "每组一个价格，最多 8 人。0–6 岁儿童免费入场：请携带其有效护照。"
+    "note": "这条路线会安排进您选择的 3 小时或 6 小时私人行程。0–6 岁儿童免费入场：请携带其有效护照。"
    },
    "tr": {
     "name": "Ayasofya Turu",
@@ -92,14 +92,14 @@ export const TOURS: Record<string, TourDef> = {
      "Tur sonrası kapanışa kadar içeride kalma"
     ],
     "not_included": [
-     "Giriş bileti (isterseniz aşağıdan ekleyin)",
+     "Giriş bileti (isterseniz rota oluşturucuda seçin)",
      "Otelden alma ve bırakma",
      "Bahşişler"
     ],
-    "note": "Turu rezerve edin; biletlerinizi de isterseniz ekleyin, hızlı giriş bileti kişi başı normal fiyat + €2,50'dir."
+    "note": "Bu rotayı 3 veya 6 saatlik özel turunuzun içinde düzenleriz; biletlerinizi isterseniz ekleyin, hızlı giriş bileti kişi başı normal fiyat + €2,50'dir."
    },
    "ru": {
-    "desc": "Айя-Софию вам покажет частный лицензированный гид, и только вашей группе. Вы увидите огромный купол, мозаики верхней галереи и «Деисус», а рассказывать будет специалист по Византии и Османской империи, который работает в Султанахмете уже 32 года. Билет без очереди можно добавить ниже в один клик, а можно прийти со своим. После экскурсии оставайтесь внутри хоть до закрытия.",
+    "desc": "Айя-Софию вам покажет частный лицензированный гид, и только вашей группе. Вы увидите огромный купол, мозаики верхней галереи и «Деисус», а рассказывать будет специалист по Византии и Османской империи, который работает в Султанахмете уже 32 года. Билет без очереди можно выбрать в конструкторе маршрута, а можно прийти со своим. После экскурсии оставайтесь внутри хоть до закрытия.",
     "duration": "1 час",
     "group": "Частная группа, до 8 гостей",
     "included": [
@@ -110,15 +110,15 @@ export const TOURS: Record<string, TourDef> = {
     "intro": "Айя-Софию построили в 537 году, и тогда это был крупнейший собор мира. Почти тысячу лет она оставалась духовным центром Византии, а потом стала главной мечетью Османской империи. Огромный купол и золотые мозаики впечатляют до сих пор.",
     "name": "Экскурсия по Айя-Софии",
     "not_included": [
-     "Входной билет: можно добавить ниже или купить самостоятельно",
+     "Входной билет: можно выбрать в конструкторе маршрута или купить самостоятельно",
      "Трансфер из отеля и обратно",
      "Чаевые"
     ],
-    "note": "Цена указана за группу, до 8 гостей. Дети до 6 лет проходят бесплатно, для них возьмите действующий загранпаспорт.",
+    "note": "Этот маршрут мы организуем внутри выбранного вами частного тура на 3 или 6 часов. Дети до 6 лет проходят бесплатно, для них возьмите действующий загранпаспорт.",
     "tagline": "Час внутри Айя-Софии с гидом, который знает её лучше всех."
    },
    "fr": {
-    "desc": "Sainte-Sophie avec un guide agréé privé, pour votre groupe uniquement : la grande coupole, les mosaïques de la galerie supérieure et la Déisis, expliquées par un spécialiste de Byzance et des Ottomans qui travaille à Sultanahmet depuis 32 ans. Ajoutez le billet d'entrée coupe-file ci-dessous en un clic, ou apportez le vôtre. Après la visite, vous pouvez rester à l'intérieur jusqu'à la fermeture.",
+    "desc": "Sainte-Sophie avec un guide agréé privé, pour votre groupe uniquement : la grande coupole, les mosaïques de la galerie supérieure et la Déisis, expliquées par un spécialiste de Byzance et des Ottomans qui travaille à Sultanahmet depuis 32 ans. Choisissez le billet d'entrée coupe-file dans le constructeur, ou apportez le vôtre. Après la visite, vous pouvez rester à l'intérieur jusqu'à la fermeture.",
     "duration": "1 heure",
     "group": "Groupe privé, jusqu'à 8 personnes",
     "included": [
@@ -129,11 +129,11 @@ export const TOURS: Record<string, TourDef> = {
     "intro": "Construite en 537 comme la plus grande cathédrale du monde, Sainte-Sophie a été le cœur spirituel de Byzance pendant près de mille ans avant de devenir une mosquée impériale ottomane. Son immense coupole et ses mosaïques dorées laissent encore les visiteurs sans voix.",
     "name": "Visite privée de Sainte-Sophie",
     "not_included": [
-     "Billet d'entrée : ajoutez-le ci-dessous ou achetez le vôtre",
+     "Billet d'entrée : choisissez-le dans le constructeur ou achetez le vôtre",
      "Prise en charge et retour à l'hôtel",
      "Pourboires"
     ],
-    "note": "Un seul prix par groupe, jusqu'à 8 personnes. Les enfants de 0 à 6 ans entrent gratuitement ; pensez à apporter un passeport en cours de validité pour eux.",
+    "note": "Ce parcours est organisé dans la visite privée de 3 ou 6 heures que vous choisissez. Les enfants de 0 à 6 ans entrent gratuitement ; pensez à apporter un passeport en cours de validité pour eux.",
     "tagline": "Une heure à l'intérieur de la grande église-mosquée, avec le guide qui la connaît le mieux."
    }
   }
@@ -147,17 +147,17 @@ export const TOURS: Record<string, TourDef> = {
     "intro": "For nearly 400 years Topkapi Palace was the home of the Ottoman sultans and the seat of their government. Behind its gates lie the Imperial Treasury, the sacred relics, and the Harem, a small city of courtyards, kiosks and secrets above the Bosphorus.",
     "duration": "2 hours",
     "group": "Private group, up to 8 guests",
-    "desc": "A private tour of Topkapi Palace and its Harem with a licensed guide. Walk the courtyards, the treasury and the Harem quarters where the Ottoman sultans lived and ruled for nearly 400 years. Add the skip-the-line entrance ticket below with one click, or bring your own.",
+    "desc": "A private tour of Topkapi Palace and its Harem with a licensed guide. Walk the courtyards, the treasury and the Harem quarters where the Ottoman sultans lived and ruled for nearly 400 years. Choose the skip-the-line entrance ticket in the builder, or bring your own.",
     "included": [
      "Private licensed live guide",
      "Harem section included in the tour route"
     ],
     "not_included": [
-     "Entrance ticket: add it below, or buy your own",
+     "Entrance ticket: choose it in the builder, or buy your own",
      "Hotel pickup and drop-off",
      "Gratuities"
     ],
-    "note": "One price per group of up to 8 guests."
+    "note": "This route is arranged inside your chosen 3-hour or 6-hour private tour."
    },
    "de": {
     "name": "Topkapi-Palast-Tour",
@@ -165,17 +165,17 @@ export const TOURS: Record<string, TourDef> = {
     "intro": "Fast 400 Jahre lang lebten und regierten die osmanischen Sultane im Topkapi-Palast. Hinter seinen Toren liegen die Schatzkammer, die Heiligen Reliquien und der Harem, eine kleine Stadt aus Höfen und Kiosken hoch über dem Bosporus.",
     "duration": "2 Stunden",
     "group": "Private Gruppe, bis 8 Gäste",
-    "desc": "Private Führung durch den Palast und den Harem, mit lizenziertem Guide. Sie gehen durch die Höfe, die Schatzkammer und die Haremsgemächer, in denen die Sultane fast 400 Jahre lang lebten und regierten. Das Ticket ohne Anstehen fügen Sie unten mit einem Klick hinzu, oder Sie bringen Ihr eigenes mit.",
+    "desc": "Private Führung durch den Palast und den Harem, mit lizenziertem Guide. Sie gehen durch die Höfe, die Schatzkammer und die Haremsgemächer, in denen die Sultane fast 400 Jahre lang lebten und regierten. Das Ticket ohne Anstehen wählen Sie im Baukasten, oder Sie bringen Ihr eigenes mit.",
     "included": [
      "Privater, lizenzierter Guide, der Sie persönlich führt",
      "Der Harem gehört zur Route"
     ],
     "not_included": [
-     "Eintrittsticket: unten dazubuchen oder selbst kaufen",
+     "Eintrittsticket: im Baukasten wählen oder selbst kaufen",
      "Hotelabholung und Rücktransfer",
      "Trinkgelder"
     ],
-    "note": "Preis pro Gruppe, bis 8 Gäste."
+    "note": "Diese Route stellen wir in Ihrer gewählten privaten Tour über 3 oder 6 Stunden zusammen."
    },
    "zh": {
     "name": "托普卡帕宫之旅",
@@ -183,17 +183,17 @@ export const TOURS: Record<string, TourDef> = {
     "intro": "近 400 年，托普卡帕宫是奥斯曼苏丹的住处，也是帝国政府所在地。宫里有帝国宝库、圣物馆和后宫，庭院一重接一重，俯瞰博斯普鲁斯海峡。",
     "duration": "2 小时",
     "group": "私人团，最多 8 人",
-    "desc": "持证导游带您做托普卡帕宫和后宫的私人参观。庭院、珍宝馆和后宫都走一遍，这里是奥斯曼苏丹近 400 年生活和统治的地方。门票可在下方加购免排队票，也可以自带。",
+    "desc": "持证导游带您做托普卡帕宫和后宫的私人参观。庭院、珍宝馆和后宫都走一遍，这里是奥斯曼苏丹近 400 年生活和统治的地方。免排队门票可在行程定制中选择，也可以自带。",
     "included": [
      "私人持证导游（真人带队）",
      "行程包含后宫区域"
     ],
     "not_included": [
-     "门票：可在下方添加，或自行购买",
+     "门票：可在行程定制中选择，或自行购买",
      "酒店接送",
      "小费"
     ],
-    "note": "每组一个价格，最多 8 人。"
+    "note": "这条路线会安排进您选择的 3 小时或 6 小时私人行程。"
    },
    "tr": {
     "name": "Topkapı Sarayı Turu",
@@ -208,14 +208,14 @@ export const TOURS: Record<string, TourDef> = {
      "Sizin temponuza göre esnek rota"
     ],
     "not_included": [
-     "Giriş bileti (isterseniz aşağıdan ekleyin)",
+     "Giriş bileti (isterseniz rota oluşturucuda seçin)",
      "Otelden alma ve bırakma",
      "Bahşişler"
     ],
-    "note": "Turu rezerve edin; biletlerinizi de isterseniz ekleyin, hızlı giriş bileti kişi başı normal fiyat + €2,50'dir."
+    "note": "Bu rotayı 3 veya 6 saatlik özel turunuzun içinde düzenleriz; biletlerinizi isterseniz ekleyin, hızlı giriş bileti kişi başı normal fiyat + €2,50'dir."
    },
    "ru": {
-    "desc": "Частная экскурсия по Топкапы и Гарему с лицензированным гидом. Вы пройдёте по дворам, заглянете в Сокровищницу и в покои Гарема, где османские султаны жили и правили страной почти 400 лет. Билет без очереди можно добавить ниже в один клик, а можно прийти со своим.",
+    "desc": "Частная экскурсия по Топкапы и Гарему с лицензированным гидом. Вы пройдёте по дворам, заглянете в Сокровищницу и в покои Гарема, где османские султаны жили и правили страной почти 400 лет. Билет без очереди можно выбрать в конструкторе маршрута, а можно прийти со своим.",
     "duration": "2 часа",
     "group": "Частная группа, до 8 гостей",
     "included": [
@@ -225,15 +225,15 @@ export const TOURS: Record<string, TourDef> = {
     "intro": "Почти 400 лет Топкапы был домом османских султанов и центром управления империей. За его стенами скрываются Императорская сокровищница, священные реликвии и Гарем: целый городок из дворов и павильонов над Босфором.",
     "name": "Экскурсия по дворцу Топкапы",
     "not_included": [
-     "Входной билет: можно добавить ниже или купить самостоятельно",
+     "Входной билет: можно выбрать в конструкторе маршрута или купить самостоятельно",
      "Трансфер из отеля и обратно",
      "Чаевые"
     ],
-    "note": "Цена за группу, до 8 гостей.",
+    "note": "Этот маршрут мы организуем внутри выбранного вами частного тура на 3 или 6 часов.",
     "tagline": "Дворец и Гарем с вашим частным гидом."
    },
    "fr": {
-    "desc": "Une visite privée du palais de Topkapi et de son Harem avec un guide agréé. Parcourez les cours, le trésor et les appartements du Harem, là où les sultans ottomans ont vécu et régné pendant près de 400 ans. Ajoutez le billet d'entrée coupe-file ci-dessous en un clic, ou apportez le vôtre.",
+    "desc": "Une visite privée du palais de Topkapi et de son Harem avec un guide agréé. Parcourez les cours, le trésor et les appartements du Harem, là où les sultans ottomans ont vécu et régné pendant près de 400 ans. Choisissez le billet d'entrée coupe-file dans le constructeur, ou apportez le vôtre.",
     "duration": "2 heures",
     "group": "Groupe privé, jusqu'à 8 personnes",
     "included": [
@@ -243,11 +243,11 @@ export const TOURS: Record<string, TourDef> = {
     "intro": "Pendant près de 400 ans, le palais de Topkapi a été la demeure des sultans ottomans et le siège de leur gouvernement. Derrière ses portes se trouvent le Trésor impérial, les reliques sacrées et le Harem, une petite ville de cours, de kiosques et de secrets au-dessus du Bosphore.",
     "name": "Visite privée du palais de Topkapi",
     "not_included": [
-     "Billet d'entrée : ajoutez-le ci-dessous ou achetez le vôtre",
+     "Billet d'entrée : choisissez-le dans le constructeur ou achetez le vôtre",
      "Prise en charge et retour à l'hôtel",
      "Pourboires"
     ],
-    "note": "Un seul prix par groupe, jusqu'à 8 personnes.",
+    "note": "Ce parcours est organisé dans la visite privée de 3 ou 6 heures que vous choisissez.",
     "tagline": "Le palais et le Harem avec votre propre guide privé."
    }
   }
@@ -261,16 +261,16 @@ export const TOURS: Record<string, TourDef> = {
     "intro": "Hidden beneath the streets of Sultanahmet, this vast underground water palace was built by Emperor Justinian in the 6th century. Walk between 336 marble columns rising from the water, and find the two mysterious Medusa heads.",
     "duration": "45 minutes",
     "group": "Private group, up to 8 guests",
-    "desc": "Descend into Justinian's great underground cistern: 336 marble columns rising from the water, the famous Medusa heads, and one of the most atmospheric places in Istanbul. In 45 minutes your guide explains how the Byzantines built it, and the legends that came with it. Add the skip-the-line entrance ticket below with one click, or bring your own.",
+    "desc": "Descend into Justinian's great underground cistern: 336 marble columns rising from the water, the famous Medusa heads, and one of the most atmospheric places in Istanbul. In 45 minutes your guide explains how the Byzantines built it, and the legends that came with it. Choose the skip-the-line entrance ticket in the builder, or bring your own.",
     "included": [
      "Private licensed live guide"
     ],
     "not_included": [
-     "Entrance ticket: add it below, or buy your own",
+     "Entrance ticket: choose it in the builder, or buy your own",
      "Hotel pickup and drop-off",
      "Gratuities"
     ],
-    "note": "One price per group of up to 8 guests."
+    "note": "This route is arranged inside your chosen 3-hour or 6-hour private tour."
    },
    "de": {
     "name": "Basilika-Zisterne-Tour (Yerebatan)",
@@ -278,16 +278,16 @@ export const TOURS: Record<string, TourDef> = {
     "intro": "Unter den Straßen von Sultanahmet liegt diese riesige unterirdische Zisterne, im 6. Jahrhundert unter Kaiser Justinian erbaut. Sie gehen zwischen 336 Marmorsäulen hindurch, die aus dem Wasser ragen, bis zu den zwei Medusenhäuptern am hinteren Ende.",
     "duration": "45 Minuten",
     "group": "Private Gruppe, bis 8 Gäste",
-    "desc": "Hinab in Justinians große Zisterne: 336 Marmorsäulen im Wasser, die berühmten Medusenhäupter, dazu einer der stimmungsvollsten Orte der Stadt. In 45 Minuten erklärt Ihr privater Guide, wie die Byzantiner das gebaut haben, und erzählt die Legenden dazu. Das Ticket ohne Anstehen fügen Sie unten mit einem Klick hinzu, oder Sie bringen Ihr eigenes mit.",
+    "desc": "Hinab in Justinians große Zisterne: 336 Marmorsäulen im Wasser, die berühmten Medusenhäupter, dazu einer der stimmungsvollsten Orte der Stadt. In 45 Minuten erklärt Ihr privater Guide, wie die Byzantiner das gebaut haben, und erzählt die Legenden dazu. Das Ticket ohne Anstehen wählen Sie im Baukasten, oder Sie bringen Ihr eigenes mit.",
     "included": [
      "Privater, lizenzierter Guide, der Sie persönlich führt"
     ],
     "not_included": [
-     "Eintrittsticket: unten dazubuchen oder selbst kaufen",
+     "Eintrittsticket: im Baukasten wählen oder selbst kaufen",
      "Hotelabholung und Rücktransfer",
      "Trinkgelder"
     ],
-    "note": "Preis pro Gruppe, bis 8 Gäste."
+    "note": "Diese Route stellen wir in Ihrer gewählten privaten Tour über 3 oder 6 Stunden zusammen."
    },
    "zh": {
     "name": "地下水宫之旅",
@@ -295,16 +295,16 @@ export const TOURS: Record<string, TourDef> = {
     "intro": "这座巨大的地下蓄水池隐藏在苏丹艾哈迈德的街道之下，由查士丁尼皇帝于 6 世纪建造。在 336 根从水中升起的大理石柱之间漫步，寻找两颗神秘的美杜莎头像。",
     "duration": "45 分钟",
     "group": "私人团，最多 8 人",
-    "desc": "走进查士丁尼大帝的地下蓄水池，336 根大理石柱从水中升起，著名的美杜莎头像，这里的气氛很特别。私人导游用 45 分钟给您讲拜占庭的工程和传说。在下方一键添加免排队门票，或自备门票。",
+    "desc": "走进查士丁尼大帝的地下蓄水池，336 根大理石柱从水中升起，著名的美杜莎头像，这里的气氛很特别。私人导游用 45 分钟给您讲拜占庭的工程和传说。免排队门票可在行程定制中选择，或自备门票。",
     "included": [
      "私人持证导游（真人带队）"
     ],
     "not_included": [
-     "门票：可在下方添加，或自行购买",
+     "门票：可在行程定制中选择，或自行购买",
      "酒店接送",
      "小费"
     ],
-    "note": "每组一个价格，最多 8 人。"
+    "note": "这条路线会安排进您选择的 3 小时或 6 小时私人行程。"
    },
    "tr": {
     "name": "Yerebatan Sarnıcı Turu",
@@ -318,13 +318,13 @@ export const TOURS: Record<string, TourDef> = {
      "Özel grup: en fazla 8 kişi"
     ],
     "not_included": [
-     "Giriş bileti (isterseniz aşağıdan ekleyin)",
+     "Giriş bileti (isterseniz rota oluşturucuda seçin)",
      "Otelden alma ve bırakma"
     ],
-    "note": "Turu rezerve edin; biletlerinizi de isterseniz ekleyin, hızlı giriş bileti kişi başı normal fiyat + €2,50'dir."
+    "note": "Bu rotayı 3 veya 6 saatlik özel turunuzun içinde düzenleriz; biletlerinizi isterseniz ekleyin, hızlı giriş bileti kişi başı normal fiyat + €2,50'dir."
    },
    "ru": {
-    "desc": "Вы спуститесь в огромное подземное водохранилище времён Юстиниана: 336 мраморных колонн поднимаются прямо из воды, рядом знаменитые головы Медузы. Это одно из самых необычных мест Стамбула, а частный гид за 45 минут расскажет, как строили цистерну и какие легенды с ней связаны. Билет без очереди можно добавить ниже в один клик, а можно прийти со своим.",
+    "desc": "Вы спуститесь в огромное подземное водохранилище времён Юстиниана: 336 мраморных колонн поднимаются прямо из воды, рядом знаменитые головы Медузы. Это одно из самых необычных мест Стамбула, а частный гид за 45 минут расскажет, как строили цистерну и какие легенды с ней связаны. Билет без очереди можно выбрать в конструкторе маршрута, а можно прийти со своим.",
     "duration": "45 минут",
     "group": "Частная группа, до 8 гостей",
     "included": [
@@ -333,15 +333,15 @@ export const TOURS: Record<string, TourDef> = {
     "intro": "Под улицами Султанахмета прячется огромный подземный дворец воды, который император Юстиниан построил в VI веке. Пройдите между 336 мраморными колоннами и найдите две загадочные головы Медузы.",
     "name": "Экскурсия по Цистерне Базилике",
     "not_included": [
-     "Входной билет: можно добавить ниже или купить самостоятельно",
+     "Входной билет: можно выбрать в конструкторе маршрута или купить самостоятельно",
      "Трансфер из отеля и обратно",
      "Чаевые"
     ],
-    "note": "Цена за группу, до 8 гостей.",
+    "note": "Этот маршрут мы организуем внутри выбранного вами частного тура на 3 или 6 часов.",
     "tagline": "Подземный дворец: колонны, головы Медузы и тихая вода."
    },
    "fr": {
-    "desc": "Descendez dans la grande citerne souterraine de Justinien : 336 colonnes de marbre surgissant de l'eau, les célèbres têtes de Méduse, et l'un des lieux les plus chargés d'atmosphère d'Istanbul. En 45 minutes, votre guide vous explique comment les Byzantins l'ont construite, et les légendes qui l'accompagnent. Ajoutez le billet d'entrée coupe-file ci-dessous en un clic, ou apportez le vôtre.",
+    "desc": "Descendez dans la grande citerne souterraine de Justinien : 336 colonnes de marbre surgissant de l'eau, les célèbres têtes de Méduse, et l'un des lieux les plus chargés d'atmosphère d'Istanbul. En 45 minutes, votre guide vous explique comment les Byzantins l'ont construite, et les légendes qui l'accompagnent. Choisissez le billet d'entrée coupe-file dans le constructeur, ou apportez le vôtre.",
     "duration": "45 minutes",
     "group": "Groupe privé, jusqu'à 8 personnes",
     "included": [
@@ -350,11 +350,11 @@ export const TOURS: Record<string, TourDef> = {
     "intro": "Cachée sous les rues de Sultanahmet, cette immense citerne souterraine a été construite par l'empereur Justinien au VIe siècle. Marchez entre 336 colonnes de marbre qui surgissent de l'eau, et trouvez les deux mystérieuses têtes de Méduse.",
     "name": "Visite privée de la Citerne Basilique",
     "not_included": [
-     "Billet d'entrée : ajoutez-le ci-dessous ou achetez le vôtre",
+     "Billet d'entrée : choisissez-le dans le constructeur ou achetez le vôtre",
      "Prise en charge et retour à l'hôtel",
      "Pourboires"
     ],
-    "note": "Un seul prix par groupe, jusqu'à 8 personnes.",
+    "note": "Ce parcours est organisé dans la visite privée de 3 ou 6 heures que vous choisissez.",
     "tagline": "Le palais souterrain fait de colonnes, de têtes de Méduse et d'eau immobile."
    }
   }
@@ -488,11 +488,11 @@ export const TOURS: Record<string, TourDef> = {
   "content": {
    "en": {
     "name": "Full-Day Istanbul City Tour",
-    "tagline": "A full day, built around what you want to see.",
-    "intro": "One day, the whole story of Istanbul: from Byzantium to the Ottomans, at your pace with your private guide. Hagia Sophia, Topkapi, the Cistern and the Hippodrome, the city's greatest sights in a single route.",
-    "duration": "Up to 6 hours (full day)",
+    "tagline": "Six private hours, built around what you want to see.",
+    "intro": "Choose 6 private hours for the whole story of Istanbul: from Byzantium to the Ottomans, at your pace with your private guide. Hagia Sophia, Topkapi, the Cistern and the Hippodrome, the city's greatest sights in a single route.",
+    "duration": "6 hours",
     "group": "Private group, up to 8 guests",
-    "desc": "One private guide for a full day, and an itinerary built around you. The classic route links Hagia Sophia, the Blue Mosque, the Hippodrome, Topkapi Palace and the Grand Bazaar, or the day goes wherever your interests lead. You decide the route together with your guide when you meet and during the day.",
+    "desc": "Choose the 6-hour private tour for this route, with an itinerary built around you. The classic route links Hagia Sophia, the Blue Mosque, the Hippodrome, Topkapi Palace and the Grand Bazaar, or the hours go wherever your interests lead. You decide the route together with your guide when you meet and during the tour.",
     "included": [
      "Private licensed guide for up to 6 hours",
      "Fully flexible itinerary, decided with your guide on the day"
@@ -503,15 +503,15 @@ export const TOURS: Record<string, TourDef> = {
      "Transport",
      "Personal expenses"
     ],
-    "note": "One price per group of up to 8 guests."
+    "note": "This route is arranged inside your chosen 3-hour or 6-hour private tour."
    },
    "de": {
     "name": "Ganztägige Istanbul-Stadttour",
-    "tagline": "Ein ganzer Tag, geplant um das, was Sie sehen möchten.",
-    "intro": "Ein Tag für die ganze Geschichte der Stadt, von Byzanz bis zu den Osmanen, in Ihrem Tempo und mit Ihrem privaten Guide. Hagia Sophia, Topkapi, Zisterne und Hippodrom: die großen Sehenswürdigkeiten der Altstadt auf einer Route.",
-    "duration": "Bis zu 6 Stunden (ganzer Tag)",
+    "tagline": "Sechs private Stunden, geplant um das, was Sie sehen möchten.",
+    "intro": "Wählen Sie 6 private Stunden für die ganze Geschichte der Stadt, von Byzanz bis zu den Osmanen, in Ihrem Tempo und mit Ihrem privaten Guide. Hagia Sophia, Topkapi, Zisterne und Hippodrom: die großen Sehenswürdigkeiten der Altstadt auf einer Route.",
+    "duration": "6 Stunden",
     "group": "Private Gruppe, bis 8 Gäste",
-    "desc": "Ihr privater Guide gehört einen ganzen Tag Ihnen, und die Route richtet sich nach Ihnen. Klassisch geht es über Hagia Sophia, Blaue Moschee, Hippodrom, Topkapi-Palast und Großen Basar, oder der Tag führt Sie ganz woandershin. Was genau drankommt, besprechen Sie beim Treffen mit Ihrem Guide und unterwegs.",
+    "desc": "Wählen Sie für diese Route die private Tour über 6 Stunden, und die Route richtet sich nach Ihnen. Klassisch geht es über Hagia Sophia, Blaue Moschee, Hippodrom, Topkapi-Palast und Großen Basar, oder die Stunden führen Sie ganz woandershin. Was genau drankommt, besprechen Sie beim Treffen mit Ihrem Guide und unterwegs.",
     "included": [
      "Privater lizenzierter Guide für bis zu 6 Stunden",
      "Route ganz flexibel, am Tag selbst mit Ihrem Guide festgelegt"
@@ -522,15 +522,15 @@ export const TOURS: Record<string, TourDef> = {
      "Transport",
      "Persönliche Ausgaben"
     ],
-    "note": "Preis pro Gruppe, bis 8 Gäste."
+    "note": "Diese Route stellen wir in Ihrer gewählten privaten Tour über 3 oder 6 Stunden zusammen."
    },
    "zh": {
     "name": "伊斯坦布尔全日城市之旅",
-    "tagline": "一整天，围绕您想看的景点安排。",
-    "intro": "一天看完伊斯坦布尔的主要故事：从拜占庭到奥斯曼，节奏由私人导游把握。圣索菲亚、托普卡帕宫、地下水宫和竞技场，主要景点一条路线走完。",
-    "duration": "最长 6 小时（全天）",
+    "tagline": "6 小时私人行程，围绕您想看的景点安排。",
+    "intro": "选择 6 小时私人行程，看伊斯坦布尔的主要故事：从拜占庭到奥斯曼，节奏由私人导游把握。圣索菲亚、托普卡帕宫、地下水宫和竞技场，主要景点一条路线走完。",
+    "duration": "6 小时",
     "group": "私人团，最多 8 人",
-    "desc": "一位私人导游陪伴一整天，行程围绕您而定。经典路线串联圣索菲亚大教堂、蓝色清真寺、竞技场、托普卡帕宫和大巴扎，或者这一天完全由您的兴趣决定。见面时以及当天行程中，您都可以与导游一起决定路线。",
+    "desc": "这条路线请选择 6 小时私人行程，行程围绕您而定。经典路线串联圣索菲亚大教堂、蓝色清真寺、竞技场、托普卡帕宫和大巴扎，或者这些小时完全由您的兴趣决定。见面时以及行程中，您都可以与导游一起决定路线。",
     "included": [
      "最长 6 小时的私人持证导游",
      "完全灵活的行程，当天与导游共同决定"
@@ -541,7 +541,7 @@ export const TOURS: Record<string, TourDef> = {
      "交通",
      "个人开支"
     ],
-    "note": "每组一个价格，最多 8 人。"
+    "note": "这条路线会安排进您选择的 3 小时或 6 小时私人行程。"
    },
    "tr": {
     "name": "Tam Gün İstanbul Turu",
@@ -561,17 +561,17 @@ export const TOURS: Record<string, TourDef> = {
      "Ulaşım",
      "Kişisel harcamalar"
     ],
-    "note": "Biletler dahil değildir, hangi duraklarda bilet gerektiğini rehberiniz gün içinde söyler; isterseniz biletleri diğer turlarımızdan da ekleyebilirsiniz."
+    "note": "Bu rota, seçtiğiniz 3 veya 6 saatlik özel turun içinde düzenlenir. Biletler dahil değildir; hangi duraklarda bilet gerektiğini rehberiniz tur sırasında söyler."
    },
    "ru": {
-    "desc": "Один частный гид на весь день и маршрут, который строится вокруг вас. Классический вариант соединяет Айя-Софию, Голубую мечеть, Ипподром, дворец Топкапы и Гранд-базар, но день может пойти и туда, куда поведут ваши интересы. Маршрут вы обсудите с гидом при встрече и сможете менять его по ходу дня.",
-    "duration": "До 6 часов (весь день)",
+    "desc": "Для этого маршрута выберите частный тур на 6 часов, а сам маршрут строится вокруг вас. Классический вариант соединяет Айя-Софию, Голубую мечеть, Ипподром, дворец Топкапы и Гранд-базар, но часы могут пойти и туда, куда поведут ваши интересы. Маршрут вы обсудите с гидом при встрече и сможете менять его по ходу тура.",
+    "duration": "6 часов",
     "group": "Частная группа, до 8 гостей",
     "included": [
      "Частный лицензированный гид до 6 часов",
      "Полностью гибкий маршрут: вы составите его с гидом в день тура"
     ],
-    "intro": "Один день и вся история Стамбула, от Византии до Османской империи, в вашем темпе и с частным гидом. Айя-София, Топкапы, Цистерна Базилика и Ипподром: главные места города в одном маршруте.",
+    "intro": "Выберите 6 частных часов для всей истории Стамбула, от Византии до Османской империи, в вашем темпе и с частным гидом. Айя-София, Топкапы, Цистерна Базилика и Ипподром: главные места города в одном маршруте.",
     "name": "Обзорная экскурсия по Стамбулу на весь день",
     "not_included": [
      "Входные билеты",
@@ -579,18 +579,18 @@ export const TOURS: Record<string, TourDef> = {
      "Транспорт",
      "Личные расходы"
     ],
-    "note": "Цена за группу, до 8 гостей.",
-    "tagline": "Целый день вокруг того, что хотите увидеть именно вы."
+    "note": "Этот маршрут мы организуем внутри выбранного вами частного тура на 3 или 6 часов.",
+    "tagline": "Шесть частных часов вокруг того, что хотите увидеть именно вы."
    },
    "fr": {
-    "desc": "Un guide privé pour une journée entière, et un itinéraire construit autour de vous. Le parcours classique relie Sainte-Sophie, la Mosquée bleue, l'Hippodrome, le palais de Topkapi et le Grand Bazar, ou la journée va là où vos envies vous mènent. Vous décidez du parcours avec votre guide, à votre rencontre et au fil de la journée.",
-    "duration": "Jusqu'à 6 heures (journée complète)",
+    "desc": "Pour ce parcours, choisissez la visite privée de 6 heures, avec un itinéraire construit autour de vous. Le parcours classique relie Sainte-Sophie, la Mosquée bleue, l'Hippodrome, le palais de Topkapi et le Grand Bazar, ou les heures vont là où vos envies vous mènent. Vous décidez du parcours avec votre guide, à votre rencontre et au fil de la visite.",
+    "duration": "6 heures",
     "group": "Groupe privé, jusqu'à 8 personnes",
     "included": [
      "Guide agréé privé jusqu'à 6 heures",
      "Itinéraire entièrement flexible, décidé avec votre guide le jour même"
     ],
-    "intro": "Une journée, toute l'histoire d'Istanbul : de Byzance aux Ottomans, à votre rythme, avec votre guide privé. Sainte-Sophie, Topkapi, la Citerne et l'Hippodrome, les plus grands sites de la ville en un seul parcours.",
+    "intro": "Choisissez 6 heures privées pour toute l'histoire d'Istanbul : de Byzance aux Ottomans, à votre rythme, avec votre guide privé. Sainte-Sophie, Topkapi, la Citerne et l'Hippodrome, les plus grands sites de la ville en un seul parcours.",
     "name": "Visite privée d'Istanbul : la journée complète",
     "not_included": [
      "Billets d'entrée",
@@ -598,8 +598,8 @@ export const TOURS: Record<string, TourDef> = {
      "Transport",
      "Dépenses personnelles"
     ],
-    "note": "Un seul prix par groupe, jusqu'à 8 personnes.",
-    "tagline": "Une journée entière, construite autour de ce que vous voulez voir."
+    "note": "Ce parcours est organisé dans la visite privée de 3 ou 6 heures que vous choisissez.",
+    "tagline": "Six heures privées, construites autour de ce que vous voulez voir."
    }
   }
  },
@@ -618,7 +618,7 @@ export const TOURS: Record<string, TourDef> = {
     "name": "Half-Day Istanbul City Tour",
     "tagline": "The Old City essentials in three hours.",
     "intro": "Three hours in the Old City: Hagia Sophia, the Blue Mosque and the Hippodrome with your private guide, Istanbul's essential route at an easy pace.",
-    "duration": "3 hours (half day)",
+    "duration": "3 hours",
     "group": "Private group, up to 8 guests",
     "desc": "A private guide for three hours in the Sultanahmet district. The classic route links Hagia Sophia, the Blue Mosque and the Hippodrome, and the route can flex around what you want to see most. You decide the details together with your guide when you meet.",
     "included": [
@@ -631,13 +631,13 @@ export const TOURS: Record<string, TourDef> = {
      "Transport",
      "Personal expenses"
     ],
-    "note": "One price per group of up to 8 guests."
+    "note": "This route is arranged inside your chosen 3-hour or 6-hour private tour."
    },
    "de": {
     "name": "Halbtägige Istanbul-Stadttour",
     "tagline": "Die Höhepunkte der Altstadt in drei Stunden.",
     "intro": "Drei Stunden mitten in der Altstadt: Hagia Sophia, Blaue Moschee und Hippodrom mit Ihrem privaten Guide, die wichtigste Route der Stadt, ganz ohne Hetze.",
-    "duration": "3 Stunden (halber Tag)",
+    "duration": "3 Stunden",
     "group": "Private Gruppe, bis 8 Gäste",
     "desc": "Drei Stunden mit privatem Guide in Sultanahmet. Die klassische Route verbindet Hagia Sophia, Blaue Moschee und Hippodrom, lässt sich aber anpassen an das, was Sie am meisten interessiert. Die Details besprechen Sie beim Treffen mit Ihrem Guide.",
     "included": [
@@ -650,13 +650,13 @@ export const TOURS: Record<string, TourDef> = {
      "Transport",
      "Persönliche Ausgaben"
     ],
-    "note": "Preis pro Gruppe, bis 8 Gäste."
+    "note": "Diese Route stellen wir in Ihrer gewählten privaten Tour über 3 oder 6 Stunden zusammen."
    },
    "zh": {
     "name": "伊斯坦布尔半日城市之旅",
     "tagline": "三小时走完老城精华。",
     "intro": "三小时，老城核心：圣索菲亚、蓝色清真寺和竞技场，由您的私人导游陪同：伊斯坦布尔最经典的路线，节奏轻松。",
-    "duration": "3 小时（半天）",
+    "duration": "3 小时",
     "group": "私人团，最多 8 人",
     "desc": "一位私人导游，在苏丹艾哈迈德区陪伴您三小时。经典路线串联圣索菲亚大教堂、蓝色清真寺和竞技场，行程也可根据您最想看的景点灵活调整。见面时，您与导游一起决定细节。",
     "included": [
@@ -669,13 +669,13 @@ export const TOURS: Record<string, TourDef> = {
      "交通",
      "个人开支"
     ],
-    "note": "每组一个价格，最多 8 人。"
+    "note": "这条路线会安排进您选择的 3 小时或 6 小时私人行程。"
    },
    "tr": {
     "name": "Yarım Gün İstanbul Turu",
     "tagline": "Tarihi Yarımada'nın özü üç saatte.",
     "intro": "Üç saat, Tarihi Yarımada'nın kalbi: Ayasofya, Sultanahmet Camii ve Hippodrom özel rehberinizle, İstanbul'un en temel rotası, rahat bir tempoda.",
-    "duration": "3 saat (yarım gün)",
+    "duration": "3 saat",
     "group": "Özel grup, en fazla 8 kişi",
     "desc": "Sultanahmet'te üç saat boyunca özel rehber. Klasik rota Ayasofya, Sultanahmet Camii ve Hippodrom'u birbirine bağlar; rota, en çok görmek istediklerinize göre esneyebilir. Ayrıntıları buluştuğunuzda rehberinizle birlikte kararlaştırırsınız.",
     "included": [
@@ -688,11 +688,11 @@ export const TOURS: Record<string, TourDef> = {
      "Ulaşım",
      "Kişisel harcamalar"
     ],
-    "note": "En fazla 8 kişilik grup için tek fiyat."
+    "note": "Bu rota, seçtiğiniz 3 veya 6 saatlik özel turun içinde düzenlenir."
    },
    "ru": {
     "desc": "Частный гид на три часа по Султанахмету. Классический маршрут соединяет Айя-Софию, Голубую мечеть и Ипподром, но его можно подстроить под то, что вам интереснее всего. Детали обсудите с гидом при встрече.",
-    "duration": "3 часа (полдня)",
+    "duration": "3 часа",
     "group": "Частная группа, до 8 гостей",
     "included": [
      "Частный лицензированный гид на 3 часа",
@@ -706,12 +706,12 @@ export const TOURS: Record<string, TourDef> = {
      "Транспорт",
      "Личные расходы"
     ],
-    "note": "Цена за группу, до 8 гостей.",
+    "note": "Этот маршрут мы организуем внутри выбранного вами частного тура на 3 или 6 часов.",
     "tagline": "Главное в Старом городе за три часа."
    },
    "fr": {
     "desc": "Un guide privé pour trois heures dans le quartier de Sultanahmet. Le parcours classique relie Sainte-Sophie, la Mosquée bleue et l'Hippodrome, et il peut s'adapter à ce que vous voulez voir en priorité. Vous décidez des détails avec votre guide, à votre rencontre.",
-    "duration": "3 heures (demi-journée)",
+    "duration": "3 heures",
     "group": "Groupe privé, jusqu'à 8 personnes",
     "included": [
      "Guide agréé privé pour 3 heures",
@@ -725,7 +725,7 @@ export const TOURS: Record<string, TourDef> = {
      "Transport",
      "Dépenses personnelles"
     ],
-    "note": "Un seul prix par groupe, jusqu'à 8 personnes.",
+    "note": "Ce parcours est organisé dans la visite privée de 3 ou 6 heures que vous choisissez.",
     "tagline": "L'essentiel de la vieille ville en trois heures."
    }
   }
@@ -748,7 +748,7 @@ export const TOURS: Record<string, TourDef> = {
      "Food and drinks",
      "Hotel pickup and drop-off"
     ],
-    "note": "One price per group of up to 8 guests. Duration depends on your pace and shopping."
+    "note": "This route is arranged inside your chosen 3-hour or 6-hour private tour. Duration depends on your pace and shopping."
    },
    "de": {
     "name": "Großer Basar & Gewürzbasar",
@@ -765,7 +765,7 @@ export const TOURS: Record<string, TourDef> = {
      "Essen und Getränke",
      "Hotelabholung und Rücktransfer"
     ],
-    "note": "Preis pro Gruppe, bis 8 Gäste. Wie lange es dauert, hängt von Ihrem Tempo und Ihren Einkäufen ab."
+    "note": "Diese Route stellen wir in Ihrer gewählten privaten Tour über 3 oder 6 Stunden zusammen. Wie lange es dauert, hängt von Ihrem Tempo und Ihren Einkäufen ab."
    },
    "zh": {
     "name": "大巴扎与香料市场",
@@ -782,7 +782,7 @@ export const TOURS: Record<string, TourDef> = {
      "餐饮",
      "酒店接送"
     ],
-    "note": "每组一个价格，最多 8 人。时长取决于您的节奏与购物时间。"
+    "note": "这条路线会安排进您选择的 3 小时或 6 小时私人行程。时长取决于您的节奏与购物时间。"
    },
    "tr": {
     "name": "Kapalıçarşı ve Mısır Çarşısı Turu",
@@ -816,7 +816,7 @@ export const TOURS: Record<string, TourDef> = {
      "Еда и напитки",
      "Трансфер из отеля и обратно"
     ],
-    "note": "Цена за группу, до 8 гостей. Продолжительность зависит от вашего темпа и покупок.",
+    "note": "Этот маршрут мы организуем внутри выбранного вами частного тура на 3 или 6 часов. Продолжительность зависит от вашего темпа и покупок.",
     "tagline": "Два знаменитых рынка с гидом, который знает, как они устроены."
    },
    "fr": {
@@ -833,7 +833,7 @@ export const TOURS: Record<string, TourDef> = {
      "Repas et boissons",
      "Prise en charge et retour à l'hôtel"
     ],
-    "note": "Un seul prix par groupe, jusqu'à 8 personnes. La durée dépend de votre rythme et de vos achats.",
+    "note": "Ce parcours est organisé dans la visite privée de 3 ou 6 heures que vous choisissez. La durée dépend de votre rythme et de vos achats.",
     "tagline": "Deux marchés légendaires, avec un guide qui sait comment ils fonctionnent."
    }
   }
@@ -1330,7 +1330,7 @@ export const UI: Record<Locale, any> = {
   "tier_standard": "Standard Yacht: €500 (2 hrs)",
   "tier_luxury": "Luxury Yacht: €700 (2 hrs, drinks included)",
   "hero_sub": "32 years of experience. One city. One guide.",
-  "hero_price": "Private tours from {from} per group. Build your own day: 3 hours {fee3}, 6 hours {fee6}, for up to 8 people.",
+  "hero_price": "Choose your route: 3 hours {fee3} or 6 hours {fee6} per private group of up to 8.",
   "tours_title": "Istanbul Tours",
   "menu_word": "Menu",
   "menu_hint": "Select first: tour date, number of guests and tour language, then add your tours below. Ticket prices are calculated automatically.",
@@ -1355,10 +1355,10 @@ export const UI: Record<Locale, any> = {
   "form_sent": "Thank you, your message has been sent. Ergin will reply to the contact you gave.",
   "form_error": "Sorry, sending failed. Please try again.",
   "full_details": "Full details",
-  "covered_full_day": "Already covered by your Full-Day tour",
-  "fullday_note": "The Full-Day tour covers the single-site tours, adding it removes them from your booking automatically.",
+  "covered_full_day": "Already in your 6-hour route",
+  "fullday_note": "These stops can be arranged inside your chosen 3-hour or 6-hour private tour.",
   "skip_add": "Add skip-the-line ticket",
-  "tours_sub": "Every tour is one flat price for your group (up to 8 people). Need entrance tickets? Add them per person when you book, always the skip-the-line ticket at the normal price + €2.50.",
+  "tours_sub": "Choose a route, then book 3 or 6 hours for your private group of up to 8. Need entrance tickets? Add them per person when you book, always the skip-the-line ticket at the normal price + €2.50.",
   "why_title": "Why book direct",
   "why": [
    [
@@ -1496,7 +1496,7 @@ export const UI: Record<Locale, any> = {
   "tier_standard": "Standard-Yacht: 500 € (2 Std.)",
   "tier_luxury": "Luxus-Yacht, 700 € (2 Std., inkl. Getränke)",
   "hero_sub": "32 Jahre Erfahrung. Eine Stadt. Ein Guide.",
-  "hero_price": "Private Touren ab {from} pro Gruppe. Stellen Sie Ihren Tag selbst zusammen: 3 Stunden {fee3}, 6 Stunden {fee6}, für bis zu 8 Personen.",
+  "hero_price": "Wählen Sie Ihre Route: 3 Stunden für {fee3} oder 6 Stunden für {fee6} pro privater Gruppe bis 8 Personen.",
   "tours_title": "Istanbul-Touren",
   "menu_word": "Menü",
   "menu_hint": "Wählen Sie zuerst Datum, Gästezahl und Sprache Ihrer Tour, dann fügen Sie unten Ihre Touren hinzu. Die Ticketpreise rechnet das System automatisch aus.",
@@ -1521,10 +1521,10 @@ export const UI: Record<Locale, any> = {
   "form_sent": "Danke, Ihre Nachricht ist raus. Ergin antwortet über den Kontakt, den Sie angegeben haben.",
   "form_error": "Das hat leider nicht geklappt. Bitte versuchen Sie es noch einmal.",
   "full_details": "Alle Details",
-  "covered_full_day": "Bereits durch Ihre Ganztagestour abgedeckt",
-  "fullday_note": "Ihre Ganztagestour deckt die einzelnen Sehenswürdigkeiten schon ab. Fügen Sie eine hinzu, wird sie automatisch aus der Buchung genommen.",
+  "covered_full_day": "Bereits in Ihrer 6-Stunden-Route",
+  "fullday_note": "Diese Stationen lassen sich in Ihrer gewählten privaten Tour über 3 oder 6 Stunden zusammenstellen.",
   "skip_add": "Ticket ohne Anstehen hinzufügen",
-  "tours_sub": "Jede Tour hat einen Festpreis für Ihre Gruppe (bis 8 Personen). Eintrittstickets gefällig? Buchen Sie sie pro Person dazu, immer ohne Anstehen, zum Normalpreis + €2,50.",
+  "tours_sub": "Wählen Sie Ihre Route und buchen Sie 3 oder 6 Stunden für Ihre private Gruppe bis 8 Personen. Eintrittstickets gefällig? Buchen Sie sie pro Person dazu, immer ohne Anstehen, zum Normalpreis + €2,50.",
   "why_title": "Warum direkt buchen",
   "why": [
    [
@@ -1662,7 +1662,7 @@ export const UI: Record<Locale, any> = {
   "tier_standard": "标准游艇：500 欧元（2 小时）",
   "tier_luxury": "豪华游艇：700 欧元（2 小时含饮品）",
   "hero_sub": "32 年经验。一座城市。一位导游。",
-  "hero_price": "私人游每组 {from} 起。自己安排行程：3 小时 {fee3}，6 小时 {fee6}，最多 8 人。",
+  "hero_price": "先选路线：3 小时 {fee3}，6 小时 {fee6}，每组最多 8 人。",
   "tours_title": "伊斯坦布尔之旅",
   "menu_word": "菜单",
   "menu_hint": "请先选择：行程日期、人数和导览语言：然后在下方添加您的行程。门票价格会自动计算。",
@@ -1687,10 +1687,10 @@ export const UI: Record<Locale, any> = {
   "form_sent": "谢谢，消息已发送。Ergin 会按您留下的联系方式回复您。",
   "form_error": "发送失败，请重试。",
   "full_details": "完整详情",
-  "covered_full_day": "已包含在您的全日游中",
-  "fullday_note": "全日游已经包含这些单项景点。加上全日游后，预订里的单项行程会自动去掉。",
+  "covered_full_day": "已包含在您的 6 小时路线中",
+  "fullday_note": "这些站点可以安排进您选择的 3 小时或 6 小时私人行程。",
   "skip_add": "添加免排队票",
-  "tours_sub": "每条线路为整团一口价（最多 8 人）。需要门票？预订时按人添加： 均为免排队票，正常票价 + €2.50。",
+  "tours_sub": "先选路线，再为最多 8 人的私人团预订 3 小时或 6 小时。需要门票？预订时按人添加，均为免排队票，正常票价 + €2.50。",
   "why_title": "为什么直接预订",
   "why": [
    [
@@ -1828,7 +1828,7 @@ export const UI: Record<Locale, any> = {
    "tier_standard": "Standart Yat: 500 € (2 Saat)",
    "tier_luxury": "Lüks Yat: 700 € (2 Saat, İçecekler Dahil)",
    "hero_sub": "32 yıllık deneyim. Tek şehir. Tek rehber.",
-   "hero_price": "Özel turlar grup başına {from} fiyatından başlar. Gününüzü kendiniz kurun: 3 saat {fee3}, 6 saat {fee6}, 8 kişiye kadar.",
+   "hero_price": "Rotanızı seçin: 8 kişiye kadar özel grubunuz için 3 saat {fee3} veya 6 saat {fee6}.",
    "tours_title": "İstanbul Turları",
    "menu_word": "Menü",
    "menu_hint": "Önce seçin: tur tarihi, kişi sayısı ve tur dili, sonra turlarınızı aşağıdan ekleyin. Bilet fiyatları otomatik hesaplanır.",
@@ -1853,10 +1853,10 @@ export const UI: Record<Locale, any> = {
    "form_sent": "Teşekkürler, mesajınız gönderildi. Ergin, bıraktığınız iletişimden size dönecektir.",
    "form_error": "Gönderilemedi, lütfen tekrar deneyin.",
    "full_details": "Tüm detaylar",
-   "covered_full_day": "Tam Gün Turu'nuz zaten kapsıyor",
-   "fullday_note": "Tam Gün Turu tekil mekan turlarını kapsar, eklediğinizde bunlar rezervasyonunuzdan otomatik kaldırılır.",
+   "covered_full_day": "6 saatlik rotanızda zaten var",
+   "fullday_note": "Bu duraklar, seçtiğiniz 3 saatlik veya 6 saatlik özel turun içinde düzenlenebilir.",
    "skip_add": "Hızlı giriş bileti ekle",
-   "tours_sub": "Her tur, grubunuz için tek fiyattır (en fazla 8 kişi). Giriş bileti mi lazım? Rezervasyonda kişi başı ekleyin, hepsi hızlı giriş biletidir: normal fiyat + €2,50.",
+   "tours_sub": "Rotanızı seçin, sonra en fazla 8 kişilik özel grubunuz için 3 veya 6 saat rezerve edin. Giriş bileti mi lazım? Rezervasyonda kişi başı ekleyin, hepsi hızlı giriş biletidir: normal fiyat + €2,50.",
    "why_title": "Neden Doğrudan Rezervasyon?",
    "why": [
      [
@@ -2011,7 +2011,7 @@ export const UI: Record<Locale, any> = {
   "choose_tour": "Выберите тур",
   "confirm": "Подтвердить бронирование через WhatsApp",
   "contact_title": "Контакты и место встречи",
-  "covered_full_day": "Уже охвачено вашим туром на весь день",
+  "covered_full_day": "Уже есть в вашем маршруте на 6 часов",
   "date": "Дата",
   "deposit": "Депозит для подтверждения (25%)",
   "details_link": "Подробнее",
@@ -2038,7 +2038,7 @@ export const UI: Record<Locale, any> = {
   "free": "Бесплатно",
   "free_word": "Бесплатно",
   "full_details": "Все детали",
-  "fullday_note": "Тур на весь день уже включает туры по отдельным местам, поэтому при его добавлении они автоматически уберутся из бронирования.",
+  "fullday_note": "Эти остановки можно организовать внутри выбранного вами частного тура на 3 или 6 часов.",
   "group_size": "Группа",
   "grp_bosphorus": "Босфор",
   "grp_byzantine": "Византийский Стамбул",
@@ -2049,7 +2049,7 @@ export const UI: Record<Locale, any> = {
   "guide_short": "Ваш гид",
   "hero_kicker": "BYZIST · Старый город Стамбула",
   "hero_sub": "32 года опыта. Один город. Один гид.",
-  "hero_price": "Частные туры от {from} за группу. Соберите свой день сами: 3 часа {fee3}, 6 часов {fee6}, до 8 человек.",
+  "hero_price": "Выберите маршрут: 3 часа за {fee3} или 6 часов за {fee6} за частную группу до 8 человек.",
   "hero_title": "Откройте Стамбул с Эргином Каракоюном",
   "hero_topline": "От Византии до Стамбула: BYZIST",
   "included": "Включено",
@@ -2118,7 +2118,7 @@ export const UI: Record<Locale, any> = {
   "tier_standard": "Стандартная яхта: €500 (2 часа)",
   "total": "Итого",
   "tour_lang": "Язык тура",
-  "tours_sub": "У каждого тура одна фиксированная цена за группу, до 8 человек. Нужны входные билеты? Добавьте их при бронировании, цена считается с человека, и это всегда билет без очереди: обычная цена плюс €2,50.",
+  "tours_sub": "Выберите маршрут, затем забронируйте 3 или 6 часов для вашей частной группы до 8 человек. Нужны входные билеты? Добавьте их при бронировании, цена считается с человека, и это всегда билет без очереди: обычная цена плюс €2,50.",
   "tours_title": "Туры по Стамбулу",
   "tursab_text": "Все туры организует Oligarch Tour, член TÜRSAB, Ассоциации турецких туристических агентств. Лицензия № 14998.",
   "view_booking": "Смотреть бронирование",
@@ -2183,7 +2183,7 @@ export const UI: Record<Locale, any> = {
   "choose_tour": "Choisir une visite",
   "confirm": "Confirmer la réservation via WhatsApp",
   "contact_title": "Contact et point de rendez-vous",
-  "covered_full_day": "Déjà couvert par votre visite d'une journée complète",
+  "covered_full_day": "Déjà dans votre parcours de 6 heures",
   "date": "Date",
   "deposit": "Acompte pour confirmer (25 %)",
   "details_link": "Voir les détails",
@@ -2210,7 +2210,7 @@ export const UI: Record<Locale, any> = {
   "free": "Gratuit",
   "free_word": "Gratuit",
   "full_details": "Tous les détails",
-  "fullday_note": "La visite d'une journée complète couvre les visites d'un seul site ; l'ajouter retire automatiquement celles-ci de votre réservation.",
+  "fullday_note": "Ces étapes peuvent être organisées dans la visite privée de 3 ou 6 heures que vous choisissez.",
   "group_size": "Groupe",
   "grp_bosphorus": "Bosphore",
   "grp_byzantine": "Istanbul byzantine",
@@ -2221,7 +2221,7 @@ export const UI: Record<Locale, any> = {
   "guide_short": "Votre guide",
   "hero_kicker": "BYZIST · Vieille ville d'Istanbul",
   "hero_sub": "32 ans d'expérience. Une ville. Un guide.",
-  "hero_price": "Visites privées à partir de {from} par groupe. Composez votre journée : 3 heures {fee3}, 6 heures {fee6}, jusqu'à 8 personnes.",
+  "hero_price": "Choisissez votre parcours : 3 heures pour {fee3} ou 6 heures pour {fee6} par groupe privé jusqu’à 8 personnes.",
   "hero_title": "Découvrez Istanbul avec Ergin Karakoyun",
   "hero_topline": "De Byzance à Istanbul : BYZIST",
   "included": "Inclus",
@@ -2290,7 +2290,7 @@ export const UI: Record<Locale, any> = {
   "tier_standard": "Yacht standard : €500 (2 h)",
   "total": "Total",
   "tour_lang": "Langue de la visite",
-  "tours_sub": "Chaque visite est un prix unique pour votre groupe (jusqu'à 8 personnes). Il vous faut des billets d'entrée ? Ajoutez-les par personne lors de la réservation, toujours le billet coupe-file au prix normal + €2,50.",
+  "tours_sub": "Choisissez votre parcours, puis réservez 3 ou 6 heures pour votre groupe privé jusqu’à 8 personnes. Il vous faut des billets d’entrée ? Ajoutez-les par personne lors de la réservation, toujours le billet coupe-file au prix normal + €2,50.",
   "tours_title": "Visites d'Istanbul",
   "tursab_text": "Toutes les visites sont exploitées par Oligarch Tour, membre de TÜRSAB, l'Association des agences de voyage turques. Licence n° 14998.",
   "view_booking": "Voir la réservation",

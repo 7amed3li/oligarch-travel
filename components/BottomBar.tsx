@@ -8,6 +8,7 @@ import { displayTotals, fmtMoneyD } from '@/lib/cart';
 import { builderTotals } from '@/data/builder';
 import { ARIA } from '@/lib/aria';
 import type { TourPrice } from '@/lib/prices';
+import { isRouteTour } from '@/lib/routePricing';
 
 // Fixed bottom bar, Lucky Sushi style (Ergin, 2026-11-20: "Menü cart
 // WhatsApp meerting point — en alttaki bu süper oturmuş"): Booking
@@ -65,9 +66,10 @@ export default function BottomBar({ locale, u }: { locale: Locale; u: any }) {
     plan.sel.length > 0
       ? builderTotals(plan.guideOnly ? [] : plan.sel, plan.duration, plan.extras, plan.foodPkg, planGuests).total
       : 0;
+  const cartItems = items.filter((it) => !isRouteTour(it.tourId));
   const total =
-    (priceMap && items.length > 0
-      ? displayTotals(items, priceMap.byId, priceMap.dep).subtotal
+    (priceMap && cartItems.length > 0
+      ? displayTotals(cartItems, priceMap.byId, priceMap.dep).subtotal
       : 0) + planTotal;
 
   // Rev 9f: last-resort guarantee. On the owner's phone the bar stayed

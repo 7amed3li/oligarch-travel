@@ -1638,7 +1638,8 @@ html.splash-done .ss-root{display:none!important}
    Header is now 16+42+16+1 = 75px tall on mobile, and the hero
    min-height calc below matches it. Nothing after this block. */
 @media(max-width:640px){
-  .hero .hero-wrap{padding-top:52px;padding-bottom:60px}
+  /* Keep the longer route-price line clear of the fixed bottom nav. */
+  .hero .hero-wrap{padding-top:52px;padding-bottom:136px}
   .hero{min-height:calc(100vh - 75px);min-height:calc(100svh - 75px)}
   header.site .header-in{padding-top:16px;padding-bottom:16px}
   header.site .logo-mark{width:50px;height:25px}

@@ -5,6 +5,7 @@ import { LOCALES, UI, type Locale } from '@/data/tours';
 import { altFor, ogLocale } from '@/lib/seo';
 import { getPrices } from '@/lib/prices';
 import { jsonLdString, travelAgencyNode, websiteNode } from '@/lib/schema';
+import { routePriceText, type GuideFees } from '@/lib/routePricing';
 
 export const dynamic = 'force-dynamic';
 const HOME_TITLE: Record<Locale, string> = {
@@ -17,23 +18,23 @@ const HOME_TITLE: Record<Locale, string> = {
 };
 
 
-// Item 19: factual homepage description — guide, credentials, tour range
-// and the real entry price computed from data/prices.json (never a
-// hand-typed figure). The visible hero slogan on the page is unchanged.
-function homeDescription(loc: Locale, fromPrice: string): string {
+// Homepage description: the route price is the builder's 3-hour or
+// 6-hour guide fee from data/prices.json, never a retired set-tour price.
+function homeDescription(loc: Locale, guideFees?: GuideFees): string {
+  const price = routePriceText(loc, guideFees);
   switch (loc) {
     case 'de':
-      return `Private Istanbul-Touren ab ${fromPrice} pro Gruppe bis 8 Personen, mit lizenziertem Guide Ergin Karakoyun, 32 Jahre in Sultanahmet, TÜRSAB 14998. Treffpunkt: Four Seasons Hotel, Sultanahmet.`;
+      return `Private Istanbul-Touren: ${price}. Lizenzierter Guide Ergin Karakoyun, 32 Jahre in Sultanahmet, TÜRSAB 14998. Treffpunkt: Four Seasons Hotel, Sultanahmet.`;
     case 'zh':
-      return `伊斯坦布尔私人游每组 ${fromPrice} 起，最多 8 人，持证导游 Ergin Karakoyun，苏丹艾哈迈德 32 年经验，TÜRSAB 14998。集合：苏丹艾哈迈德四季酒店门前。`;
+      return `伊斯坦布尔私人游：${price}。持证导游 Ergin Karakoyun，苏丹艾哈迈德 32 年经验，TÜRSAB 14998。集合：苏丹艾哈迈德四季酒店门前。`;
     case 'tr':
-      return `Özel İstanbul turları grup başına ${fromPrice} fiyatından başlar, 8 kişiye kadar. Lisanslı rehber Ergin Karakoyun, Sultanahmet'te 32 yıl, TÜRSAB 14998. Buluşma: Four Seasons Hotel önü.`;
+      return `Özel İstanbul turları: ${price}. Lisanslı rehber Ergin Karakoyun, Sultanahmet'te 32 yıl, TÜRSAB 14998. Buluşma: Four Seasons Hotel önü.`;
     case 'ru':
-      return `Частные туры по Стамбулу от ${fromPrice} за группу до 8 человек, лицензированный гид Эргин Каракоюн, 32 года в Султанахмете, TÜRSAB 14998. Встреча: отель Four Seasons.`;
+      return `Частные туры по Стамбулу: ${price}. Лицензированный гид Эргин Каракоюн, 32 года в Султанахмете, TÜRSAB 14998. Встреча: отель Four Seasons.`;
     case 'fr':
-      return `Visites privées d'Istanbul à partir de ${fromPrice} par groupe jusqu'à 8 personnes, guide agréé Ergin Karakoyun, 32 ans à Sultanahmet, TÜRSAB 14998. Rendez-vous : Four Seasons.`;
+      return `Visites privées d'Istanbul : ${price}. Guide agréé Ergin Karakoyun, 32 ans à Sultanahmet, TÜRSAB 14998. Rendez-vous : Four Seasons.`;
     default:
-      return `Private Istanbul tours from ${fromPrice} per group of up to 8, with licensed guide Ergin Karakoyun, 32 years in Sultanahmet, TÜRSAB 14998. Meeting point: Four Seasons Hotel.`;
+      return `Private Istanbul tours: ${price}. Licensed guide Ergin Karakoyun, 32 years in Sultanahmet, TÜRSAB 14998. Meeting point: Four Seasons Hotel.`;
   }
 }
 
@@ -45,9 +46,7 @@ export async function generateMetadata({
   const { locale } = await params;
   if (!LOCALES.includes(locale as Locale)) return {};
   const loc = locale as Locale;
-  const priced = getPrices().tours.filter((t) => t.perGroup > 0);
-  const minGroup = Math.min(...priced.map((t) => t.perGroup));
-  const description = homeDescription(loc, `€${minGroup}`);
+  const description = homeDescription(loc, getPrices().builder?.guideFees);
   return {
     title: HOME_TITLE[loc],
     description,

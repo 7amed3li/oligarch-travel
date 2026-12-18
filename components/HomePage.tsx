@@ -8,6 +8,7 @@ import TrustTicker from './TrustTicker';
 import { TRUST, TRUST_NOTE, UI, VIDEO_URL, type Locale } from '@/data/tours';
 import { type PriceConfig } from '@/lib/prices';
 import { ARIA } from '@/lib/aria';
+import { formatGuideFee } from '@/lib/routePricing';
 
 function ExternalIcon() {
   return (
@@ -63,9 +64,8 @@ export default function HomePage({ locale, prices }: { locale: Locale; prices: P
               <p className="hero-sub">{u.hero_sub}</p>
               <p className="hero-price">
                 {String(u.hero_price || '')
-                  .replace('{from}', `€${Math.min(...prices.tours.filter((t) => t.perGroup > 0).map((t) => t.perGroup))}`)
-                  .replace('{fee3}', `€${prices.builder?.guideFees?.['3'] ?? ''}`)
-                  .replace('{fee6}', `€${prices.builder?.guideFees?.['6'] ?? ''}`)}
+                  .replace('{fee3}', formatGuideFee(locale, prices.builder?.guideFees?.['3'] ?? 0))
+                  .replace('{fee6}', formatGuideFee(locale, prices.builder?.guideFees?.['6'] ?? 0))}
               </p>
             </div>
           </div>
