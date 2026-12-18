@@ -24,9 +24,9 @@
    "minGuests": 1,
    "maxGuests": 8,
    "ticket": {
-    "amount": 2750,
-    "currency": "TRY",
-    "premium": 2.5
+    "amount": 60,
+    "currency": "EUR",
+    "premium": 10
    }
   },
   {
@@ -122,8 +122,8 @@
   "foodPackage": 49,
   "attractionTickets": {
    "topkapi": {
-    "normal": 55,
-    "fast": 57.5
+    "normal": 60,
+    "fast": 70
    },
    "hagia-sophia": {
     "normal": 25,
@@ -132,6 +132,10 @@
    "basilica-cistern": {
     "normal": 40,
     "fast": 42.5
+   },
+   "dolmabahce": {
+    "normal": 46,
+    "fast": 53
    }
   },
   "groupPrices": {

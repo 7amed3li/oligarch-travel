@@ -6,6 +6,8 @@
 // prices interpolated by the page components from data/prices.json and
 // data/builder.ts — never re-typed here except inside FAQ answers,
 // which repeat the same published figures.
+import pricesJson from '@/data/prices.json';
+const T = (pricesJson as any).builder.attractionTickets as Record<string,{normal:number;fast:number}>;
 import type { Locale } from '@/data/tours';
 
 export interface GuideSection {
@@ -750,7 +752,7 @@ export const WORTH_IT_PAGE: GuidePageDef = {
       },
       {
         q: 'Do I still pay for entrance tickets?',
-        a: 'Yes, guiding and entry are separate in Istanbul. Hagia Sophia tickets are €25 per person (€27.50 with skip-the-line), Topkapi Palace ₺2,750 per person (skip-the-line premium €2.50 per ticket) and the Basilica Cistern €40 per person (€42.50 with skip-the-line). Skip-the-line tickets can be added when you book.',
+        a: `Yes, guiding and entry are separate in Istanbul. Hagia Sophia tickets are €${T['hagia-sophia'].normal} per person (€${T['hagia-sophia'].fast} with skip-the-line), Topkapi Palace €${T.topkapi.normal} per person (€${T.topkapi.fast} fast-track) and the Basilica Cistern €${T['basilica-cistern'].normal} per person (€${T['basilica-cistern'].fast} with skip-the-line), Dolmabahçe Palace €${T.dolmabahce.normal} (€${T.dolmabahce.fast} fast-track). Skip-the-line tickets can be added when you book.`,
       },
       {
         q: 'Are tips included?',
@@ -772,7 +774,7 @@ export const WORTH_IT_PAGE: GuidePageDef = {
       },
       {
         q: 'Zahle ich die Eintrittstickets trotzdem?',
-        a: 'Ja, Führung und Eintritt sind in Istanbul getrennt. Hagia-Sophia-Tickets kosten €25 pro Person (€27,50 ohne Anstehen), der Topkapi-Palast ₺2.750 pro Person (Aufschlag für ohne Anstehen €2,50 pro Ticket) und die Basilika-Zisterne €40 pro Person (€42,50 ohne Anstehen). Die Tickets ohne Anstehen können Sie bei der Buchung dazubuchen.',
+        a: `Ja, Führung und Eintritt sind in Istanbul getrennt. Hagia-Sophia-Tickets kosten €${T['hagia-sophia'].normal} pro Person (€${T['hagia-sophia'].fast} ohne Anstehen), der Topkapi-Palast €${T.topkapi.normal} pro Person (€${T.topkapi.fast} ohne Anstehen) und die Basilika-Zisterne €${T['basilica-cistern'].normal} pro Person (€${T['basilica-cistern'].fast} ohne Anstehen), Dolmabahçe-Palast €${T.dolmabahce.normal} (€${T.dolmabahce.fast} ohne Anstehen). Die Tickets ohne Anstehen können Sie bei der Buchung dazubuchen.`,
       },
       {
         q: 'Ist Trinkgeld enthalten?',
@@ -794,7 +796,7 @@ export const WORTH_IT_PAGE: GuidePageDef = {
       },
       {
         q: '门票还要另付吗？',
-        a: '是的，在伊斯坦布尔，讲解与门票是分开的。圣索菲亚门票每人 €25（免排队 €27.50），托普卡帕宫每人 ₺2,750（免排队附加费每张票 €2.50），地下水宫每人 €40（免排队 €42.50）。预订时可加购免排队门票。',
+        a: `是的，在伊斯坦布尔，讲解与门票是分开的。圣索菲亚门票每人 €${T['hagia-sophia'].normal}（免排队 €${T['hagia-sophia'].fast}），托普卡帕宫每人 €${T.topkapi.normal}（免排队 €${T.topkapi.fast}），地下水宫每人 €${T['basilica-cistern'].normal}（免排队 €${T['basilica-cistern'].fast}），多尔玛巴赫切宫 €${T.dolmabahce.normal}（免排队 €${T.dolmabahce.fast}）。预订时可加购免排队门票。`,
       },
       {
         q: '价格含小费吗？',
@@ -816,7 +818,7 @@ export const WORTH_IT_PAGE: GuidePageDef = {
       },
       {
         q: 'Giriş biletlerini yine de ödüyor muyum?',
-        a: 'Evet, İstanbul’da rehberlik ve giriş ayrıdır. Ayasofya biletleri kişi başı €25 (hızlı girişle €27,50), Topkapı Sarayı kişi başı ₺2.750 (bilet başına €2,50 hızlı giriş farkı) ve Yerebatan Sarnıcı kişi başı €40’tır (hızlı girişle €42,50). Hızlı giriş biletleri rezervasyonda eklenebilir.',
+        a: `Evet, İstanbul’da rehberlik ve giriş ayrıdır. Ayasofya biletleri kişi başı €${T['hagia-sophia'].normal} (hızlı girişle €${T['hagia-sophia'].fast}), Topkapı Sarayı kişi başı €${T.topkapi.normal} (hızlı giriş €${T.topkapi.fast}) ve Yerebatan Sarnıcı kişi başı €${T['basilica-cistern'].normal} (hızlı girişle €${T['basilica-cistern'].fast}), Dolmabahçe Sarayı €${T.dolmabahce.normal} (hızlı giriş €${T.dolmabahce.fast})’dır. Hızlı giriş biletleri rezervasyonda eklenebilir.`,
       },
       {
         q: 'Bahşiş dahil mi?',
@@ -837,7 +839,7 @@ export const WORTH_IT_PAGE: GuidePageDef = {
       "q": "Стоимость гида: с человека или за группу?"
      },
      {
-      "a": "Да, в Стамбуле услуги гида и вход оплачиваются отдельно. Айя-София: €25 с человека (€27,50 с проходом без очереди). Дворец Топкапы: ₺2 750 с человека, надбавка за проход без очереди €2,50 за билет. Цистерна Базилика: €40 с человека (€42,50 с проходом без очереди). Билеты без очереди можно добавить при бронировании.",
+      "a": `Да, в Стамбуле услуги гида и вход оплачиваются отдельно. Айя-София: €${T['hagia-sophia'].normal} с человека (€${T['hagia-sophia'].fast} с проходом без очереди). Дворец Топкапы: €${T.topkapi.normal} с человека (€${T.topkapi.fast} без очереди). Цистерна Базилика: €${T['basilica-cistern'].normal} с человека (€${T['basilica-cistern'].fast} с проходом без очереди), дворец Долмабахче €${T.dolmabahce.normal} (€${T.dolmabahce.fast} без очереди). Билеты без очереди можно добавить при бронировании.`,
       "q": "Нужно ли по-прежнему платить за входные билеты?"
      },
      {
@@ -859,7 +861,7 @@ export const WORTH_IT_PAGE: GuidePageDef = {
       "q": "Les frais de guide sont-ils par personne ou par groupe ?"
      },
      {
-      "a": "Oui, le guidage et l'entrée sont séparés à Istanbul. Les billets pour Sainte-Sophie sont à €25 par personne (€27,50 avec coupe-file), le palais de Topkapi à ₺2 750 par personne (supplément coupe-file de €2,50 par billet) et la Citerne Basilique à €40 par personne (€42,50 avec coupe-file). Les billets coupe-file peuvent être ajoutés au moment de la réservation.",
+      "a": `Oui, le guidage et l'entrée sont séparés à Istanbul. Les billets pour Sainte-Sophie sont à €${T['hagia-sophia'].normal} par personne (€${T['hagia-sophia'].fast} avec coupe-file), le palais de Topkapi à €${T.topkapi.normal} par personne (€${T.topkapi.fast} en coupe-file) et la Citerne Basilique à €${T['basilica-cistern'].normal} par personne (€${T['basilica-cistern'].fast} avec coupe-file), palais de Dolmabahçe €${T.dolmabahce.normal} (€${T.dolmabahce.fast} en coupe-file). Les billets coupe-file peuvent être ajoutés au moment de la réservation.`,
       "q": "Dois-je encore payer les billets d'entrée ?"
      },
      {
@@ -1424,12 +1426,12 @@ export const COST_PAGE: GuidePageDef = {
     "fr": "Combien coûte un guide privé à Istanbul ? | BYZIST"
   },
   seoDesc: {
-    en: 'A private guide in Istanbul costs €180 for 3 hours or €235 for 6 hours per group of up to 8 guests. We arrange these routes inside your chosen 3-hour or 6-hour private tour. Entrance tickets are separate: Hagia Sophia €25, Topkapi Palace ₺2,750, Basilica Cistern €40.',
-    de: 'Ein privater Guide in Istanbul kostet €180 für 3 Stunden oder €235 für 6 Stunden pro Gruppe von bis zu 8 Gästen. Diese Routen stellen wir in Ihrer gewählten privaten Tour über 3 oder 6 Stunden zusammen. Eintrittstickets sind extra: Hagia Sophia €25, Topkapi-Palast ₺2.750, Basilika-Zisterne €40.',
-    zh: '伊斯坦布尔私人导游 3 小时 €180，6 小时 €235，按组收费，最多 8 人。这些路线会安排进您选择的 3 小时或 6 小时私人行程。门票另计：圣索菲亚 €25，托普卡帕宫 ₺2,750，地下水宫 €40。',
-    tr: 'İstanbul’da özel rehber 3 saat €180, 6 saat €235, en fazla 8 kişilik grup başına. Bu rotalar, seçtiğiniz 3 saatlik veya 6 saatlik özel turun içinde düzenlenir. Giriş biletleri ayrı: Ayasofya €25, Topkapı Sarayı ₺2.750, Yerebatan Sarnıcı €40.',
-    ru: "Частный гид в Стамбуле стоит €180 за 3 часа или €235 за 6 часов за группу до 8 гостей. Эти маршруты мы организуем внутри выбранного вами частного тура на 3 или 6 часов. Входные билеты оплачиваются отдельно: Айя-София €25, дворец Топкапы ₺2 750, Цистерна Базилика €40.",
-    "fr": "Un guide privé à Istanbul coûte €180 pour 3 heures ou €235 pour 6 heures par groupe de 8 invités maximum. Nous organisons ces parcours dans la visite privée de 3 ou 6 heures que vous choisissez. Les billets d'entrée sont séparés : Sainte-Sophie €25, palais de Topkapi ₺2 750, Citerne Basilique €40."
+    en: `A private guide in Istanbul costs €180 for 3 hours or €235 for 6 hours per group of up to 8 guests. We arrange these routes inside your chosen 3-hour or 6-hour private tour. Entrance tickets are separate: Hagia Sophia €${T['hagia-sophia'].normal}, Topkapi Palace €${T.topkapi.normal}, Basilica Cistern €${T['basilica-cistern'].normal}, Dolmabahçe Palace €${T.dolmabahce.normal} (€${T.dolmabahce.fast} fast-track).`,
+    de: `Ein privater Guide in Istanbul kostet €180 für 3 Stunden oder €235 für 6 Stunden pro Gruppe von bis zu 8 Gästen. Diese Routen stellen wir in Ihrer gewählten privaten Tour über 3 oder 6 Stunden zusammen. Eintrittstickets sind extra: Hagia Sophia €${T['hagia-sophia'].normal}, Topkapi-Palast €${T.topkapi.normal}, Basilika-Zisterne €${T['basilica-cistern'].normal}, Dolmabahçe-Palast €${T.dolmabahce.normal} (€${T.dolmabahce.fast} ohne Anstehen).`,
+    zh: `伊斯坦布尔私人导游 3 小时 €180，6 小时 €235，按组收费，最多 8 人。这些路线会安排进您选择的 3 小时或 6 小时私人行程。门票另计：圣索菲亚 €${T['hagia-sophia'].normal}，托普卡帕宫 €${T.topkapi.normal}，地下水宫 €${T['basilica-cistern'].normal}，多尔玛巴赫切宫 €${T.dolmabahce.normal}（免排队 €${T.dolmabahce.fast}）。`,
+    tr: `İstanbul’da özel rehber 3 saat €180, 6 saat €235, en fazla 8 kişilik grup başına. Bu rotalar, seçtiğiniz 3 saatlik veya 6 saatlik özel turun içinde düzenlenir. Giriş biletleri ayrı: Ayasofya €${T['hagia-sophia'].normal}, Topkapı Sarayı €${T.topkapi.normal}, Yerebatan Sarnıcı €${T['basilica-cistern'].normal}, Dolmabahçe Sarayı €${T.dolmabahce.normal} (hızlı giriş €${T.dolmabahce.fast}).`,
+    ru: `Частный гид в Стамбуле стоит €180 за 3 часа или €235 за 6 часов за группу до 8 гостей. Эти маршруты мы организуем внутри выбранного вами частного тура на 3 или 6 часов. Входные билеты оплачиваются отдельно: Айя-София €${T['hagia-sophia'].normal}, дворец Топкапы €${T.topkapi.normal}, Цистерна Базилика €${T['basilica-cistern'].normal}, дворец Долмабахче €${T.dolmabahce.normal} (€${T.dolmabahce.fast} без очереди).`,
+    "fr": `Un guide privé à Istanbul coûte €180 pour 3 heures ou €235 pour 6 heures par groupe de 8 invités maximum. Nous organisons ces parcours dans la visite privée de 3 ou 6 heures que vous choisissez. Les billets d'entrée sont séparés : Sainte-Sophie €${T['hagia-sophia'].normal}, palais de Topkapi €${T.topkapi.normal}, Citerne Basilique €${T['basilica-cistern'].normal}, palais de Dolmabahçe €${T.dolmabahce.normal} (€${T.dolmabahce.fast} en coupe-file).`
   },
   h1: {
     en: 'How Much Does a Private Tour Guide in Istanbul Cost?',
@@ -1472,7 +1474,7 @@ export const COST_PAGE: GuidePageDef = {
         bullets: [
           'Included: a licensed professional guide, Ergin Karakoyun, for the hours you book, route planning before you arrive, and the meeting in front of the Four Seasons Hotel in Sultanahmet for Old City tours.',
           'Hotel pickup: available for €25 per group, not per person.',
-          'Not included: entrance tickets. Hagia Sophia €25 per person, Topkapi Palace ₺2,750 per person, Basilica Cistern €40 per person. Skip-the-line adds €2.50 per ticket. Ticket prices checked against the official operators on 10 December 2026: Hagia Sophia visitor area (Ministry of Culture and Tourism), Topkapi Palace combined ticket (Milli Saraylar, millisaraylar.gov.tr), Basilica Cistern (Istanbul Metropolitan Municipality culture company, yerebatan.com).',
+          `Not included: entrance tickets. Hagia Sophia €${T['hagia-sophia'].normal} per person, Topkapi Palace €${T.topkapi.normal} per person, Basilica Cistern €${T['basilica-cistern'].normal} per person, Dolmabahçe Palace €${T.dolmabahce.normal} (€${T.dolmabahce.fast} fast-track). Ticket prices checked against the official operators on 18 December 2026: Hagia Sophia visitor area (Ministry of Culture and Tourism), Topkapi Palace and Dolmabahçe Palace tickets (Milli Saraylar, millisaraylar.gov.tr), Basilica Cistern (Istanbul Metropolitan Municipality culture company, yerebatan.com).`,
           'Not included: a private vehicle or a boat, unless you book the yacht, plus meals and drinks, public transport fares, and anything you buy in the markets.',
           'Not included: tips. Gratuities are at your own discretion, on every tour on this site.',
         ],
@@ -1521,7 +1523,7 @@ export const COST_PAGE: GuidePageDef = {
         bullets: [
           'Enthalten: ein lizenzierter Guide, Ergin Karakoyun, für die Stunden, die Sie buchen, Routenplanung vor Ihrer Ankunft und der Treffpunkt vor dem Four Seasons Hotel in Sultanahmet für Altstadt-Touren.',
           'Hotelabholung: möglich für €25 pro Gruppe, nicht pro Person.',
-          'Nicht enthalten: Eintrittstickets. Hagia Sophia €25 pro Person, Topkapi-Palast ₺2.750 pro Person, Basilika-Zisterne €40 pro Person. Ohne Anstehen kostet jedes Ticket €2,50 mehr. Die Ticketpreise wurden am 10. Dezember 2026 bei den offiziellen Betreibern geprüft: Besucherbereich der Hagia Sophia (Kultur- und Tourismusministerium), Kombiticket Topkapi-Palast (Milli Saraylar, millisaraylar.gov.tr), Basilika-Zisterne (Kulturgesellschaft der Stadt Istanbul, yerebatan.com).',
+          `Nicht enthalten: Eintrittstickets. Hagia Sophia €${T['hagia-sophia'].normal} pro Person, Topkapi-Palast €${T.topkapi.normal} pro Person, Basilika-Zisterne €${T['basilica-cistern'].normal} pro Person, Dolmabahçe-Palast €${T.dolmabahce.normal} (€${T.dolmabahce.fast} ohne Anstehen). Die Ticketpreise wurden am 18. Dezember 2026 bei den offiziellen Betreibern geprüft: Besucherbereich der Hagia Sophia (Kultur- und Tourismusministerium), Tickets Topkapi-Palast und Dolmabahçe-Palast (Milli Saraylar, millisaraylar.gov.tr), Basilika-Zisterne (Kulturgesellschaft der Stadt Istanbul, yerebatan.com).`,
           'Nicht enthalten: ein privates Fahrzeug oder ein Boot, außer Sie buchen die Yacht, dazu Essen und Getränke, Fahrkarten für öffentliche Verkehrsmittel und alles, was Sie auf den Märkten kaufen.',
           'Nicht enthalten: Trinkgeld. Ob und wie viel Sie Ihrem Guide geben, liegt bei Ihnen, auf jeder Tour dieser Website.',
         ],
@@ -1570,7 +1572,7 @@ export const COST_PAGE: GuidePageDef = {
         bullets: [
           '包含：持证专业导游 Ergin Karakoyun，按您预订的小时数服务；出发前规划路线；老城行程在苏丹艾哈迈德区四季酒店门前集合。',
           '酒店接送：每组 €25，不按人收。',
-          '不包含：门票。圣索菲亚每人 €25，托普卡帕宫每人 ₺2,750，地下水宫每人 €40。免排队每张票加 €2.50。门票价格已于 2026 年 12 月 10 日对照官方运营方核实：圣索菲亚参观区（文化和旅游部）、托普卡帕宫联票（Milli Saraylar，millisaraylar.gov.tr）、地下水宫（伊斯坦布尔市文化公司，yerebatan.com）。',
+          `不包含：门票。圣索菲亚每人 €${T['hagia-sophia'].normal}，托普卡帕宫每人 €${T.topkapi.normal}，地下水宫每人 €${T['basilica-cistern'].normal}，多尔玛巴赫切宫 €${T.dolmabahce.normal}（免排队 €${T.dolmabahce.fast}）。门票价格已于 2026 年 12 月 18 日对照官方运营方核实：圣索菲亚参观区（文化和旅游部）、托普卡帕宫和多尔玛巴赫切宫门票（Milli Saraylar，millisaraylar.gov.tr）、地下水宫（伊斯坦布尔市文化公司，yerebatan.com）。`,
           '不包含：私人车辆或船（游艇除外），以及餐饮、公共交通票价、在市场上买的东西。',
           '不包含：小费。本网站所有行程价格均不含小费，给不给、给多少由您决定。',
         ],
@@ -1619,7 +1621,7 @@ export const COST_PAGE: GuidePageDef = {
         bullets: [
           'Dahil: rezerve ettiğiniz saatler için lisanslı profesyonel rehber Ergin Karakoyun, gelmeden önce rota planlaması ve Eski Şehir turlarında Sultanahmet’te Four Seasons Hotel önünde buluşma.',
           'Otelden alma: grup başına €25, kişi başı değil.',
-          'Dahil değil: giriş biletleri. Ayasofya kişi başı €25, Topkapı Sarayı kişi başı ₺2.750, Yerebatan Sarnıcı kişi başı €40. Hızlı giriş bilet başına €2,50 fark ister. Bilet fiyatları 10 Aralık 2026 tarihinde resmî işletmecilerden kontrol edildi: Ayasofya ziyaret alanı (Kültür ve Turizm Bakanlığı), Topkapı Sarayı kombine bileti (Millî Saraylar, millisaraylar.gov.tr), Yerebatan Sarnıcı (İstanbul Büyükşehir Belediyesi kültür şirketi, yerebatan.com).',
+          `Dahil değil: giriş biletleri. Ayasofya kişi başı €${T['hagia-sophia'].normal}, Topkapı Sarayı kişi başı €${T.topkapi.normal}, Yerebatan Sarnıcı kişi başı €${T['basilica-cistern'].normal}, Dolmabahçe Sarayı €${T.dolmabahce.normal} (hızlı giriş €${T.dolmabahce.fast}). Bilet fiyatları 18 Aralık 2026 tarihinde resmî işletmecilerden kontrol edildi: Ayasofya ziyaret alanı (Kültür ve Turizm Bakanlığı), Topkapı Sarayı ve Dolmabahçe Sarayı biletleri (Millî Saraylar, millisaraylar.gov.tr), Yerebatan Sarnıcı (İstanbul Büyükşehir Belediyesi kültür şirketi, yerebatan.com).`,
           'Dahil değil: yatı rezerve etmediyseniz özel araç veya tekne; yemek ve içecekler, toplu taşıma biletleri ve çarşılarda aldıklarınız.',
           'Dahil değil: bahşiş. Bu sitedeki hiçbir tur fiyatına bahşiş dahil değildir, verip vermemek size kalmış.',
         ],
@@ -1668,7 +1670,7 @@ export const COST_PAGE: GuidePageDef = {
       "bullets": [
        "Включено: лицензированный профессиональный гид Эргин Каракоюн на те часы, которые вы забронировали, планирование маршрута до вашего приезда и встреча перед отелем Four Seasons в Султанахмете для туров по Старому городу.",
        "Встреча в отеле: €25 за группу, а не с человека.",
-       "Не включено: входные билеты. Айя-София: €25 с человека, дворец Топкапы: ₺2 750 с человека, Цистерна Базилика: €40 с человека. Проход без очереди добавляет €2,50 к каждому билету. Цены на билеты проверены у официальных операторов 10 декабря 2026 года: гостевая зона Айя-Софии (Министерство культуры и туризма), единый билет во дворец Топкапы (Milli Saraylar, millisaraylar.gov.tr), Цистерна Базилика (культурная компания мэрии Стамбула, yerebatan.com).",
+       `Не включено: входные билеты. Айя-София: €${T['hagia-sophia'].normal} с человека, дворец Топкапы: €${T.topkapi.normal} с человека, Цистерна Базилика: €${T['basilica-cistern'].normal} с человека, дворец Долмабахче €${T.dolmabahce.normal} (€${T.dolmabahce.fast} без очереди). Цены на билеты проверены у официальных операторов 18 декабря 2026 года: гостевая зона Айя-Софии (Министерство культуры и туризма), билеты во дворцы Топкапы и Долмабахче (Milli Saraylar, millisaraylar.gov.tr), Цистерна Базилика (культурная компания мэрии Стамбула, yerebatan.com).`,
        "Не включено: личный транспорт или лодка, если вы не бронируете яхту, а также еда и напитки, билеты на общественный транспорт и всё, что вы купите на рынках.",
        "Не включено: чаевые. Чаевые не входят ни в одну цену тура на этом сайте, давать их гиду или нет, решать только вам."
       ]
@@ -1717,7 +1719,7 @@ export const COST_PAGE: GuidePageDef = {
       "bullets": [
        "Compris : un guide professionnel agréé, Ergin Karakoyun, pour les heures que vous réservez, la planification de l'itinéraire avant votre arrivée, et le rendez-vous devant l'hôtel Four Seasons à Sultanahmet pour les visites de la vieille ville.",
        "Prise en charge à l'hôtel : disponible pour €25 par groupe, pas par personne.",
-       "Non compris : les billets d'entrée. Sainte-Sophie €25 par personne, palais de Topkapi ₺2 750 par personne, Citerne Basilique €40 par personne. Le coupe-file ajoute €2,50 par billet. Prix des billets vérifiés auprès des exploitants officiels le 10 décembre 2026 : espace visiteur de Sainte-Sophie (ministère de la Culture et du Tourisme), billet combiné du palais de Topkapi (Milli Saraylar, millisaraylar.gov.tr), Citerne Basilique (société culturelle de la municipalité d'Istanbul, yerebatan.com).",
+       `Non compris : les billets d'entrée. Sainte-Sophie €${T['hagia-sophia'].normal} par personne, palais de Topkapi €${T.topkapi.normal} par personne, Citerne Basilique €${T['basilica-cistern'].normal} par personne, palais de Dolmabahçe €${T.dolmabahce.normal} (€${T.dolmabahce.fast} en coupe-file). Prix des billets vérifiés auprès des exploitants officiels le 18 décembre 2026 : espace visiteur de Sainte-Sophie (ministère de la Culture et du Tourisme), billets des palais de Topkapi et de Dolmabahçe (Milli Saraylar, millisaraylar.gov.tr), Citerne Basilique (société culturelle de la municipalité d'Istanbul, yerebatan.com).`,
        "Non compris : un véhicule privé ou un bateau, sauf si vous réservez le yacht, ainsi que les repas et boissons, les titres de transport en commun, et tout ce que vous achetez dans les marchés.",
        "Non compris : les pourboires. Les pourboires ne sont inclus dans aucun prix de visite sur ce site, et c'est à vous de décider d'en donner à votre guide."
       ]
@@ -1763,7 +1765,7 @@ export const COST_PAGE: GuidePageDef = {
       },
       {
         q: 'Are entrance tickets included in the price?',
-        a: 'No. Hagia Sophia tickets are €25 per person (€27.50 with skip-the-line), Topkapi Palace ₺2,750 per person (skip-the-line premium €2.50 per ticket) and the Basilica Cistern €40 per person (€42.50 with skip-the-line). Skip-the-line tickets can be added when you book.',
+        a: `No. Hagia Sophia tickets are €${T['hagia-sophia'].normal} per person (€${T['hagia-sophia'].fast} with skip-the-line), Topkapi Palace €${T.topkapi.normal} per person (€${T.topkapi.fast} fast-track) and the Basilica Cistern €${T['basilica-cistern'].normal} per person (€${T['basilica-cistern'].fast} with skip-the-line), Dolmabahçe Palace €${T.dolmabahce.normal} (€${T.dolmabahce.fast} fast-track). Skip-the-line tickets can be added when you book.`,
       },
       {
         q: 'What does hotel pickup cost?',
@@ -1785,7 +1787,7 @@ export const COST_PAGE: GuidePageDef = {
       },
       {
         q: 'Sind die Eintrittstickets im Preis enthalten?',
-        a: 'Nein. Hagia-Sophia-Tickets kosten €25 pro Person (€27,50 ohne Anstehen), der Topkapi-Palast ₺2.750 pro Person (Aufschlag für ohne Anstehen €2,50 pro Ticket) und die Basilika-Zisterne €40 pro Person (€42,50 ohne Anstehen). Die Tickets ohne Anstehen können Sie bei der Buchung dazubuchen.',
+        a: `Nein. Hagia-Sophia-Tickets kosten €${T['hagia-sophia'].normal} pro Person (€${T['hagia-sophia'].fast} ohne Anstehen), der Topkapi-Palast €${T.topkapi.normal} pro Person (€${T.topkapi.fast} ohne Anstehen) und die Basilika-Zisterne €${T['basilica-cistern'].normal} pro Person (€${T['basilica-cistern'].fast} ohne Anstehen), Dolmabahçe-Palast €${T.dolmabahce.normal} (€${T.dolmabahce.fast} ohne Anstehen). Die Tickets ohne Anstehen können Sie bei der Buchung dazubuchen.`,
       },
       {
         q: 'Was kostet die Hotelabholung?',
@@ -1807,7 +1809,7 @@ export const COST_PAGE: GuidePageDef = {
       },
       {
         q: '价格含门票吗？',
-        a: '不含。圣索菲亚门票每人 €25（免排队 €27.50），托普卡帕宫每人 ₺2,750（免排队附加费每张票 €2.50），地下水宫每人 €40（免排队 €42.50）。预订时可加购免排队门票。',
+        a: `不含。圣索菲亚门票每人 €${T['hagia-sophia'].normal}（免排队 €${T['hagia-sophia'].fast}），托普卡帕宫每人 €${T.topkapi.normal}（免排队 €${T.topkapi.fast}），地下水宫每人 €${T['basilica-cistern'].normal}（免排队 €${T['basilica-cistern'].fast}），多尔玛巴赫切宫 €${T.dolmabahce.normal}（免排队 €${T.dolmabahce.fast}）。预订时可加购免排队门票。`,
       },
       {
         q: '酒店接送多少钱？',
@@ -1829,7 +1831,7 @@ export const COST_PAGE: GuidePageDef = {
       },
       {
         q: 'Giriş biletleri fiyata dahil mi?',
-        a: 'Hayır. Ayasofya biletleri kişi başı €25 (hızlı girişle €27,50), Topkapı Sarayı kişi başı ₺2.750 (bilet başına €2,50 hızlı giriş farkı) ve Yerebatan Sarnıcı kişi başı €40’tır (hızlı girişle €42,50). Hızlı giriş biletleri rezervasyonda eklenebilir.',
+        a: `Hayır. Ayasofya biletleri kişi başı €${T['hagia-sophia'].normal} (hızlı girişle €${T['hagia-sophia'].fast}), Topkapı Sarayı kişi başı €${T.topkapi.normal} (hızlı giriş €${T.topkapi.fast}) ve Yerebatan Sarnıcı kişi başı €${T['basilica-cistern'].normal} (hızlı girişle €${T['basilica-cistern'].fast}), Dolmabahçe Sarayı €${T.dolmabahce.normal} (hızlı giriş €${T.dolmabahce.fast})’dır. Hızlı giriş biletleri rezervasyonda eklenebilir.`,
       },
       {
         q: 'Otelden alma ne kadar?',
@@ -1850,7 +1852,7 @@ export const COST_PAGE: GuidePageDef = {
       "q": "Цена указана с человека или за группу?"
      },
      {
-      "a": "Нет. Айя-София: €25 с человека (€27,50 с проходом без очереди). Дворец Топкапы: ₺2 750 с человека, надбавка за проход без очереди €2,50 за билет. Цистерна Базилика: €40 с человека (€42,50 с проходом без очереди). Билеты без очереди можно добавить при бронировании.",
+      "a": `Нет. Айя-София: €${T['hagia-sophia'].normal} с человека (€${T['hagia-sophia'].fast} с проходом без очереди). Дворец Топкапы: €${T.topkapi.normal} с человека (€${T.topkapi.fast} без очереди). Цистерна Базилика: €${T['basilica-cistern'].normal} с человека (€${T['basilica-cistern'].fast} с проходом без очереди), дворец Долмабахче €${T.dolmabahce.normal} (€${T.dolmabahce.fast} без очереди). Билеты без очереди можно добавить при бронировании.`,
       "q": "Входные билеты включены в цену?"
      },
      {
@@ -1872,7 +1874,7 @@ export const COST_PAGE: GuidePageDef = {
       "q": "Le prix est-il par personne ou par groupe ?"
      },
      {
-      "a": "Non. Les billets pour Sainte-Sophie sont à €25 par personne (€27,50 avec coupe-file), le palais de Topkapi à ₺2 750 par personne (supplément coupe-file de €2,50 par billet) et la Citerne Basilique à €40 par personne (€42,50 avec coupe-file). Les billets coupe-file peuvent être ajoutés au moment de la réservation.",
+      "a": `Non. Les billets pour Sainte-Sophie sont à €${T['hagia-sophia'].normal} par personne (€${T['hagia-sophia'].fast} avec coupe-file), le palais de Topkapi à €${T.topkapi.normal} par personne (€${T.topkapi.fast} en coupe-file) et la Citerne Basilique à €${T['basilica-cistern'].normal} par personne (€${T['basilica-cistern'].fast} avec coupe-file), palais de Dolmabahçe €${T.dolmabahce.normal} (€${T.dolmabahce.fast} en coupe-file). Les billets coupe-file peuvent être ajoutés au moment de la réservation.`,
       "q": "Les billets d'entrée sont-ils inclus dans le prix ?"
      },
      {
@@ -1950,37 +1952,37 @@ export const CHINESE_GUIDE_PAGE: GuidePageDef = {
     en: [
       { heading: 'What Ergin guides in Chinese', paras: ['The Chinese-speaking service covers the published Old City routes: Hagia Sophia in about 1 hour, Topkapi Palace with the Harem in about 2 hours, the Basilica Cistern in about 45 minutes, Sultanahmet and the Hippodrome, and both bazaars on one route. We arrange these stops inside your chosen 3-hour or 6-hour private tour, and you can build your own route from the same stops. Russian and French tours are a team service, led by guides Ergin personally chooses; Chinese is Ergin himself.'] },
       { heading: 'Byzantine and Ottoman Istanbul, explained on site', paras: ['Ergin’s ground is the historic peninsula, where Byzantine and Ottoman Istanbul stand on the same streets. Inside Hagia Sophia he reads the mosaics and the dome as a Byzantine church that became an Ottoman mosque. At Topkapi he walks the courtyards in the order the sultans used them, treasury and Harem included. The Cistern and the Hippodrome fill in the water supply and public life of Constantinople. That is the expertise behind the Chinese commentary: names, dates and stories tied to what is in front of you.'] },
-      { heading: 'Price, duration, tickets and meeting point', paras: ['Guide fees are per private group, never per person: choose 3 hours for €180 or 6 hours for €235 per group of up to 8 guests. Entrance tickets are not included in the guide fee and are listed per person on each tour page: Hagia Sophia €25, Topkapi Palace ₺2,750, Basilica Cistern €40, each with an optional skip-the-line premium of €2.50. Old City tours meet in front of the Four Seasons Hotel, Tevkifhane Sk. No:1, Sultanahmet. The table below lists the routes and separate products.'] },
+      { heading: 'Price, duration, tickets and meeting point', paras: [`Guide fees are per private group, never per person: choose 3 hours for €180 or 6 hours for €235 per group of up to 8 guests. Entrance tickets are not included in the guide fee and are listed per person on each tour page: Hagia Sophia €${T['hagia-sophia'].normal}, Topkapi Palace €${T.topkapi.normal}, Basilica Cistern €${T['basilica-cistern'].normal}, Dolmabahçe Palace €${T.dolmabahce.normal} (€${T.dolmabahce.fast} fast-track), each with an optional skip-the-line premium of €2.50. Old City tours meet in front of the Four Seasons Hotel, Tevkifhane Sk. No:1, Sultanahmet. The table below lists the routes and separate products.`] },
       { heading: 'How booking works', paras: ['Choose your route and book 3 or 6 hours on the booking page, pay the 25% deposit, and confirm the details with Ergin on WhatsApp. The person you book is the person who guides you in Chinese. Tours are operated by Oligarch Tour, TÜRSAB document no. 14998.'] },
     ],
     de: [
       { heading: 'Was Ergin auf Chinesisch führt', paras: ['Der chinesischsprachige Service umfasst die veröffentlichten Routen in der Altstadt: Hagia Sophia in etwa 1 Stunde, Topkapi-Palast mit Harem in etwa 2 Stunden, die Cisterna Basilica in etwa 45 Minuten, Sultanahmet und das Hippodrom sowie beide Basare auf einer Route. Diese Stationen stellen wir in Ihrer gewählten privaten Tour über 3 oder 6 Stunden zusammen, und Sie können Ihre Route auch aus denselben Stationen selbst zusammenstellen. Touren auf Russisch und Französisch sind ein Teamservice, geleitet von Guides, die Ergin persönlich auswählt; Chinesisch führt Ergin selbst.'] },
       { heading: 'Byzantinisches und osmanisches Istanbul, vor Ort erklärt', paras: ['Ergins Gebiet ist die historische Halbinsel, wo byzantinisches und osmanisches Istanbul in denselben Straßen stehen. In der Hagia Sophia liest er Mosaike und Kuppel als byzantinische Kirche, die zur osmanischen Moschee wurde. Im Topkapi geht er die Höfe in der Reihenfolge, in der die Sultane sie nutzten, Schatzkammer und Harem eingeschlossen. Zisterne und Hippodrom ergänzen Wasserversorgung und öffentliches Leben von Konstantinopel. Diese Expertise trägt den chinesischen Kommentar: Namen, Daten und Geschichten, gebunden an das, was vor Ihnen steht.'] },
-      { heading: 'Preis, Dauer, Tickets und Treffpunkt', paras: ['Die Guide-Gebühr gilt pro privater Gruppe, nie pro Person: Wählen Sie 3 Stunden für €180 oder 6 Stunden für €235 pro Gruppe bis 8 Personen. Eintrittskarten sind in der Guide-Gebühr nicht enthalten und stehen pro Person auf jeder Tourenseite: Hagia Sophia €25, Topkapi-Palast ₺2.750, Cisterna Basilica €40, jeweils mit optionalem Skip-the-Line-Aufpreis von €2,50. Touren in der Altstadt treffen sich vor dem Four Seasons Hotel, Tevkifhane Sk. Nr. 1, Sultanahmet. Die Tabelle unten listet die Routen und separaten Produkte.'] },
+      { heading: 'Preis, Dauer, Tickets und Treffpunkt', paras: [`Die Guide-Gebühr gilt pro privater Gruppe, nie pro Person: Wählen Sie 3 Stunden für €180 oder 6 Stunden für €235 pro Gruppe bis 8 Personen. Eintrittskarten sind in der Guide-Gebühr nicht enthalten und stehen pro Person auf jeder Tourenseite: Hagia Sophia €${T['hagia-sophia'].normal}, Topkapi-Palast €${T.topkapi.normal}, Cisterna Basilica €${T['basilica-cistern'].normal}, Dolmabahçe-Palast €${T.dolmabahce.normal} (€${T.dolmabahce.fast} ohne Anstehen). Touren in der Altstadt treffen sich vor dem Four Seasons Hotel, Tevkifhane Sk. Nr. 1, Sultanahmet. Die Tabelle unten listet die Routen und separaten Produkte.`] },
       { heading: 'So läuft die Buchung', paras: ['Wählen Sie Ihre Route und buchen Sie 3 oder 6 Stunden auf der Buchungsseite, zahlen Sie die Anzahlung von 25 % und bestätigen Sie die Details mit Ergin per WhatsApp. Die Person, die Sie buchen, führt Sie auch auf Chinesisch. Veranstalter ist Oligarch Tour, TÜRSAB-Dokument Nr. 14998.'] },
     ],
     zh: [
       { heading: 'Ergin 用中文带哪些行程', paras: ['中文讲解覆盖已公布的老城路线：圣索菲亚大教堂约 1 小时，托普卡帕宫含后宫约 2 小时，地下水宫约 45 分钟，苏丹艾哈迈德与竞技场，以及大巴扎与香料巴扎合一的路线。这些站点会安排进您选择的 3 小时或 6 小时私人行程，您也可以用同样的站点自己拼路线。俄语和法语行程是团队服务，由 Ergin 亲自挑选的导游带领；中文讲解是 Ergin 本人。'] },
       { heading: '拜占庭与奥斯曼的伊斯坦布尔，现场讲清', paras: ['Ergin 的地盘是历史半岛，拜占庭与奥斯曼的伊斯坦布尔就在同一条街上。在圣索菲亚，他把马赛克和穹顶讲成一座拜占庭教堂如何变成奥斯曼清真寺。在托普卡帕，他按苏丹使用庭院的顺序带您走，含珍宝馆和后宫。地下水宫和竞技场补上君士坦丁堡的供水与公共生活。中文讲解背后的就是这份功底：名字、年份和故事，都对应您眼前的实物。'] },
-      { heading: '价格、时长、门票与集合点', paras: ['导游费按私人团收取，从不按人头收：请选择 3 小时 €180 或 6 小时 €235，每组最多 8 人。门票不包含在导游费里，在每条行程页按人列明：圣索菲亚 €25，托普卡帕宫 ₺2,750，地下水宫 €40，每处可选免排队加价 €2.50。老城行程在四季酒店门前集合，地址 Tevkifhane Sk. No:1, Sultanahmet。下表列出路线和单独产品。'] },
+      { heading: '价格、时长、门票与集合点', paras: [`导游费按私人团收取，从不按人头收：请选择 3 小时 €180 或 6 小时 €235，每组最多 8 人。门票不包含在导游费里，在每条行程页按人列明：圣索菲亚 €${T['hagia-sophia'].normal}，托普卡帕宫 €${T.topkapi.normal}，地下水宫 €${T['basilica-cistern'].normal}，多尔玛巴赫切宫 €${T.dolmabahce.normal}（免排队 €${T.dolmabahce.fast}）。老城行程在四季酒店门前集合，地址 Tevkifhane Sk. No:1, Sultanahmet。下表列出路线和单独产品。`] },
       { heading: '预订流程', paras: ['在预订页选择路线并预订 3 小时或 6 小时，支付 25% 定金，再通过 WhatsApp 与 Ergin 确认细节。您预订的人，就是用中文带您的人。行程由 Oligarch Tour 运营，TÜRSAB 文件号 14998。'] },
     ],
     tr: [
       { heading: "Ergin'in Çince yaptığı turlar", paras: ["Çince hizmet, yayınlanmış Eski Şehir rotalarını kapsar: Ayasofya yaklaşık 1 saat, Harem dahil Topkapı Sarayı yaklaşık 2 saat, Yerebatan Sarnıcı yaklaşık 45 dakika, Sultanahmet ve Hipodrom, iki çarşı tek rotada. Bu duraklar, seçtiğiniz 3 saatlik veya 6 saatlik özel turun içinde düzenlenir; aynı duraklardan kendi rotanızı da kurabilirsiniz. Rusça ve Fransızca turlar ekip hizmetidir, Ergin'in bizzat seçtiği rehberler yapar; Çince turu Ergin'in kendisi yapar."] },
       { heading: 'Bizans ve Osmanlı İstanbulu, yerinde anlatılır', paras: ["Ergin'in alanı Tarihi Yarımada'dır; Bizans ve Osmanlı İstanbulu aynı sokaklarda durur. Ayasofya'da mozaikleri ve kubbeyi, Osmanlı camisine dönüşmüş bir Bizans kilisesi olarak okur. Topkapı'da avluları sultanların kullandığı sırayla gezer, Hazine ve Harem dahil. Sarnıç ve Hipodrom, Konstantinopolis'in su düzenini ve kamusal hayatını tamamlar. Çince anlatımın arkasındaki uzmanlık budur: önünüzde durana bağlı isimler, tarihler ve hikâyeler."] },
-      { heading: 'Fiyat, süre, biletler ve buluşma noktası', paras: ["Rehber ücreti özel grup başınadır, asla kişi başı değildir: 8 kişiye kadar grup için 3 saat €180 veya 6 saat €235 seçin. Giriş biletleri rehber ücretine dahil değildir ve her tur sayfasında kişi başı yazılır: Ayasofya €25, Topkapı Sarayı ₺2.750, Yerebatan Sarnıcı €40, her birinde isteğe bağlı sıra atlama farkı €2,50. Eski Şehir turları Four Seasons Hotel önünde buluşur, Tevkifhane Sk. No:1, Sultanahmet. Aşağıdaki tablo rotaları ve ayrı ürünleri listeler."] },
+      { heading: 'Fiyat, süre, biletler ve buluşma noktası', paras: [`Rehber ücreti özel grup başınadır, asla kişi başı değildir: 8 kişiye kadar grup için 3 saat €180 veya 6 saat €235 seçin. Giriş biletleri rehber ücretine dahil değildir ve her tur sayfasında kişi başı yazılır: Ayasofya €${T['hagia-sophia'].normal}, Topkapı Sarayı €${T.topkapi.normal}, Yerebatan Sarnıcı €${T['basilica-cistern'].normal}, Dolmabahçe Sarayı €${T.dolmabahce.normal} (hızlı giriş €${T.dolmabahce.fast}). Eski Şehir turları Four Seasons Hotel önünde buluşur, Tevkifhane Sk. No:1, Sultanahmet. Aşağıdaki tablo rotaları ve ayrı ürünleri listeler.`] },
       { heading: 'Rezervasyon nasıl çalışır', paras: ["Rotanızı seçin ve rezervasyon sayfasında 3 veya 6 saat rezerve edin, %25 kaporayı ödeyin ve ayrıntıları Ergin ile WhatsApp üzerinden netleştirin. Rezerve ettiğiniz kişi, size Çince rehberlik edecek kişidir. Turları Oligarch Tour düzenler, TÜRSAB belge no. 14998."] },
     ],
     ru: [
       { heading: 'Что Эргин ведёт на китайском', paras: ['Услуга на китайском языке охватывает опубликованные маршруты по Старому городу: собор Святой Софии примерно за 1 час, дворец Топкапы с гаремом примерно за 2 часа, цистерну Базилика примерно за 45 минут, Султанахмет и Ипподром, а также оба базара на одном маршруте. Эти остановки мы организуем внутри выбранного вами частного тура на 3 или 6 часов, а маршрут можно собрать и самостоятельно из тех же остановок. Туры на русском и французском это командная услуга, их ведут гиды, которых Эргин выбирает лично; на китайском ведёт сам Эргин.'] },
       { heading: 'Византийский и османский Стамбул, объяснённый на месте', paras: ['Территория Эргина это исторический полуостров, где византийский и османский Стамбул стоят на одних улицах. В соборе Святой Софии он читает мозаики и купол как византийскую церковь, ставшую османской мечетью. В Топкапы он проходит дворы в том порядке, в каком ими пользовались султаны, включая сокровищницу и гарем. Цистерна и Ипподром дополняют картину водоснабжения и общественной жизни Константинополя. За комментарием на китайском стоит именно эта экспертиза: имена, даты и истории, привязанные к тому, что перед вами.'] },
-      { heading: 'Цена, длительность, билеты и место встречи', paras: ['Гонорар гида берётся за частную группу, никогда с человека: выберите 3 часа за €180 или 6 часов за €235 за группу до 8 гостей. Входные билеты в гонорар не входят и указаны с человека на странице каждого тура: собор Святой Софии €25, дворец Топкапы ₺2 750, цистерна Базилика €40, везде с необязательной доплатой €2,50 за проход без очереди. Туры по Старому городу встречаются перед отелем Four Seasons, Tevkifhane Sk. No:1, Sultanahmet. В таблице ниже перечислены маршруты и отдельные продукты.'] },
+      { heading: 'Цена, длительность, билеты и место встречи', paras: [`Гонорар гида берётся за частную группу, никогда с человека: выберите 3 часа за €180 или 6 часов за €235 за группу до 8 гостей. Входные билеты в гонорар не входят и указаны с человека на странице каждого тура: собор Святой Софии €${T['hagia-sophia'].normal}, дворец Топкапы €${T.topkapi.normal}, цистерна Базилика €${T['basilica-cistern'].normal}, дворец Долмабахче €${T.dolmabahce.normal} (€${T.dolmabahce.fast} без очереди). Туры по Старому городу встречаются перед отелем Four Seasons, Tevkifhane Sk. No:1, Sultanahmet. В таблице ниже перечислены маршруты и отдельные продукты.`] },
       { heading: 'Как работает бронирование', paras: ['Выберите маршрут и забронируйте 3 или 6 часов на странице бронирования, внесите депозит 25% и уточните детали с Эргином в WhatsApp. Человек, которого вы бронируете, и будет вашим гидом на китайском. Туры организует Oligarch Tour, документ TÜRSAB № 14998.'] },
     ],
     fr: [
       { heading: "Ce qu'Ergin guide en chinois", paras: ["Le service en chinois couvre les parcours publiés de la vieille ville : Sainte-Sophie en environ 1 heure, le palais de Topkapi avec le Harem en environ 2 heures, la Citerne Basilique en environ 45 minutes, Sultanahmet et l'Hippodrome, et les deux bazars sur un même parcours. Nous organisons ces étapes dans la visite privée de 3 ou 6 heures que vous choisissez, et vous pouvez aussi composer votre route avec les mêmes étapes. Les visites en russe et en français sont un service d'équipe, menées par des guides qu'Ergin choisit personnellement ; le chinois, c'est Ergin lui-même."] },
       { heading: 'Istanbul byzantine et ottomane, expliquée sur place', paras: ["Le terrain d'Ergin est la péninsule historique, où l'Istanbul byzantine et ottomane se tiennent dans les mêmes rues. Dans Sainte-Sophie, il lit les mosaïques et la coupole comme une église byzantine devenue mosquée ottomane. À Topkapi, il parcourt les cours dans l'ordre où les sultans les utilisaient, trésor et Harem compris. La Citerne et l'Hippodrome complètent l'alimentation en eau et la vie publique de Constantinople. Voilà l'expertise derrière le commentaire en chinois : des noms, des dates et des récits liés à ce qui est devant vous."] },
-      { heading: 'Prix, durée, billets et point de rendez-vous', paras: ["Les honoraires du guide sont par groupe privé, jamais par personne : choisissez 3 heures pour €180 ou 6 heures pour €235 par groupe jusqu'à 8 personnes. Les billets d'entrée ne sont pas inclus dans les honoraires et sont indiqués par personne sur chaque page de visite : Sainte-Sophie €25, palais de Topkapi ₺2 750, Citerne Basilique €40, chacun avec un supplément coupe-file facultatif de €2,50. Les visites de la vieille ville se retrouvent devant l'hôtel Four Seasons, Tevkifhane Sk. No:1, Sultanahmet. Le tableau ci-dessous liste les parcours et les produits séparés."] },
+      { heading: 'Prix, durée, billets et point de rendez-vous', paras: [`Les honoraires du guide sont par groupe privé, jamais par personne : choisissez 3 heures pour €180 ou 6 heures pour €235 par groupe jusqu'à 8 personnes. Les billets d'entrée ne sont pas inclus dans les honoraires et sont indiqués par personne sur chaque page de visite : Sainte-Sophie €${T['hagia-sophia'].normal}, palais de Topkapi €${T.topkapi.normal}, Citerne Basilique €${T['basilica-cistern'].normal}, palais de Dolmabahçe €${T.dolmabahce.normal} (€${T.dolmabahce.fast} en coupe-file). Les visites de la vieille ville se retrouvent devant l'hôtel Four Seasons, Tevkifhane Sk. No:1, Sultanahmet. Le tableau ci-dessous liste les parcours et les produits séparés.`] },
       { heading: 'Comment réserver', paras: ["Choisissez votre parcours et réservez 3 ou 6 heures sur la page de réservation, payez l'acompte de 25 %, et confirmez les détails avec Ergin sur WhatsApp. La personne que vous réservez est celle qui vous guide en chinois. Les visites sont opérées par Oligarch Tour, document TÜRSAB n° 14998."] },
     ],
   },
@@ -1988,37 +1990,37 @@ export const CHINESE_GUIDE_PAGE: GuidePageDef = {
     en: [
       { q: 'Is there a Chinese-speaking guide in Istanbul?', a: 'Yes. Ergin Karakoyun, a licensed professional tourist guide with 32 years in Sultanahmet, guides personally in Chinese. Russian and French tours are led by guides he personally chooses.' },
       { q: 'How much does a private guide cost?', a: 'Guide fees are per private group of up to 8 guests, never per person: choose 3 hours for €180 or 6 hours for €235 per group. Entrance tickets are separate and listed per person on each tour page.' },
-      { q: 'Are entrance tickets included?', a: 'No. The guide fee covers guiding only. Tickets are per person: Hagia Sophia €25, Topkapi Palace ₺2,750, Basilica Cistern €40, with an optional skip-the-line premium of €2.50.' },
+      { q: 'Are entrance tickets included?', a: `No. The guide fee covers guiding only. Tickets are per person: Hagia Sophia €${T['hagia-sophia'].normal}, Topkapi Palace €${T.topkapi.normal}, Basilica Cistern €${T['basilica-cistern'].normal}, Dolmabahçe Palace €${T.dolmabahce.normal} (€${T.dolmabahce.fast} fast-track).` },
       { q: 'Where do we meet?', a: 'Old City tours meet in front of the Four Seasons Hotel, Tevkifhane Sk. No:1, Sultanahmet.' },
     ],
     de: [
       { q: 'Gibt es einen chinesischsprachigen Guide in Istanbul?', a: 'Ja. Ergin Karakoyun, lizenzierter Guide mit 32 Jahren in Sultanahmet, führt persönlich auf Chinesisch. Touren auf Russisch und Französisch leiten Guides, die er persönlich auswählt.' },
       { q: 'Was kostet ein privater Guide?', a: 'Die Guide-Gebühr gilt pro privater Gruppe bis 8 Gäste, nie pro Person: Wählen Sie 3 Stunden für €180 oder 6 Stunden für €235 pro Gruppe. Eintrittskarten kommen dazu und stehen pro Person auf jeder Tourenseite.' },
-      { q: 'Sind Eintrittskarten enthalten?', a: 'Nein. Die Gebühr deckt nur die Führung. Tickets pro Person: Hagia Sophia €25, Topkapi-Palast ₺2.750, Cisterna Basilica €40, mit optionalem Skip-the-Line-Aufpreis von €2,50.' },
+      { q: 'Sind Eintrittskarten enthalten?', a: `Nein. Die Gebühr deckt nur die Führung. Tickets pro Person: Hagia Sophia €${T['hagia-sophia'].normal}, Topkapi-Palast €${T.topkapi.normal}, Cisterna Basilica €${T['basilica-cistern'].normal}, Dolmabahçe-Palast €${T.dolmabahce.normal} (€${T.dolmabahce.fast} ohne Anstehen).` },
       { q: 'Wo treffen wir uns?', a: 'Touren in der Altstadt treffen sich vor dem Four Seasons Hotel, Tevkifhane Sk. Nr. 1, Sultanahmet.' },
     ],
     zh: [
       { q: '伊斯坦布尔有中文导游吗？', a: '有。Ergin Karakoyun 是持证专业导游，在苏丹艾哈迈德区带团 32 年，本人提供中文讲解。俄语和法语行程由他亲自挑选的导游带领。' },
       { q: '私人导游多少钱？', a: '导游费按私人团收取，最多 8 人，从不按人头收：请选择 3 小时 €180 或 6 小时 €235，按组收费。门票另计，在每条行程页按人列明。' },
-      { q: '门票包含在内吗？', a: '不包含。导游费只含讲解。门票按人收取：圣索菲亚 €25，托普卡帕宫 ₺2,750，地下水宫 €40，可选免排队加价 €2.50。' },
+      { q: '门票包含在内吗？', a: `不包含。导游费只含讲解。门票按人收取：圣索菲亚 €${T['hagia-sophia'].normal}，托普卡帕宫 €${T.topkapi.normal}，地下水宫 €${T['basilica-cistern'].normal}，多尔玛巴赫切宫 €${T.dolmabahce.normal}（免排队 €${T.dolmabahce.fast}）。` },
       { q: '在哪里集合？', a: '老城行程在四季酒店门前集合，地址 Tevkifhane Sk. No:1, Sultanahmet。' },
     ],
     tr: [
       { q: "İstanbul'da Çince konuşan rehber var mı?", a: "Var. Lisanslı profesyonel turist rehberi Ergin Karakoyun, Sultanahmet'te 32 yıldır çalışır ve bizzat Çince rehberlik yapar. Rusça ve Fransızca turları bizzat seçtiği rehberler yapar." },
       { q: 'Özel rehber ne kadar?', a: "Rehber ücreti 8 kişiye kadar özel grup başınadır, asla kişi başı değildir: grup başına 3 saat €180 veya 6 saat €235 seçin. Giriş biletleri ayrıdır ve her tur sayfasında kişi başı yazılır." },
-      { q: 'Giriş biletleri dahil mi?', a: "Hayır. Ücret yalnızca rehberliği kapsar. Biletler kişi başıdır: Ayasofya €25, Topkapı Sarayı ₺2.750, Yerebatan Sarnıcı €40, isteğe bağlı sıra atlama farkı €2,50." },
+      { q: 'Giriş biletleri dahil mi?', a: `Hayır. Ücret yalnızca rehberliği kapsar. Biletler kişi başıdır: Ayasofya €${T['hagia-sophia'].normal}, Topkapı Sarayı €${T.topkapi.normal}, Yerebatan Sarnıcı €${T['basilica-cistern'].normal}, Dolmabahçe Sarayı €${T.dolmabahce.normal} (hızlı giriş €${T.dolmabahce.fast}).` },
       { q: 'Nerede buluşuyoruz?', a: "Eski Şehir turları Four Seasons Hotel önünde buluşur, Tevkifhane Sk. No:1, Sultanahmet." },
     ],
     ru: [
       { q: 'Есть ли в Стамбуле гид, говорящий по-китайски?', a: 'Да. Эргин Каракоюн, лицензированный профессиональный гид с 32 годами работы в Султанахмете, лично ведёт экскурсии на китайском. Туры на русском и французском ведут гиды, которых он выбирает лично.' },
       { q: 'Сколько стоит частный гид?', a: 'Гонорар берётся за частную группу до 8 гостей, никогда с человека: выберите 3 часа за €180 или 6 часов за €235 за группу. Входные билеты оплачиваются отдельно и указаны с человека на странице каждого тура.' },
-      { q: 'Входные билеты включены?', a: 'Нет. Гонорар покрывает только работу гида. Билеты с человека: собор Святой Софии €25, дворец Топкапы ₺2 750, цистерна Базилика €40, с необязательной доплатой €2,50 за проход без очереди.' },
+      { q: 'Входные билеты включены?', a: `Нет. Гонорар покрывает только работу гида. Билеты с человека: собор Святой Софии €${T['hagia-sophia'].normal}, дворец Топкапы €${T.topkapi.normal}, цистерна Базилика €${T['basilica-cistern'].normal}, дворец Долмабахче €${T.dolmabahce.normal} (€${T.dolmabahce.fast} без очереди).` },
       { q: 'Где мы встречаемся?', a: 'Туры по Старому городу встречаются перед отелем Four Seasons, Tevkifhane Sk. No:1, Sultanahmet.' },
     ],
     fr: [
       { q: 'Y a-t-il un guide sinophone à Istanbul ?', a: "Oui. Ergin Karakoyun, guide touristique professionnel agréé avec 32 ans à Sultanahmet, guide personnellement en chinois. Les visites en russe et en français sont menées par des guides qu'il choisit personnellement." },
       { q: 'Combien coûte un guide privé ?', a: "Les honoraires sont par groupe privé jusqu'à 8 personnes, jamais par personne : choisissez 3 heures pour €180 ou 6 heures pour €235 par groupe. Les billets d'entrée sont séparés et indiqués par personne sur chaque page de visite." },
-      { q: 'Les billets d’entrée sont-ils inclus ?', a: "Non. Les honoraires couvrent le guidage uniquement. Billets par personne : Sainte-Sophie €25, palais de Topkapi ₺2 750, Citerne Basilique €40, avec un supplément coupe-file facultatif de €2,50." },
+      { q: 'Les billets d’entrée sont-ils inclus ?', a: `Non. Les honoraires couvrent le guidage uniquement. Billets par personne : Sainte-Sophie €${T['hagia-sophia'].normal}, palais de Topkapi €${T.topkapi.normal}, Citerne Basilique €${T['basilica-cistern'].normal}, palais de Dolmabahçe €${T.dolmabahce.normal} (€${T.dolmabahce.fast} en coupe-file).` },
       { q: 'Où nous retrouvons-nous ?', a: "Les visites de la vieille ville se retrouvent devant l'hôtel Four Seasons, Tevkifhane Sk. No:1, Sultanahmet." },
     ],
   },

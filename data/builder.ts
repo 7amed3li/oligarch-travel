@@ -109,7 +109,7 @@ export const ATTRACTIONS: BuilderAttraction[] = [
     minutes: 120,
     countsToTime: true,
     kind: 'ticket',
-    ticket: { normal: 55, fast: 57.5 },
+    ticket: { normal: 60, fast: 70 },
     lat: 41.0115,
     lng: 28.9833,
     content: {

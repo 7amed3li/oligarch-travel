@@ -51,7 +51,7 @@ export async function PUT(req: NextRequest) {
         const it: any = inc.ticket || {};
         out.ticket = {
           amount: num(it.amount ?? t.ticket.amount, t.id + '.ticket.amount'),
-          currency: t.ticket.currency,
+          currency: ['EUR', 'TRY'].includes(it.currency) ? it.currency : t.ticket.currency,
           premium: num(it.premium ?? t.ticket.premium, t.id + '.ticket.premium'),
         };
       }
@@ -69,6 +69,15 @@ export async function PUT(req: NextRequest) {
             '3': num(body.builder?.guideFees?.['3'] ?? current.builder.guideFees['3'], 'builder.guideFees.3'),
             '6': num(body.builder?.guideFees?.['6'] ?? current.builder.guideFees['6'], 'builder.guideFees.6'),
           },
+          attractionTickets: Object.fromEntries(
+            Object.entries(current.builder.attractionTickets || {}).map(([id, ticket]) => [
+              id,
+              {
+                normal: num(body.builder?.attractionTickets?.[id]?.normal ?? ticket.normal, 'builder.attractionTickets.' + id + '.normal'),
+                fast: num(body.builder?.attractionTickets?.[id]?.fast ?? ticket.fast, 'builder.attractionTickets.' + id + '.fast'),
+              },
+            ]),
+          ),
         }
       : current.builder;
     const saved = savePrices({ ...current, builder, tours, depositPercent });

@@ -138,7 +138,7 @@ export function fmtMoney(currency: string, n: number): string {
 
 // What one ticket costs per person, shown as a breakdown so the ticket's
 // own price is always visible (Ergin, 2026-11-20): "€25 + €2.50" or
-// "₺2,750 + €2.50" (ticket price + skip-the-line premium).
+// "€60 + €10" (ticket price + skip-the-line premium).
 export function ticketPerPersonDisplay(tp: TourPrice): string {
   if (!tp.ticket) return '';
   const t = tp.ticket;
@@ -199,7 +199,7 @@ export function displayTotals(
 
 
 // Total entrance-ticket cost for a whole group, auto-calculated from the
-// guest count: "₺8,250" — the ticket itself only; the skip-the-line
+// guest count: "€180" — the ticket itself only; the skip-the-line
 // upgrade is a separate line (separate checkbox).
 export function ticketGroupTotalDisplay(tp: TourPrice, people: number): string {
   if (!tp.ticket || people < 1) return '';

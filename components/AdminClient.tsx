@@ -28,6 +28,13 @@ function AdmField({
   );
 }
 
+const ATTRACTION_TICKET_LABELS: Record<string, string> = {
+  topkapi: 'Topkapı Palace',
+  'hagia-sophia': 'Hagia Sophia',
+  'basilica-cistern': 'Basilica Cistern',
+  dolmabahce: 'Dolmabahçe Palace',
+};
+
 export default function AdminClient() {
   const [cfg, setCfg] = useState<PriceConfig | null>(null);
   const [status, setStatus] = useState('');
@@ -63,6 +70,25 @@ export default function AdminClient() {
               guideFees: {
                 ...prev.builder.guideFees,
                 [hours]: value === '' ? 0 : Number(value),
+              },
+            },
+          }
+        : prev,
+    );
+
+  const setAttractionTicket = (id: string, field: 'normal' | 'fast', value: string) =>
+    setCfg((prev) =>
+      prev?.builder
+        ? {
+            ...prev,
+            builder: {
+              ...prev.builder,
+              attractionTickets: {
+                ...prev.builder.attractionTickets,
+                [id]: {
+                  ...prev.builder.attractionTickets[id],
+                  [field]: value === '' ? 0 : Number(value),
+                },
               },
             },
           }
@@ -159,6 +185,23 @@ export default function AdminClient() {
                       onChange={(e) => setGuideFee('6', e.target.value)}
                     />
                   </AdmField>
+                </article>
+              ) : null}
+              {cfg.builder?.attractionTickets ? (
+                <article className="adm-card">
+                  <h3 className="adm-card-title">Attraction tickets</h3>
+                  <p className="adm-card-cur">EUR per person. Normal and fast-track prices used by the builder and guide pages.</p>
+                  {Object.entries(cfg.builder.attractionTickets).map(([id, ticket]) => (
+                    <div key={id}>
+                      <p className="adm-card-cur">{ATTRACTION_TICKET_LABELS[id] || id}</p>
+                      <AdmField id={`att-${id}-normal`} label="Normal ticket" suffix="EUR">
+                        <input className="adm-input" type="number" inputMode="decimal" step="0.01" min="0" value={ticket.normal} onChange={(e) => setAttractionTicket(id, 'normal', e.target.value)} />
+                      </AdmField>
+                      <AdmField id={`att-${id}-fast`} label="Fast-track ticket" suffix="EUR">
+                        <input className="adm-input" type="number" inputMode="decimal" step="0.01" min="0" value={ticket.fast} onChange={(e) => setAttractionTicket(id, 'fast', e.target.value)} />
+                      </AdmField>
+                    </div>
+                  ))}
                 </article>
               ) : null}
               {cfg.tours.map((t) => (
