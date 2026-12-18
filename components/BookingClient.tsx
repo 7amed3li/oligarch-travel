@@ -77,7 +77,7 @@ export default function BookingClient({
   const [contactError, setContactError] = useState(false);
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
-  const [country, setCountry] = useState(DIAL_CODES[0]);
+  const [country, setCountry] = useState(() => DIAL_CODES.find((c) => c.dial === ({ de: '+49', fr: '+33', ru: '+7', zh: '+86' } as Record<string, string>)[locale]) || DIAL_CODES[0]);
   const [ccOpen, setCcOpen] = useState(false);
   const [ccQuery, setCcQuery] = useState('');
   const ccRef = useRef<HTMLDivElement>(null);

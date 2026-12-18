@@ -126,6 +126,16 @@ const PAGE_COPY: Record<
   }
 };
 
+
+const GUIDE_META_DESC: Record<Locale, string> = {
+  en: 'Licensed Istanbul guide Ergin Karakoyun: private tour 3 hours \u20ac180 or 6 hours \u20ac235 per group of up to 8. Sultanahmet specialist, book direct on WhatsApp.',
+  de: 'Lizenzierter Istanbul-Reisef\u00fchrer Ergin Karakoyun: private Tour 3 Stunden 180 \u20ac oder 6 Stunden 235 \u20ac pro Gruppe bis 8 Personen. Sultanahmet-Spezialist, direkt per WhatsApp buchen.',
+  zh: '\u4f0a\u65af\u5766\u5e03\u5c14\u6301\u8bc1\u5bfc\u6e38 Ergin Karakoyun:\u79c1\u4eba\u884c\u7a0b 3 \u5c0f\u65f6 \u20ac180,6 \u5c0f\u65f6 \u20ac235,\u6bcf\u7ec4\u6700\u591a 8 \u4eba\u3002\u82cf\u4e39\u963f\u54c8\u8fc8\u5fb7\u8001\u57ce\u4e13\u5bb6,WhatsApp \u76f4\u63a5\u9884\u8ba2\u3002',
+  tr: 'Kokartl\u0131 \u0130stanbul rehberi Ergin Karakoyun: \u00f6zel tur 3 saat 180 \u20ac, 6 saat 235 \u20ac, en fazla 8 ki\u015filik grup i\u00e7in. Sultanahmet uzman\u0131, WhatsApp ile do\u011frudan rezervasyon.',
+  ru: '\u041b\u0438\u0446\u0435\u043d\u0437\u0438\u0440\u043e\u0432\u0430\u043d\u043d\u044b\u0439 \u0433\u0438\u0434 \u0432 \u0421\u0442\u0430\u043c\u0431\u0443\u043b\u0435 \u042d\u0440\u0433\u0438\u043d \u041a\u0430\u0440\u0430\u043a\u043e\u044e\u043d: \u0447\u0430\u0441\u0442\u043d\u044b\u0439 \u0442\u0443\u0440 3 \u0447\u0430\u0441\u0430 180 \u20ac \u0438\u043b\u0438 6 \u0447\u0430\u0441\u043e\u0432 235 \u20ac \u0437\u0430 \u0433\u0440\u0443\u043f\u043f\u0443 \u0434\u043e 8 \u0433\u043e\u0441\u0442\u0435\u0439. \u0421\u0443\u043b\u0442\u0430\u043d\u0430\u0445\u043c\u0435\u0442, \u0431\u0440\u043e\u043d\u044c \u043d\u0430\u043f\u0440\u044f\u043c\u0443\u044e \u0432 WhatsApp.',
+  fr: 'Guide officiel \u00e0 Istanbul, Ergin Karakoyun : visite priv\u00e9e 3 heures 180 \u20ac ou 6 heures 235 \u20ac par groupe de 8 maximum. Sp\u00e9cialiste de Sultanahmet, r\u00e9servation directe sur WhatsApp.',
+};
+
 export async function generateMetadata({
   params,
 }: {
@@ -144,11 +154,11 @@ export async function generateMetadata({
       ru: 'Лицензированный гид в Стамбуле, Султанахмет: Эргин Каракоюн | BYZIST',
       fr: 'Guide officiel à Istanbul, Sultanahmet : Ergin Karakoyun | BYZIST',
     }[loc],
-    description: u.about_paras[0],
+    description: GUIDE_META_DESC[loc],
     alternates: altFor('/guide', loc),
     openGraph: { ...ogLocale(loc),
       title: u.about_title,
-      description: u.about_paras[0],
+      description: GUIDE_META_DESC[loc],
       url: `/${loc}/guide`,
       siteName: 'BYZIST',
       type: 'website',

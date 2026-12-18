@@ -167,7 +167,7 @@ export default function Header({
               ))}
             </div>
           </details>
-          <Link className="cart-link" href={`${base}/booking`} onClick={() => setMobileMenuOpen(false)}>
+          <Link className="cart-link" href={count > 0 ? `${base}/booking` : `${base}#builder`} onClick={() => setMobileMenuOpen(false)}>
             {u.booking}
             {count > 0 ? ` (${count})` : ''}
           </Link>

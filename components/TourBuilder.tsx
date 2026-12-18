@@ -218,7 +218,7 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
   const [pendingTier, setPendingTier] = useState<'standard' | 'vip'>('standard');
   const [name, setName] = useState('');
   const [surname, setSurname] = useState('');
-  const [dial, setDial] = useState('+90');
+  const [dial, setDial] = useState(({ de: '+49', fr: '+33', ru: '+7', zh: '+86' } as Record<string, string>)[locale] || '+90');
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
   const [requests, setRequests] = useState('');

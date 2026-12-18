@@ -63,7 +63,6 @@ export function travelAgencyNode() {
     '@type': 'TravelAgency',
     '@id': AGENCY_ID,
     name: 'BYZIST',
-    legalName: 'Oligarch Tour',
     url: `${SITE_URL}/`,
     // Wave 2 (theme 2, brand entity): Google's Organization doc says the
     // logo property influences which logo Search shows for the brand, and
