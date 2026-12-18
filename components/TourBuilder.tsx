@@ -10,6 +10,8 @@ import {
   GUIDE_FEES,
   START_POINT,
   TOUR_EXTRAS,
+  extraApplies,
+  YACHT_DEPARTURE,
   attractionById,
   builderTotals,
   type TicketKind,
@@ -891,6 +893,12 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
         L.push(`${i + 1}. ${en.name}, Free`);
       }
     });
+    if (lines.some((l) => l.a.kind === 'group')) {
+      L.push(plan.yachtDeparture === 'hotel' || extras['yacht-hotel-pickup']
+        ? 'Yacht departure: the yacht picks the guest up at their hotel on the water (+' + fmtMoney('EUR', TOUR_EXTRAS.find((e) => e.id === 'yacht-hotel-pickup')?.price ?? 50) + ' / group).'
+        : 'Yacht departure: Cibali, Kadir Has Üniversitesi, Haliç. Map: ' + YACHT_DEPARTURE.maps);
+      if (extras['yacht-guide']) L.push('Yacht extra: guide joins the yacht tour (+' + fmtMoney('EUR', TOUR_EXTRAS.find((e) => e.id === 'yacht-guide')?.price ?? 100) + ' / group).');
+    }
     L.push('', `Estimated total: ${fmtMoney('EUR', total)}`);
     L.push(
       `Deposit to confirm (${prices.depositPercent}%): ${fmtMoney('EUR', Math.round(total * prices.depositPercent) / 100)}`,
@@ -1281,7 +1289,7 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
               <span>{u.tickets_total_label}</span>
               <span className="tb-line-amt">{fmtMoney('EUR', ticketsFeeTotal)}</span>
             </div>
-            {TOUR_EXTRAS.filter((ex) => ex.available !== false && extras[ex.id]).map((ex) => (
+            {TOUR_EXTRAS.filter((ex) => extraApplies(ex, sel) && extras[ex.id]).map((ex) => (
               <div className="tb-line" key={ex.id}>
                 <span>{ex.id === 'hotel-pickup' ? u.hotel_line : u[ex.titleKey]}</span>
                 <span className="tb-line-right">
@@ -1509,7 +1517,7 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
         <span>{u.tickets_total_label}</span>
         <span className="tb-line-amt">{fmtMoney('EUR', ticketsFeeTotal)}</span>
       </div>
-      {TOUR_EXTRAS.filter((ex) => ex.available !== false && extras[ex.id]).map((ex) => (
+      {TOUR_EXTRAS.filter((ex) => extraApplies(ex, sel) && extras[ex.id]).map((ex) => (
         <div className="tb-line" key={ex.id}>
           <span>{ex.id === 'hotel-pickup' ? u.hotel_line : u[ex.titleKey]}</span>
           <span className="tb-line-amt">{fmtMoney('EUR', ex.price)}</span>
@@ -1794,7 +1802,7 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
                 <span>{u.tickets_total_label}</span>
                 <span className="tb-line-amt">{fmtMoney('EUR', ticketsFeeTotal)}</span>
               </div>
-              {TOUR_EXTRAS.filter((ex) => ex.available !== false && extras[ex.id]).map((ex) => (
+              {TOUR_EXTRAS.filter((ex) => extraApplies(ex, sel) && extras[ex.id]).map((ex) => (
                 <div className="tb-line" key={ex.id}>
                   <span>{ex.id === 'hotel-pickup' ? u.hotel_line : u[ex.titleKey]}</span>
                   <span className="tb-line-amt">{fmtMoney('EUR', ex.price)}</span>
@@ -2199,10 +2207,26 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
                 list is data (TOUR_EXTRAS); ticking the hotel extra
                 reveals the hotel fields under its row and adds its
                 price to every total. */}
+            {sel.some((s) => s.id === 'bosphorus' || s.id === 'bosphorus-vip') && (
+              <div className="tb-extras" id="tb-yacht-departure">
+                <span className="tb-field-label">{u.yacht_departure_title}</span>
+                <div className="tb-ticket-opts">
+                  <label className={`tb-ticket-opt${plan.yachtDeparture !== 'hotel' ? ' on' : ''}`}>
+                    <input type="radio" name="yacht-departure" checked={plan.yachtDeparture !== 'hotel'} onChange={() => setPlan({ yachtDeparture: 'cibali', extras: { ...extras, 'yacht-hotel-pickup': false } })} />
+                    <span className="tb-ticket-name">{u.yacht_departure_cibali}</span>
+                    <a href={YACHT_DEPARTURE.maps} target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()}>Google Maps</a>
+                  </label>
+                  <label className={`tb-ticket-opt${plan.yachtDeparture === 'hotel' ? ' on' : ''}`}>
+                    <input type="radio" name="yacht-departure" checked={plan.yachtDeparture === 'hotel'} onChange={() => setPlan({ yachtDeparture: 'hotel', extras: { ...extras, 'yacht-hotel-pickup': true } })} />
+                    <span className="tb-ticket-name">{u.yacht_departure_hotel}</span>
+                  </label>
+                </div>
+              </div>
+            )}
             <div className="tb-extras" id="tb-extras">
               <span className="tb-field-label">{u.extras_title}</span>
               <div className="tb-ticket-opts">
-                {TOUR_EXTRAS.filter((ex) => ex.available !== false).map((ex) => {
+                {TOUR_EXTRAS.filter((ex) => extraApplies(ex, sel)).map((ex) => {
                   const on = !!extras[ex.id];
                   return (
                     <div key={ex.id}>

@@ -12,6 +12,7 @@ import {
   GUIDE_FEES,
   START_POINT,
   TOUR_EXTRAS,
+  extraApplies,
   builderTotals,
 } from '@/data/builder';
 import {
@@ -233,6 +234,10 @@ export default function BookingClient({
       if (!tp || !en) return;
       L.push(`${i + 1}. ${en.name}`);
       if (it.tier) L.push(`   Yacht: ${it.tier === 'luxury' ? 'Luxury (drinks included)' : 'Standard'}`);
+      if (it.tourId === 'bosphorus-yacht') {
+        L.push(it.yachtHotelPickup ? '   Yacht departure: the yacht picks the guest up at their hotel on the water (+' + fmtMoney('EUR', TOUR_EXTRAS.find((e) => e.id === 'yacht-hotel-pickup')?.price ?? 50) + ' / group).' : '   Yacht departure: Cibali, Kadir Has Üniversitesi, Haliç. Map: https://maps.app.goo.gl/rtrEtwKDpP1rraF18');
+        if (it.yachtGuide) L.push('   Yacht extra: guide joins the yacht tour (+' + fmtMoney('EUR', TOUR_EXTRAS.find((e) => e.id === 'yacht-guide')?.price ?? 100) + ' / group).');
+      }
       L.push(`   Date: ${it.date || '-'} · Guests: ${it.people}`);
       if (tp.ticket && it.ticket) {
         L.push(
@@ -273,6 +278,10 @@ export default function BookingClient({
           L.push(`   ${i + 1}. ${en.name}, Free`);
         }
       });
+      if (pt.lines.some((l) => l.a.kind === 'group')) {
+        L.push(plan.yachtDeparture === 'hotel' || plan.extras['yacht-hotel-pickup'] ? '   Yacht departure: the yacht picks the guest up at their hotel on the water (+' + fmtMoney('EUR', TOUR_EXTRAS.find((e) => e.id === 'yacht-hotel-pickup')?.price ?? 50) + ' / group).' : '   Yacht departure: Cibali, Kadir Has Üniversitesi, Haliç. Map: https://maps.app.goo.gl/rtrEtwKDpP1rraF18');
+        if (plan.extras['yacht-guide']) L.push('   Yacht extra: guide joins the yacht tour (+' + fmtMoney('EUR', TOUR_EXTRAS.find((e) => e.id === 'yacht-guide')?.price ?? 100) + ' / group).');
+      }
       if (planHotelOn && planHotel) {
         L.push(`   Tour extra: meet your guide at your hotel (+${fmtMoney('EUR', planHotel.price)} / group)`);
       }
@@ -563,7 +572,7 @@ export default function BookingClient({
                   never rendered. */}
               <div className="bk-extras" id="bk-extras">
                 <span className="bk-extras-title">{bu.extras_title}</span>
-                {TOUR_EXTRAS.filter((ex) => ex.available !== false).map((ex) => {
+                {TOUR_EXTRAS.filter((ex) => extraApplies(ex, plan.sel)).map((ex) => {
                   const on = !!plan.extras[ex.id];
                   return (
                     <div key={ex.id}>

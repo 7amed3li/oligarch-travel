@@ -32,6 +32,7 @@ export interface BuilderPrices {
   foodPackage: number;
   attractionTickets: Record<string, { normal: number; fast: number }>;
   groupPrices: Record<string, number>;
+  yachtExtras?: { guideOnBoard: number; hotelPickup: number };
 }
 export interface PriceConfig {
   builder?: BuilderPrices;

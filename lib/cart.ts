@@ -1,6 +1,8 @@
 import type { TourPrice } from './prices';
 import type { Locale } from '@/data/tours';
 import { isRouteTour, routePriceText, type GuideFees } from './routePricing';
+import pricesJson from '@/data/prices.json';
+const YACHT_EXTRAS = (pricesJson as any).builder?.yachtExtras ?? { guideOnBoard: 100, hotelPickup: 50 };
 
 // Pure cart math — shared by client components and tests.
 // Separate products (yacht, handicrafts) keep their own cart lines.
@@ -16,6 +18,8 @@ export interface CartItem {
   skip?: boolean; // skip-the-line upgrade on the tickets (+€2.50 pp), separate checkbox (Ergin, 2026-11-20)
   tier?: 'standard' | 'luxury'; // yacht only
   foodPkg?: boolean; // food tour only: the €49 pp tasting package (Ergin, 2026-12-05)
+  yachtGuide?: boolean; // yacht only: guide joins on board (Ergin, 2026-12-18)
+  yachtHotelPickup?: boolean; // yacht only: yacht collects guest at hotel
 }
 
 // One basket (Ergin, 2026-12-05): the tour builder's day plan lives in
@@ -43,6 +47,7 @@ export interface BuilderPlan {
   hotelLng?: number | null;
   foodPkg: boolean; // tasting package on the food-tour block in `sel`
   guideOnly?: boolean; // agency / own programme: places and tickets skipped
+  yachtDeparture?: 'cibali' | 'hotel'; // yacht departure choice
 }
 export const EMPTY_PLAN: BuilderPlan = {
   duration: 3,
@@ -72,6 +77,10 @@ export function lineComponents(tp: TourPrice, it: CartItem): Record<string, numb
   if (!isRouteTour(tp.id)) {
     const group = it.tier === 'luxury' && tp.luxuryGroup ? tp.luxuryGroup : tp.perGroup;
     add(tp.currency, group + tp.perPerson * it.people);
+    if (tp.id === 'bosphorus-yacht') {
+      if (it.yachtGuide) add('EUR', YACHT_EXTRAS.guideOnBoard);
+      if (it.yachtHotelPickup) add('EUR', YACHT_EXTRAS.hotelPickup);
+    }
   }
   if (it.ticket && tp.ticket) {
     add(tp.ticket.currency, tp.ticket.amount * it.people);

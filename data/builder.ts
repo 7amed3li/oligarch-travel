@@ -13,6 +13,15 @@ const BP = (pricesJson as any).builder;
 export const GUIDE_FEES: Record<number, number> = { 3: BP.guideFees['3'], 6: BP.guideFees['6'] };
 export const HOTEL_FEE = BP.hotelFee;
 export const CAR_FROM = BP.carFrom;
+// Bosphorus yacht extras (Ergin, 2026-12-18): guide joins the yacht
+// tour, and the yacht itself collects the guest at their hotel.
+// EUR per group, from prices.json builder.yachtExtras.
+export const YACHT_GUIDE_FEE = BP.yachtExtras?.guideOnBoard ?? 100;
+export const YACHT_HOTEL_PICKUP_FEE = BP.yachtExtras?.hotelPickup ?? 50;
+export const YACHT_DEPARTURE = {
+  name: 'Cibali, Kadir Has Üniversitesi, Haliç',
+  maps: 'https://maps.app.goo.gl/rtrEtwKDpP1rraF18',
+};
 
 // Food tour (Ergin, 2026-12-05): a 3-HOUR BLOCK of the guide's
 // hours, not a priced product. It takes 3 hours inside the chosen service (Ergin, 2026-12-11). Guiding is paid through
@@ -41,6 +50,7 @@ export interface TourExtra {
   // available === false is NOT rendered anywhere; it exists in the
   // data so the extra can be switched on later without new code.
   available?: boolean;
+  requiresYacht?: boolean; // only offered/counted with a yacht selected
 }
 
 export const TOUR_EXTRAS: TourExtra[] = [
@@ -60,7 +70,28 @@ export const TOUR_EXTRAS: TourExtra[] = [
     descKeys: ['car_line'],
     available: true,
   },
+  {
+    id: 'yacht-guide',
+    price: YACHT_GUIDE_FEE,
+    titleKey: 'yacht_guide_title',
+    descKeys: ['yacht_guide_desc'],
+    available: true,
+    requiresYacht: true,
+  },
+  {
+    id: 'yacht-hotel-pickup',
+    price: YACHT_HOTEL_PICKUP_FEE,
+    titleKey: 'yacht_hotel_title',
+    descKeys: ['yacht_hotel_desc'],
+    available: true,
+    requiresYacht: true,
+  },
 ];
+export function extraApplies(ex: TourExtra, sel: BuilderSelLike[]): boolean {
+  if (ex.available === false) return false;
+  if (!ex.requiresYacht) return true;
+  return sel.some((s) => s.id === 'bosphorus' || s.id === 'bosphorus-vip');
+}
 // Four Seasons Hotel Istanbul at Sultanahmet — the standard start point.
 export const START_POINT = { lat: 41.0065, lng: 28.9802 };
 
@@ -1031,36 +1062,36 @@ export const ATTRACTIONS: BuilderAttraction[] = [
       en: {
         name: 'Bosphorus Private Yacht Tour',
         short: 'Cruise between two continents on your own private yacht.',
-        full: 'Two hours on a private yacht, for your group only: palaces, fortresses and wooden waterfront mansions pass on both the European and Asian shores. The classic way to see Istanbul from the water, and the perfect finish to a day in the Old City.',
+        full: 'Two hours on a private yacht, for your group only: palaces, fortresses and wooden waterfront mansions pass on both the European and Asian shores. For executives and corporate teams in Istanbul for work or a congress, it is a high-quality cultural break between meetings that does not tire you out: a flexible private route, departure from Cibali on the Golden Horn, or the yacht can collect you at your hotel on the water. Your guide can join on board as an extra.',
         discover: 'The Bosphorus is the waterway between Europe and Asia. On a private yacht you pass palaces, old wooden houses and two great bridges, with the Old City behind you. Two hours on the water shows you a completely different Istanbul.',
       },
       de: {
         name: 'Private Bosporus-Yachttour',
         short: 'Auf Ihrer eigenen Yacht zwischen zwei Kontinenten.',
-        full: 'Zwei Stunden auf einer privaten Yacht, nur für Ihre Gruppe: Paläste, Festungen und hölzerne Ufervillen ziehen an den europäischen und asiatischen Ufern vorbei. So sieht man Istanbul vom Wasser, und ein Tag in der Altstadt endet kaum besser.',
+        full: 'Zwei Stunden auf einer privaten Yacht, nur für Ihre Gruppe: Paläste, Festungen und hölzerne Ufervillen ziehen an den europäischen und asiatischen Ufern vorbei. Für Führungskräfte und Firmenteams, die für Arbeit oder einen Kongress in Istanbul sind, ist es eine hochwertige kulturelle Pause zwischen Terminen, die nicht anstrengt: flexible private Route, Abfahrt in Cibali am Goldenen Horn, oder die Yacht holt Sie an Ihrem Hotel am Wasser ab. Ihr Guide kann als Extra mit an Bord kommen.',
         discover: 'Der Bosporus ist die Wasserstraße zwischen Europa und Asien. Auf einer privaten Yacht fahren Sie an Palästen, alten Holzhäusern und zwei großen Brücken vorbei, die Altstadt hinter sich. Zwei Stunden auf dem Wasser, und Sie sehen ein ganz anderes Istanbul.',
       },
       zh: {
         name: '博斯普鲁斯私人游艇之旅',
         short: '坐自己的私人游艇，在两大洲之间航行。',
-        full: '两小时私人游艇，只带您的团。欧亚两岸的宫殿、城堡和水边木屋会一座座经过。这是从水上看伊斯坦布尔的经典方式，也适合给老城一日游收尾。',
+        full: '两小时私人游艇，只带您的团。欧亚两岸的宫殿、城堡和水边木屋会一座座经过。对于因工作或会议来到伊斯坦布尔的高管和企业团队，这是会议之间高质量又不累的文化体验：路线灵活，从金角湾 Cibali 出发，游艇也可以到您临水的酒店接您。导游可作为附加服务随船同行。',
         discover: '博斯普鲁斯海峡是欧洲和亚洲之间的水道。坐私人游艇，您会经过宫殿、老木屋和两座大桥，老城在身后。在水上待两个小时，您会看到一个不一样的伊斯坦布尔。',
       },
       tr: {
         name: 'Özel Boğaz Yat Turu',
         short: 'Kendi özel yatınızla iki kıta arasında gezinin.',
-        full: 'Sadece grubunuza özel bir yatta iki saat: Avrupa ve Asya kıyılarında saraylar, kaleler ve ahşap yalılar önünüzden geçer. İstanbul’u sudan görmenin klasik yoludur; Eski Şehir’de geçen bir günün de en iyi kapanışı.',
+        full: 'Sadece grubunuza özel bir yatta iki saat: Avrupa ve Asya kıyılarında saraylar, kaleler ve ahşap yalılar önünüzden geçer. İş veya kongre için İstanbul’da olan yöneticiler ve kurumsal ekipler için toplantı aralarında yüksek kaliteli ama yormayan bir kültür deneyimidir: esnek özel rota, Haliç Cibali’den kalkış veya tekne deniz kenarındaki otelinizden sizi alır. Rehberiniz ek hizmet olarak tura katılabilir.',
         discover: 'Boğaz, Avrupa ile Asya arasındaki su yoludur. Özel bir yatla sarayların, eski ahşap evlerin ve iki büyük köprünün önünden geçersiniz, Eski Şehir arkanızda kalır. İki saat suda geçirin, İstanbul’u bir de böyle görün.',
       },
       ru: {
        "discover": "Босфор: пролив между Европой и Азией. На частной яхте вы пройдёте мимо дворцов, старых деревянных домов и двух больших мостов, а Старый город останется позади. Два часа на воде покажут вам совсем другой Стамбул.",
-       "full": "Два часа на частной яхте только для вашей группы: дворцы, крепости и деревянные особняки на европейском и азиатском берегах. Классический способ увидеть Стамбул с воды и отличное завершение дня в Старом городе.",
+       "full": "Два часа на частной яхте только для вашей группы: дворцы, крепости и деревянные особняки на европейском и азиатском берегах. Для руководителей и корпоративных команд, приехавших в Стамбул по работе или на конгресс, это качественный культурный перерыв между встречами без усталости: гибкий частный маршрут, отправление из Джибали на Золотом Роге, или яхта заберёт вас из отеля у воды. Гид может присоединиться как дополнительная услуга.",
        "name": "Частный тур на яхте по Босфору",
        "short": "Поездка между двумя континентами на собственной частной яхте."
       },
       "fr": {
        "discover": "Le Bosphore est la voie d'eau entre l'Europe et l'Asie. Sur un yacht privé, vous passez devant des palais, de vieilles maisons en bois et deux grands ponts, avec la vieille ville derrière vous. Deux heures sur l'eau vous montrent un Istanbul complètement différent.",
-       "full": "Deux heures sur un yacht privé, pour votre groupe uniquement : palais, forteresses et demeures en bois au bord de l'eau défilent sur les rives européenne et asiatique. La façon classique de voir Istanbul depuis l'eau, et la fin parfaite d'une journée dans la vieille ville.",
+       "full": "Deux heures sur un yacht privé, pour votre groupe uniquement : palais, forteresses et demeures en bois au bord de l'eau défilent sur les rives européenne et asiatique. Pour les dirigeants et les équipes d'entreprise venus à Istanbul pour le travail ou un congrès, c'est une pause culturelle de qualité entre deux réunions, sans fatigue : itinéraire privé flexible, départ de Cibali sur la Corne d'Or, ou le yacht vient vous chercher à votre hôtel au bord de l'eau. Votre guide peut monter à bord en supplément.",
        "name": "Croisière privée en yacht sur le Bosphore",
        "short": "Naviguez entre deux continents sur votre propre yacht privé."
       }
@@ -1198,7 +1229,7 @@ export function builderTotals(
   const packageTotal = foodPkg && hasBlock ? FOOD_PACKAGE_EUR * guests : 0;
   const linesTotal = lines.reduce((s, l) => s + l.amount, 0);
   const extrasTotal = TOUR_EXTRAS.filter(
-    (x) => x.available !== false && extras[x.id],
+    (x) => extraApplies(x, sel) && extras[x.id],
   ).reduce((s, x) => s + x.price, 0);
   const visitMinutes = lines.reduce(
     (s, l) => s + (l.a.countsToTime ? l.a.minutes : 0),
@@ -1379,6 +1410,13 @@ export const BUILDER_UI: Record<Locale, any> = {
     need_contact: 'Please write your first name, surname, a valid email address and your phone number, so we can reach you.',
     need_hotel: 'Please write your hotel name, so your guide knows where to meet you.',
     extras_title: 'TOUR EXTRAS',
+    yacht_guide_title: 'Your guide joins the yacht tour',
+    yacht_guide_desc: 'Ergin comes on board and tells the Bosphorus as you cruise.',
+    yacht_hotel_title: 'The yacht picks you up at your hotel',
+    yacht_hotel_desc: 'For hotels on the water: the yacht comes to you instead of the Cibali departure point.',
+    yacht_departure_title: 'YACHT DEPARTURE POINT',
+    yacht_departure_cibali: 'Cibali, Kadir Has Üniversitesi, Haliç (standard departure)',
+    yacht_departure_hotel: 'Your hotel on the water',
     time_full: 'That one does not fit in your {h} hours anymore. Take a place out, or make it a 6-hour day and I will fit everything in.',
     time_left: 'TIME LEFT',
     time_left_cart: '{t} left',
@@ -1597,6 +1635,13 @@ export const BUILDER_UI: Record<Locale, any> = {
     need_contact: 'Bitte geben Sie Vorname, Nachname, eine gültige E-Mail-Adresse und Ihre Telefonnummer an, damit wir Sie erreichen können.',
     need_hotel: 'Bitte schreiben Sie den Namen Ihres Hotels, damit Ihr Guide weiß, wo er Sie trifft.',
     extras_title: 'EXTRAS ZU IHRER TOUR',
+    yacht_guide_title: 'Ihr Guide kommt mit auf die Yachttour',
+    yacht_guide_desc: 'Ergin ist an Bord und erzählt den Bosporus, während Sie fahren.',
+    yacht_hotel_title: 'Die Yacht holt Sie an Ihrem Hotel ab',
+    yacht_hotel_desc: 'Für Hotels am Wasser: Die Yacht kommt zu Ihnen statt zum Anleger in Cibali.',
+    yacht_departure_title: 'ABFAHRT DER YACHT',
+    yacht_departure_cibali: 'Cibali, Kadir Has Üniversitesi, Haliç (Standard-Abfahrt)',
+    yacht_departure_hotel: 'Ihr Hotel am Wasser',
     time_full: 'Dafür reicht die Zeit in Ihren {h} Stunden nicht mehr. Nehmen Sie einen Ort heraus, oder machen Sie einen 6-Stunden-Tag daraus, dann passt alles hinein.',
     time_left: 'ZEIT ÜBRIG',
     time_left_cart: 'noch {t}',
@@ -1815,6 +1860,13 @@ export const BUILDER_UI: Record<Locale, any> = {
     need_contact: '请填写名字、姓氏、有效的电子邮箱和电话号码，方便我们联系您。',
     need_hotel: '请填写您的酒店名称，导游好知道去哪里和您会合。',
     extras_title: '行程附加服务',
+    yacht_guide_title: '导游随船同行',
+    yacht_guide_desc: 'Ergin 登船陪同，在航行中为您讲解博斯普鲁斯海峡。',
+    yacht_hotel_title: '游艇到您的酒店接您',
+    yacht_hotel_desc: '适用于临水酒店：游艇直接到酒店接您，无需前往 Cibali 出发点。',
+    yacht_departure_title: '游艇出发点',
+    yacht_departure_cibali: 'Cibali, Kadir Has Üniversitesi, Haliç（标准出发点）',
+    yacht_departure_hotel: '您临水的酒店',
     time_full: '您的 {h} 小时已经装不下这一站了。去掉一站，或者换成 6 小时的一天，我就能把全部安排进去。',
     time_left: '剩余时间',
     time_left_cart: '剩 {t}',
@@ -2033,6 +2085,13 @@ export const BUILDER_UI: Record<Locale, any> = {
     need_contact: 'Size ulaşabilmemiz için lütfen adınızı, soyadınızı, geçerli bir e-posta adresi ve telefon numaranızı yazın.',
     need_hotel: 'Rehberinizin sizinle nerede buluşacağını bilmesi için lütfen otelinizin adını yazın.',
     extras_title: 'TUR EKSTRALARI',
+    yacht_guide_title: 'Rehberiniz yat turuna katılsın',
+    yacht_guide_desc: 'Ergin tekneye biner, Boğaz\'ı gezerken anlatır.',
+    yacht_hotel_title: 'Tekne sizi otelinizden alsın',
+    yacht_hotel_desc: 'Deniz kenarındaki oteller için: tekne Cibali kalkış noktası yerine size gelir.',
+    yacht_departure_title: 'YAT KALKIŞ NOKTASI',
+    yacht_departure_cibali: 'Cibali, Kadir Has Üniversitesi, Haliç (normal kalkış)',
+    yacht_departure_hotel: 'Deniz kenarındaki oteliniz',
     time_full: 'Bu yer artık {h} saatinize sığmıyor. Bir yeri çıkarın, ya da günü 6 saate çıkarın, hepsini sığdırayım.',
     time_left: 'KALAN SÜRE',
     time_left_cart: '{t} kaldı',
@@ -2192,6 +2251,13 @@ export const BUILDER_UI: Record<Locale, any> = {
    "need_contact": "Пожалуйста, укажите имя, фамилию, действующий email и номер телефона, чтобы мы могли с вами связаться.",
    "need_hotel": "Пожалуйста, укажите название вашего отеля, чтобы гид знал, где вас встретить.",
    "extras_title": "ДОПОЛНИТЕЛЬНО К ТУРУ",
+   "yacht_guide_title": "Гид присоединяется к прогулке на яхте",
+   "yacht_guide_desc": "Эргин поднимается на борт и рассказывает о Босфоре во время круиза.",
+   "yacht_hotel_title": "Яхта забирает вас из отеля",
+   "yacht_hotel_desc": "Для отелей у воды: яхта приходит к вам вместо отправления из Джибали.",
+   "yacht_departure_title": "ТОЧКА ОТПРАВЛЕНИЯ ЯХТЫ",
+   "yacht_departure_cibali": "Cibali, Kadir Has Üniversitesi, Haliç (стандартное отправление)",
+   "yacht_departure_hotel": "Ваш отель у воды",
    "time_full": "На это место в ваши {h} часа времени уже не хватит. Уберите одно место или возьмите день на 6 часов, и я всё умещу.",
    "time_left": "ОСТАЛОСЬ ВРЕМЕНИ",
    "time_left_cart": "осталось {t}",
@@ -2407,6 +2473,13 @@ export const BUILDER_UI: Record<Locale, any> = {
    "need_contact": "Veuillez écrire votre prénom, votre nom, une adresse e-mail valide et votre numéro de téléphone, pour que nous puissions vous joindre.",
    "need_hotel": "Merci d'écrire le nom de votre hôtel, pour que votre guide sache où venir vous retrouver.",
    "extras_title": "SUPPLÉMENTS DU CIRCUIT",
+   "yacht_guide_title": "Votre guide monte à bord du yacht",
+   "yacht_guide_desc": "Ergin embarque avec vous et raconte le Bosphore pendant la croisière.",
+   "yacht_hotel_title": "Le yacht vient vous chercher à votre hôtel",
+   "yacht_hotel_desc": "Pour les hôtels au bord de l'eau : le yacht vient à vous au lieu du départ de Cibali.",
+   "yacht_departure_title": "POINT DE DÉPART DU YACHT",
+   "yacht_departure_cibali": "Cibali, Kadir Has Üniversitesi, Haliç (départ standard)",
+   "yacht_departure_hotel": "Votre hôtel au bord de l'eau",
    "time_full": "Il n'y a plus la place pour cet arrêt dans vos {h} heures. Retirez un lieu, ou passez à la journée de 6 heures et je ferai tout entrer.",
    "time_left": "TEMPS RESTANT",
    "time_left_cart": "reste {t}",

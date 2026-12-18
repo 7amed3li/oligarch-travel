@@ -69,6 +69,10 @@ export async function PUT(req: NextRequest) {
             '3': num(body.builder?.guideFees?.['3'] ?? current.builder.guideFees['3'], 'builder.guideFees.3'),
             '6': num(body.builder?.guideFees?.['6'] ?? current.builder.guideFees['6'], 'builder.guideFees.6'),
           },
+          yachtExtras: {
+            guideOnBoard: num(body.builder?.yachtExtras?.guideOnBoard ?? current.builder.yachtExtras?.guideOnBoard ?? 100, 'builder.yachtExtras.guideOnBoard'),
+            hotelPickup: num(body.builder?.yachtExtras?.hotelPickup ?? current.builder.yachtExtras?.hotelPickup ?? 50, 'builder.yachtExtras.hotelPickup'),
+          },
           attractionTickets: Object.fromEntries(
             Object.entries(current.builder.attractionTickets || {}).map(([id, ticket]) => [
               id,

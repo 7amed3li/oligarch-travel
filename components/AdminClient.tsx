@@ -76,6 +76,12 @@ export default function AdminClient() {
         : prev,
     );
 
+  const setYachtExtra = (key: 'guideOnBoard' | 'hotelPickup', value: string) =>
+    setCfg((prev) =>
+      prev && prev.builder
+        ? { ...prev, builder: { ...prev.builder, yachtExtras: { guideOnBoard: prev.builder.yachtExtras?.guideOnBoard ?? 100, hotelPickup: prev.builder.yachtExtras?.hotelPickup ?? 50, [key]: Number(value) } } }
+        : prev,
+    );
   const setAttractionTicket = (id: string, field: 'normal' | 'fast', value: string) =>
     setCfg((prev) =>
       prev?.builder
@@ -184,6 +190,18 @@ export default function AdminClient() {
                       value={cfg.builder.guideFees['6'] ?? 0}
                       onChange={(e) => setGuideFee('6', e.target.value)}
                     />
+                  </AdmField>
+                </article>
+              ) : null}
+              {cfg.builder ? (
+                <article className="adm-card">
+                  <h3 className="adm-card-title">Bosphorus yacht extras</h3>
+                  <p className="adm-card-cur">EUR per group. Optional add-ons on the yacht tour and in the builder.</p>
+                  <AdmField id="yacht-guide" label="Guide joins the yacht tour" suffix="EUR">
+                    <input id="yacht-guide" className="adm-input" type="number" inputMode="decimal" step="0.01" min="0" value={cfg.builder.yachtExtras?.guideOnBoard ?? 100} onChange={(e) => setYachtExtra('guideOnBoard', e.target.value)} />
+                  </AdmField>
+                  <AdmField id="yacht-hotel" label="Yacht picks you up at your hotel" suffix="EUR">
+                    <input id="yacht-hotel" className="adm-input" type="number" inputMode="decimal" step="0.01" min="0" value={cfg.builder.yachtExtras?.hotelPickup ?? 50} onChange={(e) => setYachtExtra('hotelPickup', e.target.value)} />
                   </AdmField>
                 </article>
               ) : null}

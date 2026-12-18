@@ -13,6 +13,7 @@ import {
 } from '@/lib/cart';
 import type { TourPrice } from '@/lib/prices';
 import type { Locale } from '@/data/tours';
+import { YACHT_GUIDE_FEE, YACHT_HOTEL_PICKUP_FEE, YACHT_DEPARTURE } from '@/data/builder';
 
 export interface OtherTour {
   id: string;
@@ -27,6 +28,9 @@ const COPY: Record<
     trustNote: string;
     decGuests: string;
     incGuests: string;
+    yachtGuide: string;
+    yachtHotel: string;
+    yachtDeparture: string;
   }
 > = {
   en: {
@@ -34,35 +38,53 @@ const COPY: Record<
     trustNote: 'No online card required · Confirmed personally on WhatsApp',
     decGuests: 'Decrease guests',
     incGuests: 'Increase guests',
+    yachtGuide: 'Your guide joins the yacht tour',
+    yachtHotel: 'The yacht picks you up at your hotel',
+    yachtDeparture: 'Departure: Cibali, Kadir Has Üniversitesi, Haliç',
   },
   de: {
     estimatedTotal: 'Geschätzter Gesamtpreis',
     trustNote: 'Keine Kreditkarte nötig · Persönliche Bestätigung per WhatsApp',
     decGuests: 'Gästezahl verringern',
     incGuests: 'Gästezahl erhöhen',
+    yachtGuide: 'Ihr Guide kommt mit auf die Yachttour',
+    yachtHotel: 'Die Yacht holt Sie an Ihrem Hotel ab',
+    yachtDeparture: 'Abfahrt: Cibali, Kadir Has Üniversitesi, Haliç',
   },
   zh: {
     estimatedTotal: '预计总计',
     trustNote: '无需在线刷卡 · Ergin 通过 WhatsApp 亲自确认',
     decGuests: '减少人数',
     incGuests: '增加人数',
+    yachtGuide: '导游随船同行',
+    yachtHotel: '游艇到您的酒店接您',
+    yachtDeparture: '出发点：Cibali, Kadir Has Üniversitesi, Haliç',
   },
   tr: {
     estimatedTotal: 'Tahmini toplam',
     trustNote: 'Online kart gerekmez · WhatsApp üzerinden bizzat onay',
     decGuests: 'Kişi sayısını azalt',
     incGuests: 'Kişi sayısını artır',
+    yachtGuide: 'Rehberiniz yat turuna katılsın',
+    yachtHotel: 'Tekne sizi otelinizden alsın',
+    yachtDeparture: 'Kalkış: Cibali, Kadir Has Üniversitesi, Haliç',
   },
   ru: {
    "decGuests": "Уменьшить число гостей",
    "estimatedTotal": "Предварительная сумма",
    "incGuests": "Увеличить число гостей",
+   "yachtGuide": "Гид присоединяется к прогулке на яхте",
+   "yachtHotel": "Яхта забирает вас из отеля",
+   "yachtDeparture": "Отправление: Cibali, Kadir Has Üniversitesi, Haliç",
    "trustNote": "Карта онлайн не нужна · Подтверждение лично в WhatsApp"
   },
   "fr": {
    "decGuests": "Diminuer les invités",
    "estimatedTotal": "Total estimé",
    "incGuests": "Augmenter les invités",
+   "yachtGuide": "Votre guide monte à bord du yacht",
+   "yachtHotel": "Le yacht vient vous chercher à votre hôtel",
+   "yachtDeparture": "Départ : Cibali, Kadir Has Üniversitesi, Haliç",
    "trustNote": "Aucune carte en ligne requise · Confirmé personnellement sur WhatsApp"
   }
 };
@@ -93,6 +115,8 @@ export default function AddToBooking({
   const [ticket, setTicket] = useState(false);
   const [skip, setSkip] = useState(false);
   const [foodPkg, setFoodPkg] = useState(false);
+  const [yachtGuide, setYachtGuide] = useState(false);
+  const [yachtHotel, setYachtHotel] = useState(false);
   const [date, setDate] = useState(meta.date || '');
   const [people, setPeople] = useState(
     Math.min(price.maxGuests, Math.max(price.minGuests, meta.people || Math.max(2, price.minGuests))),
@@ -117,6 +141,8 @@ export default function AddToBooking({
     skip: price.ticket && ticket ? skip : undefined,
     tier: isYacht ? tier : undefined,
     foodPkg: price.tastingPackage ? foodPkg : undefined,
+    yachtGuide: isYacht ? yachtGuide : undefined,
+    yachtHotelPickup: isYacht ? yachtHotel : undefined,
   });
 
   const doAdd = () => {
@@ -139,6 +165,8 @@ export default function AddToBooking({
     skip: price.ticket && ticket ? skip : undefined,
     tier: isYacht ? tier : undefined,
     foodPkg: price.tastingPackage ? foodPkg : undefined,
+    yachtGuide: isYacht ? yachtGuide : undefined,
+    yachtHotelPickup: isYacht ? yachtHotel : undefined,
   });
   if (addOther && other) {
     mergeComponents(
@@ -210,6 +238,27 @@ export default function AddToBooking({
             </button>
           </div>
         </div>
+      )}
+
+      {isYacht && (
+        <>
+          <p className="tb-opt-desc">
+            {t.yachtDeparture}{' '}
+            <a href={YACHT_DEPARTURE.maps} target="_blank" rel="noopener noreferrer">Google Maps</a>
+          </p>
+          <div className={yachtGuide ? 'ticketbox is-checked' : 'ticketbox'}>
+            <label className="tb-row">
+              <input type="checkbox" checked={yachtGuide} onChange={(e) => setYachtGuide(e.target.checked)} />
+              <span>{t.yachtGuide} + <strong>{fmtMoney('EUR', YACHT_GUIDE_FEE)}</strong></span>
+            </label>
+          </div>
+          <div className={yachtHotel ? 'ticketbox is-checked' : 'ticketbox'}>
+            <label className="tb-row">
+              <input type="checkbox" checked={yachtHotel} onChange={(e) => setYachtHotel(e.target.checked)} />
+              <span>{t.yachtHotel} + <strong>{fmtMoney('EUR', YACHT_HOTEL_PICKUP_FEE)}</strong></span>
+            </label>
+          </div>
+        </>
       )}
 
       {price.ticket && (

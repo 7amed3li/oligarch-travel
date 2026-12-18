@@ -968,7 +968,7 @@ export const TOURS: Record<string, TourDef> = {
     "intro": "The Bosphorus is Istanbul's true main street, palaces, fortresses and wooden mansions line its shores where two continents meet. From the water you see the city the way sultans did: domes and minarets sliding past, bridge to bridge.",
     "duration": "2 hours",
     "group": "Private group, up to 8 guests",
-    "desc": "Your own private yacht on the Bosphorus for two hours: palaces, waterfront mansions and the bridges between Europe and Asia, with your licensed guide on board. Choose the standard yacht, or the luxury yacht with drinks included.",
+    "desc": "Your own private yacht on the Bosphorus for two hours: palaces, waterfront mansions and the bridges between Europe and Asia. For executives and corporate teams in Istanbul for work or a congress (bleisure and MICE), it is a high-quality cultural break between meetings that does not tire you out, with a flexible private route. Departure is from Cibali, Kadir Has Üniversitesi, on the Golden Horn; the yacht can collect you at your hotel on the water as an extra, and your licensed guide can join on board as an extra. Choose the standard yacht, or the luxury yacht with drinks included.",
     "included": [
      "Private yacht for 2 hours",
      "Captain and crew",
@@ -986,7 +986,7 @@ export const TOURS: Record<string, TourDef> = {
     "intro": "Der Bosporus ist die eigentliche Hauptstraße Istanbuls: Paläste, Festungen und Holzvillen an beiden Ufern, dort, wo Europa und Asien aufeinandertreffen. Sie sehen die Stadt wie einst die Sultane, Kuppeln und Minarette ziehen Brücke für Brücke vorbei.",
     "duration": "2 Stunden",
     "group": "Private Gruppe, bis 8 Gäste",
-    "desc": "Ihre eigene Yacht auf dem Bosporus, zwei Stunden lang: Paläste, Ufervillen und die Brücken zwischen Europa und Asien, Ihr lizenzierter Guide ist mit an Bord. Sie wählen zwischen Standard-Yacht und Luxus-Yacht mit Getränken inklusive.",
+    "desc": "Ihre eigene Yacht auf dem Bosporus, zwei Stunden lang: Paläste, Ufervillen und die Brücken zwischen Europa und Asien. Für Führungskräfte und Firmenteams, die für Arbeit oder einen Kongress in Istanbul sind (Bleisure und MICE), ist es eine hochwertige kulturelle Pause zwischen Terminen, die nicht anstrengt, mit flexibler privater Route. Abfahrt in Cibali, Kadir Has Üniversitesi, am Goldenen Horn; die Yacht kann Sie als Extra an Ihrem Hotel am Wasser abholen, und Ihr lizenzierter Guide kann als Extra mit an Bord kommen. Sie wählen zwischen Standard-Yacht und Luxus-Yacht mit Getränken inklusive.",
     "included": [
      "Private Yacht für 2 Stunden",
      "Kapitän und Crew",
@@ -1004,7 +1004,7 @@ export const TOURS: Record<string, TourDef> = {
     "intro": "博斯普鲁斯海峡穿过伊斯坦布尔，两岸是宫殿、城堡和木屋大宅。从水上看，老城的穹顶和宣礼塔一座接一座，从桥边慢慢过去。",
     "duration": "2 小时",
     "group": "私人团，最多 8 人",
-    "desc": "专属您的私人游艇，在博斯普鲁斯海峡航行两小时：宫殿、滨水豪宅与连接欧亚的桥梁，持证导游随船同行。您可以选择标准游艇，或含饮品的豪华游艇。",
+    "desc": "专属您的私人游艇，在博斯普鲁斯海峡航行两小时：宫殿、滨水豪宅与连接欧亚的桥梁。对于因工作或会议来到伊斯坦布尔的高管和企业团队（bleisure 与 MICE），这是会议之间高质量又不累的文化体验，路线灵活。从金角湾 Cibali, Kadir Has Üniversitesi 出发；游艇可作为附加服务到您临水的酒店接您，持证导游也可作为附加服务随船同行。您可以选择标准游艇，或含饮品的豪华游艇。",
     "included": [
      "2 小时私人游艇",
      "船长与船员",
@@ -1022,7 +1022,7 @@ export const TOURS: Record<string, TourDef> = {
     "intro": "Boğaz, İstanbul'un asıl caddesidir; iki kıtanın buluştuğu kıyılarında saraylar, kaleler ve yalılar sıralanır. Şehri sultanların gördüğü gibi görün: köprüden köprüye kubbeler ve minareler.",
     "duration": "2 saat",
     "group": "Özel yat, en fazla 7–8 kişi",
-    "desc": "Boğaz'ı kendi yatınızdan görün: Dolmabahçe, Çırağan, Ortaköy Camii, Rumeli Hisarı ve köprülerin altından geçiş. Standart yat €500; lüks yat €700 ve içecekler dahildir. Kalkış noktası rezervasyonda teyit edilir.",
+    "desc": "Boğaz'ı kendi yatınızdan görün: Dolmabahçe, Çırağan, Ortaköy Camii, Rumeli Hisarı ve köprülerin altından geçiş. İş veya kongre için İstanbul’da olan yöneticiler ve kurumsal ekipler (bleisure ve MICE) için toplantı aralarında yüksek kaliteli ama yormayan bir kültür deneyimidir, rota esnektir. Kalkış Haliç Cibali, Kadir Has Üniversitesi önündendir; tekne ek hizmet olarak deniz kenarındaki otelinizden sizi alabilir, rehberiniz de ek hizmet olarak tura katılabilir. Standart yat veya içecekler dahil lüks yat seçebilirsiniz.",
     "included": [
      "2 saat özel yat",
      "Kaptan ve mürettebat",
@@ -1032,10 +1032,10 @@ export const TOURS: Record<string, TourDef> = {
      "Standart seçenekte yiyecek ve içecekler",
      "Otele transfer"
     ],
-    "note": "Fiyat yatın tamamı içindir (en fazla 7–8 kişi). Kalkış noktası rezervasyonda teyit edilir."
+    "note": "Fiyat yatın tamamı içindir (en fazla 7–8 kişi). Normal kalkış Cibali, Kadir Has Üniversitesi önüdür; otelden alma ve rehberin katılması ek hizmettir."
    },
    "ru": {
-    "desc": "Собственная частная яхта на Босфоре на два часа: дворцы, особняки на набережных и мосты между Европой и Азией, а на борту лицензированный гид. Выберите стандартную яхту или яхту класса люкс с напитками.",
+    "desc": "Собственная частная яхта на Босфоре на два часа: дворцы, особняки на набережных и мосты между Европой и Азией. Для руководителей и корпоративных команд, приехавших в Стамбул по работе или на конгресс (bleisure и MICE), это качественный культурный перерыв между встречами без усталости, с гибким частным маршрутом. Отправление из Cibali, Kadir Has Üniversitesi, на Золотом Роге; яхта может как дополнительная услуга забрать вас из отеля у воды, а лицензированный гид может присоединиться как дополнительная услуга. Выберите стандартную яхту или яхту класса люкс с напитками.",
     "duration": "2 часа",
     "group": "Частная группа, до 8 гостей",
     "included": [
@@ -1053,7 +1053,7 @@ export const TOURS: Record<string, TourDef> = {
     "tagline": "Два часа на воде между двумя континентами, только для вашей группы."
    },
    "fr": {
-    "desc": "Votre propre yacht privé sur le Bosphore pendant deux heures : palais, demeures au bord de l'eau et les ponts entre l'Europe et l'Asie, avec votre guide agréé à bord. Choisissez le yacht standard, ou le yacht de luxe avec boissons incluses.",
+    "desc": "Votre propre yacht privé sur le Bosphore pendant deux heures : palais, demeures au bord de l'eau et les ponts entre l'Europe et l'Asie. Pour les dirigeants et les équipes d'entreprise venus à Istanbul pour le travail ou un congrès (bleisure et MICE), c'est une pause culturelle de qualité entre deux réunions, sans fatigue, avec un itinéraire privé flexible. Départ de Cibali, Kadir Has Üniversitesi, sur la Corne d'Or ; le yacht peut venir vous chercher à votre hôtel au bord de l'eau en supplément, et votre guide agréé peut monter à bord en supplément. Choisissez le yacht standard, ou le yacht de luxe avec boissons incluses.",
     "duration": "2 heures",
     "group": "Groupe privé, jusqu'à 8 personnes",
     "included": [
@@ -2552,7 +2552,16 @@ export const RATINGS: Record<string, any> = {
 export const MEETING_DEFAULT: Record<Locale, string> = {"en": "In front of the Four Seasons Hotel, Tevkifhane Sk. No:1, Sultanahmet", "de": "Vor dem Four Seasons Hotel, Tevkifhane Sk. Nr. 1, Sultanahmet", "zh": "四季酒店门前，Tevkifhane Sk. No:1, Sultanahmet", "tr": "Four Seasons Hotel önü, Tevkifhane Sk. No:1, Sultanahmet",
 "ru": "Перед отелем Four Seasons, ул. Tevkifhane Sk. No:1, Султанахмет",
 "fr": "Devant l'hôtel Four Seasons, Tevkifhane Sk. No:1, Sultanahmet"};
-export const MEETING_OVERRIDE: Record<string, Record<Locale, string>> = {};
+export const MEETING_OVERRIDE: Record<string, Record<Locale, string>> = {
+  'bosphorus-yacht': {
+    en: 'Yacht departure: Cibali, Kadir Has Üniversitesi, Haliç (Golden Horn). Hotel pickup by yacht available as an extra.',
+    de: 'Abfahrt der Yacht: Cibali, Kadir Has Üniversitesi, Haliç (Goldenes Horn). Abholung am Hotel durch die Yacht als Extra möglich.',
+    zh: '游艇出发点：Cibali, Kadir Has Üniversitesi, Haliç（金角湾）。游艇到酒店接您为附加服务。',
+    tr: 'Yat kalkış noktası: Cibali, Kadir Has Üniversitesi, Haliç. Teknenin otelden alması ek hizmettir.',
+    ru: 'Отправление яхты: Cibali, Kadir Has Üniversitesi, Haliç (Золотой Рог). Яхта может забрать вас из отеля как дополнительная услуга.',
+    fr: "Départ du yacht : Cibali, Kadir Has Üniversitesi, Haliç (Corne d'Or). Le yacht peut venir vous chercher à votre hôtel en supplément.",
+  },
+};
 export const TOUR_GALLERY: Record<string, string[]> = {
   'hagia-sophia': ['tour-hs-guided.webp', 'gal-hs-mosaic1.webp', 'gal-hs-mosaic2.webp', 'tour-hs-private.webp'],
   'basilica-cistern': ['tour-cistern.webp', 'gal-cistern-columns.webp', 'gal-cistern-medusa.webp'],

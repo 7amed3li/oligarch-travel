@@ -141,6 +141,10 @@
   "groupPrices": {
    "bosphorus": 500,
    "bosphorus-vip": 700
+  },
+  "yachtExtras": {
+   "guideOnBoard": 100,
+   "hotelPickup": 50
   }
  }
 }

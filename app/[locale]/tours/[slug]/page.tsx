@@ -241,7 +241,7 @@ export default async function TourPage({
   const linkedPlaces = (TOUR_PLACES[slug] ?? [])
     .map((id) => DISCOVER_PLACES.find((p) => p.id === id))
     .filter((p): p is (typeof DISCOVER_PLACES)[number] => Boolean(p));
-  const mapsHref = "https://maps.app.goo.gl/vTuGMLWqoP2tgWH59";
+  const mapsHref = slug === 'bosphorus-yacht' ? "https://maps.app.goo.gl/rtrEtwKDpP1rraF18" : "https://maps.app.goo.gl/vTuGMLWqoP2tgWH59";
   const gallery = TOUR_GALLERY[slug] ?? [t.img];
   // Batch E: per-image factual alt text for this locale, where defined.
   const altSrc = TOUR_IMAGE_ALT[slug];
