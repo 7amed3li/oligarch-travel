@@ -27,6 +27,8 @@ const nextConfig = {
         { source: `/${l}/tours`, destination: `/${l}`, permanent: true },
         { source: `/${l}/plan`, destination: `/${l}`, permanent: true },
         { source: `/${l}/discover`, destination: `/${l}/discover-istanbul`, permanent: true },
+        // Renamed tour slug: Bing AI cited the old zh URL on 23 Dec 2026 while it 404s.
+        { source: `/${l}/tours/bosphorus-cruise-sunset`, destination: `/${l}/tours/bosphorus-yacht`, permanent: true },
       );
     }
     rules.push(
