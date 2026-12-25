@@ -16,6 +16,7 @@ import FaqAccordion from '@/components/FaqAccordion';
 import { getPrices, priceOf } from '@/lib/prices';
 import { AGENCY_ID, PERSON_ID, SITE_URL, breadcrumbJsonLd, faqJsonLd, jsonLdString } from '@/lib/schema';
 import { ROUTE_PRICE_LABEL, guideFee, routeOfferName } from '@/lib/routePricing';
+import { waGreetingUrl } from '@/lib/whatsapp';
 
 const HOME_LABEL: Record<Locale, string> = {
   en: 'Home',
@@ -641,7 +642,7 @@ export default function GuideArticle({
               </svg>
             </Link>
             <a
-              href="https://wa.me/905553255565"
+              href={waGreetingUrl(loc)}
               target="_blank"
               rel="noopener noreferrer"
               className="gp-btn-secondary"

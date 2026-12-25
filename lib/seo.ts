@@ -1,7 +1,7 @@
 import { LOCALES, TOURS, type Locale, type TourContent } from '@/data/tours';
 import { fmtMoneyIn } from '@/lib/cart';
 import type { TourPrice } from '@/lib/prices';
-import { isRouteTour, routePriceText, type GuideFees } from '@/lib/routePricing';
+import { formatGuideFee, guideFee, isRouteTour, routePriceText, type GuideFees } from '@/lib/routePricing';
 
 export function altFor(path: string, loc: Locale) {
   const languages: Record<string, string> = {};
@@ -115,8 +115,8 @@ const PRICE_WORDS: Record<Locale, { perGroup: string; perPerson: string; free: s
 };
 
 /** Money in the price's own currency (metadata is currency-cookie-free). */
-function money(price: TourPrice, n: number): string {
-  return fmtMoneyIn(price.currency, n, 'EUR');
+function money(price: TourPrice, n: number, loc: Locale = 'en'): string {
+  return fmtMoneyIn(price.currency, n, 'EUR', loc);
 }
 
 /** Route guidance, yacht range, food package or free, from prices.json. */
@@ -127,27 +127,31 @@ export function priceText(loc: Locale, price: TourPrice, guideFees?: GuideFees):
     // Food tour (Ergin, 2026-12-05): priceless block of the guide's
     // hours; the only figure is the optional tasting package.
     if (price.tastingPackage) {
-      const pkg = `${price.tastingPackage.currency === 'EUR' ? '€' : price.tastingPackage.currency + ' '}${price.tastingPackage.amount}`;
-      return FOOD_PRICE_TEXT[loc](pkg);
+      const pkg = formatGuideFee(loc, price.tastingPackage.amount);
+      return FOOD_PRICE_TEXT[loc](
+        pkg,
+        formatGuideFee(loc, guideFee(3, guideFees)),
+        formatGuideFee(loc, guideFee(6, guideFees)),
+      );
     }
     return w.free;
   }
   if (price.luxuryGroup) {
-    return `${money(price, price.perGroup)}–${money(price, price.luxuryGroup)} ${w.perGroup}`;
+    return `${money(price, price.perGroup, loc)}–${money(price, price.luxuryGroup, loc)} ${w.perGroup}`;
   }
-  if (price.perGroup > 0) return `${money(price, price.perGroup)} ${w.perGroup}`;
-  return `${money(price, price.perPerson)} ${w.perPerson}`;
+  if (price.perGroup > 0) return `${money(price, price.perGroup, loc)} ${w.perGroup}`;
+  return `${money(price, price.perPerson, loc)} ${w.perPerson}`;
 }
 
 // Food tour price line for metadata/facts (Ergin, 2026-12-05): the
 // block carries no price; the optional package is the only figure.
-const FOOD_PRICE_TEXT: Record<Locale, (pkg: string) => string> = {
-  en: (pkg) => `3-hour block of your private tour · optional tasting package ${pkg} per person`,
-  de: (pkg) => `3-Stunden-Block Ihrer privaten Tour · optionales Verkostungspaket ${pkg} pro Person`,
-  zh: (pkg) => `私人行程中的 3 小时整段 · 可选品尝套餐每人 ${pkg}`,
-  tr: (pkg) => `Özel turunuzda 3 saatlik blok · isteğe bağlı tadım paketi kişi başı ${pkg}`,
-  ru: (pkg) => `Блок на 3 часа в вашем частном туре · необязательный дегустационный пакет ${pkg} с человека`,
-  fr: (pkg) => `Bloc de 3 heures dans votre visite privée · forfait dégustation optionnel ${pkg} par personne`,
+const FOOD_PRICE_TEXT: Record<Locale, (pkg: string, fee3: string, fee6: string) => string> = {
+  en: (pkg, fee3, fee6) => `3-hour block of your private tour (3 hours ${fee3} or 6 hours ${fee6} per group) · optional tasting package ${pkg} per person`,
+  de: (pkg, fee3, fee6) => `3-Stunden-Block Ihrer privaten Tour (3 Stunden ${fee3} oder 6 Stunden ${fee6} pro Gruppe) · optionales Verkostungspaket ${pkg} pro Person`,
+  zh: (pkg, fee3, fee6) => `私人行程中的 3 小时整段（3 小时每组 ${fee3}，6 小时每组 ${fee6}）· 可选品尝套餐每人 ${pkg}`,
+  tr: (pkg, fee3, fee6) => `Özel turunuzda 3 saatlik blok (grup başına 3 saat ${fee3} veya 6 saat ${fee6}) · isteğe bağlı tadım paketi kişi başı ${pkg}`,
+  ru: (pkg, fee3, fee6) => `Блок на 3 часа в вашем частном туре (3 часа ${fee3} или 6 часов ${fee6} за группу) · необязательный дегустационный пакет ${pkg} с человека`,
+  fr: (pkg, fee3, fee6) => `Bloc de 3 heures dans votre visite privée (3 heures ${fee3} ou 6 heures ${fee6} par groupe) · forfait dégustation optionnel ${pkg} par personne`,
 };
 
 /** A tour is private when its own (EN) group copy says so — data-driven. */

@@ -8,6 +8,7 @@ import { useCart } from './CartProvider';
 import { LOCALES, type Locale } from '@/data/tours';
 import { DISP_CURS } from '@/lib/cart';
 import { ARIA } from '@/lib/aria';
+import { waGreetingUrl } from '@/lib/whatsapp';
 
 const LANG_LABEL: Record<Locale, string> = { en: 'EN', de: 'DE', zh: '中文', tr: 'TR',
 ru: "RU",
@@ -15,6 +16,14 @@ ru: "RU",
 const LANG_NAME: Record<Locale, string> = { en: 'English', de: 'Deutsch', zh: '中文', tr: 'Türkçe',
 ru: "Русский",
 "fr": "Français" };
+const CUR_NOTE: Record<Locale, string> = {
+  en: 'Converted prices are indicative. Booking is confirmed in euros.',
+  de: 'Umgerechnete Preise sind Richtwerte. Die Buchung wird in Euro bestätigt.',
+  zh: '换算价格仅供参考。预订以欧元确认。',
+  tr: 'Çevrilen fiyatlar bilgilendirme amaçlıdır. Rezervasyon euro ile onaylanır.',
+  ru: 'Цены в другой валюте ориентировочные. Бронирование подтверждается в евро.',
+  fr: 'Les prix convertis sont indicatifs. La réservation est confirmée en euros.',
+};
 
 export default function Header({
   locale,
@@ -127,6 +136,7 @@ export default function Header({
                   )}
                 </button>
               ))}
+              <p className="cur-note">{CUR_NOTE[locale]}</p>
             </div>
           </details>
           <details
@@ -214,7 +224,7 @@ export default function Header({
               {u.nav_contact}
             </Link>
             <a
-              href="https://wa.me/905553255565"
+              href={waGreetingUrl(locale)}
               target="_blank"
               rel="noopener"
               className="mobile-wa-link"

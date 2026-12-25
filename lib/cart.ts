@@ -134,15 +134,21 @@ export function sym(currency: string): string {
   return SYMBOLS[currency] || currency + ' ';
 }
 
-// €1,234.50-style formatting: thousands separators, cents only when needed.
-export function fmtMoney(currency: string, n: number): string {
+// Locale-aware money formatting (cycle 231): de/fr/tr put the euro
+// sign after the amount with a decimal comma, matching their meta
+// text; en/zh/ru keep the sign first. Thousands separators and cents
+// only when needed.
+export function fmtMoney(currency: string, n: number, locale: Locale = 'en'): string {
   const rounded = Math.round(n * 100) / 100;
   const hasCents = Math.abs(rounded % 1) > 0.001;
-  const s = rounded.toLocaleString('en-US', {
+  const numberLocale = locale === 'en' || locale === 'zh' ? 'en-US' : locale;
+  const s = rounded.toLocaleString(numberLocale, {
     minimumFractionDigits: hasCents ? 2 : 0,
     maximumFractionDigits: 2,
   });
-  return sym(currency) + s;
+  return currency === 'EUR' && (locale === 'de' || locale === 'tr' || locale === 'fr')
+    ? `${s} €`
+    : sym(currency) + s;
 }
 
 // What one ticket costs per person, shown as a breakdown so the ticket's
@@ -172,13 +178,24 @@ export function getDisplayCurrency(): DispCur { return CUR; }
 export function convertTo(currency: string, n: number, target: DispCur): number {
   return (n / (RATES[currency] || 1)) * (RATES[target] || 1);
 }
-export function fmtMoneyIn(currency: string, n: number, target: DispCur): string {
+export function fmtMoneyIn(
+  currency: string,
+  n: number,
+  target: DispCur,
+  locale: Locale = 'en',
+): string {
   const v = convertTo(currency, n, target);
   const whole = target === 'TRY' || target === 'CNY';
   const r = whole ? Math.round(v) : Math.round(v * 100) / 100;
   const hasCents = !whole && Math.abs(r % 1) > 0.001;
-  const s = r.toLocaleString('en-US', { minimumFractionDigits: hasCents ? 2 : 0, maximumFractionDigits: 2 });
-  return sym(target) + s;
+  const numberLocale = locale === 'en' || locale === 'zh' ? 'en-US' : locale;
+  const s = r.toLocaleString(numberLocale, {
+    minimumFractionDigits: hasCents ? 2 : 0,
+    maximumFractionDigits: 2,
+  });
+  return target === 'EUR' && (locale === 'de' || locale === 'tr' || locale === 'fr')
+    ? `${s} €`
+    : sym(target) + s;
 }
 export function fmtMoneyD(currency: string, n: number): string {
   return fmtMoneyIn(currency, n, CUR);
@@ -232,7 +249,7 @@ export function priceDisplay(
   const T: DispCur = target || CUR;
   if (isRouteTour(tp.id)) {
     const base = routePriceText(locale, guideFees, (amount) =>
-      fmtMoneyIn('EUR', amount, T),
+      fmtMoneyIn('EUR', amount, T, locale),
     );
     return tp.ticket ? `${base} + ${ui.tickets_word || 'ticket'} ${ui.per_person}` : base;
   }
@@ -241,19 +258,19 @@ export function priceDisplay(
     // the line states the 3-hour block and the optional package price.
     if (tp.tastingPackage && ui.food_block_line) {
       return String(ui.food_block_line)
-        .replace('{price}', fmtMoneyIn(tp.tastingPackage.currency, tp.tastingPackage.amount, T))
+        .replace('{price}', fmtMoneyIn(tp.tastingPackage.currency, tp.tastingPackage.amount, T, locale))
         .replace('{pp}', ui.per_person || '/ person');
     }
     return ui.free_word || ui.free || 'Free';
   }
   let base: string;
   if (tp.luxuryGroup) {
-    base = `${fmtMoneyIn(tp.currency, tp.perGroup, T)}–${fmtMoneyIn(tp.currency, tp.luxuryGroup, T)} ${ui.per_group}`;
+    base = `${fmtMoneyIn(tp.currency, tp.perGroup, T, locale)}–${fmtMoneyIn(tp.currency, tp.luxuryGroup, T, locale)} ${ui.per_group}`;
   } else if (tp.perPerson > 0 && tp.perGroup === 0) {
-    base = `${fmtMoneyIn(tp.currency, tp.perPerson, T)} ${ui.per_person}`;
+    base = `${fmtMoneyIn(tp.currency, tp.perPerson, T, locale)} ${ui.per_person}`;
   } else {
-    base = `${fmtMoneyIn(tp.currency, tp.perGroup, T)} ${ui.per_group}`;
-    if (tp.perPerson > 0) base += ` + ${fmtMoneyIn(tp.currency, tp.perPerson, T)} ${ui.per_person}`;
+    base = `${fmtMoneyIn(tp.currency, tp.perGroup, T, locale)} ${ui.per_group}`;
+    if (tp.perPerson > 0) base += ` + ${fmtMoneyIn(tp.currency, tp.perPerson, T, locale)} ${ui.per_person}`;
   }
   if (tp.ticket) base += ` + ${ui.tickets_word || 'ticket'} ${ui.per_person}`;
   return base;

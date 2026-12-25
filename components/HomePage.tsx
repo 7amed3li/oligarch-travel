@@ -9,6 +9,7 @@ import { TRUST, TRUST_NOTE, UI, VIDEO_URL, type Locale } from '@/data/tours';
 import { type PriceConfig } from '@/lib/prices';
 import { ARIA } from '@/lib/aria';
 import { formatGuideFee } from '@/lib/routePricing';
+import { waGreetingUrl } from '@/lib/whatsapp';
 
 function ExternalIcon() {
   return (
@@ -67,6 +68,19 @@ export default function HomePage({ locale, prices }: { locale: Locale; prices: P
                   .replace('{fee3}', formatGuideFee(locale, prices.builder?.guideFees?.['3'] ?? 0))
                   .replace('{fee6}', formatGuideFee(locale, prices.builder?.guideFees?.['6'] ?? 0))}
               </p>
+              <div className="hero-cta">
+                <a className="btn accent" href={`/${locale}#builder`}>
+                  {u.see_tours}
+                </a>
+                <a
+                  className="btn light"
+                  href={waGreetingUrl(locale)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  WhatsApp
+                </a>
+              </div>
             </div>
           </div>
         </div>

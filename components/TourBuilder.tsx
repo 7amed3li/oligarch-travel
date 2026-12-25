@@ -33,48 +33,13 @@ import { TOURS, UI as TOURS_UI } from '@/data/tours';
 import { DISCOVER_UI } from '@/data/discover';
 import { invalidContactField, sendBookingEmailCopy } from '@/lib/contact';
 import { isRouteTour } from '@/lib/routePricing';
+import { DIAL_CODES, countryName } from '@/lib/dialCodes';
 
 const BuilderMap = dynamic(() => import('./BuilderMap'), {
   ssr: false,
   loading: () => <div className="tb-map tb-map-loading" aria-hidden="true" />,
 });
 
-// Guest country dial codes — same list as the booking page (default +90).
-const DIAL_CODES: { name: string; dial: string }[] = [
-  { name: 'Turkey', dial: '+90' }, { name: 'Germany', dial: '+49' },
-  { name: 'United Kingdom', dial: '+44' }, { name: 'United States', dial: '+1' },
-  { name: 'China', dial: '+86' }, { name: 'France', dial: '+33' },
-  { name: 'Spain', dial: '+34' }, { name: 'Italy', dial: '+39' },
-  { name: 'Netherlands', dial: '+31' }, { name: 'Russia', dial: '+7' },
-  { name: 'Greece', dial: '+30' }, { name: 'Austria', dial: '+43' },
-  { name: 'Switzerland', dial: '+41' }, { name: 'Belgium', dial: '+32' },
-  { name: 'Poland', dial: '+48' }, { name: 'Romania', dial: '+40' },
-  { name: 'Bulgaria', dial: '+359' }, { name: 'Ukraine', dial: '+380' },
-  { name: 'Czechia', dial: '+420' }, { name: 'Hungary', dial: '+36' },
-  { name: 'Portugal', dial: '+351' }, { name: 'Ireland', dial: '+353' },
-  { name: 'Denmark', dial: '+45' }, { name: 'Sweden', dial: '+46' },
-  { name: 'Norway', dial: '+47' }, { name: 'Finland', dial: '+358' },
-  { name: 'Canada', dial: '+1' }, { name: 'Mexico', dial: '+52' },
-  { name: 'Brazil', dial: '+55' }, { name: 'Argentina', dial: '+54' },
-  { name: 'Chile', dial: '+56' }, { name: 'Colombia', dial: '+57' },
-  { name: 'Australia', dial: '+61' }, { name: 'New Zealand', dial: '+64' },
-  { name: 'Japan', dial: '+81' }, { name: 'South Korea', dial: '+82' },
-  { name: 'India', dial: '+91' }, { name: 'Pakistan', dial: '+92' },
-  { name: 'Indonesia', dial: '+62' }, { name: 'Malaysia', dial: '+60' },
-  { name: 'Singapore', dial: '+65' }, { name: 'Thailand', dial: '+66' },
-  { name: 'Vietnam', dial: '+84' }, { name: 'Philippines', dial: '+63' },
-  { name: 'Israel', dial: '+972' }, { name: 'UAE', dial: '+971' },
-  { name: 'Saudi Arabia', dial: '+966' }, { name: 'Qatar', dial: '+974' },
-  { name: 'Kuwait', dial: '+965' }, { name: 'Bahrain', dial: '+973' },
-  { name: 'Oman', dial: '+968' }, { name: 'Jordan', dial: '+962' },
-  { name: 'Lebanon', dial: '+961' }, { name: 'Iraq', dial: '+964' },
-  { name: 'Egypt', dial: '+20' }, { name: 'Morocco', dial: '+212' },
-  { name: 'Algeria', dial: '+213' }, { name: 'Tunisia', dial: '+216' },
-  { name: 'Libya', dial: '+218' }, { name: 'South Africa', dial: '+27' },
-  { name: 'Azerbaijan', dial: '+994' }, { name: 'Georgia', dial: '+995' },
-  { name: 'Kazakhstan', dial: '+7' }, { name: 'Uzbekistan', dial: '+998' },
-  { name: 'Iran', dial: '+98' },
-];
 
 // Guide languages match the six site locales. Russian and French
 // tours are led by a guide personally chosen by Ergin Karakoyun
@@ -224,7 +189,7 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
   const [requests, setRequests] = useState('');
-  const [sendState, setSendState] = useState<'idle' | 'needdate' | 'needtime' | 'needhotel' | 'needcontact'>('idle');
+  const [sendState, setSendState] = useState<'idle' | 'needdate' | 'needtime' | 'needhotel' | 'needcontact' | 'needplaces'>('idle');
   // Hotel search (Ergin screenshot 2026-12-11): typing "hilt" gave
   // no suggestions because the field was manual only. Live
   // suggestions from OpenStreetMap Nominatim, Istanbul bounded;
@@ -769,7 +734,16 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
   // are all present and valid (Ergin, 2026-12-11). 'closed' scrolls to the
   // guard instead of setting an error state, as the email path has
   // always done.
-  function checkSend(): 'ok' | 'closed' | 'needdate' | 'needtime' | 'needhotel' | 'needcontact' {
+  function checkSend(): 'ok' | 'closed' | 'needdate' | 'needtime' | 'needhotel' | 'needcontact' | 'needplaces' {
+    // Empty itinerary guard (cycle 231): guide-only mode and a cart
+    // with fixed tours are legitimate sends; a plan with no places,
+    // no guide-only choice and an empty cart is not a booking.
+    if (sel.length === 0 && !guideOnly && cartItems.length === 0) {
+      document
+        .getElementById('itinerary')
+        ?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return 'needplaces';
+    }
     const bad = invalidContactField({ name, surname, email, phone });
     if (bad) {
       const id = { name: 'tb-name', surname: 'tb-surname', email: 'tb-email', phone: 'tb-phone' }[bad];
@@ -2174,7 +2148,7 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
                 >
                   {DIAL_CODES.map((c) => (
                     <option key={`${c.name}-${c.dial}`} value={c.dial}>
-                      {c.name} {c.dial}
+                      {countryName(c, locale)} {c.dial}
                     </option>
                   ))}
                 </select>
@@ -2325,13 +2299,18 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
               type="button"
               className="tb-send-btn tb-send-wa"
               onClick={submitWhatsApp}
-              disabled={closedConflicts.length > 0}
+              disabled={closedConflicts.length > 0 || (sel.length === 0 && !guideOnly && cartItems.length === 0)}
             >
               {u.send_wa_btn}
             </button>
             {sendState === 'needdate' && (
               <p className="tb-form-err" role="alert">
                 {u.need_date}
+              </p>
+            )}
+            {sendState === 'needplaces' && (
+              <p className="tb-form-err" role="alert">
+                {u.basket_empty}
               </p>
             )}
             {sendState === 'needtime' && (

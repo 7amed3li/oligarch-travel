@@ -11,6 +11,7 @@ import { LOCALES, UI, type Locale } from '@/data/tours';
 import { altFor, ogLocale } from '@/lib/seo';
 import { breadcrumbJsonLd, guidePersonJsonLd, jsonLdString, profilePageJsonLd } from '@/lib/schema';
 import { ARIA } from '@/lib/aria';
+import { waGreetingUrl } from '@/lib/whatsapp';
 
 export const dynamic = 'force-dynamic';
 
@@ -302,7 +303,7 @@ export default async function GuidePage({
                 </svg>
               </Link>
               <a
-                href="https://wa.me/905553255565"
+                href={waGreetingUrl(loc)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="gp-btn-secondary"

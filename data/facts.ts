@@ -10,6 +10,7 @@
 // hand-written text is template phrasing and the credentials one-liner,
 // whose facts all appear on the /guide page and the tour host card.
 import { fmtMoney } from '@/lib/cart';
+import pricesJson from '@/data/prices.json';
 import { priceText } from '@/lib/seo';
 import { NIGHT_STORY, type Locale, type TourContent } from '@/data/tours';
 import type { TourPrice } from '@/lib/prices';
@@ -59,6 +60,10 @@ interface FactsCopy {
   closedTopkapi: string;
   closedBazaar: string;
   mathLine: (max: number, pp: string) => string;
+  yachtMathLine: (max: number, pp: string) => string;
+  yachtCostA: (price: string, max: number) => string;
+  yachtGuideExtraLabel: string;
+  yachtPickupLabel: string;
   worthPriced: (max: number, pp: string) => string;
   worthYacht: (max: number, pp: string, duration: string) => string;
   worthFree: (duration: string) => string;
@@ -70,10 +75,10 @@ interface FactsCopy {
   // Food tour (Ergin, 2026-12-05): a priceless 3-hour block of the
   // guide's hours plus the optional per-person tasting package.
   foodBlockLabel: string;
-  foodBlockValue: string;
+  foodBlockValue: (fee3: string, fee6: string) => string;
   foodPkgLabel: string;
   foodWorth: string;
-  foodCostA: (pkg: string) => string;
+  foodCostA: (pkg: string, fee3: string, fee6: string) => string;
   qMeet: string;
   qIncl: string;
   qWhen: string;
@@ -106,6 +111,11 @@ const COPY: Record<Locale, FactsCopy> = {
       `Worth it when you want the place explained rather than just seen: the fee covers your whole private group, up to ${max} guests with one licensed specialist guide, Ergin Karakoyun (32 years in Sultanahmet, founding delegate of the Chamber of Turkey Guides). Split ${max} ways, the guide fee is ${pp} per person.`,
     worthYacht: (max, pp, duration) =>
       `Worth it when the boat itself is the experience: the price covers the whole private yacht for ${duration}, up to ${max} guests, captain and crew included, and no strangers on board. Split ${max} ways, the standard yacht is ${pp} per person.`,
+    yachtMathLine: (max, pp) => `For a full group of ${max}, the standard yacht is ${pp} per person.`,
+    yachtCostA: (price, max) =>
+      `The private yacht is ${price} per group of up to ${max} guests, not per person. That is the yacht price; a guide on board is an optional extra.`,
+    yachtGuideExtraLabel: 'Guide on board (optional extra, per group)',
+    yachtPickupLabel: 'Hotel pickup for the yacht (optional extra, per group)',
     worthFree: (duration) =>
       `There is no price to weigh up: the presentation is free, takes ${duration}, and the Turkish coffee or tea is on the house. Family businesses with 50 years of heritage and more show you how the carpets are woven and the İznik tiles are made.`,
     qCost: (name) => `How much does the ${name} cost?`,
@@ -117,12 +127,12 @@ const COPY: Record<Locale, FactsCopy> = {
       `Entrance tickets are separate: ${normal} per person, plus a ${premium} skip-the-line premium per ticket if you want fast entry.`,
     aCostFree: 'It’s free: no guide fee, no ticket, nothing to pay.',
     foodBlockLabel: 'Your guide time',
-    foodBlockValue: 'A 3-hour block of your 3 or 6 hours with Ergin',
+    foodBlockValue: (fee3, fee6) => `A 3-hour block of your private tour: 3 hours ${fee3} or 6 hours ${fee6} per group`,
     foodPkgLabel: 'Tasting package (optional, per person)',
     foodWorth:
       'Worth it when you want the eating organised for you: one payment covers the ferry both ways and every tasting on the route, and Ergin picks the stops he trusts after 32 years around these markets. Just as happy browsing and paying as you go? The guiding is the same, and the route does not change.',
-    foodCostA: (pkg) =>
-      `My guiding comes out of your 3 or 6 hours, so the food tour itself adds nothing. The tasting package is optional at ${pkg} per person and covers the ferry both ways and all the tastings. Without it, you buy what you like at each stop and pay there.`,
+    foodCostA: (pkg, fee3, fee6) =>
+      `My guiding comes out of your private tour hours, 3 hours ${fee3} or 6 hours ${fee6} per group, so the food tour itself adds nothing. The tasting package is optional at ${pkg} per person and covers the ferry both ways and all the tastings. Without it, you buy what you like at each stop and pay there.`,
     qMeet: 'Where do we meet?',
     qIncl: 'What is included?',
     qWhen: 'When does the night tour run?',
@@ -155,6 +165,12 @@ const COPY: Record<Locale, FactsCopy> = {
       `Es lohnt sich, wenn Sie den Ort erklärt bekommen möchten, statt ihn nur anzusehen: Die Gebühr gilt für Ihre ganze private Gruppe, bis zu ${max} Gäste, mit einem lizenzierten Spezialisten, Ergin Karakoyun (32 Jahre in Sultanahmet, Gründungsdelegierter der türkischen Guide-Kammer). Auf ${max} Gäste verteilt sind das ${pp} pro Person.`,
     worthYacht: (max, pp, duration) =>
       `Es lohnt sich, wenn das Boot selbst das Erlebnis ist: Der Preis gilt für die ganze private Yacht für ${duration}, bis zu ${max} Gäste, Kapitän und Crew inklusive, keine Fremden an Bord. Auf ${max} Gäste verteilt kostet die Standard-Yacht ${pp} pro Person.`,
+    yachtMathLine: (max, pp) =>
+      `Bei voller Gruppe (${max} Gäste) kostet die Standard-Yacht ${pp} pro Person.`,
+    yachtCostA: (price, max) =>
+      `Die private Yacht kostet ${price} pro Gruppe bis ${max} Gäste, nicht pro Person. Das ist der Yachtpreis; ein Guide an Bord ist ein optionales Extra.`,
+    yachtGuideExtraLabel: 'Guide an Bord (optionales Extra, pro Gruppe)',
+    yachtPickupLabel: 'Hotelabholung für die Yacht (optionales Extra, pro Gruppe)',
     worthFree: (duration) =>
       `Hier gibt es keinen Preis abzuwägen: Die Präsentation ist kostenlos, dauert ${duration}, und türkischer Kaffee oder Tee geht aufs Haus. Familienbetriebe mit über 50 Jahren Tradition zeigen Ihnen, wie die Teppiche gewebt und die İznik-Fliesen gefertigt werden.`,
     qCost: () => 'Was kostet diese Tour?',
@@ -166,12 +182,12 @@ const COPY: Record<Locale, FactsCopy> = {
       `Dazu kommen die Eintrittstickets: ${normal} pro Person, plus ${premium} Aufschlag pro Ticket, wenn Sie ohne Anstehen hineinkommen möchten.`,
     aCostFree: 'Sie ist kostenlos: keine Guide-Gebühr, kein Ticket, nichts zu zahlen.',
     foodBlockLabel: 'Ihre Zeit mit dem Guide',
-    foodBlockValue: 'Ein 3-Stunden-Block aus Ihren 3 oder 6 Stunden mit Ergin',
+    foodBlockValue: (fee3, fee6) => `Ein 3-Stunden-Block Ihrer privaten Tour: 3 Stunden ${fee3} oder 6 Stunden ${fee6} pro Gruppe`,
     foodPkgLabel: 'Verkostungspaket (optional, pro Person)',
     foodWorth:
       'Es lohnt sich, wenn Sie das Essen gern organisiert haben: Eine Zahlung deckt die Fähre hin und zurück und jede Verkostung auf der Route, und Ergin wählt die Stationen, denen er nach 32 Jahren an diesen Märkten vertraut. Sie stöbern lieber selbst und zahlen unterwegs? Die Führung bleibt dieselbe, und die Route ändert sich nicht.',
-    foodCostA: (pkg) =>
-      `Meine Führung geht von Ihren 3 oder 6 Stunden ab, die Food-Tour selbst kostet also nichts extra. Das Verkostungspaket ist optional für ${pkg} pro Person und deckt die Fähre hin und zurück und alle Verkostungen. Ohne Paket kaufen Sie an jeder Station, was Ihnen gefällt, und zahlen vor Ort.`,
+    foodCostA: (pkg, fee3, fee6) =>
+      `Meine Führung geht von Ihren Stunden der privaten Tour ab, 3 Stunden ${fee3} oder 6 Stunden ${fee6} pro Gruppe, die Food-Tour selbst kostet also nichts extra. Das Verkostungspaket ist optional für ${pkg} pro Person und deckt die Fähre hin und zurück und alle Verkostungen. Ohne Paket kaufen Sie an jeder Station, was Ihnen gefällt, und zahlen vor Ort.`,
     qMeet: 'Wo treffen wir uns?',
     qIncl: 'Was ist enthalten?',
     qWhen: 'Wann findet die Nachttour statt?',
@@ -203,6 +219,11 @@ const COPY: Record<Locale, FactsCopy> = {
       `想听讲解，不想只是走马观花，就值得。费用按组算，您的团最多 ${max} 人，全程由持证导游 Ergin Karakoyun 带队。他在苏丹艾哈迈德区带团 32 年，是土耳其导游协会创始代表。${max} 人平摊，导游费每人 ${pp}。`,
     worthYacht: (max, pp, duration) =>
       `如果您想坐的就是这艘船，那就值得。价格包含整艘私人游艇，时长 ${duration}，最多 ${max} 人，船长和船员都在，船上没有外人。${max} 人平摊，标准游艇每人 ${pp}。`,
+    yachtMathLine: (max, pp) => `满团 ${max} 人时，标准游艇平摊下来每人 ${pp}。`,
+    yachtCostA: (price, max) =>
+      `私人游艇每组 ${price}，最多 ${max} 人，不是按人算。这是游艇的价格；导游上船是可选附加项。`,
+    yachtGuideExtraLabel: '导游上船（可选附加项，每组）',
+    yachtPickupLabel: '游艇酒店接送（可选附加项，每组）',
     worthFree: (duration) =>
       `不用算值不值。展示免费，时长 ${duration}，土耳其咖啡或茶免费请您喝。有 50 多年历史的家族作坊会现场演示地毯怎么织、伊兹尼克瓷砖怎么做。`,
     qCost: () => '这趟行程多少钱？',
@@ -214,12 +235,12 @@ const COPY: Record<Locale, FactsCopy> = {
       `门票另算：每人 ${normal}；想快速入场，每张票另加 ${premium} 免排队附加费。`,
     aCostFree: '免费。没有导游费，也不用买门票，什么都不用付。',
     foodBlockLabel: '您的导游时间',
-    foodBlockValue: '从您和 Ergin 的 3 小时或 6 小时中划出 3 小时整段',
+    foodBlockValue: (fee3, fee6) => `私人行程中的 3 小时整段：3 小时每组 ${fee3}，6 小时每组 ${fee6}`,
     foodPkgLabel: '品尝套餐（可选，每人）',
     foodWorth:
       '如果您想把吃这件事交给我安排，它就值：一次付款包含往返渡轮和沿途的每一次品尝，站点都是 Ergin 在这些市场跑了 32 年信得过的店。喜欢自己边逛边买、边走边付也完全可以，导览一样，路线不变。',
-    foodCostA: (pkg) =>
-      `我的导游服务从您的 3 小时或 6 小时里出，所以美食之旅本身不另收费。品尝套餐是可选的，每人 ${pkg}，包含往返渡轮和全部品尝。不加套餐，就在每一站买自己喜欢的，当场付款。`,
+    foodCostA: (pkg, fee3, fee6) =>
+      `我的导游服务从您的私人行程时长里出，3 小时每组 ${fee3}，6 小时每组 ${fee6}，所以美食之旅本身不另收费。品尝套餐是可选的，每人 ${pkg}，包含往返渡轮和全部品尝。不加套餐，就在每一站买自己喜欢的，当场付款。`,
     qMeet: '在哪里集合？',
     qIncl: '包含什么？',
     qWhen: '夜游什么时候举行？',
@@ -251,6 +272,11 @@ const COPY: Record<Locale, FactsCopy> = {
       `Mekânı bir de anlatanından dinlemek istiyorsanız değer: ücret tüm özel grubunuzu kapsar, lisanslı uzman rehber Ergin Karakoyun (Sultanahmet’te 32 yıl, Türkiye Rehberler Odası kurucu delegesi) ile en fazla ${max} kişi. ${max} kişiye bölündüğünde rehber ücreti kişi başı ${pp} olur.`,
     worthYacht: (max, pp, duration) =>
       `Asıl mesele teknenin kendisiyse değer: fiyat, ${duration} boyunca tüm özel yatı kapsar, en fazla ${max} kişi, kaptan ve mürettebat dahil, teknede yabancı yok. ${max} kişiye bölündüğünde standart yat kişi başı ${pp} olur.`,
+    yachtMathLine: (max, pp) => `Grup ${max} kişi dolarsa standart yat kişi başı ${pp} olur.`,
+    yachtCostA: (price, max) =>
+      `Özel yat, en fazla ${max} kişilik grup başına ${price}; kişi başı değildir. Bu yatın fiyatıdır; rehberin tekneye katılması isteğe bağlı bir ekstradır.`,
+    yachtGuideExtraLabel: 'Rehber teknede (isteğe bağlı ekstra, grup başına)',
+    yachtPickupLabel: 'Yat için otelden alma (isteğe bağlı ekstra, grup başına)',
     worthFree: (duration) =>
       `Fiyatı düşünecek bir şey yok: sunum ücretsiz, ${duration} sürer, Türk kahvesi veya çay ikramımızdır, 50 yıl ve üzeri mirasa sahip aile işletmeleri halıların nasıl dokunduğunu ve İznik çinilerinin nasıl yapıldığını gösterir.`,
     qCost: (name) => `${name} ne kadar?`,
@@ -262,12 +288,12 @@ const COPY: Record<Locale, FactsCopy> = {
       `Giriş biletleri ayrıdır: kişi başı ${normal}; hızlı giriş isterseniz bilet başına ${premium} fark eklenir.`,
     aCostFree: 'Ücretsizdir: rehber ücreti yok, bilet yok, ödenecek bir şey yok.',
     foodBlockLabel: 'Rehberinizle süreniz',
-    foodBlockValue: "Ergin'le 3 ya da 6 saatinizden 3 saatlik bir blok",
+    foodBlockValue: (fee3, fee6) => `Özel turunuzda 3 saatlik blok: grup başına 3 saat ${fee3} veya 6 saat ${fee6}`,
     foodPkgLabel: 'Tadım paketi (isteğe bağlı, kişi başı)',
     foodWorth:
       'Yeme içme işi organize olsun isterseniz değer: tek ödeme gidiş dönüş vapuru ve rota üzerindeki bütün tadımları kapsar; durakları da Ergin bu çarşılarda geçirdiği 32 yılın güveniyle seçer. Kendiniz gezip yedikçe ödemeyi mi seversiniz? Rehberlik aynı, rota değişmez.',
-    foodCostA: (pkg) =>
-      `Rehberliğim 3 ya da 6 saatinizin içinden gider, yani yemek turunun kendisi ek bir ücret getirmez. Tadım paketi isteğe bağlıdır, kişi başı ${pkg}; gidiş dönüş vapuru ve bütün tadımları kapsar. Paketsiz, her durakta beğendiğinizi kendiniz alır, orada ödersiniz.`,
+    foodCostA: (pkg, fee3, fee6) =>
+      `Rehberliğim özel tur saatlerinizin içinden gider, grup başına 3 saat ${fee3} veya 6 saat ${fee6}; yani yemek turunun kendisi ek bir ücret getirmez. Tadım paketi isteğe bağlıdır, kişi başı ${pkg}; gidiş dönüş vapuru ve bütün tadımları kapsar. Paketsiz, her durakta beğendiğinizi kendiniz alır, orada ödersiniz.`,
     qMeet: 'Nerede buluşuyoruz?',
     qIncl: 'Neler dahil?',
     qWhen: 'Gece turu ne zaman yapılır?',
@@ -299,6 +325,11 @@ const COPY: Record<Locale, FactsCopy> = {
       `Стоит, если вы хотите, чтобы вам место объяснили, а не просто показали. Цена покрывает всю вашу частную группу, до ${max} гостей, с лицензированным гидом и специалистом Эргином Каракоюном (32 года в Султанахмете, делегат-основатель Палаты гидов Турции). Если разделить её на ${max} человек, получится ${pp} с человека за гида.`,
     worthYacht: (max, pp, duration) =>
       `Стоит, если главное впечатление для вас: сама прогулка на лодке. Цена покрывает всю частную яхту на ${duration}, до ${max} гостей, капитан и экипаж включены, посторонних на борту не будет. Если разделить её на ${max} человек, стандартная яхта обойдётся в ${pp} с человека.`,
+    yachtMathLine: (max, pp) => `Если группа полная, ${max} человек, стандартная яхта обойдётся в ${pp} с человека.`,
+    yachtCostA: (price, max) =>
+      `Частная яхта стоит ${price} за группу до ${max} гостей, а не с человека. Это цена яхты; гид на борту: необязательная дополнительная услуга.`,
+    yachtGuideExtraLabel: 'Гид на борту (необязательная услуга, за группу)',
+    yachtPickupLabel: 'Трансфер из отеля к яхте (необязательная услуга, за группу)',
     worthFree: (duration) =>
       `Взвешивать тут нечего: презентация бесплатна и занимает ${duration}, а турецкий кофе или чай вам предложат за счёт заведения. Семейные предприятия, которые работают уже больше 50 лет, покажут, как ткут ковры и делают изникскую плитку.`,
     qCost: (name) => `Сколько стоит ${name.charAt(0).toLowerCase() + name.slice(1)}?`,
@@ -310,12 +341,12 @@ const COPY: Record<Locale, FactsCopy> = {
       `Входные билеты оплачиваются отдельно: ${normal} с человека. Если хотите пройти без очереди, добавьте ${premium} за билет.`,
     aCostFree: 'Это бесплатно: ни платы за гида, ни билета, платить не нужно ничего.',
     foodBlockLabel: 'Ваше время с гидом',
-    foodBlockValue: 'Блок на 3 часа из ваших 3 или 6 часов с Эргином',
+    foodBlockValue: (fee3, fee6) => `Блок на 3 часа в вашем частном туре: 3 часа ${fee3} или 6 часов ${fee6} за группу`,
     foodPkgLabel: 'Дегустационный пакет (по желанию, с человека)',
     foodWorth:
       'Имеет смысл, если вы хотите, чтобы еда была организована за вас: один платёж покрывает паром туда и обратно и все дегустации по маршруту, а остановки Эргин выбирает те, которым доверяет после 32 лет на этих рынках. Любите смотреть сами и платить по ходу? Экскурсия та же, и маршрут не меняется.',
-    foodCostA: (pkg) =>
-      `Мои услуги гида идут из ваших 3 или 6 часов, поэтому сам гастрономический тур ничего не добавляет. Дегустационный пакет необязателен, ${pkg} с человека, и покрывает паром туда и обратно и все дегустации. Без него вы покупаете то, что нравится, на каждой остановке и платите на месте.`,
+    foodCostA: (pkg, fee3, fee6) =>
+      `Мои услуги гида идут из часов вашего частного тура, 3 часа ${fee3} или 6 часов ${fee6} за группу, поэтому сам гастрономический тур ничего не добавляет. Дегустационный пакет необязателен, ${pkg} с человека, и покрывает паром туда и обратно и все дегустации. Без него вы покупаете то, что нравится, на каждой остановке и платите на месте.`,
     qMeet: 'Где мы встречаемся?',
     qIncl: 'Что включено?',
     qWhen: 'Когда проходит ночной тур?',
@@ -347,6 +378,11 @@ const COPY: Record<Locale, FactsCopy> = {
       `Ça vaut le coup quand vous voulez que le lieu vous soit expliqué plutôt que simplement vu : les frais couvrent tout votre groupe privé, jusqu’à ${max} invités avec un guide spécialiste agréé, Ergin Karakoyun (32 ans à Sultanahmet, délégué fondateur de la Chambre des guides de Turquie). Divisés en ${max}, les frais de guide font ${pp} par personne.`,
     worthYacht: (max, pp, duration) =>
       `Ça vaut le coup quand le bateau lui-même est l’expérience : le prix couvre tout le yacht privé pour ${duration}, jusqu’à ${max} invités, capitaine et équipage inclus, et aucun inconnu à bord. Divisés en ${max}, le yacht standard fait ${pp} par personne.`,
+    yachtMathLine: (max, pp) => `Pour un groupe complet de ${max}, le yacht standard fait ${pp} par personne.`,
+    yachtCostA: (price, max) =>
+      `Le yacht privé coûte ${price} par groupe de ${max} invités maximum, et non par personne. C'est le prix du yacht ; un guide à bord est un extra optionnel.`,
+    yachtGuideExtraLabel: 'Guide à bord (extra optionnel, par groupe)',
+    yachtPickupLabel: 'Prise en charge à l’hôtel pour le yacht (extra optionnel, par groupe)',
     worthFree: (duration) =>
       `Il n’y a pas de prix à peser : la présentation est gratuite, dure ${duration}, et le café ou le thé turc est offert par la maison. Des entreprises familiales avec 50 ans d’héritage et plus vous montrent comment les tapis sont tissés et comment les carreaux d’İznik sont fabriqués.`,
     qCost: (name) => `Combien coûte ${name} ?`,
@@ -358,12 +394,12 @@ const COPY: Record<Locale, FactsCopy> = {
       `Les billets d’entrée sont séparés : ${normal} par personne, plus un supplément coupe-file de ${premium} par billet si vous voulez une entrée rapide.`,
     aCostFree: 'C’est gratuit : pas de frais de guide, pas de billet, rien à payer.',
     foodBlockLabel: 'Votre temps avec le guide',
-    foodBlockValue: 'Un bloc de 3 heures sur vos 3 ou 6 heures avec Ergin',
+    foodBlockValue: (fee3, fee6) => `Un bloc de 3 heures dans votre visite privée : 3 heures ${fee3} ou 6 heures ${fee6} par groupe`,
     foodPkgLabel: 'Forfait dégustation (optionnel, par personne)',
     foodWorth:
       'Il vaut le coup si vous voulez que les dégustations soient organisées pour vous : un seul paiement couvre le ferry aller-retour et chaque dégustation du parcours, et Ergin choisit les arrêts auxquels il fait confiance après 32 ans dans ces marchés. Vous préférez flâner et payer au fur et à mesure ? La visite guidée est la même, et le parcours ne change pas.',
-    foodCostA: (pkg) =>
-      `Mes services de guide sortent de vos 3 ou 6 heures, la visite gastronomique elle-même n'ajoute donc rien. Le forfait dégustation est optionnel, à ${pkg} par personne, et couvre le ferry aller-retour et toutes les dégustations. Sans lui, vous achetez ce qui vous plaît à chaque arrêt et vous payez sur place.`,
+    foodCostA: (pkg, fee3, fee6) =>
+      `Mes services de guide sortent des heures de votre visite privée, 3 heures ${fee3} ou 6 heures ${fee6} par groupe, la visite gastronomique elle-même n'ajoute donc rien. Le forfait dégustation est optionnel, à ${pkg} par personne, et couvre le ferry aller-retour et toutes les dégustations. Sans lui, vous achetez ce qui vous plaît à chaque arrêt et vous payez sur place.`,
     qMeet: 'Où nous retrouvons-nous ?',
     qIncl: 'Qu’est-ce qui est inclus ?',
     qWhen: 'Quand a lieu la visite nocturne ?',
@@ -423,7 +459,7 @@ export function tourFacts(args: {
   const perPersonShare = routeTour
     ? routeShare
     : tp.perGroup > 0
-      ? fmtMoney(tp.currency, tp.perGroup / max)
+      ? fmtMoney(tp.currency, tp.perGroup / max, loc)
       : '';
 
   // ---- price table rows ----
@@ -433,25 +469,38 @@ export function tourFacts(args: {
   } else if (requestOnly) {
     rows.push({ label: copy.guideFee, value: args.requestBadge ?? '' });
   } else if (slug === 'bosphorus-yacht' && tp.luxuryGroup) {
-    rows.push({ label: copy.yachtStd, value: `${fmtMoney(tp.currency, tp.perGroup)}` });
-    rows.push({ label: copy.yachtLux, value: `${fmtMoney(tp.currency, tp.luxuryGroup)}` });
+    rows.push({ label: copy.yachtStd, value: `${fmtMoney(tp.currency, tp.perGroup, loc)}` });
+    rows.push({ label: copy.yachtLux, value: `${fmtMoney(tp.currency, tp.luxuryGroup, loc)}` });
+    const extras = (pricesJson as any).builder?.yachtExtras ?? {};
+    if (extras.guideOnBoard) {
+      rows.push({ label: copy.yachtGuideExtraLabel, value: fmtMoney('EUR', extras.guideOnBoard, loc) });
+    }
+    if (extras.hotelPickup) {
+      rows.push({ label: copy.yachtPickupLabel, value: fmtMoney('EUR', extras.hotelPickup, loc) });
+    }
   } else if (isFood) {
     // The guide price table row for the food tour (Ergin, 2026-12-05):
     // the 3-hour block and the optional package, never a tour price.
-    rows.push({ label: copy.foodBlockLabel, value: copy.foodBlockValue });
+    rows.push({
+      label: copy.foodBlockLabel,
+      value: copy.foodBlockValue(
+        formatGuideFee(loc, guideFee(3, guideFees)),
+        formatGuideFee(loc, guideFee(6, guideFees)),
+      ),
+    });
     rows.push({
       label: copy.foodPkgLabel,
-      value: fmtMoney(tp.tastingPackage!.currency, tp.tastingPackage!.amount),
+      value: fmtMoney(tp.tastingPackage!.currency, tp.tastingPackage!.amount, loc),
     });
   } else {
     rows.push({ label: copy.guideFee, value: priceText(loc, tp, guideFees) });
   }
   if (!seasonal && !requestOnly && tp.ticket) {
     const t = tp.ticket;
-    rows.push({ label: copy.ticketNormal, value: fmtMoney(t.currency, t.amount) });
-    rows.push({ label: copy.ticketPremium, value: fmtMoney('EUR', t.premium) });
+    rows.push({ label: copy.ticketNormal, value: fmtMoney(t.currency, t.amount, loc) });
+    rows.push({ label: copy.ticketPremium, value: fmtMoney('EUR', t.premium, loc) });
     if (t.currency === 'EUR') {
-      rows.push({ label: copy.ticketFast, value: fmtMoney('EUR', t.amount + t.premium) });
+      rows.push({ label: copy.ticketFast, value: fmtMoney('EUR', t.amount + t.premium, loc) });
     }
   }
 
@@ -475,7 +524,13 @@ export function tourFacts(args: {
     faq.push({ q: copy.qBook, a: c.note });
   } else {
     let a = isFood
-      ? copy.foodCostA(fmtMoney(tp.tastingPackage!.currency, tp.tastingPackage!.amount))
+      ? copy.foodCostA(
+          fmtMoney(tp.tastingPackage!.currency, tp.tastingPackage!.amount, loc),
+          formatGuideFee(loc, guideFee(3, guideFees)),
+          formatGuideFee(loc, guideFee(6, guideFees)),
+        )
+      : slug === 'bosphorus-yacht'
+        ? copy.yachtCostA(priceText(loc, tp, guideFees), max)
       : isFree
         ? copy.aCostFree
         : routeTour
@@ -486,8 +541,8 @@ export function tourFacts(args: {
       a +=
         ' ' +
         (t.currency === 'EUR'
-          ? copy.aCostTicketEur(fmtMoney(t.currency, t.amount), fmtMoney('EUR', t.amount + t.premium))
-          : copy.aCostTicketTry(fmtMoney(t.currency, t.amount), fmtMoney('EUR', t.premium)));
+          ? copy.aCostTicketEur(fmtMoney(t.currency, t.amount, loc), fmtMoney('EUR', t.amount + t.premium, loc))
+          : copy.aCostTicketTry(fmtMoney(t.currency, t.amount, loc), fmtMoney('EUR', t.premium, loc)));
     }
     faq.push({ q: copy.qCost(c.name), a });
   }
@@ -497,7 +552,12 @@ export function tourFacts(args: {
   return {
     priceTitle: seasonal ? copy.nightTitle : copy.priceTitle,
     rows,
-    mathLine: !seasonal && (routeTour || tp.perGroup > 0) ? copy.mathLine(max, perPersonShare) : undefined,
+    mathLine:
+      !seasonal && (routeTour || tp.perGroup > 0)
+        ? slug === 'bosphorus-yacht'
+          ? copy.yachtMathLine(max, perPersonShare)
+          : copy.mathLine(max, perPersonShare)
+        : undefined,
     worthTitle: seasonal || requestOnly ? undefined : copy.worthTitle,
     worthText: seasonal || requestOnly
       ? undefined

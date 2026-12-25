@@ -10,6 +10,7 @@ import { PRESS_PAGE } from '@/data/press';
 import type { Locale } from '@/data/tours';
 import { ReviewsBlock, TourPriceTable } from '@/components/GuideArticle';
 import { ARIA } from '@/lib/aria';
+import { waGreetingUrl } from '@/lib/whatsapp';
 import {
   AGENCY_ID,
   SITE_URL,
@@ -124,7 +125,7 @@ export default function PressPage({ locale }: { locale: Locale }) {
               <Link href={`/${loc}/guide`}>{def.guidePhotos[loc]}</Link>
             </p>
             <a
-              href="https://wa.me/905553255565"
+              href={waGreetingUrl(loc)}
               target="_blank"
               rel="noopener noreferrer"
               className="gp-btn-primary"

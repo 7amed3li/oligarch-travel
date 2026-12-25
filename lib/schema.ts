@@ -511,7 +511,7 @@ export function tourJsonLd(args: {
           '@type': 'Offer',
           name: 'Tasting package (optional)',
           description:
-            'Optional add-on: round-trip ferry and all tastings on the route. The food tour itself is a 3-hour block of the guide hours and carries no price of its own.',
+            `Optional add-on: round-trip ferry and all tastings on the route. The food tour itself is a 3-hour block of the private tour hours (3 hours EUR ${guideFee(3, guideFees)} or 6 hours EUR ${guideFee(6, guideFees)} per group) and carries no price of its own.`,
           price: price.tastingPackage!.amount,
           priceCurrency: price.tastingPackage!.currency,
           availability: 'https://schema.org/InStock',
