@@ -4,6 +4,7 @@ import BookingClient from '@/components/BookingClient';
 import { LOCALES, UI, type Locale } from '@/data/tours';
 import { getPrices, pricesById } from '@/lib/prices';
 import { routePriceText } from '@/lib/routePricing';
+import { altFor, ogLocale } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
 
@@ -26,6 +27,8 @@ export async function generateMetadata({
   return {
     title: `${UI[locale as Locale].your_booking}, BYZIST`,
     description: DESC[locale as Locale],
+    alternates: altFor('/booking', locale as Locale),
+    openGraph: { ...ogLocale(locale as Locale), title: `${UI[locale as Locale].your_booking}, BYZIST`, description: DESC[locale as Locale], url: `/${locale}/booking`, siteName: 'BYZIST', type: 'website' },
     robots: { index: false, follow: true },
   };
 }

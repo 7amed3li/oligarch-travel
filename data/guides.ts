@@ -9,6 +9,10 @@
 import pricesJson from '@/data/prices.json';
 const T = (pricesJson as any).builder.attractionTickets as Record<string,{normal:number;fast:number}>;
 import type { Locale } from '@/data/tours';
+import { formatGuideFee } from '@/lib/routePricing';
+// Locale price format for interpolated ticket figures: de/tr/fr put
+// the euro sign after the amount, ru/de/tr/fr use comma decimals.
+const eur = (loc: Locale, amount: number) => formatGuideFee(loc, amount);
 
 export interface GuideSection {
   heading: string;
@@ -1427,11 +1431,11 @@ export const COST_PAGE: GuidePageDef = {
   },
   seoDesc: {
     en: `A private guide in Istanbul costs €180 for 3 hours or €235 for 6 hours per group of up to 8 guests. We arrange these routes inside your chosen 3-hour or 6-hour private tour. Entrance tickets are separate: Hagia Sophia €${T['hagia-sophia'].normal}, Topkapi Palace €${T.topkapi.normal}, Basilica Cistern €${T['basilica-cistern'].normal}, Dolmabahçe Palace €${T.dolmabahce.normal} (€${T.dolmabahce.fast} fast-track).`,
-    de: `Ein privater Guide in Istanbul kostet €180 für 3 Stunden oder €235 für 6 Stunden pro Gruppe von bis zu 8 Gästen. Diese Routen stellen wir in Ihrer gewählten privaten Tour über 3 oder 6 Stunden zusammen. Eintrittstickets sind extra: Hagia Sophia €${T['hagia-sophia'].normal}, Topkapi-Palast €${T.topkapi.normal}, Basilika-Zisterne €${T['basilica-cistern'].normal}, Dolmabahçe-Palast €${T.dolmabahce.normal} (€${T.dolmabahce.fast} ohne Anstehen).`,
+    de: `Ein privater Guide in Istanbul kostet 180 € für 3 Stunden oder 235 € für 6 Stunden pro Gruppe von bis zu 8 Gästen. Diese Routen stellen wir in Ihrer gewählten privaten Tour über 3 oder 6 Stunden zusammen. Eintrittstickets sind extra: Hagia Sophia ${eur('de', T['hagia-sophia'].normal)}, Topkapi-Palast ${eur('de', T.topkapi.normal)}, Basilika-Zisterne ${eur('de', T['basilica-cistern'].normal)}, Dolmabahçe-Palast ${eur('de', T.dolmabahce.normal)} (${eur('de', T.dolmabahce.fast)} ohne Anstehen).`,
     zh: `伊斯坦布尔私人导游 3 小时 €180，6 小时 €235，按组收费，最多 8 人。这些路线会安排进您选择的 3 小时或 6 小时私人行程。门票另计：圣索菲亚 €${T['hagia-sophia'].normal}，托普卡帕宫 €${T.topkapi.normal}，地下水宫 €${T['basilica-cistern'].normal}，多尔玛巴赫切宫 €${T.dolmabahce.normal}（免排队 €${T.dolmabahce.fast}）。`,
-    tr: `İstanbul’da özel rehber 3 saat €180, 6 saat €235, en fazla 8 kişilik grup başına. Bu rotalar, seçtiğiniz 3 saatlik veya 6 saatlik özel turun içinde düzenlenir. Giriş biletleri ayrı: Ayasofya €${T['hagia-sophia'].normal}, Topkapı Sarayı €${T.topkapi.normal}, Yerebatan Sarnıcı €${T['basilica-cistern'].normal}, Dolmabahçe Sarayı €${T.dolmabahce.normal} (hızlı giriş €${T.dolmabahce.fast}).`,
-    ru: `Частный гид в Стамбуле стоит €180 за 3 часа или €235 за 6 часов за группу до 8 гостей. Эти маршруты мы организуем внутри выбранного вами частного тура на 3 или 6 часов. Входные билеты оплачиваются отдельно: Айя-София €${T['hagia-sophia'].normal}, дворец Топкапы €${T.topkapi.normal}, Цистерна Базилика €${T['basilica-cistern'].normal}, дворец Долмабахче €${T.dolmabahce.normal} (€${T.dolmabahce.fast} без очереди).`,
-    "fr": `Un guide privé à Istanbul coûte €180 pour 3 heures ou €235 pour 6 heures par groupe de 8 invités maximum. Nous organisons ces parcours dans la visite privée de 3 ou 6 heures que vous choisissez. Les billets d'entrée sont séparés : Sainte-Sophie €${T['hagia-sophia'].normal}, palais de Topkapi €${T.topkapi.normal}, Citerne Basilique €${T['basilica-cistern'].normal}, palais de Dolmabahçe €${T.dolmabahce.normal} (€${T.dolmabahce.fast} en coupe-file).`
+    tr: `İstanbul’da özel rehber 3 saat 180 €, 6 saat 235 €, en fazla 8 kişilik grup başına. Bu rotalar, seçtiğiniz 3 saatlik veya 6 saatlik özel turun içinde düzenlenir. Giriş biletleri ayrı: Ayasofya ${eur('tr', T['hagia-sophia'].normal)}, Topkapı Sarayı ${eur('tr', T.topkapi.normal)}, Yerebatan Sarnıcı ${eur('tr', T['basilica-cistern'].normal)}, Dolmabahçe Sarayı ${eur('tr', T.dolmabahce.normal)} (hızlı giriş ${eur('tr', T.dolmabahce.fast)}).`,
+    ru: `Частный гид в Стамбуле стоит €180 за 3 часа или €235 за 6 часов за группу до 8 гостей. Эти маршруты мы организуем внутри выбранного вами частного тура на 3 или 6 часов. Входные билеты оплачиваются отдельно: Айя-София ${eur('ru', T['hagia-sophia'].normal)}, дворец Топкапы ${eur('ru', T.topkapi.normal)}, Цистерна Базилика ${eur('ru', T['basilica-cistern'].normal)}, дворец Долмабахче ${eur('ru', T.dolmabahce.normal)} (${eur('ru', T.dolmabahce.fast)} без очереди).`,
+    "fr": `Un guide privé à Istanbul coûte 180 € pour 3 heures ou 235 € pour 6 heures par groupe de 8 invités maximum. Nous organisons ces parcours dans la visite privée de 3 ou 6 heures que vous choisissez. Les billets d'entrée sont séparés : Sainte-Sophie ${eur('fr', T['hagia-sophia'].normal)}, palais de Topkapi ${eur('fr', T.topkapi.normal)}, Citerne Basilique ${eur('fr', T['basilica-cistern'].normal)}, palais de Dolmabahçe ${eur('fr', T.dolmabahce.normal)} (${eur('fr', T.dolmabahce.fast)} en coupe-file).`
   },
   h1: {
     en: 'How Much Does a Private Tour Guide in Istanbul Cost?',
@@ -1451,11 +1455,11 @@ export const COST_PAGE: GuidePageDef = {
   },
   intro: {
     en: 'Short answer: with BYZIST, a private guide costs €180 for 3 hours or €235 for 6 hours, for your whole group of up to 8 guests, not per person. We arrange these routes inside your chosen 3-hour or 6-hour private tour, and the private Bosphorus yacht is €500, or €700 for the luxury yacht with drinks included. Entrance tickets are always separate, and this page shows the full bill, line by line.',
-    de: 'Die kurze Antwort: Bei BYZIST kostet ein privater Guide €180 für 3 Stunden oder €235 für 6 Stunden, für Ihre ganze Gruppe von bis zu 8 Gästen, nicht pro Person. Diese Routen stellen wir in Ihrer gewählten privaten Tour über 3 oder 6 Stunden zusammen, die private Bosporus-Yacht kostet €500, die Luxus-Yacht mit Getränken €700. Die Eintrittstickets sind immer extra, und diese Seite zeigt die ganze Rechnung, Zeile für Zeile.',
+    de: 'Die kurze Antwort: Bei BYZIST kostet ein privater Guide 180 € für 3 Stunden oder 235 € für 6 Stunden, für Ihre ganze Gruppe von bis zu 8 Gästen, nicht pro Person. Diese Routen stellen wir in Ihrer gewählten privaten Tour über 3 oder 6 Stunden zusammen, die private Bosporus-Yacht kostet 500 €, die Luxus-Yacht mit Getränken 700 €. Die Eintrittstickets sind immer extra, und diese Seite zeigt die ganze Rechnung, Zeile für Zeile.',
     zh: '简单说：在 BYZIST，私人导游 3 小时 €180，6 小时 €235，按组收费，最多 8 人，不是按人头算。这些路线会安排进您选择的 3 小时或 6 小时私人行程，博斯普鲁斯私人游艇 €500，含饮品的豪华游艇 €700。门票永远另算，本页把整笔账逐项列出来。',
-    tr: 'Kısa cevap: BYZIST’te özel rehber 3 saat €180, 6 saat €235, kişi başı değil, en fazla 8 kişilik grubunuzun tamamı için. Bu rotalar, seçtiğiniz 3 saatlik veya 6 saatlik özel turun içinde düzenlenir; özel Boğaz yatı €500, içecekler dahil lüks yat €700. Giriş biletleri her zaman ayrıdır ve bu sayfa hesabın tamamını satır satır gösterir.',
+    tr: 'Kısa cevap: BYZIST’te özel rehber 3 saat 180 €, 6 saat 235 €, kişi başı değil, en fazla 8 kişilik grubunuzun tamamı için. Bu rotalar, seçtiğiniz 3 saatlik veya 6 saatlik özel turun içinde düzenlenir; özel Boğaz yatı 500 €, içecekler dahil lüks yat 700 €. Giriş biletleri her zaman ayrıdır ve bu sayfa hesabın tamamını satır satır gösterir.',
     ru: "Короткий ответ: в BYZIST частный гид стоит €180 за 3 часа или €235 за 6 часов за всю вашу группу до 8 гостей, а не с человека. Эти маршруты мы организуем внутри выбранного вами частного тура на 3 или 6 часов, а частная яхта на Босфоре стоит €500, а яхта класса люкс с напитками стоит €700. Входные билеты всегда оплачиваются отдельно, и на этой странице весь счёт расписан построчно.",
-    "fr": "Réponse courte : avec BYZIST, un guide privé coûte €180 pour 3 heures ou €235 pour 6 heures, pour tout votre groupe de 8 invités maximum, pas par personne. Nous organisons ces parcours dans la visite privée de 3 ou 6 heures que vous choisissez, et le yacht privé sur le Bosphore est à €500, ou €700 pour le yacht de luxe avec boissons incluses. Les billets d'entrée sont toujours séparés, et cette page montre l'addition complète, ligne par ligne."
+    "fr": "Réponse courte : avec BYZIST, un guide privé coûte 180 € pour 3 heures ou 235 € pour 6 heures, pour tout votre groupe de 8 invités maximum, pas par personne. Nous organisons ces parcours dans la visite privée de 3 ou 6 heures que vous choisissez, et le yacht privé sur le Bosphore est à 500 €, ou 700 € pour le yacht de luxe avec boissons incluses. Les billets d'entrée sont toujours séparés, et cette page montre l'addition complète, ligne par ligne."
   },
   sections: {
     en: [
@@ -1511,8 +1515,8 @@ export const COST_PAGE: GuidePageDef = {
       {
         heading: 'Was ein privater Guide in Istanbul kostet',
         paras: [
-          'Ein privater Guide kostet hier €180 für 3 Stunden oder €235 für 6 Stunden, für Ihre ganze Gruppe von bis zu 8 Gästen. Die Routen von den Tourenseiten stellen wir in diesen gewählten Stunden zusammen. Die private Bosporus-Yacht kostet €500, die Luxus-Yacht mit Getränken €700.',
-          'Die Foodtour ist die einzige Ausnahme von der Pauschale: Sie ist ein 3-Stunden-Block Ihrer privaten Tour, und das optionale Verkostungspaket kostet €49 pro Person. Die Topkapi-Nachttour wird auf Anfrage bepreist, und die traditionelle Handwerkspräsentation ist kostenlos.',
+          'Ein privater Guide kostet hier 180 € für 3 Stunden oder 235 € für 6 Stunden, für Ihre ganze Gruppe von bis zu 8 Gästen. Die Routen von den Tourenseiten stellen wir in diesen gewählten Stunden zusammen. Die private Bosporus-Yacht kostet 500 €, die Luxus-Yacht mit Getränken 700 €.',
+          'Die Foodtour ist die einzige Ausnahme von der Pauschale: Sie ist ein 3-Stunden-Block Ihrer privaten Tour, und das optionale Verkostungspaket kostet 49 € pro Person. Die Topkapi-Nachttour wird auf Anfrage bepreist, und die traditionelle Handwerkspräsentation ist kostenlos.',
         ],
       },
       {
@@ -1522,8 +1526,8 @@ export const COST_PAGE: GuidePageDef = {
         ],
         bullets: [
           'Enthalten: ein lizenzierter Guide, Ergin Karakoyun, für die Stunden, die Sie buchen, Routenplanung vor Ihrer Ankunft und der Treffpunkt vor dem Four Seasons Hotel in Sultanahmet für Altstadt-Touren.',
-          'Hotelabholung: möglich für €25 pro Gruppe, nicht pro Person.',
-          `Nicht enthalten: Eintrittstickets. Hagia Sophia €${T['hagia-sophia'].normal} pro Person, Topkapi-Palast €${T.topkapi.normal} pro Person, Basilika-Zisterne €${T['basilica-cistern'].normal} pro Person, Dolmabahçe-Palast €${T.dolmabahce.normal} (€${T.dolmabahce.fast} ohne Anstehen). Die Ticketpreise wurden am 18. Dezember 2026 bei den offiziellen Betreibern geprüft: Besucherbereich der Hagia Sophia (Kultur- und Tourismusministerium), Tickets Topkapi-Palast und Dolmabahçe-Palast (Milli Saraylar, millisaraylar.gov.tr), Basilika-Zisterne (Kulturgesellschaft der Stadt Istanbul, yerebatan.com).`,
+          'Hotelabholung: möglich für 25 € pro Gruppe, nicht pro Person.',
+          `Nicht enthalten: Eintrittstickets. Hagia Sophia ${eur('de', T['hagia-sophia'].normal)} pro Person, Topkapi-Palast ${eur('de', T.topkapi.normal)} pro Person, Basilika-Zisterne ${eur('de', T['basilica-cistern'].normal)} pro Person, Dolmabahçe-Palast ${eur('de', T.dolmabahce.normal)} (${eur('de', T.dolmabahce.fast)} ohne Anstehen). Die Ticketpreise wurden am 18. Dezember 2026 bei den offiziellen Betreibern geprüft: Besucherbereich der Hagia Sophia (Kultur- und Tourismusministerium), Tickets Topkapi-Palast und Dolmabahçe-Palast (Milli Saraylar, millisaraylar.gov.tr), Basilika-Zisterne (Kulturgesellschaft der Stadt Istanbul, yerebatan.com).`,
           'Nicht enthalten: ein privates Fahrzeug oder ein Boot, außer Sie buchen die Yacht, dazu Essen und Getränke, Fahrkarten für öffentliche Verkehrsmittel und alles, was Sie auf den Märkten kaufen.',
           'Nicht enthalten: Trinkgeld. Ob und wie viel Sie Ihrem Guide geben, liegt bei Ihnen, auf jeder Tour dieser Website.',
         ],
@@ -1531,7 +1535,7 @@ export const COST_PAGE: GuidePageDef = {
       {
         heading: 'Wie die Gruppengröße den Preis pro Person ändert',
         paras: [
-          'Die Gebühr ändert sich mit der Gruppengröße nicht, also fällt der Preis pro Person, je größer die Gruppe wird. 6 Stunden kosten €235, ob Sie zu zweit oder zu acht sind: €117,50 pro Person zu zweit, €29,38 pro Person zu acht. 3 Stunden kosten €180, in einer vollen Achtergruppe €22,50 pro Person.',
+          'Die Gebühr ändert sich mit der Gruppengröße nicht, also fällt der Preis pro Person, je größer die Gruppe wird. 6 Stunden kosten 235 €, ob Sie zu zweit oder zu acht sind: 117,50 € pro Person zu zweit, 29,38 € pro Person zu acht. 3 Stunden kosten 180 €, in einer vollen Achtergruppe 22,50 € pro Person.',
           'Deshalb vergleicht man einen privaten Guide mit einer Gruppentour über die ganze Rechnung, nicht über die Gebühr in der Schlagzeile. Eine Gruppentour rechnet jeden Kopf ab, vier Personen zahlen also vier Tickets. Ein privater Guide rechnet einmal, und nur die Tickets vervielfachen sich.',
         ],
       },
@@ -1551,7 +1555,7 @@ export const COST_PAGE: GuidePageDef = {
       {
         heading: 'Das Fazit: was buchen, und wie',
         paras: [
-          'Für einen ersten Besuch mit einem Tag sind 6 Stunden für €235 die klare Wahl: Hagia Sophia, Blaue Moschee, Hippodrom, Topkapi-Palast und Großer Basar auf einer geführten Route, Tickets kommen dazu. Für einen kurzen Stopp oder eine erste Orientierung decken 3 Stunden für €180 Hagia Sophia, Blaue Moschee und Hippodrom ab. Wenn Sie genau wissen, welches Gebäude Sie sehen möchten, wählen Sie diese Route und buchen Sie die Stunden, die Sie brauchen.',
+          'Für einen ersten Besuch mit einem Tag sind 6 Stunden für 235 € die klare Wahl: Hagia Sophia, Blaue Moschee, Hippodrom, Topkapi-Palast und Großer Basar auf einer geführten Route, Tickets kommen dazu. Für einen kurzen Stopp oder eine erste Orientierung decken 3 Stunden für 180 € Hagia Sophia, Blaue Moschee und Hippodrom ab. Wenn Sie genau wissen, welches Gebäude Sie sehen möchten, wählen Sie diese Route und buchen Sie die Stunden, die Sie brauchen.',
           'Für einen genauen Preis schicken Sie uns Ihre Daten, wie viele Personen kommen und was Sie am liebsten sehen möchten, per WhatsApp. Eine Anzahlung von 25% bestätigt die Buchung, Ergin bestätigt persönlich, und die Altstadt-Touren starten vor dem Four Seasons Hotel in Sultanahmet. Der Guide, den Sie buchen, ist der Guide, der Sie trifft.',
         ],
       },
@@ -1609,8 +1613,8 @@ export const COST_PAGE: GuidePageDef = {
       {
         heading: 'İstanbul’da özel rehber ne kadara gelir',
         paras: [
-          'Burada özel rehber 3 saat €180, 6 saat €235, en fazla 8 kişilik grubunuzun tamamı için. Tur sayfalarındaki rotalar, seçtiğiniz saatlerin içinde düzenlenir. Özel Boğaz yatı €500, içecekler dahil lüks yat €700.',
-          'Düz ücretin tek istisnası yemek turudur: özel turunuzda 3 saatlik bir bloktur ve isteğe bağlı tadım paketi kişi başı €49’dur. Topkapı gece turu fiyatı sorularak verilir, geleneksel el sanatları sunumu ücretsizdir.',
+          'Burada özel rehber 3 saat 180 €, 6 saat 235 €, en fazla 8 kişilik grubunuzun tamamı için. Tur sayfalarındaki rotalar, seçtiğiniz saatlerin içinde düzenlenir. Özel Boğaz yatı 500 €, içecekler dahil lüks yat 700 €.',
+          'Düz ücretin tek istisnası yemek turudur: özel turunuzda 3 saatlik bir bloktur ve isteğe bağlı tadım paketi kişi başı 49 €’dur. Topkapı gece turu fiyatı sorularak verilir, geleneksel el sanatları sunumu ücretsizdir.',
         ],
       },
       {
@@ -1620,8 +1624,8 @@ export const COST_PAGE: GuidePageDef = {
         ],
         bullets: [
           'Dahil: rezerve ettiğiniz saatler için lisanslı profesyonel rehber Ergin Karakoyun, gelmeden önce rota planlaması ve Eski Şehir turlarında Sultanahmet’te Four Seasons Hotel önünde buluşma.',
-          'Otelden alma: grup başına €25, kişi başı değil.',
-          `Dahil değil: giriş biletleri. Ayasofya kişi başı €${T['hagia-sophia'].normal}, Topkapı Sarayı kişi başı €${T.topkapi.normal}, Yerebatan Sarnıcı kişi başı €${T['basilica-cistern'].normal}, Dolmabahçe Sarayı €${T.dolmabahce.normal} (hızlı giriş €${T.dolmabahce.fast}). Bilet fiyatları 18 Aralık 2026 tarihinde resmî işletmecilerden kontrol edildi: Ayasofya ziyaret alanı (Kültür ve Turizm Bakanlığı), Topkapı Sarayı ve Dolmabahçe Sarayı biletleri (Millî Saraylar, millisaraylar.gov.tr), Yerebatan Sarnıcı (İstanbul Büyükşehir Belediyesi kültür şirketi, yerebatan.com).`,
+          'Otelden alma: grup başına 25 €, kişi başı değil.',
+          `Dahil değil: giriş biletleri. Ayasofya kişi başı ${eur('tr', T['hagia-sophia'].normal)}, Topkapı Sarayı kişi başı ${eur('tr', T.topkapi.normal)}, Yerebatan Sarnıcı kişi başı ${eur('tr', T['basilica-cistern'].normal)}, Dolmabahçe Sarayı ${eur('tr', T.dolmabahce.normal)} (hızlı giriş ${eur('tr', T.dolmabahce.fast)}). Bilet fiyatları 18 Aralık 2026 tarihinde resmî işletmecilerden kontrol edildi: Ayasofya ziyaret alanı (Kültür ve Turizm Bakanlığı), Topkapı Sarayı ve Dolmabahçe Sarayı biletleri (Millî Saraylar, millisaraylar.gov.tr), Yerebatan Sarnıcı (İstanbul Büyükşehir Belediyesi kültür şirketi, yerebatan.com).`,
           'Dahil değil: yatı rezerve etmediyseniz özel araç veya tekne; yemek ve içecekler, toplu taşıma biletleri ve çarşılarda aldıklarınız.',
           'Dahil değil: bahşiş. Bu sitedeki hiçbir tur fiyatına bahşiş dahil değildir, verip vermemek size kalmış.',
         ],
@@ -1629,7 +1633,7 @@ export const COST_PAGE: GuidePageDef = {
       {
         heading: 'Grup büyüklüğü kişi başı fiyatı nasıl değiştirir',
         paras: [
-          'Rehberlik ücreti grup büyüklüğüne göre değişmez, o yüzden grup büyüdükçe kişi başı maliyet düşer. 6 saat €235, ister iki kişi ister sekiz kişi olun: iki kişide kişi başı €117,50, sekiz kişide kişi başı €29,38. 3 saat €180, dolu sekiz kişilik grupta kişi başı €22,50.',
+          'Rehberlik ücreti grup büyüklüğüne göre değişmez, o yüzden grup büyüdükçe kişi başı maliyet düşer. 6 saat 235 €, ister iki kişi ister sekiz kişi olun: iki kişide kişi başı 117,50 €, sekiz kişide kişi başı 29,38 €. 3 saat 180 €, dolu sekiz kişilik grupta kişi başı 22,50 €.',
           'Özel rehberi grup turuyla karşılaştırırken bu yüzden manşetteki ücrete değil, hesabın tamamına bakmak gerekir. Grup turu herkesten ücret alır, dört kişi dört bilet öder. Özel rehber bir kez ücret alır ve yalnızca biletler kişi sayısıyla çarpılır.',
         ],
       },
@@ -1649,7 +1653,7 @@ export const COST_PAGE: GuidePageDef = {
       {
         heading: 'Sonuç: ne rezerve etmeli, nasıl',
         paras: [
-          'İlk kez geliyorsanız ve bir gününüz varsa, 6 saat €235 en açık seçimdir: Ayasofya, Sultanahmet Camii, Hipodrom, Topkapı Sarayı ve Kapalıçarşı rehberli bir rotada gezilir, biletler ayrıca ödenir. Kısa bir durak veya ilk tanışma için 3 saat €180, Ayasofya, Sultanahmet Camii ve Hipodrom’u kapsar. Hangi yapıyı görmek istediğinizi biliyorsanız, o rotayı seçin ve ihtiyacınız olan saatleri rezerve edin.',
+          'İlk kez geliyorsanız ve bir gününüz varsa, 6 saat 235 € en açık seçimdir: Ayasofya, Sultanahmet Camii, Hipodrom, Topkapı Sarayı ve Kapalıçarşı rehberli bir rotada gezilir, biletler ayrıca ödenir. Kısa bir durak veya ilk tanışma için 3 saat 180 €, Ayasofya, Sultanahmet Camii ve Hipodrom’u kapsar. Hangi yapıyı görmek istediğinizi biliyorsanız, o rotayı seçin ve ihtiyacınız olan saatleri rezerve edin.',
           'Net bir fiyat için tarihlerinizi, kaç kişi geleceğinizi ve en çok ne görmek istediğinizi WhatsApp’tan yazın. %25 kapora rezervasyonu onaylar, Ergin bizzat teyit eder ve Eski Şehir turları Sultanahmet’te Four Seasons Hotel önünde buluşur. Rezerve ettiğiniz rehber, sizinle buluşan rehberdir.',
         ],
       },
@@ -1670,7 +1674,7 @@ export const COST_PAGE: GuidePageDef = {
       "bullets": [
        "Включено: лицензированный профессиональный гид Эргин Каракоюн на те часы, которые вы забронировали, планирование маршрута до вашего приезда и встреча перед отелем Four Seasons в Султанахмете для туров по Старому городу.",
        "Встреча в отеле: €25 за группу, а не с человека.",
-       `Не включено: входные билеты. Айя-София: €${T['hagia-sophia'].normal} с человека, дворец Топкапы: €${T.topkapi.normal} с человека, Цистерна Базилика: €${T['basilica-cistern'].normal} с человека, дворец Долмабахче €${T.dolmabahce.normal} (€${T.dolmabahce.fast} без очереди). Цены на билеты проверены у официальных операторов 18 декабря 2026 года: гостевая зона Айя-Софии (Министерство культуры и туризма), билеты во дворцы Топкапы и Долмабахче (Milli Saraylar, millisaraylar.gov.tr), Цистерна Базилика (культурная компания мэрии Стамбула, yerebatan.com).`,
+       `Не включено: входные билеты. Айя-София: ${eur('ru', T['hagia-sophia'].normal)} с человека, дворец Топкапы: ${eur('ru', T.topkapi.normal)} с человека, Цистерна Базилика: ${eur('ru', T['basilica-cistern'].normal)} с человека, дворец Долмабахче ${eur('ru', T.dolmabahce.normal)} (${eur('ru', T.dolmabahce.fast)} без очереди). Цены на билеты проверены у официальных операторов 18 декабря 2026 года: гостевая зона Айя-Софии (Министерство культуры и туризма), билеты во дворцы Топкапы и Долмабахче (Milli Saraylar, millisaraylar.gov.tr), Цистерна Базилика (культурная компания мэрии Стамбула, yerebatan.com).`,
        "Не включено: личный транспорт или лодка, если вы не бронируете яхту, а также еда и напитки, билеты на общественный транспорт и всё, что вы купите на рынках.",
        "Не включено: чаевые. Чаевые не входят ни в одну цену тура на этом сайте, давать их гиду или нет, решать только вам."
       ]
@@ -1707,8 +1711,8 @@ export const COST_PAGE: GuidePageDef = {
      {
       "heading": "Combien coûte un guide privé à Istanbul",
       "paras": [
-       "Un guide privé coûte ici €180 pour 3 heures ou €235 pour 6 heures, pour tout votre groupe de 8 invités maximum. Nous organisons les parcours des pages de visite dans ces heures choisies. Le yacht privé sur le Bosphore est à €500, ou €700 pour le yacht de luxe avec boissons incluses.",
-       "La visite gastronomique est la seule exception au tarif forfaitaire : c'est un bloc de 3 heures dans votre visite privée, et le forfait dégustation optionnel est à €49 par personne. La visite nocturne de Topkapi est tarifée sur demande, et la présentation d'artisanat traditionnel est gratuite."
+       "Un guide privé coûte ici 180 € pour 3 heures ou 235 € pour 6 heures, pour tout votre groupe de 8 invités maximum. Nous organisons les parcours des pages de visite dans ces heures choisies. Le yacht privé sur le Bosphore est à 500 €, ou 700 € pour le yacht de luxe avec boissons incluses.",
+       "La visite gastronomique est la seule exception au tarif forfaitaire : c'est un bloc de 3 heures dans votre visite privée, et le forfait dégustation optionnel est à 49 € par personne. La visite nocturne de Topkapi est tarifée sur demande, et la présentation d'artisanat traditionnel est gratuite."
       ]
      },
      {
@@ -1718,8 +1722,8 @@ export const COST_PAGE: GuidePageDef = {
       ],
       "bullets": [
        "Compris : un guide professionnel agréé, Ergin Karakoyun, pour les heures que vous réservez, la planification de l'itinéraire avant votre arrivée, et le rendez-vous devant l'hôtel Four Seasons à Sultanahmet pour les visites de la vieille ville.",
-       "Prise en charge à l'hôtel : disponible pour €25 par groupe, pas par personne.",
-       `Non compris : les billets d'entrée. Sainte-Sophie €${T['hagia-sophia'].normal} par personne, palais de Topkapi €${T.topkapi.normal} par personne, Citerne Basilique €${T['basilica-cistern'].normal} par personne, palais de Dolmabahçe €${T.dolmabahce.normal} (€${T.dolmabahce.fast} en coupe-file). Prix des billets vérifiés auprès des exploitants officiels le 18 décembre 2026 : espace visiteur de Sainte-Sophie (ministère de la Culture et du Tourisme), billets des palais de Topkapi et de Dolmabahçe (Milli Saraylar, millisaraylar.gov.tr), Citerne Basilique (société culturelle de la municipalité d'Istanbul, yerebatan.com).`,
+       "Prise en charge à l'hôtel : disponible pour 25 € par groupe, pas par personne.",
+       `Non compris : les billets d'entrée. Sainte-Sophie ${eur('fr', T['hagia-sophia'].normal)} par personne, palais de Topkapi ${eur('fr', T.topkapi.normal)} par personne, Citerne Basilique ${eur('fr', T['basilica-cistern'].normal)} par personne, palais de Dolmabahçe ${eur('fr', T.dolmabahce.normal)} (${eur('fr', T.dolmabahce.fast)} en coupe-file). Prix des billets vérifiés auprès des exploitants officiels le 18 décembre 2026 : espace visiteur de Sainte-Sophie (ministère de la Culture et du Tourisme), billets des palais de Topkapi et de Dolmabahçe (Milli Saraylar, millisaraylar.gov.tr), Citerne Basilique (société culturelle de la municipalité d'Istanbul, yerebatan.com).`,
        "Non compris : un véhicule privé ou un bateau, sauf si vous réservez le yacht, ainsi que les repas et boissons, les titres de transport en commun, et tout ce que vous achetez dans les marchés.",
        "Non compris : les pourboires. Les pourboires ne sont inclus dans aucun prix de visite sur ce site, et c'est à vous de décider d'en donner à votre guide."
       ]
@@ -1727,7 +1731,7 @@ export const COST_PAGE: GuidePageDef = {
      {
       "heading": "Comment la taille du groupe change le prix par personne",
       "paras": [
-       "Les frais de guide ne changent jamais avec la taille du groupe, donc le coût par personne baisse à mesure que le groupe grandit. 6 heures sont à €235, que vous soyez deux ou huit : €117,50 chacun pour deux, €29,38 chacun pour huit. 3 heures sont à €180, soit €22,50 chacun dans un groupe complet de huit.",
+       "Les frais de guide ne changent jamais avec la taille du groupe, donc le coût par personne baisse à mesure que le groupe grandit. 6 heures sont à 235 €, que vous soyez deux ou huit : 117,50 € chacun pour deux, 29,38 € chacun pour huit. 3 heures sont à 180 €, soit 22,50 € chacun dans un groupe complet de huit.",
        "C'est pourquoi comparer un guide privé à une visite de groupe, c'est comparer l'addition entière, pas les frais affichés. Une visite de groupe facture chaque tête, donc quatre personnes paient quatre billets. Un guide privé facture une fois, et seuls les billets se multiplient."
       ]
      },
@@ -1747,7 +1751,7 @@ export const COST_PAGE: GuidePageDef = {
      {
       "heading": "Le verdict : quoi réserver, et comment",
       "paras": [
-       "Pour une première visite avec une journée, 6 heures à €235 sont le choix direct : Sainte-Sophie, la Mosquée bleue, l'Hippodrome, le palais de Topkapi et le Grand Bazar sur un parcours guidé, avec les billets en plus. Pour un arrêt court ou une première orientation, 3 heures à €180 couvrent Sainte-Sophie, la Mosquée bleue et l'Hippodrome. Si vous savez exactement quel bâtiment vous voulez voir, choisissez ce parcours et réservez les heures dont vous avez besoin.",
+       "Pour une première visite avec une journée, 6 heures à 235 € sont le choix direct : Sainte-Sophie, la Mosquée bleue, l'Hippodrome, le palais de Topkapi et le Grand Bazar sur un parcours guidé, avec les billets en plus. Pour un arrêt court ou une première orientation, 3 heures à 180 € couvrent Sainte-Sophie, la Mosquée bleue et l'Hippodrome. Si vous savez exactement quel bâtiment vous voulez voir, choisissez ce parcours et réservez les heures dont vous avez besoin.",
        "Pour obtenir un prix exact, envoyez vos dates, le nombre de personnes et ce que vous voulez voir le plus, sur WhatsApp. Un acompte de 25 % confirme la réservation, Ergin confirme personnellement, et les visites de la vieille ville se retrouvent devant l'hôtel Four Seasons à Sultanahmet. Le guide que vous réservez est le guide qui vous accueille."
       ]
      }
@@ -1779,7 +1783,7 @@ export const COST_PAGE: GuidePageDef = {
     de: [
       {
         q: 'Was kostet ein privater Tourguide in Istanbul?',
-        a: 'Bei BYZIST €180 für 3 Stunden oder €235 für 6 Stunden, pro Gruppe von bis zu 8 Gästen. Diese Routen stellen wir in Ihrer gewählten privaten Tour über 3 oder 6 Stunden zusammen, die private Bosporus-Yacht kostet €500, die Luxus-Yacht mit Getränken €700. Die Eintrittstickets sind extra.',
+        a: 'Bei BYZIST 180 € für 3 Stunden oder 235 € für 6 Stunden, pro Gruppe von bis zu 8 Gästen. Diese Routen stellen wir in Ihrer gewählten privaten Tour über 3 oder 6 Stunden zusammen, die private Bosporus-Yacht kostet 500 €, die Luxus-Yacht mit Getränken 700 €. Die Eintrittstickets sind extra.',
       },
       {
         q: 'Ist der Preis pro Person oder pro Gruppe?',
@@ -1787,11 +1791,11 @@ export const COST_PAGE: GuidePageDef = {
       },
       {
         q: 'Sind die Eintrittstickets im Preis enthalten?',
-        a: `Nein. Hagia-Sophia-Tickets kosten €${T['hagia-sophia'].normal} pro Person (€${T['hagia-sophia'].fast} ohne Anstehen), der Topkapi-Palast €${T.topkapi.normal} pro Person (€${T.topkapi.fast} ohne Anstehen) und die Basilika-Zisterne €${T['basilica-cistern'].normal} pro Person (€${T['basilica-cistern'].fast} ohne Anstehen), Dolmabahçe-Palast €${T.dolmabahce.normal} (€${T.dolmabahce.fast} ohne Anstehen). Die Tickets ohne Anstehen können Sie bei der Buchung dazubuchen.`,
+        a: `Nein. Hagia-Sophia-Tickets kosten ${eur('de', T['hagia-sophia'].normal)} pro Person (${eur('de', T['hagia-sophia'].fast)} ohne Anstehen), der Topkapi-Palast ${eur('de', T.topkapi.normal)} pro Person (${eur('de', T.topkapi.fast)} ohne Anstehen) und die Basilika-Zisterne ${eur('de', T['basilica-cistern'].normal)} pro Person (${eur('de', T['basilica-cistern'].fast)} ohne Anstehen), Dolmabahçe-Palast ${eur('de', T.dolmabahce.normal)} (${eur('de', T.dolmabahce.fast)} ohne Anstehen). Die Tickets ohne Anstehen können Sie bei der Buchung dazubuchen.`,
       },
       {
         q: 'Was kostet die Hotelabholung?',
-        a: '€25 pro Gruppe, nicht pro Person. Sie deckt die Fahrt Ihres Guides zu Ihrem Hotel. Altstadt-Touren treffen sich sonst vor dem Four Seasons Hotel in Sultanahmet.',
+        a: '25 € pro Gruppe, nicht pro Person. Sie deckt die Fahrt Ihres Guides zu Ihrem Hotel. Altstadt-Touren treffen sich sonst vor dem Four Seasons Hotel in Sultanahmet.',
       },
       {
         q: 'Wie bekomme ich einen genauen Preis für meine Daten?',
@@ -1823,7 +1827,7 @@ export const COST_PAGE: GuidePageDef = {
     tr: [
       {
         q: 'İstanbul’da özel tur rehberi ne kadar?',
-        a: 'BYZIST’te 3 saat €180, 6 saat €235, en fazla 8 kişilik grup başına. Bu rotalar, seçtiğiniz 3 saatlik veya 6 saatlik özel turun içinde düzenlenir; özel Boğaz yatı €500, içecekler dahil lüks yat €700. Giriş biletleri ayrıdır.',
+        a: 'BYZIST’te 3 saat 180 €, 6 saat 235 €, en fazla 8 kişilik grup başına. Bu rotalar, seçtiğiniz 3 saatlik veya 6 saatlik özel turun içinde düzenlenir; özel Boğaz yatı 500 €, içecekler dahil lüks yat 700 €. Giriş biletleri ayrıdır.',
       },
       {
         q: 'Fiyat kişi başı mı, grup başı mı?',
@@ -1831,11 +1835,11 @@ export const COST_PAGE: GuidePageDef = {
       },
       {
         q: 'Giriş biletleri fiyata dahil mi?',
-        a: `Hayır. Ayasofya biletleri kişi başı €${T['hagia-sophia'].normal} (hızlı girişle €${T['hagia-sophia'].fast}), Topkapı Sarayı kişi başı €${T.topkapi.normal} (hızlı giriş €${T.topkapi.fast}) ve Yerebatan Sarnıcı kişi başı €${T['basilica-cistern'].normal} (hızlı girişle €${T['basilica-cistern'].fast}), Dolmabahçe Sarayı €${T.dolmabahce.normal} (hızlı giriş €${T.dolmabahce.fast})’dır. Hızlı giriş biletleri rezervasyonda eklenebilir.`,
+        a: `Hayır. Ayasofya biletleri kişi başı ${eur('tr', T['hagia-sophia'].normal)} (hızlı girişle ${eur('tr', T['hagia-sophia'].fast)}), Topkapı Sarayı kişi başı ${eur('tr', T.topkapi.normal)} (hızlı giriş ${eur('tr', T.topkapi.fast)}) ve Yerebatan Sarnıcı kişi başı ${eur('tr', T['basilica-cistern'].normal)} (hızlı girişle ${eur('tr', T['basilica-cistern'].fast)}), Dolmabahçe Sarayı ${eur('tr', T.dolmabahce.normal)} (hızlı giriş ${eur('tr', T.dolmabahce.fast)})’dır. Hızlı giriş biletleri rezervasyonda eklenebilir.`,
       },
       {
         q: 'Otelden alma ne kadar?',
-        a: 'Grup başına €25, kişi başı değil. Rehberin otelinize geliş yol masrafını karşılar, Eski Şehir turları yoksa Sultanahmet’te Four Seasons Hotel önünde buluşur.',
+        a: 'Grup başına 25 €, kişi başı değil. Rehberin otelinize geliş yol masrafını karşılar, Eski Şehir turları yoksa Sultanahmet’te Four Seasons Hotel önünde buluşur.',
       },
       {
         q: 'Tarihlerim için net fiyatı nasıl öğrenirim?',
@@ -1852,7 +1856,7 @@ export const COST_PAGE: GuidePageDef = {
       "q": "Цена указана с человека или за группу?"
      },
      {
-      "a": `Нет. Айя-София: €${T['hagia-sophia'].normal} с человека (€${T['hagia-sophia'].fast} с проходом без очереди). Дворец Топкапы: €${T.topkapi.normal} с человека (€${T.topkapi.fast} без очереди). Цистерна Базилика: €${T['basilica-cistern'].normal} с человека (€${T['basilica-cistern'].fast} с проходом без очереди), дворец Долмабахче €${T.dolmabahce.normal} (€${T.dolmabahce.fast} без очереди). Билеты без очереди можно добавить при бронировании.`,
+      "a": `Нет. Айя-София: ${eur('ru', T['hagia-sophia'].normal)} с человека (${eur('ru', T['hagia-sophia'].fast)} с проходом без очереди). Дворец Топкапы: ${eur('ru', T.topkapi.normal)} с человека (${eur('ru', T.topkapi.fast)} без очереди). Цистерна Базилика: ${eur('ru', T['basilica-cistern'].normal)} с человека (${eur('ru', T['basilica-cistern'].fast)} с проходом без очереди), дворец Долмабахче ${eur('ru', T.dolmabahce.normal)} (${eur('ru', T.dolmabahce.fast)} без очереди). Билеты без очереди можно добавить при бронировании.`,
       "q": "Входные билеты включены в цену?"
      },
      {
@@ -1866,7 +1870,7 @@ export const COST_PAGE: GuidePageDef = {
     ],
     "fr": [
      {
-      "a": "Avec BYZIST, €180 pour 3 heures ou €235 pour 6 heures, par groupe de 8 invités maximum. Nous organisons ces parcours dans la visite privée de 3 ou 6 heures que vous choisissez, et le yacht privé sur le Bosphore est à €500, ou €700 pour le yacht de luxe avec boissons incluses. Les billets d'entrée sont séparés.",
+      "a": "Avec BYZIST, 180 € pour 3 heures ou 235 € pour 6 heures, par groupe de 8 invités maximum. Nous organisons ces parcours dans la visite privée de 3 ou 6 heures que vous choisissez, et le yacht privé sur le Bosphore est à 500 €, ou 700 € pour le yacht de luxe avec boissons incluses. Les billets d'entrée sont séparés.",
       "q": "Combien coûte un guide privé à Istanbul ?"
      },
      {
@@ -1874,11 +1878,11 @@ export const COST_PAGE: GuidePageDef = {
       "q": "Le prix est-il par personne ou par groupe ?"
      },
      {
-      "a": `Non. Les billets pour Sainte-Sophie sont à €${T['hagia-sophia'].normal} par personne (€${T['hagia-sophia'].fast} avec coupe-file), le palais de Topkapi à €${T.topkapi.normal} par personne (€${T.topkapi.fast} en coupe-file) et la Citerne Basilique à €${T['basilica-cistern'].normal} par personne (€${T['basilica-cistern'].fast} avec coupe-file), palais de Dolmabahçe €${T.dolmabahce.normal} (€${T.dolmabahce.fast} en coupe-file). Les billets coupe-file peuvent être ajoutés au moment de la réservation.`,
+      "a": `Non. Les billets pour Sainte-Sophie sont à ${eur('fr', T['hagia-sophia'].normal)} par personne (${eur('fr', T['hagia-sophia'].fast)} avec coupe-file), le palais de Topkapi à ${eur('fr', T.topkapi.normal)} par personne (${eur('fr', T.topkapi.fast)} en coupe-file) et la Citerne Basilique à ${eur('fr', T['basilica-cistern'].normal)} par personne (${eur('fr', T['basilica-cistern'].fast)} avec coupe-file), palais de Dolmabahçe ${eur('fr', T.dolmabahce.normal)} (${eur('fr', T.dolmabahce.fast)} en coupe-file). Les billets coupe-file peuvent être ajoutés au moment de la réservation.`,
       "q": "Les billets d'entrée sont-ils inclus dans le prix ?"
      },
      {
-      "a": "€25 par groupe, pas par personne. Cela couvre le déplacement du guide jusqu'à votre hôtel ; les visites de la vieille ville se retrouvent sinon devant l'hôtel Four Seasons à Sultanahmet.",
+      "a": "25 € par groupe, pas par personne. Cela couvre le déplacement du guide jusqu'à votre hôtel ; les visites de la vieille ville se retrouvent sinon devant l'hôtel Four Seasons à Sultanahmet.",
       "q": "Combien coûte la prise en charge à l'hôtel ?"
      },
      {

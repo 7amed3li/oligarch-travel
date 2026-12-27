@@ -46,6 +46,36 @@ const BuilderMap = dynamic(() => import('./BuilderMap'), {
 // (see lang_guides_note in data/builder.ts).
 type GuideLang = Locale | 'fr';
 
+// Visible reason beside the disabled send button (cycle 251 batch):
+// wording matches the actual disabled logic below (empty itinerary
+// without guide-only/cart, or a place closed on the chosen date).
+const SEND_DISABLED_REASON: Record<Locale, { empty: string; closed: string }> = {
+  en: {
+    empty: 'Add at least one place above, or choose guide only, to send your request.',
+    closed: 'One selected place is closed on your date. Change the date or remove it to send your request.',
+  },
+  de: {
+    empty: 'Fügen Sie oben mindestens einen Ort hinzu oder wählen Sie nur den Guide, um Ihre Anfrage zu senden.',
+    closed: 'Ein gewählter Ort ist an Ihrem Datum geschlossen. Ändern Sie das Datum oder entfernen Sie ihn, um Ihre Anfrage zu senden.',
+  },
+  zh: {
+    empty: '请先在上面添加至少一个地点，或选择只要导游，才能发送申请。',
+    closed: '您选的一个地点在所选日期休息。请更改日期或将其移除，才能发送申请。',
+  },
+  tr: {
+    empty: 'Talebinizi göndermek için yukarıdan en az bir mekân ekleyin ya da sadece rehber seçeneğini işaretleyin.',
+    closed: 'Seçtiğiniz mekânlardan biri tarihinizde kapalı. Talebinizi göndermek için tarihi değiştirin ya da mekânı çıkarın.',
+  },
+  ru: {
+    empty: 'Добавьте выше хотя бы одно место или выберите только гида, чтобы отправить запрос.',
+    closed: 'Одно из выбранных мест закрыто в вашу дату. Измените дату или уберите его, чтобы отправить запрос.',
+  },
+  fr: {
+    empty: 'Ajoutez au moins un lieu ci-dessus, ou choisissez le guide seul, pour envoyer votre demande.',
+    closed: 'Un lieu choisi est fermé à votre date. Changez la date ou retirez-le pour envoyer votre demande.',
+  },
+};
+
 const LANGS: { code: GuideLang; label: string; en: string }[] = [
   { code: 'en', label: 'ENGLISH', en: 'English' },
   { code: 'de', label: 'DEUTSCH', en: 'German' },
@@ -2300,9 +2330,22 @@ export default function TourBuilder({ locale, prices }: { locale: Locale; prices
               className="tb-send-btn tb-send-wa"
               onClick={submitWhatsApp}
               disabled={closedConflicts.length > 0 || (sel.length === 0 && !guideOnly && cartItems.length === 0)}
+              aria-describedby={
+                closedConflicts.length > 0 || (sel.length === 0 && !guideOnly && cartItems.length === 0)
+                  ? 'tb-send-disabled-reason'
+                  : undefined
+              }
             >
               {u.send_wa_btn}
             </button>
+            {(closedConflicts.length > 0 ||
+              (sel.length === 0 && !guideOnly && cartItems.length === 0)) && (
+              <p className="tb-note" id="tb-send-disabled-reason">
+                {closedConflicts.length > 0
+                  ? SEND_DISABLED_REASON[locale].closed
+                  : SEND_DISABLED_REASON[locale].empty}
+              </p>
+            )}
             {sendState === 'needdate' && (
               <p className="tb-form-err" role="alert">
                 {u.need_date}

@@ -8,7 +8,7 @@ import { useCart } from './CartProvider';
 import { LOCALES, type Locale } from '@/data/tours';
 import { DISP_CURS } from '@/lib/cart';
 import { ARIA } from '@/lib/aria';
-import { waGreetingUrl } from '@/lib/whatsapp';
+import { waUrlForPath } from '@/lib/whatsapp';
 
 const LANG_LABEL: Record<Locale, string> = { en: 'EN', de: 'DE', zh: '中文', tr: 'TR',
 ru: "RU",
@@ -224,7 +224,7 @@ export default function Header({
               {u.nav_contact}
             </Link>
             <a
-              href={waGreetingUrl(locale)}
+              href={waUrlForPath(locale, liveSegment)}
               target="_blank"
               rel="noopener"
               className="mobile-wa-link"

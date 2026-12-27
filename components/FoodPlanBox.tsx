@@ -8,8 +8,10 @@ import {
   BUILDER_UI,
   FOOD_BLOCK_MINUTES,
   FOOD_TOUR_ID,
+  GUIDE_FEES,
   builderTotals,
 } from '@/data/builder';
+import { formatGuideFee } from '@/lib/routePricing';
 import type { Locale } from '@/data/tours';
 import type { TourPrice } from '@/lib/prices';
 
@@ -26,6 +28,7 @@ const COPY: Record<
   Locale,
   {
     estimatedTotal: string;
+    guideFeeLine: string;
     trustNote: string;
     decGuests: string;
     incGuests: string;
@@ -33,24 +36,28 @@ const COPY: Record<
 > = {
   en: {
     estimatedTotal: 'Estimated total',
+    guideFeeLine: 'Guide fee: 3 hours {fee3} or 6 hours {fee6} per group. The tasting package above is optional and per person.',
     trustNote: 'No online card required · Confirmed personally on WhatsApp',
     decGuests: 'Decrease guests',
     incGuests: 'Increase guests',
   },
   de: {
     estimatedTotal: 'Geschätzter Gesamtpreis',
+    guideFeeLine: 'Guide-Gebühr: 3 Stunden {fee3} oder 6 Stunden {fee6} pro Gruppe. Das Verkostungspaket oben ist optional und gilt pro Person.',
     trustNote: 'Keine Kreditkarte nötig · Persönliche Bestätigung per WhatsApp',
     decGuests: 'Gästezahl verringern',
     incGuests: 'Gästezahl erhöhen',
   },
   zh: {
     estimatedTotal: '预计总计',
+    guideFeeLine: '导游费：3 小时每组 {fee3}，6 小时每组 {fee6}。上面的品尝套餐可选，按人收费。',
     trustNote: '无需在线刷卡 · Ergin 通过 WhatsApp 亲自确认',
     decGuests: '减少人数',
     incGuests: '增加人数',
   },
   tr: {
     estimatedTotal: 'Tahmini toplam',
+    guideFeeLine: 'Rehber ücreti: grup başına 3 saat {fee3} veya 6 saat {fee6}. Yukarıdaki tadım paketi isteğe bağlıdır ve kişi başıdır.',
     trustNote: 'Online kart gerekmez · WhatsApp üzerinden bizzat onay',
     decGuests: 'Kişi sayısını azalt',
     incGuests: 'Kişi sayısını artır',
@@ -58,12 +65,14 @@ const COPY: Record<
   ru: {
     decGuests: 'Уменьшить число гостей',
     estimatedTotal: 'Предварительная сумма',
+    guideFeeLine: 'Услуги гида: 3 часа {fee3} или 6 часов {fee6} за группу. Дегустационный пакет выше необязателен и оплачивается с человека.',
     incGuests: 'Увеличить число гостей',
     trustNote: 'Карта онлайн не нужна · Подтверждение лично в WhatsApp',
   },
   fr: {
     decGuests: 'Diminuer les invités',
     estimatedTotal: 'Total estimé',
+    guideFeeLine: 'Frais de guide : 3 heures {fee3} ou 6 heures {fee6} par groupe. Le forfait dégustation ci-dessus est optionnel et par personne.',
     incGuests: 'Augmenter les invités',
     trustNote: 'Aucune carte en ligne requise · Confirmé personnellement sur WhatsApp',
   },
@@ -183,6 +192,11 @@ export default function FoodPlanBox({
               </strong>
             </span>
           </label>
+          <p className="tb-note">
+            {t.guideFeeLine
+              .replace('{fee3}', formatGuideFee(locale, GUIDE_FEES[3]))
+              .replace('{fee6}', formatGuideFee(locale, GUIDE_FEES[6]))}
+          </p>
           <p className="tb-note">{u.food_pkg_line}</p>
           {!pkgOn && <p className="tb-note">{u.food_own_line}</p>}
         </div>

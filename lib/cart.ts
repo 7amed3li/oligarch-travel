@@ -265,7 +265,16 @@ export function priceDisplay(
   }
   let base: string;
   if (tp.luxuryGroup) {
-    base = `${fmtMoneyIn(tp.currency, tp.perGroup, T, locale)}–${fmtMoneyIn(tp.currency, tp.luxuryGroup, T, locale)} ${ui.per_group}`;
+    const tier: Record<Locale, [string, string]> = {
+      en: ['standard', 'luxury, drinks included'],
+      de: ['Standard', 'Luxus mit Getränken'],
+      zh: ['标准', '豪华，含饮品'],
+      tr: ['standart', 'içecekler dahil lüks'],
+      ru: ['стандартная', 'люкс с напитками'],
+      fr: ['standard', 'luxe, boissons incluses'],
+    };
+    const [stdWord, luxWord] = tier[locale] ?? tier.en;
+    base = `${stdWord} ${fmtMoneyIn(tp.currency, tp.perGroup, T, locale)}, ${luxWord} ${fmtMoneyIn(tp.currency, tp.luxuryGroup, T, locale)} ${ui.per_group}`;
   } else if (tp.perPerson > 0 && tp.perGroup === 0) {
     base = `${fmtMoneyIn(tp.currency, tp.perPerson, T, locale)} ${ui.per_person}`;
   } else {

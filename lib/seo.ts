@@ -59,11 +59,11 @@ export function ogLocale(loc: Locale) {
 // on the best-guide and worth-it pages; guidePages already dated
 // today, so no date moves.
 export const SECTION_LASTMOD: Record<string, string> = {
-  home: '2026-12-18',
+  home: '2026-12-27',
   guide: '2026-12-11',
-  guidePages: '2026-12-18',
+  guidePages: '2026-12-27',
   discover: '2026-12-08',
-  tours: '2026-12-18',
+  tours: '2026-12-27',
   press: '2026-12-08',
 };
 
@@ -137,11 +137,25 @@ export function priceText(loc: Locale, price: TourPrice, guideFees?: GuideFees):
     return w.free;
   }
   if (price.luxuryGroup) {
-    return `${money(price, price.perGroup, loc)}–${money(price, price.luxuryGroup, loc)} ${w.perGroup}`;
+    return YACHT_PRICE_TEXT[loc](
+      money(price, price.perGroup, loc),
+      money(price, price.luxuryGroup, loc),
+    );
   }
   if (price.perGroup > 0) return `${money(price, price.perGroup, loc)} ${w.perGroup}`;
   return `${money(price, price.perPerson, loc)} ${w.perPerson}`;
 }
+
+// Yacht price line: label both tiers instead of a bare range, so the
+// meta description and fact line say what 500 and 700 each buy.
+const YACHT_PRICE_TEXT: Record<Locale, (std: string, lux: string) => string> = {
+  en: (std, lux) => `standard ${std} per group, luxury ${lux} per group with drinks included`,
+  de: (std, lux) => `Standard ${std} pro Gruppe, Luxus ${lux} pro Gruppe mit Getränken`,
+  zh: (std, lux) => `标准游艇每组 ${std}，豪华游艇每组 ${lux}，含饮品`,
+  tr: (std, lux) => `standart grup başına ${std}, içecekler dahil lüks grup başına ${lux}`,
+  ru: (std, lux) => `стандартная ${std} за группу, люкс ${lux} за группу с напитками`,
+  fr: (std, lux) => `standard ${std} par groupe, luxe ${lux} par groupe avec boissons incluses`,
+};
 
 // Food tour price line for metadata/facts (Ergin, 2026-12-05): the
 // block carries no price; the optional package is the only figure.

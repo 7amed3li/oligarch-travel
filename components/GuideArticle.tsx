@@ -154,10 +154,10 @@ export function SplitTable({ locale }: { locale: Locale }) {
           return (
             <tr key={hours}>
               <th scope="row">{routeOfferName(loc, hours)}</th>
-              <td>{fmtMoney('EUR', fee)}</td>
-              <td>{fmtMoney('EUR', fee / 8)}</td>
-              <td>{fmtMoney('EUR', fee / 4)}</td>
-              <td>{fmtMoney('EUR', fee / 2)}</td>
+              <td>{fmtMoney('EUR', fee, loc)}</td>
+              <td>{fmtMoney('EUR', fee / 8, loc)}</td>
+              <td>{fmtMoney('EUR', fee / 4, loc)}</td>
+              <td>{fmtMoney('EUR', fee / 2, loc)}</td>
             </tr>
           );
         })}
@@ -250,7 +250,7 @@ export function DirectVsPlatformTable({ locale }: { locale: Locale }) {
     },
   ];
   const platformTotal = (fee: number) =>
-    `${fmtMoney('EUR', Math.round(fee / 0.75))}–${fmtMoney('EUR', Math.round(fee / 0.7))}`;
+    `${fmtMoney('EUR', Math.round(fee / 0.75), loc)}–${fmtMoney('EUR', Math.round(fee / 0.7), loc)}`;
   return (
     <>
       <table className="td-price-table ga-table">
@@ -268,8 +268,8 @@ export function DirectVsPlatformTable({ locale }: { locale: Locale }) {
               <th scope="row">
                 <Link href={row.href}>{row.name}</Link>
               </th>
-              <td>{fmtMoney('EUR', row.fee)}</td>
-              <td>{fmtMoney('EUR', row.fee / 4)}</td>
+              <td>{fmtMoney('EUR', row.fee, loc)}</td>
+              <td>{fmtMoney('EUR', row.fee / 4, loc)}</td>
               <td>{platformTotal(row.fee)}</td>
             </tr>
           ))}

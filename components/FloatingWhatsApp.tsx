@@ -3,7 +3,7 @@ import { useState, useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import { ARIA } from '@/lib/aria';
 import { LOCALES, type Locale } from '@/data/tours';
-import { waGreetingUrl } from '@/lib/whatsapp';
+import { waUrlForPath } from '@/lib/whatsapp';
 
 
 export default function FloatingWhatsApp() {
@@ -38,7 +38,7 @@ export default function FloatingWhatsApp() {
     return () => io.disconnect();
   }, []);
 
-  const waUrl = waGreetingUrl(locale);
+  const waUrl = waUrlForPath(locale, pathname);
 
   return (
     <aside
