@@ -6,6 +6,8 @@ import { LOCALES, TOURS } from '@/data/tours';
 // visible "Last updated" lines so the two can never drift.
 import { SECTION_LASTMOD } from '@/lib/seo';
 
+export const revalidate = 604800;
+
 const BASE = 'https://www.byzist.com';
 
 function lastmodFor(path: string): Date {

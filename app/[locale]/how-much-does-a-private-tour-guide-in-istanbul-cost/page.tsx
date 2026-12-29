@@ -5,7 +5,9 @@ import { COST_PAGE } from '@/data/guides';
 import { LOCALES, type Locale } from '@/data/tours';
 import { altFor, ogLocale } from '@/lib/seo';
 
-export const dynamic = 'force-dynamic';
+// Weekly ISR: public pages are prerendered and revalidated
+// every 7 days instead of rendering on every request.
+export const revalidate = 604800;
 
 // "How much does a private tour guide in Istanbul cost?" (wave 12,
 // theme 12): the price-intent answer page. The query-surface map's

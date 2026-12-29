@@ -7,7 +7,9 @@ import { getPrices } from '@/lib/prices';
 import { jsonLdString, travelAgencyNode, websiteNode } from '@/lib/schema';
 import { routePriceText, type GuideFees } from '@/lib/routePricing';
 
-export const dynamic = 'force-dynamic';
+// Weekly ISR: public pages are prerendered and revalidated
+// every 7 days instead of rendering on every request.
+export const revalidate = 604800;
 const HOME_TITLE: Record<Locale, string> = {
   en: 'Private Tour Guide in Istanbul: BYZIST',
   de: 'Privater Reiseführer in Istanbul: BYZIST',

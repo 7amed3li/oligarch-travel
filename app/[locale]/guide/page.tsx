@@ -13,7 +13,9 @@ import { breadcrumbJsonLd, guidePersonJsonLd, jsonLdString, profilePageJsonLd } 
 import { ARIA } from '@/lib/aria';
 import { waGreetingUrl } from '@/lib/whatsapp';
 
-export const dynamic = 'force-dynamic';
+// Weekly ISR: public pages are prerendered and revalidated
+// every 7 days instead of rendering on every request.
+export const revalidate = 604800;
 
 const PAGE_COPY: Record<
   Locale,

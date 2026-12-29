@@ -13,7 +13,9 @@ import { altFor, ogLocale } from '@/lib/seo';
 import { breadcrumbJsonLd, jsonLdString, touristDestinationJsonLd } from '@/lib/schema';
 import { ARIA } from '@/lib/aria';
 
-export const dynamic = 'force-dynamic';
+// Weekly ISR: public pages are prerendered and revalidated
+// every 7 days instead of rendering on every request.
+export const revalidate = 604800;
 
 // Discover Istanbul (Ergin, 2026-11-30): a page that introduces and
 // summarises Istanbul itself — the strait, the scale, the sights —

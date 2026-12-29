@@ -5,7 +5,9 @@ import { WORTH_IT_PAGE } from '@/data/guides';
 import { LOCALES, type Locale } from '@/data/tours';
 import { altFor, ogLocale } from '@/lib/seo';
 
-export const dynamic = 'force-dynamic';
+// Weekly ISR: public pages are prerendered and revalidated
+// every 7 days instead of rendering on every request.
+export const revalidate = 604800;
 
 // "Is a private tour guide in Istanbul worth it?" (batch C): the
 // answer-first editorial the AI engines and organic results cite —

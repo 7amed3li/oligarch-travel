@@ -10,7 +10,9 @@ import AuthorByline from '@/components/AuthorByline';
 import ZoomImg from '@/components/ZoomImg';
 import { ARIA } from '@/lib/aria';
 
-export const dynamic = 'force-dynamic';
+// Weekly ISR: public pages are prerendered and revalidated
+// every 7 days instead of rendering on every request.
+export const revalidate = 604800;
 
 // Discover Istanbul place pages (2026-11-30): one real page per
 // place under /[locale]/discover-istanbul/place/[slug], mirroring
@@ -20,6 +22,12 @@ export const dynamic = 'force-dynamic';
 // the page itself; the builder link is the generic closing only.
 function findPlace(slug: string) {
   return DISCOVER_PLACES.find((p) => p.id === slug);
+}
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return DISCOVER_PLACES.map((place) => ({ slug: place.id }));
 }
 
 export async function generateMetadata({

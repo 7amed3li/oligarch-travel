@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import { altFor, ogLocale, tourDescription, tourFactLine, tourTitle } from '@/lib/seo';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { cookies } from 'next/headers';
 import AddToBooking from '@/components/AddToBooking';
+import DisplayPrice from '@/components/DisplayPrice';
 import FoodPlanBox from '@/components/FoodPlanBox';
 import RoutePlanBox from '@/components/RoutePlanBox';
 import TourFacts from '@/components/TourFacts';
@@ -32,7 +32,9 @@ import { jsonLdString, tourJsonLd } from '@/lib/schema';
 import { ARIA } from '@/lib/aria';
 import { ROUTE_CTA, ROUTE_PRICE_LABEL, isRouteTour } from '@/lib/routePricing';
 
-export const dynamic = 'force-dynamic';
+// Weekly ISR: public pages are prerendered and revalidated
+// every 7 days instead of rendering on every request.
+export const revalidate = 604800;
 
 const COMPANION_IMG_POS: Record<string, string> = {
   'hagia-sophia': 'center 58%',
@@ -153,6 +155,12 @@ const PAGE_COPY: Record<
   }
 };
 
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return Object.keys(TOURS).map((slug) => ({ slug }));
+}
+
 export async function generateMetadata({
   params,
 }: {
@@ -194,10 +202,17 @@ export default async function TourPage({
   const prices = getPrices();
   const byId = pricesById(prices);
   const tp = priceOf(prices, slug);
-  // Guest's display currency (set by the header switcher cookie).
-  const ck = await cookies();
-  const curRaw = ck.get('oligarch_cur')?.value;
-  const dispCur = (['EUR', 'USD', 'TRY', 'CNY'].includes(curRaw || '') ? curRaw : 'EUR') as DispCur;
+  // Guest's display currency (header switcher): every currency's
+  // string is computed here from the same price data and the client
+  // picks the chosen one after mount (<DisplayPrice />). Reading the
+  // oligarch_cur cookie on the server forced dynamic rendering.
+  const priceVariants = (tpArg: typeof tp) =>
+    Object.fromEntries(
+      (['EUR', 'USD', 'TRY', 'CNY'] as DispCur[]).map((cur) => [
+        cur,
+        priceDisplay(tpArg, u, cur, loc, prices.builder?.guideFees),
+      ]),
+    ) as Record<DispCur, string>;
 
   const seasonal = SEASONAL_TOURS.includes(slug);
   const requestOnly = REQUEST_ONLY_TOURS.includes(slug);
@@ -369,7 +384,7 @@ export default async function TourPage({
               <div className="td-spec-text">
                 <span className="lbl">{routeTour ? ROUTE_PRICE_LABEL[loc] : noPrice || isFree ? copy.priceLabel : u.price_from}</span>
                 <strong>
-                  {seasonal ? u.night_badge : requestOnly ? u.request_badge : priceDisplay(tp, u, dispCur, loc, prices.builder?.guideFees)}
+                  {seasonal ? u.night_badge : requestOnly ? u.request_badge : <DisplayPrice variants={priceVariants(tp)} />}
                 </strong>
               </div>
             </div>
@@ -379,7 +394,7 @@ export default async function TourPage({
             <div className="td-mobile-cta">
               <div className="td-mc-price">
                 <small>{copy.directLine}</small>
-                <strong>{priceDisplay(tp, u, dispCur, loc, prices.builder?.guideFees)}</strong>
+                <strong>{<DisplayPrice variants={priceVariants(tp)} />}</strong>
               </div>
               <a className="td-mc-btn" href="#tour-bookbox">
                 {routeTour ? ROUTE_CTA[loc] : u.book_now}
@@ -562,7 +577,7 @@ export default async function TourPage({
                 <>
                   <div className="td-bb-head">
                     <span className="td-bb-kicker">{copy.directLine}</span>
-                    <div className="price-now">{priceDisplay(tp, u, dispCur, loc, prices.builder?.guideFees)}</div>
+                    <div className="price-now">{<DisplayPrice variants={priceVariants(tp)} />}</div>
                     {tp.ticket ? (
                       <div className="td-bb-ticket-hint">{copy.ticketAvailable}</div>
                     ) : null}
@@ -619,7 +634,7 @@ export default async function TourPage({
                     <h3>{cc.name}</h3>
                     <p>{cc.tagline}</p>
                     <div className="td-more-foot">
-                      <strong>{priceDisplay(cp, u, dispCur, loc, prices.builder?.guideFees)}</strong>
+                      <strong>{<DisplayPrice variants={priceVariants(cp)} />}</strong>
                       <span className="td-more-go">{u.details_link || 'View details'} →</span>
                     </div>
                   </div>

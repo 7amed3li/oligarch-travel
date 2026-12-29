@@ -10,7 +10,9 @@ import AuthorByline from '@/components/AuthorByline';
 import ZoomImg from '@/components/ZoomImg';
 import { ARIA } from '@/lib/aria';
 
-export const dynamic = 'force-dynamic';
+// Weekly ISR: public pages are prerendered and revalidated
+// every 7 days instead of rendering on every request.
+export const revalidate = 604800;
 
 // Turkish Culture article pages (Ergin, 2026-11-30): one real page
 // per topic under /[locale]/discover-istanbul/[slug], each with its
@@ -42,6 +44,12 @@ const CULTURE_RELATED: Record<string, string[]> = {
   'mosques-of-istanbul': ['mimar-sinan', 'iznik-tiles', 'istanbul-in-winter'],
   'istanbul-in-winter': ['mosques-of-istanbul', 'mimar-sinan', 'turkish-coffee'],
 };
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return CULTURE_TOPICS.map((t) => ({ slug: t.id }));
+}
 
 export async function generateMetadata({
   params,

@@ -5,7 +5,9 @@ import { BEST_GUIDE_PAGE } from '@/data/guides';
 import { LOCALES, type Locale } from '@/data/tours';
 import { altFor, ogLocale } from '@/lib/seo';
 
-export const dynamic = 'force-dynamic';
+// Weekly ISR: public pages are prerendered and revalidated
+// every 7 days instead of rendering on every request.
+export const revalidate = 604800;
 
 // "Best private tour guide in Istanbul" (batch C): the organic answer
 // to the query the local pack owns — grounded only in verifiable

@@ -28,11 +28,11 @@ const CUR_NOTE: Record<Locale, string> = {
 export default function Header({
   locale,
   u,
-  segment,
+  segment = '',
 }: {
   locale: Locale;
   u: any;
-  segment: string; // fallback only: path after /{locale}/ as rendered on the server
+  segment?: string; // fallback only; the live segment comes from usePathname()
 }) {
   const { count, currency, setCurrency } = useCart();
   const router = useRouter();

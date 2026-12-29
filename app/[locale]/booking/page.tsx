@@ -6,7 +6,9 @@ import { getPrices, pricesById } from '@/lib/prices';
 import { routePriceText } from '@/lib/routePricing';
 import { altFor, ogLocale } from '@/lib/seo';
 
-export const dynamic = 'force-dynamic';
+// Weekly ISR: public pages are prerendered and revalidated
+// every 7 days instead of rendering on every request.
+export const revalidate = 604800;
 
 export async function generateMetadata({
   params,

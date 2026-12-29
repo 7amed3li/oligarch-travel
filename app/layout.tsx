@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react';
 import type { Viewport } from 'next';
-import { headers } from 'next/headers';
 import { Inter, Playfair_Display, Cinzel } from 'next/font/google';
 import './globals.css';
 import { LOCALES } from '@/data/tours';
@@ -11,6 +10,7 @@ import SmoothScroll from '@/components/SmoothScroll';
 import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import ClickTracker from '@/components/ClickTracker';
+import HtmlLang from '@/components/HtmlLang';
 
 const inter = Inter({
   subsets: ['latin', 'latin-ext'],
@@ -59,19 +59,17 @@ export const metadata = {
   icons: { icon: '/icon.svg', apple: '/apple-icon.png' },
 };
 
-export default async function RootLayout({ children }: { children: ReactNode }) {
-  // Wave 4 (theme 4): <html lang> was hardcoded "en", so all 195 non-EN
-  // pages told browsers, screen readers and translators they were English.
-  // The locale is the first path segment (middleware exposes the pathname
-  // as x-pathname); non-locale routes (/admin, /design-board, the root
-  // redirect) fall back to "en". All indexable pages are already
-  // force-dynamic, so reading the header here costs no static rendering.
-  const h = await headers();
-  const seg = (h.get('x-pathname') || '').split('/')[1] || '';
-  const lang = (LOCALES as readonly string[]).includes(seg) ? seg : 'en';
+export default function RootLayout({ children }: { children: ReactNode }) {
+  // <html lang> must match the page locale (Wave 4). It used to come
+  // from headers() (middleware x-pathname), which forced every public
+  // page to render dynamically. The pages are now prerendered with
+  // weekly ISR, so the static HTML carries lang="en" and the inline
+  // script below corrects it from the URL before first paint;
+  // <HtmlLang /> keeps it correct after client-side navigation.
+  // Non-locale routes (/admin, /design-board) stay "en".
   return (
     <html
-        lang={lang}
+        lang="en"
         className={`${inter.variable} ${playfair.variable} ${cinzel.variable}`}
         suppressHydrationWarning
       >
@@ -80,11 +78,12 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         <meta name="referrer" content="origin" />
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{var r=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;var p=location.pathname;var skip=p.indexOf('/admin')===0||p.indexOf('/design-board')===0;var seen=false;try{seen=!!sessionStorage.getItem('byzist-splash-seen');}catch(e2){}if(r||skip||seen){document.documentElement.classList.add('splash-done');}}catch(e){}`,
+            __html: `try{var L=${JSON.stringify(LOCALES)};var seg=location.pathname.split('/')[1]||'';if(L.indexOf(seg)>-1)document.documentElement.lang=seg;}catch(e){}try{var r=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;var p=location.pathname;var skip=p.indexOf('/admin')===0||p.indexOf('/design-board')===0;var seen=false;try{seen=!!sessionStorage.getItem('byzist-splash-seen');}catch(e2){}if(r||skip||seen){document.documentElement.classList.add('splash-done');}}catch(e){}`,
           }}
         />
       </head>
       <body>
+        <HtmlLang />
         <SmartSplash />
         <CartProvider>
           <SmoothScroll>

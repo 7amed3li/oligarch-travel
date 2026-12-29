@@ -1,10 +1,14 @@
+'use client';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { headers } from 'next/headers';
+import { usePathname } from 'next/navigation';
 import { LOCALES, type Locale } from '@/data/tours';
 
 // Localized 404 (cycle 102, F27): the page was hardcoded English in all
-// six locales. The locale is the first path segment, exposed by the
-// middleware as x-pathname, the same source the root layout uses.
+// six locales. The locale is the first path segment; it used to come
+// from headers() (middleware x-pathname), which kept this page dynamic.
+// It now resolves on the client after mount (English first paint), so
+// no public route reads request headers.
 const COPY: Record<Locale, { title: string; message: string; back: string }> = {
   en: {
     title: 'Page not found | BYZIST',
@@ -38,19 +42,15 @@ const COPY: Record<Locale, { title: string; message: string; back: string }> = {
   },
 };
 
-async function currentLocale(): Promise<Locale> {
-  const h = await headers();
-  const seg = (h.get('x-pathname') || '').split('/')[1] || '';
-  return (LOCALES as readonly string[]).includes(seg) ? (seg as Locale) : 'en';
-}
-
-export async function generateMetadata() {
-  const locale = await currentLocale();
-  return { title: COPY[locale].title };
-}
-
-export default async function NotFound() {
-  const locale = await currentLocale();
+export default function NotFound() {
+  const pathname = usePathname() || '';
+  const [locale, setLocale] = useState<Locale>('en');
+  useEffect(() => {
+    const seg = pathname.split('/')[1] || '';
+    const loc = (LOCALES as readonly string[]).includes(seg) ? (seg as Locale) : 'en';
+    setLocale(loc);
+    document.title = COPY[loc].title;
+  }, [pathname]);
   const copy = COPY[locale];
   return (
     <section style={{ padding: '80px 20px', textAlign: 'center' }}>

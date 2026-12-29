@@ -9,7 +9,9 @@ import { GUIDE_FIELD_PHOTOS } from '@/data/guide';
 import { GUIDE_PAGES } from '@/data/guides';
 import { LOCALES, TOUR_GALLERY, TOUR_IMAGE_ALT, TOURS, UI } from '@/data/tours';
 
-export const dynamic = 'force-dynamic';
+// Weekly ISR: public pages are prerendered and revalidated
+// every 7 days instead of rendering on every request.
+export const revalidate = 604800;
 
 const BASE = 'https://www.byzist.com';
 

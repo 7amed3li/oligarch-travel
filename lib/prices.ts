@@ -2,8 +2,9 @@ import fs from 'fs';
 import path from 'path';
 
 // Prices live in ONE file — data/prices.json — read/written by the server.
-// The /admin page edits it through /api/prices; edits persist across restarts
-// and are reflected site-wide (pages are rendered dynamically).
+// The /admin page edits it through /api/prices. Public pages are
+// prerendered with weekly ISR, so a price edit reaches them on the
+// next revalidation or redeploy, not instantly.
 export interface TicketPrice {
   amount: number; // museum's normal ticket price, in `currency`
   currency: string; // 'EUR'

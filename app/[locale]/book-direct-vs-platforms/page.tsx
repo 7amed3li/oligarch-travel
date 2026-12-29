@@ -9,7 +9,9 @@ import { BOOK_DIRECT_PAGE } from '@/data/guides';
 import { LOCALES, type Locale } from '@/data/tours';
 import { altFor, ogLocale } from '@/lib/seo';
 
-export const dynamic = 'force-dynamic';
+// Weekly ISR: public pages are prerendered and revalidated
+// every 7 days instead of rendering on every request.
+export const revalidate = 604800;
 
 // "Book direct vs booking platforms": the honest comparison of the
 // same private tour bought on byzist.com vs through a marketplace —

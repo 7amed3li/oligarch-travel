@@ -5,7 +5,9 @@ import { PRESS_PAGE } from '@/data/press';
 import { LOCALES, type Locale } from '@/data/tours';
 import { altFor, ogLocale } from '@/lib/seo';
 
-export const dynamic = 'force-dynamic';
+// Weekly ISR: public pages are prerendered and revalidated
+// every 7 days instead of rendering on every request.
+export const revalidate = 604800;
 
 // Press / media page (SEO sprint wave 8, theme 8: digital PR and
 // backlinks). The mention kit as one citable page: the story in one
