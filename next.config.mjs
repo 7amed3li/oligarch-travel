@@ -29,6 +29,8 @@ const nextConfig = {
         { source: `/${l}/discover`, destination: `/${l}/discover-istanbul`, permanent: true },
         // Renamed tour slug: Bing AI cited the old zh URL on 23 Dec 2026 while it 404s.
         { source: `/${l}/tours/bosphorus-cruise-sunset`, destination: `/${l}/tours/bosphorus-yacht`, permanent: true },
+        // Bing AI cited-page label /{locale}/tours/chinese 404s (seen 1 Jan 2027); real page is the chinese-speaking-guide.
+        { source: `/${l}/tours/chinese`, destination: `/${l}/istanbul-chinese-speaking-guide`, permanent: true },
         { source: `/${l}/prices`, destination: `/${l}/how-much-does-a-private-tour-guide-in-istanbul-cost`, permanent: true },
         { source: `/${l}/private-tour`, destination: `/${l}`, permanent: true },
       );
